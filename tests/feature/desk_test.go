@@ -4,16 +4,19 @@ import (
 	"testing"
 	"time"
 
+	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/support/chrono"
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/desk"
+	"helpdesk/app/models"
 	"helpdesk/bootstrap"
 )
 
 func TestTheNumbersOfTheDesk(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 	ctx := app.Context()
-	now := time.Now()
+	now := chrono.Now(ctx) // the app's clock, in the app's time zone
 
 	in := func(d time.Duration) desk.NewTicket {
 		return desk.NewTicket{Email: "ada@example.com", Subject: "Bent wheel", Priority: "urgent", Due: now.Add(d)}
@@ -59,8 +62,27 @@ func TestATicketAndItsCustomerAreSavedTogether(t *testing.T) {
 	if err := conn.Statement(ctx, "alter table tickets_away rename to tickets"); err != nil {
 		t.Fatal(err)
 	}
-	if number, err := desk.OpenTicket(ctx, ticket); err != nil || number < 1 {
-		t.Fatalf("number %d, err %v", number, err)
+	if saved, err := desk.OpenTicket(ctx, ticket); err != nil || saved.ID < 1 {
+		t.Fatalf("ticket %+v, err %v", saved, err)
 	}
 	app.AssertDatabaseHas("customers", map[string]any{"email": "new@example.com"})
+}
+
+func TestANewTicketGetsTheDefaults(t *testing.T) {
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	ctx := app.Context()
+
+	saved, err := desk.OpenTicket(ctx, desk.NewTicket{Email: "ada@example.com", Subject: "Bent wheel", Due: time.Now()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if saved.Status != "new" || saved.Priority != "normal" {
+		t.Errorf("status %q, priority %q: want the column defaults new and normal", saved.Status, saved.Priority)
+	}
+
+	// Column names are constants: a typo does not compile.
+	count, err := strata.Query[*models.Ticket](ctx).Where(models.TicketColStatus, "new").Count(ctx)
+	if err != nil || count != 1 {
+		t.Errorf("new tickets: %d, err %v", count, err)
+	}
 }

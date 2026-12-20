@@ -11,6 +11,251 @@ import (
 	"github.com/samehelhawary/golara-framework/database/strata/genapi"
 )
 
+// Column names of Customer.
+const (
+	CustomerColID        = "id"
+	CustomerColCreatedAt = "created_at"
+	CustomerColUpdatedAt = "updated_at"
+	CustomerColName      = "name"
+	CustomerColEmail     = "email"
+	CustomerColPhone     = "phone"
+)
+
+// CustomerCols holds the column names of Customer.
+var CustomerCols = struct {
+	ID        string
+	CreatedAt string
+	UpdatedAt string
+	Name      string
+	Email     string
+	Phone     string
+}{
+	ID:        CustomerColID,
+	CreatedAt: CustomerColCreatedAt,
+	UpdatedAt: CustomerColUpdatedAt,
+	Name:      CustomerColName,
+	Email:     CustomerColEmail,
+	Phone:     CustomerColPhone,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*Customer]{
+		Name:         "Customer",
+		Table:        "customers",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{CustomerColID, CustomerColCreatedAt, CustomerColUpdatedAt, CustomerColName, CustomerColEmail, CustomerColPhone},
+		Track:        true,
+		Fillable:     []string{CustomerColName, CustomerColEmail, CustomerColPhone},
+		Guarded:      []string{"*"},
+		Ptr: func(m *Customer, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullString)(&m.Name)
+			case 4:
+				return (*strataNullString)(&m.Email)
+			case 5:
+				return &m.Phone
+			}
+			return nil
+		},
+		Value: func(m *Customer, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.Name
+			case 4:
+				return m.Email
+			case 5:
+				return m.Phone
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *Customer, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			case 3:
+				return genapi.AppendJSONString(b, m.Name), nil
+			case 4:
+				return genapi.AppendJSONString(b, m.Email), nil
+			}
+			if m.Phone == nil {
+				return append(b, "null"...), nil
+			}
+			return genapi.AppendJSONString(b, *m.Phone), nil
+		},
+		Model: func(m *Customer) *strata.Model { return &m.Model },
+		New:   func() *Customer { return new(Customer) },
+		NewN:  func(n int) *Customer { return &make([]Customer, n)[0] },
+		Copy:  func(dst, src *Customer) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes Customer as the source framework's toJson.
+func (m Customer) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
+// Column names of Ticket.
+const (
+	TicketColID         = "id"
+	TicketColCreatedAt  = "created_at"
+	TicketColUpdatedAt  = "updated_at"
+	TicketColCustomerID = "customer_id"
+	TicketColAgentID    = "agent_id"
+	TicketColSubject    = "subject"
+	TicketColPriority   = "priority"
+	TicketColStatus     = "status"
+	TicketColDueAt      = "due_at"
+	TicketColSolvedAt   = "solved_at"
+)
+
+// TicketCols holds the column names of Ticket.
+var TicketCols = struct {
+	ID         string
+	CreatedAt  string
+	UpdatedAt  string
+	CustomerID string
+	AgentID    string
+	Subject    string
+	Priority   string
+	Status     string
+	DueAt      string
+	SolvedAt   string
+}{
+	ID:         TicketColID,
+	CreatedAt:  TicketColCreatedAt,
+	UpdatedAt:  TicketColUpdatedAt,
+	CustomerID: TicketColCustomerID,
+	AgentID:    TicketColAgentID,
+	Subject:    TicketColSubject,
+	Priority:   TicketColPriority,
+	Status:     TicketColStatus,
+	DueAt:      TicketColDueAt,
+	SolvedAt:   TicketColSolvedAt,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*Ticket]{
+		Name:         "Ticket",
+		Table:        "tickets",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{TicketColID, TicketColCreatedAt, TicketColUpdatedAt, TicketColCustomerID, TicketColAgentID, TicketColSubject, TicketColPriority, TicketColStatus, TicketColDueAt, TicketColSolvedAt},
+		Track:        true,
+		Fillable:     []string{TicketColSubject, TicketColPriority},
+		Guarded:      []string{"*"},
+		Ptr: func(m *Ticket, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullInt64)(&m.CustomerID)
+			case 4:
+				return &m.AgentID
+			case 5:
+				return (*strataNullString)(&m.Subject)
+			case 6:
+				return (*strataNullString)(&m.Priority)
+			case 7:
+				return (*strataNullString)(&m.Status)
+			case 8:
+				return (*strataNullTime)(&m.DueAt)
+			case 9:
+				return &m.SolvedAt
+			}
+			return nil
+		},
+		Value: func(m *Ticket, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.CustomerID
+			case 4:
+				return m.AgentID
+			case 5:
+				return m.Subject
+			case 6:
+				return m.Priority
+			case 7:
+				return m.Status
+			case 8:
+				return m.DueAt
+			case 9:
+				return m.SolvedAt
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *Ticket, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			case 3:
+				return strconv.AppendInt(b, m.CustomerID, 10), nil
+			case 4:
+				if m.AgentID == nil {
+					return append(b, "null"...), nil
+				}
+				return strconv.AppendInt(b, *m.AgentID, 10), nil
+			case 5:
+				return genapi.AppendJSONString(b, m.Subject), nil
+			case 6:
+				return genapi.AppendJSONString(b, m.Priority), nil
+			case 7:
+				return genapi.AppendJSONString(b, m.Status), nil
+			case 8:
+				return genapi.AppendJSONTime(b, m.DueAt, layout), nil
+			}
+			if m.SolvedAt == nil {
+				return append(b, "null"...), nil
+			}
+			return genapi.AppendJSONTime(b, *m.SolvedAt, layout), nil
+		},
+		Model: func(m *Ticket) *strata.Model { return &m.Model },
+		New:   func() *Ticket { return new(Ticket) },
+		NewN:  func(n int) *Ticket { return &make([]Ticket, n)[0] },
+		Copy:  func(dst, src *Ticket) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes Ticket as the source framework's toJson.
+func (m Ticket) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
 // Column names of User.
 const (
 	UserColID              = "id"

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/samehelhawary/golara-framework/database"
+	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/foundation"
 
 	"helpdesk/app/models"
@@ -24,6 +25,12 @@ func (AppServiceProvider) Register(ctx context.Context, app *foundation.App) err
 
 // Boot bootstraps services.
 func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
+	// A new ticket left without a status or priority gets the default of
+	// its column ("new", "normal"), not the empty string of Go.
+	if err := strata.UseDatabaseDefaults[*models.Ticket](models.TicketColStatus, models.TicketColPriority); err != nil {
+		return err
+	}
+
 	// Write slow queries to the log, once for the whole app. With the
 	// request's context, the line has the request ID too.
 	conn, err := app.DB().Connection()
