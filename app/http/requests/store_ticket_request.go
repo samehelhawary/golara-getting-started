@@ -4,8 +4,8 @@ import (
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/validation"
 	"github.com/samehelhawary/golara-framework/validation/rule"
-	"helpdesk/app/enums"
 
+	"helpdesk/app/enums"
 	"helpdesk/app/rules"
 )
 

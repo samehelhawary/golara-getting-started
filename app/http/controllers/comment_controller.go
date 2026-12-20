@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/validation"
@@ -15,10 +16,7 @@ type CommentController struct{}
 
 // OnTicket adds a note to a ticket.
 func (CommentController) OnTicket(c *http.Ctx) error {
-	ticket, err := strata.FindOrFail[*models.Ticket](c, c.Param("ticket"))
-	if err != nil {
-		return err
-	}
+	ticket, _ := routebind.Get[*models.Ticket](c, "ticket") // found by route model binding
 	return addComment(c, models.TicketRel.Comments, ticket, "tickets.show", ticket.ID)
 }
 

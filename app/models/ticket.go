@@ -1,9 +1,11 @@
 package models
 
 import (
+	"context"
 	"time"
 
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/support/chrono"
 
 	"helpdesk/app/deadline"
 	"helpdesk/app/enums"
@@ -29,6 +31,19 @@ type Ticket struct {
 	Tags     []*Tag         `rel:"belongsToMany"`
 	Comments []*Comment     `rel:"morphMany,name=commentable"`
 	History  []*TicketEvent `rel:"hasMany"`
+}
+
+// Saving is a hook: Strata runs it before every insert and update. A solved
+// ticket gets its solved time, and a ticket opened again loses it.
+func (t *Ticket) Saving(ctx context.Context) error {
+	switch {
+	case t.Status == enums.StatusSolved && t.SolvedAt == nil:
+		now := chrono.Now(ctx)
+		t.SolvedAt = &now
+	case t.Status != enums.StatusSolved:
+		t.SolvedAt = nil
+	}
+	return nil
 }
 
 // ScheduleFrom sets when the ticket is due: its priority's working hours,

@@ -1,0 +1,44 @@
+@use("helpdesk/app/models")
+@props(ticket *models.Ticket)
+@extends("layouts.desk", {title: "Edit " + ticket.Subject, active: "tickets"})
+
+@section("bar")
+<div class="flex min-w-0 items-center gap-3.5">
+    <a href="{{ route("tickets.show", ticket.ID) }}" class="text-soft" aria-label="Back to the ticket"><x-icon name="back" /></a>
+    <x-key :number="int(ticket.ID)" :big="true" />
+    <h1 class="truncate text-2xl font-bold tracking-tight">Edit ticket</h1>
+</div>
+@endsection
+
+@section("content")
+<form method="POST" action="{{ route("tickets.update", ticket.ID) }}" class="max-w-xl space-y-6">
+    @csrf
+    @method("PUT")
+    <label class="block font-semibold">Subject
+        <input name="subject" value="{{ old("subject", ticket.Subject) }}" class="field @error("subject") field-bad @enderror">
+        @error("subject")
+        <p class="err"><x-icon name="late" /> {{ message }}</p>
+        @enderror
+    </label>
+    <fieldset>
+        <legend class="mb-2 font-semibold">Priority</legend>
+        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+@foreach(priorities as p)
+            <label class="choice">
+                <input type="radio" name="priority" value="{{ p.Value }}" class="sr-only" @if(p.Value == old("priority", string(ticket.Priority))) checked @endif>
+                <span class="block font-semibold">{{ p.Name }}</span>
+                <span class="block text-sm text-soft">{{ p.Time }}</span>
+            </label>
+@endforeach
+        </div>
+        <p class="mt-2 text-sm text-soft">A new priority gives the ticket a new deadline, counted from when it came in.</p>
+        @error("priority")
+        <p class="err"><x-icon name="late" /> {{ message }}</p>
+        @enderror
+    </fieldset>
+    <div class="flex gap-2.5">
+        <button class="button button-go">Save</button>
+        <a href="{{ route("tickets.show", ticket.ID) }}" class="button">Cancel</a>
+    </div>
+</form>
+@endsection

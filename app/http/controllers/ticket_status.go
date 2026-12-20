@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/validation"
@@ -25,10 +26,7 @@ func (TicketStatus) Handle(c *http.Ctx) error {
 		return err
 	}
 	ctx := c
-	ticket, err := strata.FindOrFail[*models.Ticket](ctx, c.Param("ticket"))
-	if err != nil {
-		return err
-	}
+	ticket, _ := routebind.Get[*models.Ticket](c, "ticket") // found by route model binding
 	ticket.Status = enums.Status(c.InputString("status"))
 	ticket.AgentID = nil
 	if data["agent_id"] != nil && c.InputString("agent_id") != "" {

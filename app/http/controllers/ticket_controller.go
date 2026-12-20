@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/support/chrono"
@@ -98,18 +99,19 @@ func (TicketController) Store(c *http.Ctx) error {
 		Send()
 }
 
-// Show shows one ticket: GET /tickets/1048.
+// Show shows one ticket: GET /tickets/1048. Route model binding found the
+// ticket already (or answered 404); Show loads what the page needs.
 func (TicketController) Show(c *http.Ctx) error {
-	ticket, err := strata.Query[*models.Ticket](c).
-		With(models.TicketRel.Customer, models.TicketRel.Agent,
-			models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
-				With(models.ReplyRel.User),
-			models.TicketRel.Tags,
-			models.TicketRel.History.Constrain(func(q *strata.Q[*models.TicketEvent]) { q.OrderBy(models.TicketEventColID) }).
-				With(models.TicketEventRel.User),
-							models.TicketRel.Comments.Constrain(func(q *strata.Q[*models.Comment]) { q.OrderBy(models.CommentColID) }).
-								With(models.CommentRel.User)).
-		FindOrFail(c, c.Param("ticket")) // a 404 when there is no such ticket
+	ticket, _ := routebind.Get[*models.Ticket](c, "ticket")
+	err := strata.Load(c, ticket,
+		models.TicketRel.Customer, models.TicketRel.Agent, models.TicketRel.Tags,
+		models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
+			With(models.ReplyRel.User),
+		models.TicketRel.History.Constrain(func(q *strata.Q[*models.TicketEvent]) { q.OrderBy(models.TicketEventColID) }).
+			With(models.TicketEventRel.User),
+		models.TicketRel.Comments.Constrain(func(q *strata.Q[*models.Comment]) { q.OrderBy(models.CommentColID) }).
+			With(models.CommentRel.User),
+	)
 	if err != nil {
 		return err
 	}
@@ -121,4 +123,42 @@ func (TicketController) Show(c *http.Ctx) error {
 		return err
 	}
 	return http.RenderView(c, 200, views.TicketsShow, views.TicketsShowData{Ticket: ticket, Agents: agents})
+}
+
+// Edit shows the form to change the subject and the priority:
+// GET /tickets/1048/edit.
+func (TicketController) Edit(c *http.Ctx) error {
+	ticket, _ := routebind.Get[*models.Ticket](c, "ticket")
+	return http.RenderView(c, 200, views.TicketsEdit, views.TicketsEditData{Ticket: ticket})
+}
+
+// Update saves the form: PUT /tickets/1048. A new priority gives the ticket
+// a new deadline, counted from when it came in.
+func (TicketController) Update(c *http.Ctx) error {
+	ticket, _ := routebind.Get[*models.Ticket](c, "ticket")
+	req, err := validation.Validated[requests.UpdateTicketRequest](c)
+	if err != nil {
+		return err
+	}
+	ticket.Subject = req.Subject
+	if req.Priority != ticket.Priority {
+		ticket.Priority = req.Priority
+		if err := ticket.ScheduleFrom(ticket.CreatedAt); err != nil {
+			return err
+		}
+	}
+	if err := strata.Save(c, ticket); err != nil {
+		return err
+	}
+	return routing.Redirect(c).Route("tickets.show", ticket.ID).With("status", "Saved.").Send()
+}
+
+// Destroy moves the ticket to the bin: DELETE /tickets/1048.
+func (TicketController) Destroy(c *http.Ctx) error {
+	ticket, _ := routebind.Get[*models.Ticket](c, "ticket")
+	if err := strata.Delete(c, ticket); err != nil {
+		return err
+	}
+	return routing.Redirect(c).Route("tickets.index").
+		With("status", fmt.Sprintf("Ticket %d is in the bin. It stays there for %d days.", ticket.ID, models.BinDays)).Send()
 }

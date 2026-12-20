@@ -4,6 +4,7 @@ import (
 	"strings"
 
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
 
@@ -17,10 +18,7 @@ type TicketTags struct{}
 // Handle saves the tags and goes back to the ticket.
 func (TicketTags) Handle(c *http.Ctx) error {
 	ctx := c
-	ticket, err := strata.FindOrFail[*models.Ticket](ctx, c.Param("ticket"))
-	if err != nil {
-		return err
-	}
+	ticket, _ := routebind.Get[*models.Ticket](c, "ticket") // found by route model binding
 	var ids []int64
 	for _, name := range strings.Split(c.InputString("tags"), ",") {
 		name = strings.ToLower(strings.TrimSpace(name))

@@ -9,6 +9,7 @@
     <x-key :number="int(ticket.ID)" :big="true" />
     <h1 class="text-2xl font-bold tracking-tight">{{ ticket.Subject }}</h1>
 </div>
+<a href="{{ route("tickets.edit", ticket.ID) }}" class="button h-9 px-3.5 text-sm">Edit</a>
 @endsection
 
 @section("content")
@@ -37,9 +38,14 @@
     </div>
     <aside class="order-first lg:order-none">
         <x-card class="p-5">
+@if(ticket.Status == enums.StatusSolved && ticket.SolvedAt != nil)
+            <div class="text-3xl font-bold tracking-tight text-pine">Solved</div>
+            <p class="mt-1 text-sm">On {{ ticket.SolvedAt.Format("Mon 2 Jan, 15:04") }}.</p>
+@else
             <div class="text-3xl font-bold tracking-tight tabular-nums {{ timeClass(ticket) }}">{{ left(ticket) }}</div>
             <p class="mt-1 mb-3 text-sm">Answer by {{ ticket.DueAt.Format("15:04") }}.</p>
             <span class="fuse {{ timeClass(ticket) }}"><i style="width: {{ ticket.Fuse() }}%"></i></span>
+@endif
         </x-card>
         <dl class="mt-6 hidden lg:grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-2">
             <dt class="text-soft">Status</dt><dd class="font-semibold">{{ ticket.Status.Label() }}</dd>
