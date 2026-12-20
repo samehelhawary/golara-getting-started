@@ -42,3 +42,26 @@ git diff ep-01 ep-02             # what one episode changed
 git switch -c my-work ep-01      # continue from an episode yourself
 git switch main                  # back to the newest episode
 ```
+
+## Daily commands
+
+| Command | What it does |
+|---|---|
+| `golara dock up -d` | Start everything in the background |
+| `golara dock ps` | Show what is running |
+| `golara dock logs -f app` | Follow the application's output |
+| `golara dock stop` | Stop, and keep the data |
+| `golara dock down` | Remove the containers, and keep the data (`down -v` deletes it) |
+| `golara dock app migrate` | Run a console command (`golara dock app list` shows them all) |
+| `golara dock psql` | Open the database |
+| `golara dock npm run dev` | Update CSS and JavaScript while you work |
+| `golara dock test` | Run the tests |
+
+| Address | What you find there |
+|---|---|
+| <http://localhost:8000> | The help desk |
+| <http://localhost:8025> | Every mail it sends |
+
+Is a port already in use on your computer? Set another one in `.env`, such as
+`APP_PORT=8001`, change the port in `APP_URL` too, and run `golara dock up -d`
+again.
