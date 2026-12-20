@@ -21,5 +21,5 @@ func TestTheFormAnswersWithYourOwnWords(t *testing.T) {
 	app.PostJSON("/tickets", form).AssertCreated().AssertJSONPath("subject", "Flat tyre")
 
 	form["priority"] = "asap"
-	app.Post("/tickets", form).AssertStatus(422).AssertSee("unknown priority")
+	app.PostJSON("/tickets", form).AssertStatus(422).AssertJSONPath("errors.priority.0", "Choose one of the four.")
 }

@@ -9,22 +9,31 @@
 <form method="POST" action="{{ route("tickets.store") }}" class="mt-8 space-y-6">
     @csrf
     <label class="block font-semibold">What is it about?
-        <input name="subject" value="{{ subject }}" class="field">
+        <input name="subject" value="{{ old("subject", subject) }}" class="field @error("subject") field-bad @enderror">
+        @error("subject")
+        <p class="err"><x-icon name="late" /> {{ message }}</p>
+        @enderror
     </label>
     <label class="block font-semibold">What happened?
-        <textarea name="message" rows="4" class="field">{{ message }}</textarea>
+        <textarea name="message" rows="4" class="field @error("message") field-bad @enderror" placeholder="The more we know, the faster we can help">{{ old("message", message) }}</textarea>
+        @error("message")
+        <p class="err"><x-icon name="late" /> {{ message }}</p>
+        @enderror
     </label>
     <fieldset>
         <legend class="mb-2 font-semibold">How urgent is it?</legend>
         <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
 @foreach(priorities as p)
             <label class="choice">
-                <input type="radio" name="priority" value="{{ p.Value }}" class="sr-only" @if(p.Value == priority) checked @endif>
+                <input type="radio" name="priority" value="{{ p.Value }}" class="sr-only" @if(p.Value == old("priority", priority)) checked @endif>
                 <span class="block font-semibold">{{ p.Name }}</span>
                 <span class="block text-sm text-soft">{{ p.Time }}</span>
             </label>
 @endforeach
         </div>
+        @error("priority")
+        <p class="err"><x-icon name="late" /> {{ message }}</p>
+        @enderror
     </fieldset>
     <div class="flex flex-wrap gap-2.5">
         <button class="button button-go">Send ticket</button>

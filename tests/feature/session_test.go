@@ -21,7 +21,7 @@ func TestTheDraftSurvivesAReload(t *testing.T) {
 	app.Get("/tickets/create").AssertSee("Half written") // still there after a reload
 
 	// Sending the ticket ends the draft, and the message shows once.
-	app.Post("/tickets", map[string]any{"subject": "Bent wheel", "message": "All of it", "priority": "high"})
+	app.Post("/tickets", map[string]any{"subject": "Bent wheel", "message": "All of it, with a photo.", "priority": "high"})
 	app.Get("/tickets/create").AssertSee("We got your ticket").AssertDontSee("Half written")
 	app.Get("/tickets/create").AssertDontSee("We got your ticket")
 }

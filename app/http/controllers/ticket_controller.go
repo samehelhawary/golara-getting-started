@@ -7,9 +7,11 @@ import (
 
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
+	"github.com/samehelhawary/golara-framework/validation"
 
 	"helpdesk/app/deadline"
 	"helpdesk/app/example"
+	"helpdesk/app/http/requests"
 	"helpdesk/resources/views"
 )
 
@@ -48,22 +50,23 @@ func (TicketController) Create(c *http.Ctx) error {
 
 // SaveDraft keeps what the customer wrote so far: POST /tickets/draft.
 func (TicketController) SaveDraft(c *http.Ctx) error {
-	c.Session().Put("draft", map[string]any{
-		"subject": c.InputString("subject"),
-		"message": c.InputString("message"),
-	})
+	draft, err := validation.Validated[requests.SaveDraftRequest](c)
+	if err != nil {
+		return err
+	}
+	c.Session().Put("draft", map[string]any{"subject": draft.Subject, "message": draft.Message})
 	return routing.Redirect(c).Route("tickets.create").Send()
 }
 
 // Store takes what the form sends: POST /tickets.
 func (TicketController) Store(c *http.Ctx) error {
-	ticket := deadline.Ticket{
-		Subject:  c.InputString("subject"),
-		Priority: c.InputString("priority", "normal"),
-		Created:  time.Now(),
+	req, err := validation.Validated[requests.StoreTicketRequest](c)
+	if err != nil {
+		return err // back to the form, with the messages and what was typed
 	}
+	ticket := deadline.Ticket{Subject: req.Subject, Priority: req.Priority, Created: time.Now()}
 	if err := deadline.Default.SetDue(&ticket); err != nil {
-		return c.String(422, err.Error())
+		return err
 	}
 
 	if c.ExpectsJSON() {
