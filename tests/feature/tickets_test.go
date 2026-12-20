@@ -14,9 +14,10 @@ func TestTheFormAnswersWithYourOwnWords(t *testing.T) {
 	app.Get("/tickets/create?subject=Flat+tyre").AssertOk().AssertSeeHTML(`value="Flat tyre"`)
 
 	form := map[string]any{"subject": "Flat tyre", "message": "It happened on the way to work.", "priority": "urgent"}
-	app.Post("/tickets", form).AssertCreated().
-		AssertSee("Flat tyre").
-		AssertSee("It happened on the way to work.")
+	app.Post("/tickets", form).
+		AssertRedirect("/tickets/create").
+		AssertSessionHas("status").
+		AssertCookie("priority", "urgent")
 	app.PostJSON("/tickets", form).AssertCreated().AssertJSONPath("subject", "Flat tyre")
 
 	form["priority"] = "asap"

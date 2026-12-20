@@ -1,24 +1,34 @@
-@props(subject string)
+@props(subject string, message string, priority string, draft bool)
 @extends("layouts.site", {title: "Send a ticket"})
 
 @section("content")
 <h1 class="text-3xl font-bold tracking-tight">Send a ticket</h1>
+@if(draft)
+<p class="mt-2 text-soft">We kept your draft.</p>
+@endif
 <form method="POST" action="{{ route("tickets.store") }}" class="mt-8 space-y-6">
     @csrf
     <label class="block font-semibold">What is it about?
-        <input name="subject" value="{{ subject }}" class="mt-2 block w-full rounded-lg border-[#b9c8c1] font-normal">
+        <input name="subject" value="{{ subject }}" class="field">
     </label>
     <label class="block font-semibold">What happened?
-        <textarea name="message" rows="4" class="mt-2 block w-full rounded-lg border-[#b9c8c1] font-normal"></textarea>
+        <textarea name="message" rows="4" class="field">{{ message }}</textarea>
     </label>
-    <label class="block font-semibold">How urgent is it?
-        <select name="priority" class="mt-2 block w-full rounded-lg border-[#b9c8c1] font-normal">
-            <option value="low">Low: 3 working days</option>
-            <option value="normal" selected>Normal: 1 working day</option>
-            <option value="high">High: 8 hours</option>
-            <option value="urgent">Urgent: 2 hours</option>
-        </select>
-    </label>
-    <button class="button button-go">Send ticket</button>
+    <fieldset>
+        <legend class="mb-2 font-semibold">How urgent is it?</legend>
+        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+@foreach(priorities as p)
+            <label class="choice">
+                <input type="radio" name="priority" value="{{ p.Value }}" class="sr-only" @if(p.Value == priority) checked @endif>
+                <span class="block font-semibold">{{ p.Name }}</span>
+                <span class="block text-sm text-soft">{{ p.Time }}</span>
+            </label>
+@endforeach
+        </div>
+    </fieldset>
+    <div class="flex flex-wrap gap-2.5">
+        <button class="button button-go">Send ticket</button>
+        <button formaction="{{ route("tickets.draft") }}" class="button">Save draft</button>
+    </div>
 </form>
 @endsection

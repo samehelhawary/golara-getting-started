@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/samehelhawary/golara-framework/http"
+	"github.com/samehelhawary/golara-framework/routing"
 
 	"helpdesk/app/deadline"
 	"helpdesk/app/example"
@@ -27,9 +28,31 @@ func (TicketController) Index(c *http.Ctx) error {
 
 // Create shows the form for a new ticket: GET /tickets/create.
 func (TicketController) Create(c *http.Ctx) error {
-	return http.RenderView(c, 200, views.TicketsCreate, views.TicketsCreateData{
-		Subject: c.Query("subject"),
+	data := views.TicketsCreateData{Priority: "normal"}
+	// A draft that the customer saved before.
+	if draft, ok := c.Session().Get("draft"); ok {
+		fields, _ := draft.(map[string]any)
+		data.Subject, _ = fields["subject"].(string)
+		data.Message, _ = fields["message"].(string)
+		data.Draft = true
+	}
+	if subject := c.Query("subject"); subject != "" {
+		data.Subject = subject
+	}
+	// The priority this browser chose last time.
+	if priority, ok := c.Cookie("priority"); ok {
+		data.Priority = priority
+	}
+	return http.RenderView(c, 200, views.TicketsCreate, data)
+}
+
+// SaveDraft keeps what the customer wrote so far: POST /tickets/draft.
+func (TicketController) SaveDraft(c *http.Ctx) error {
+	c.Session().Put("draft", map[string]any{
+		"subject": c.InputString("subject"),
+		"message": c.InputString("message"),
 	})
+	return routing.Redirect(c).Route("tickets.create").Send()
 }
 
 // Store takes what the form sends: POST /tickets.
@@ -46,8 +69,13 @@ func (TicketController) Store(c *http.Ctx) error {
 	if c.ExpectsJSON() {
 		return c.JSON(201, map[string]any{"subject": ticket.Subject, "due": ticket.Due})
 	}
-	return c.String(201, fmt.Sprintf("We got your ticket %q.\nYou wrote: %s\nWe answer by %s.",
-		ticket.Subject, c.InputString("message"), ticket.Due.Format("Mon 2 Jan 15:04")))
+
+	c.Session().Forget("draft")
+	c.SetCookie(http.NewCookie("priority", ticket.Priority, 60*24*365))
+	// Send the browser on, so a reload doesn't send the ticket again.
+	return routing.Redirect(c).Route("tickets.create").
+		With("status", fmt.Sprintf("We got your ticket %q. We answer by %s.", ticket.Subject, ticket.Due.Format("Mon 2 Jan 15:04"))).
+		Send()
 }
 
 // Show shows one ticket: GET /tickets/1048.

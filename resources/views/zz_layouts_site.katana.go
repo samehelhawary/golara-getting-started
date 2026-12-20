@@ -60,15 +60,21 @@ func LayoutsSite(w *katana.Writer, d LayoutsSiteData) error {
 	/*line layouts/site.katana.html:15:17*/ katana.Escape(w /*line layouts/site.katana.html:15:19*/, katana.Route(w, "home"))
 	/*line layouts/site.katana.html:15:36*/ w.Raw("\" class=\"hidden sm:inline\">Help centre</a>\n        <a href=\"")
 	/*line layouts/site.katana.html:16:17*/ katana.Escape(w /*line layouts/site.katana.html:16:19*/, katana.Route(w, "tickets.create"))
-	/*line layouts/site.katana.html:16:46*/ w.Raw("\">Send a ticket</a>\n    </nav>\n</header>\n<main class=\"mx-auto max-w-2xl px-5 py-8 md:py-10\">\n    ")
-	/*line layouts/site.katana.html:20:4*/ w.Yield("content")
-	/*line layouts/site.katana.html:21*/ w.Raw("</main>\n")
-	/*line layouts/site.katana.html:22*/ if /*line layouts/site.katana.html:22:4*/ requestID(w) != "" {
-		/*line layouts/site.katana.html:23*/ w.Raw("<p class=\"mx-auto max-w-2xl px-5 pb-6 text-xs text-soft\">Request ")
-		/*line layouts/site.katana.html:23:65*/ katana.Escape(w /*line layouts/site.katana.html:23:67*/, requestID(w))
-		/*line layouts/site.katana.html:23:83*/ w.Raw("</p>\n")
+	/*line layouts/site.katana.html:16:46*/ w.Raw("\">Send a ticket</a>\n    </nav>\n</header>\n<main class=\"mx-auto max-w-2xl px-5 py-8 md:py-10\">\n")
+	/*line layouts/site.katana.html:20*/ if value, ok := katana.Session(w /*line layouts/site.katana.html:20:8*/, "status"); ok {
+		/*line layouts/site.katana.html:21*/ w.Raw("    <p role=\"status\" class=\"mb-6 rounded-lg bg-mint px-4 py-3 font-semibold text-pine\">")
+		/*line layouts/site.katana.html:21:87*/ katana.Escape(w /*line layouts/site.katana.html:21:89*/, value)
+		/*line layouts/site.katana.html:21:98*/ w.Raw("</p>\n")
 	}
-	/*line layouts/site.katana.html:25*/ w.Raw("</body>\n</html>\n")
+	/*line layouts/site.katana.html:23*/ w.Raw("    ")
+	/*line layouts/site.katana.html:23:4*/ w.Yield("content")
+	/*line layouts/site.katana.html:24*/ w.Raw("</main>\n")
+	/*line layouts/site.katana.html:25*/ if /*line layouts/site.katana.html:25:4*/ requestID(w) != "" {
+		/*line layouts/site.katana.html:26*/ w.Raw("<p class=\"mx-auto max-w-2xl px-5 pb-6 text-xs text-soft\">Request ")
+		/*line layouts/site.katana.html:26:65*/ katana.Escape(w /*line layouts/site.katana.html:26:67*/, requestID(w))
+		/*line layouts/site.katana.html:26:83*/ w.Raw("</p>\n")
+	}
+	/*line layouts/site.katana.html:28*/ w.Raw("</body>\n</html>\n")
 	return w.Err()
 }
 

@@ -12,7 +12,10 @@ import (
 
 // TicketsCreateData is the data of the tickets.create view (its @props).
 type TicketsCreateData struct {
-	Subject string
+	Subject  string
+	Message  string
+	Priority string
+	Draft    bool
 }
 
 // TicketsCreateDataFromMap builds TicketsCreateData from a map keyed by prop name.
@@ -29,6 +32,24 @@ func TicketsCreateDataFromMap(m map[string]any) (TicketsCreateData, error) {
 				return d, fmt.Errorf("%w: prop subject of view tickets.create is %T, want string", view.ErrDataType, v)
 			}
 			d.Subject = x
+		case "message":
+			x, ok := v.(string)
+			if !ok {
+				return d, fmt.Errorf("%w: prop message of view tickets.create is %T, want string", view.ErrDataType, v)
+			}
+			d.Message = x
+		case "priority":
+			x, ok := v.(string)
+			if !ok {
+				return d, fmt.Errorf("%w: prop priority of view tickets.create is %T, want string", view.ErrDataType, v)
+			}
+			d.Priority = x
+		case "draft":
+			x, ok := v.(bool)
+			if !ok {
+				return d, fmt.Errorf("%w: prop draft of view tickets.create is %T, want bool", view.ErrDataType, v)
+			}
+			d.Draft = x
 		}
 	}
 	return d, nil
@@ -39,16 +60,44 @@ func TicketsCreate(w *katana.Writer, d TicketsCreateData) error {
 	d = view.Compose(w, "tickets.create", d)
 	subject := d.Subject
 	_ = subject
+	message := d.Message
+	_ = message
+	priority := d.Priority
+	_ = priority
+	draft := d.Draft
+	_ = draft
 	/*line tickets/create.katana.html:3*/ w.Raw("\n")
 	/*line tickets/create.katana.html:4*/ w.StartSection("content")
-	/*line tickets/create.katana.html:5*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">Send a ticket</h1>\n<form method=\"POST\" action=\"")
-	/*line tickets/create.katana.html:6:28*/ katana.Escape(w /*line tickets/create.katana.html:6:30*/, katana.Route(w, "tickets.store"))
-	/*line tickets/create.katana.html:6:56*/ w.Raw("\" class=\"mt-8 space-y-6\">\n    ")
-	/*line tickets/create.katana.html:7:4*/ katana.CSRFField(w)
-	/*line tickets/create.katana.html:8*/ w.Raw("    <label class=\"block font-semibold\">What is it about?\n        <input name=\"subject\" value=\"")
-	/*line tickets/create.katana.html:9:37*/ katana.Escape(w /*line tickets/create.katana.html:9:39*/, subject)
-	/*line tickets/create.katana.html:9:50*/ w.Raw("\" class=\"mt-2 block w-full rounded-lg border-[#b9c8c1] font-normal\">\n    </label>\n    <label class=\"block font-semibold\">What happened?\n        <textarea name=\"message\" rows=\"4\" class=\"mt-2 block w-full rounded-lg border-[#b9c8c1] font-normal\"></textarea>\n    </label>\n    <label class=\"block font-semibold\">How urgent is it?\n        <select name=\"priority\" class=\"mt-2 block w-full rounded-lg border-[#b9c8c1] font-normal\">\n            <option value=\"low\">Low: 3 working days</option>\n            <option value=\"normal\" selected>Normal: 1 working day</option>\n            <option value=\"high\">High: 8 hours</option>\n            <option value=\"urgent\">Urgent: 2 hours</option>\n        </select>\n    </label>\n    <button class=\"button button-go\">Send ticket</button>\n</form>\n")
-	/*line tickets/create.katana.html:24*/ w.StopSection(false)
+	/*line tickets/create.katana.html:5*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">Send a ticket</h1>\n")
+	/*line tickets/create.katana.html:6*/ if /*line tickets/create.katana.html:6:4*/ draft {
+		/*line tickets/create.katana.html:7*/ w.Raw("<p class=\"mt-2 text-soft\">We kept your draft.</p>\n")
+	}
+	/*line tickets/create.katana.html:9*/ w.Raw("<form method=\"POST\" action=\"")
+	/*line tickets/create.katana.html:9:28*/ katana.Escape(w /*line tickets/create.katana.html:9:30*/, katana.Route(w, "tickets.store"))
+	/*line tickets/create.katana.html:9:56*/ w.Raw("\" class=\"mt-8 space-y-6\">\n    ")
+	/*line tickets/create.katana.html:10:4*/ katana.CSRFField(w)
+	/*line tickets/create.katana.html:11*/ w.Raw("    <label class=\"block font-semibold\">What is it about?\n        <input name=\"subject\" value=\"")
+	/*line tickets/create.katana.html:12:37*/ katana.Escape(w /*line tickets/create.katana.html:12:39*/, subject)
+	/*line tickets/create.katana.html:12:50*/ w.Raw("\" class=\"field\">\n    </label>\n    <label class=\"block font-semibold\">What happened?\n        <textarea name=\"message\" rows=\"4\" class=\"field\">")
+	/*line tickets/create.katana.html:15:56*/ katana.Escape(w /*line tickets/create.katana.html:15:58*/, message)
+	/*line tickets/create.katana.html:15:69*/ w.Raw("</textarea>\n    </label>\n    <fieldset>\n        <legend class=\"mb-2 font-semibold\">How urgent is it?</legend>\n        <div class=\"grid grid-cols-2 gap-2.5 sm:grid-cols-4\">\n")
+	/*line tickets/create.katana.html:20*/ for _, p := range /*line tickets/create.katana.html:20:9*/ priorities {
+		/*line tickets/create.katana.html:21*/ w.Raw("            <label class=\"choice\">\n                <input type=\"radio\" name=\"priority\" value=\"")
+		/*line tickets/create.katana.html:22:59*/ katana.Escape(w /*line tickets/create.katana.html:22:61*/, p.Value)
+		/*line tickets/create.katana.html:22:72*/ w.Raw("\" class=\"sr-only\" ")
+		/*line tickets/create.katana.html:22:90*/ if /*line tickets/create.katana.html:22:94*/ p.Value == priority {
+			/*line tickets/create.katana.html:22:114*/ w.Raw(" checked ")
+		}
+		/*line tickets/create.katana.html:22:129*/ w.Raw(">\n                <span class=\"block font-semibold\">")
+		/*line tickets/create.katana.html:23:50*/ katana.Escape(w /*line tickets/create.katana.html:23:52*/, p.Name)
+		/*line tickets/create.katana.html:23:62*/ w.Raw("</span>\n                <span class=\"block text-sm text-soft\">")
+		/*line tickets/create.katana.html:24:54*/ katana.Escape(w /*line tickets/create.katana.html:24:56*/, p.Time)
+		/*line tickets/create.katana.html:24:66*/ w.Raw("</span>\n            </label>\n")
+	}
+	/*line tickets/create.katana.html:27*/ w.Raw("        </div>\n    </fieldset>\n    <div class=\"flex flex-wrap gap-2.5\">\n        <button class=\"button button-go\">Send ticket</button>\n        <button formaction=\"")
+	/*line tickets/create.katana.html:31:28*/ katana.Escape(w /*line tickets/create.katana.html:31:30*/, katana.Route(w, "tickets.draft"))
+	/*line tickets/create.katana.html:31:56*/ w.Raw("\" class=\"button\">Save draft</button>\n    </div>\n</form>\n")
+	/*line tickets/create.katana.html:34*/ w.StopSection(false)
 	/*line tickets/create.katana.html:2*/ if err := LayoutsSite(w, LayoutsSiteData{Title: "Send a ticket"}); err != nil {
 		return err
 	}

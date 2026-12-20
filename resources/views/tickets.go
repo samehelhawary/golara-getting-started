@@ -126,3 +126,14 @@ var helpArticles = []helpArticle{
 	{"returns", "Returning a bike or a part", "You have 30 days. Parts must not have been ridden."},
 	{"frame-size", "Finding the right frame size", "Measure your inside leg, then use the table."},
 }
+
+// priority is one choice of the form for a new ticket.
+type priority struct{ Value, Name, Time string }
+
+// priorities are the four choices, with the time we promise.
+var priorities = []priority{
+	{"low", "Low", "3 working days"},
+	{"normal", "Normal", "1 working day"},
+	{"high", "High", "8 hours"},
+	{"urgent", "Urgent", "2 hours"},
+}
