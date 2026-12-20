@@ -1,4 +1,4 @@
-// Command deadline prints when two example tickets are due:
+// Command deadline prints example tickets, the most urgent one first:
 //
 //	golara dock go run ./cmd/deadline
 package main
@@ -11,18 +11,22 @@ import (
 )
 
 func main() {
-	monday := time.Date(2026, time.December, 21, 9, 0, 0, 0, time.UTC)
+	thursday := time.Date(2026, time.December, 24, 17, 0, 0, 0, time.UTC)
 
-	brakes := deadline.Ticket{Subject: "My brakes do not work", Priority: "urgent", Created: monday}
-	invoice := deadline.Ticket{Subject: "A copy of my invoice", Priority: "normal", Created: monday}
+	tickets := []deadline.Ticket{
+		{Subject: "When is my bike ready?", Priority: "low"},
+		{Subject: "A copy of my invoice", Priority: "normal"},
+		{Subject: "My brakes do not work", Priority: "urgent"},
+		{Subject: "Wrong part in the box", Priority: "high"},
+	}
 
-	deadline.Default.SetDue(&brakes)
-	deadline.Default.SetDue(&invoice)
+	for i := range tickets {
+		tickets[i].Created = thursday
+		deadline.Default.SetDue(&tickets[i])
+	}
 
-	show(brakes)
-	show(invoice)
-}
-
-func show(t deadline.Ticket) {
-	fmt.Printf("%-24s due %s\n", t.Subject, t.Due.Format("Mon 2 Jan 15:04"))
+	deadline.SortByDue(tickets)
+	for _, t := range tickets {
+		fmt.Printf("%-24s %-7s due %s\n", t.Subject, t.Priority, t.Due.Format("Mon 2 Jan 15:04"))
+	}
 }
