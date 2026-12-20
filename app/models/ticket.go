@@ -13,14 +13,15 @@ import (
 //
 //golara:model
 type Ticket struct {
-	strata.IDModel                // id (the ticket number), created_at, updated_at
-	CustomerID     int64          `db:"customer_id"`
-	AgentID        *int64         `db:"agent_id"` // nil: nobody has it yet
-	Subject        string         `db:"subject" fillable:""`
-	Priority       enums.Priority `db:"priority" fillable:""`
-	Status         enums.Status   `db:"status"`
-	DueAt          time.Time      `db:"due_at"`
-	SolvedAt       *time.Time     `db:"solved_at"`
+	strata.IDModel                    // id (the ticket number), created_at, updated_at
+	strata.SoftDeletes                // deleted_at: a deleted ticket goes to the bin
+	CustomerID         int64          `db:"customer_id"`
+	AgentID            *int64         `db:"agent_id"` // nil: nobody has it yet
+	Subject            string         `db:"subject" fillable:""`
+	Priority           enums.Priority `db:"priority" fillable:""`
+	Status             enums.Status   `db:"status"`
+	DueAt              time.Time      `db:"due_at"`
+	SolvedAt           *time.Time     `db:"solved_at"`
 
 	Customer *Customer  `rel:"belongsTo"`
 	Agent    *User      `rel:"belongsTo,foreignKey=agent_id"`
@@ -62,4 +63,25 @@ func (t *Ticket) AgentName() string {
 		return ""
 	}
 	return t.Agent.Name
+}
+
+// Open is a scope: the tickets that are not solved yet.
+func Open(q *strata.Q[*Ticket]) {
+	q.Where(TicketColStatus, "<>", enums.StatusSolved)
+}
+
+// LateAt is a scope: the open tickets past their deadline at the given time.
+func LateAt(now time.Time) func(*strata.Q[*Ticket]) {
+	return func(q *strata.Q[*Ticket]) {
+		q.Scope(Open).Where(TicketColDueAt, "<", now)
+	}
+}
+
+// BinDays is how long a deleted ticket stays in the bin.
+const BinDays = 30
+
+// Prunable selects the tickets that have been in the bin for longer than
+// BinDays: "golara dock app model:prune" deletes them for good.
+func (*Ticket) Prunable(q *strata.Q[*Ticket]) *strata.Q[*Ticket] {
+	return q.OnlyTrashed().Where(TicketColDeletedAt, "<", time.Now().AddDate(0, 0, -BinDays))
 }

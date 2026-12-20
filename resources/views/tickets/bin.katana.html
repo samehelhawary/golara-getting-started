@@ -1,0 +1,29 @@
+@use("helpdesk/app/models")
+@props(tickets []*models.Ticket)
+@extends("layouts.desk", {title: "Bin", active: "tickets"})
+
+@section("bar")
+<div class="flex items-center gap-3">
+    <a href="{{ route("tickets.index") }}" class="text-soft" aria-label="All tickets"><x-icon name="back" /></a>
+    <h1 class="text-3xl font-bold tracking-tight">Bin</h1>
+</div>
+@endsection
+
+@section("content")
+<p class="text-soft">Deleted tickets stay here for {{ models.BinDays }} days, then they are gone for good.</p>
+@forelse(tickets as ticket)
+<div class="flex items-center gap-4 border-b border-line py-3.5">
+    <x-key :number="int(ticket.ID)" />
+    <span class="min-w-0 flex-1">
+        <span class="block truncate font-semibold">{{ ticket.Subject }}</span>
+        <span class="block truncate text-sm text-soft">{{ ticket.Customer.Name }} &middot; deleted {{ ticket.DeletedAt.Format("Mon 2 Jan 15:04") }}</span>
+    </span>
+    <form method="POST" action="{{ route("tickets.restore", ticket.ID) }}">
+        @csrf
+        <button class="button h-9 px-3.5 text-sm">Restore</button>
+    </form>
+</div>
+@empty
+<x-empty title="The bin is empty">Deleted tickets wait here before they go.</x-empty>
+@endforelse
+@endsection

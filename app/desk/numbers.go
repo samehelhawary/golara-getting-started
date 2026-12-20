@@ -25,7 +25,10 @@ func CountNumbers(ctx context.Context, now time.Time) (Numbers, error) {
 	}
 	midnight := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, now.Location())
 
+	// The query builder knows nothing about models, so it doesn't leave out
+	// the tickets in the bin by itself: Strata queries do, this one must.
 	row, _, err := query.Table(conn, "tickets").
+		WhereNull("deleted_at").
 		SelectRaw("coalesce(sum(case when status <> 'solved' then 1 else 0 end), 0) as open").
 		SelectRaw("coalesce(sum(case when status <> 'solved' and due_at < ? then 1 else 0 end), 0) as late", now).
 		SelectRaw("coalesce(sum(case when solved_at >= ? then 1 else 0 end), 0) as solved_today", midnight).

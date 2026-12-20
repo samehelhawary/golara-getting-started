@@ -171,8 +171,16 @@ func TicketsShow(w *katana.Writer, d TicketsShowData) error {
 	}
 	/*line tickets/show.katana.html:48*/ w.Raw("            </div>\n            <label class=\"sr-only\" for=\"tags\">Tags, separated by commas</label>\n            <input id=\"tags\" name=\"tags\" value=\"")
 	/*line tickets/show.katana.html:50:48*/ katana.Escape(w /*line tickets/show.katana.html:50:50*/, tagList(ticket))
-	/*line tickets/show.katana.html:50:69*/ w.Raw("\" class=\"field h-10\" placeholder=\"refund, wheels\">\n            <button class=\"button mt-2 h-9 px-3.5 text-sm\">Save tags</button>\n        </form>\n    </aside>\n</div>\n")
-	/*line tickets/show.katana.html:55*/ w.StopSection(false)
+	/*line tickets/show.katana.html:50:69*/ w.Raw("\" class=\"field h-10\" placeholder=\"refund, wheels\">\n            <button class=\"button mt-2 h-9 px-3.5 text-sm\">Save tags</button>\n        </form>\n        <form method=\"POST\" action=\"")
+	/*line tickets/show.katana.html:53:36*/ katana.Escape(w /*line tickets/show.katana.html:53:38*/, katana.Route(w, "tickets.destroy", ticket.ID))
+	/*line tickets/show.katana.html:53:77*/ w.Raw("\" class=\"mt-8 border-t border-line pt-5\">\n            ")
+	/*line tickets/show.katana.html:54:12*/ katana.CSRFField(w)
+	/*line tickets/show.katana.html:55*/ w.Raw("            ")
+	/*line tickets/show.katana.html:55:12*/ katana.MethodField(w /*line tickets/show.katana.html:55:19*/, "DELETE")
+	/*line tickets/show.katana.html:56*/ w.Raw("            <button class=\"button h-9 px-3.5 text-sm text-late\">Move to bin</button>\n            <p class=\"mt-2 text-sm text-soft\">You can take it back for ")
+	/*line tickets/show.katana.html:57:71*/ katana.Escape(w /*line tickets/show.katana.html:57:73*/, models.BinDays)
+	/*line tickets/show.katana.html:57:91*/ w.Raw(" days.</p>\n        </form>\n    </aside>\n</div>\n")
+	/*line tickets/show.katana.html:61*/ w.StopSection(false)
 	/*line tickets/show.katana.html:3*/ {
 		__d3 := NewLayoutsDeskData()
 		__d3.Title = ticket.Subject

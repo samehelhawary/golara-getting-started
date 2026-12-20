@@ -50,6 +50,12 @@
             <input id="tags" name="tags" value="{{ tagList(ticket) }}" class="field h-10" placeholder="refund, wheels">
             <button class="button mt-2 h-9 px-3.5 text-sm">Save tags</button>
         </form>
+        <form method="POST" action="{{ route("tickets.destroy", ticket.ID) }}" class="mt-8 border-t border-line pt-5">
+            @csrf
+            @method("DELETE")
+            <button class="button h-9 px-3.5 text-sm text-late">Move to bin</button>
+            <p class="mt-2 text-sm text-soft">You can take it back for {{ models.BinDays }} days.</p>
+        </form>
     </aside>
 </div>
 @endsection

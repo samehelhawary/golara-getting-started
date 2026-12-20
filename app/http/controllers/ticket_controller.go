@@ -26,15 +26,17 @@ func (TicketController) Index(c *http.Ctx) error {
 	}
 	// The open tickets, soonest first, with their customer and agent:
 	// three queries, however many tickets there are.
+	late := c.Query("late") != ""
 	tickets, err := strata.Query[*models.Ticket](c.Context()).
-		Where(models.TicketColStatus, "<>", "solved").
+		Scope(models.Open).
+		When(late, func(q *strata.Q[*models.Ticket]) { q.Scope(models.LateAt(chrono.Now(c.Context()))) }).
 		With(models.TicketRel.Customer, models.TicketRel.Agent).
 		OrderBy(models.TicketColDueAt).
 		Get(c.Context())
 	if err != nil {
 		return err
 	}
-	data := views.TicketsIndexData{Tickets: tickets, Numbers: numbers}
+	data := views.TicketsIndexData{Tickets: tickets, Numbers: numbers, OnlyLate: late}
 	if c.Query("part") == "list" {
 		// Only the list, for a page that updates it without a reload.
 		return c.ViewFragment(200, "tickets.index", data, "list")

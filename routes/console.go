@@ -32,5 +32,6 @@ func Commands() []console.Command {
 // Schedule defines the application's scheduled tasks; run them with
 // "schedule:work" or a cron entry calling "schedule:run" every minute.
 func Schedule(s *schedule.Schedule) {
-	// s.Command("inspire").Hourly()
+	// Tickets that have been in the bin for 30 days are deleted for good.
+	s.Command("model:prune").Daily()
 }

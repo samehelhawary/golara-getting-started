@@ -1,17 +1,20 @@
 @use("helpdesk/app/desk")
 @use("helpdesk/app/models")
-@props(tickets []*models.Ticket, numbers desk.Numbers)
+@props(tickets []*models.Ticket, numbers desk.Numbers, onlyLate bool)
 @extends("layouts.desk", {title: "Tickets", active: "tickets"})
 
 @section("bar")
 <h1 class="text-3xl font-bold tracking-tight">Tickets</h1>
-<a href="{{ route("tickets.create") }}" class="button button-go"><x-icon name="plus" />New ticket</a>
+<div class="flex gap-2.5">
+    <a href="{{ route("tickets.bin") }}" class="button">Bin</a>
+    <a href="{{ route("tickets.create") }}" class="button button-go"><x-icon name="plus" />New ticket</a>
+</div>
 @endsection
 
 @section("content")
 <dl class="mb-2 grid grid-cols-3 gap-2.5 md:max-w-xl md:gap-4">
     <div class="number"><dt>Open</dt><dd>{{ numbers.Open }}</dd></div>
-    <div class="number @if(numbers.Late > 0) number-late @endif"><dt>Late</dt><dd>{{ numbers.Late }}</dd></div>
+    <a href="{{ route("tickets.index") }}{{ lateFilter(onlyLate) }}" class="number @if(numbers.Late > 0) number-late @endif @if(onlyLate) ring-2 ring-late @endif" aria-pressed="{{ onlyLate }}"><dt>Late</dt><dd>{{ numbers.Late }}</dd></a>
     <div class="number"><dt>Solved today</dt><dd>{{ numbers.SolvedToday }}</dd></div>
 </dl>
 @fragment("list")

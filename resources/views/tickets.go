@@ -125,3 +125,12 @@ func tagList(t *models.Ticket) string {
 	}
 	return strings.Join(names, ", ")
 }
+
+// lateFilter is the query of the Late number's link: it shows only the
+// late tickets, and a second click shows all again.
+func lateFilter(on bool) string {
+	if on {
+		return ""
+	}
+	return "?late=1"
+}

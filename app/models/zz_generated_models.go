@@ -525,6 +525,7 @@ const (
 	TicketColID         = "id"
 	TicketColCreatedAt  = "created_at"
 	TicketColUpdatedAt  = "updated_at"
+	TicketColDeletedAt  = "deleted_at"
 	TicketColCustomerID = "customer_id"
 	TicketColAgentID    = "agent_id"
 	TicketColSubject    = "subject"
@@ -539,6 +540,7 @@ var TicketCols = struct {
 	ID         string
 	CreatedAt  string
 	UpdatedAt  string
+	DeletedAt  string
 	CustomerID string
 	AgentID    string
 	Subject    string
@@ -550,6 +552,7 @@ var TicketCols = struct {
 	ID:         TicketColID,
 	CreatedAt:  TicketColCreatedAt,
 	UpdatedAt:  TicketColUpdatedAt,
+	DeletedAt:  TicketColDeletedAt,
 	CustomerID: TicketColCustomerID,
 	AgentID:    TicketColAgentID,
 	Subject:    TicketColSubject,
@@ -569,8 +572,9 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{TicketColID, TicketColCreatedAt, TicketColUpdatedAt, TicketColCustomerID, TicketColAgentID, TicketColSubject, TicketColPriority, TicketColStatus, TicketColDueAt, TicketColSolvedAt},
+		Columns:      []string{TicketColID, TicketColCreatedAt, TicketColUpdatedAt, TicketColDeletedAt, TicketColCustomerID, TicketColAgentID, TicketColSubject, TicketColPriority, TicketColStatus, TicketColDueAt, TicketColSolvedAt},
 		Track:        true,
+		SoftDelete:   TicketColDeletedAt,
 		Fillable:     []string{TicketColSubject, TicketColPriority},
 		Guarded:      []string{"*"},
 		Relations:    []strata.Relationship[*Ticket]{TicketRel.Customer, TicketRel.Agent, TicketRel.Replies, TicketRel.Tags, TicketRel.Comments},
@@ -583,18 +587,20 @@ func init() {
 			case 2:
 				return (*strataNullTime)(&m.IDModel.UpdatedAt)
 			case 3:
-				return (*strataNullInt64)(&m.CustomerID)
+				return &m.SoftDeletes.DeletedAt
 			case 4:
-				return &m.AgentID
+				return (*strataNullInt64)(&m.CustomerID)
 			case 5:
-				return (*strataNullString)(&m.Subject)
+				return &m.AgentID
 			case 6:
-				return &m.Priority
+				return (*strataNullString)(&m.Subject)
 			case 7:
-				return &m.Status
+				return &m.Priority
 			case 8:
-				return (*strataNullTime)(&m.DueAt)
+				return &m.Status
 			case 9:
+				return (*strataNullTime)(&m.DueAt)
+			case 10:
 				return &m.SolvedAt
 			}
 			return nil
@@ -608,18 +614,20 @@ func init() {
 			case 2:
 				return m.IDModel.UpdatedAt
 			case 3:
-				return m.CustomerID
+				return m.SoftDeletes.DeletedAt
 			case 4:
-				return m.AgentID
+				return m.CustomerID
 			case 5:
-				return m.Subject
+				return m.AgentID
 			case 6:
-				return m.Priority
+				return m.Subject
 			case 7:
-				return m.Status
+				return m.Priority
 			case 8:
-				return m.DueAt
+				return m.Status
 			case 9:
+				return m.DueAt
+			case 10:
 				return m.SolvedAt
 			}
 			return nil
@@ -633,19 +641,24 @@ func init() {
 			case 2:
 				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
 			case 3:
-				return strconv.AppendInt(b, m.CustomerID, 10), nil
+				if m.SoftDeletes.DeletedAt == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONTime(b, *m.SoftDeletes.DeletedAt, layout), nil
 			case 4:
+				return strconv.AppendInt(b, m.CustomerID, 10), nil
+			case 5:
 				if m.AgentID == nil {
 					return append(b, "null"...), nil
 				}
 				return strconv.AppendInt(b, *m.AgentID, 10), nil
-			case 5:
-				return genapi.AppendJSONString(b, m.Subject), nil
 			case 6:
-				return genapi.AppendJSONValue(b, &m.Priority, layout)
+				return genapi.AppendJSONString(b, m.Subject), nil
 			case 7:
-				return genapi.AppendJSONValue(b, &m.Status, layout)
+				return genapi.AppendJSONValue(b, &m.Priority, layout)
 			case 8:
+				return genapi.AppendJSONValue(b, &m.Status, layout)
+			case 9:
 				return genapi.AppendJSONTime(b, m.DueAt, layout), nil
 			}
 			if m.SolvedAt == nil {

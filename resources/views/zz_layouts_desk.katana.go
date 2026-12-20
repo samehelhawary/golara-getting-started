@@ -93,34 +93,40 @@ func LayoutsDesk(w *katana.Writer, d LayoutsDeskData) error {
 	}
 	/*line layouts/desk.katana.html:18*/ w.Raw("    </aside>\n    <main class=\"min-w-0 pb-24 md:pb-10\">\n        <div class=\"flex flex-wrap items-center justify-between gap-4 px-5 pt-5 pb-4 md:px-8 md:pt-6\">\n            ")
 	/*line layouts/desk.katana.html:21:12*/ w.Yield("bar")
-	/*line layouts/desk.katana.html:22*/ w.Raw("        </div>\n        <div class=\"px-5 md:px-8\">\n            ")
-	/*line layouts/desk.katana.html:24:12*/ w.Yield("content")
-	/*line layouts/desk.katana.html:25*/ w.Raw("        </div>\n")
-	/*line layouts/desk.katana.html:26*/ if /*line layouts/desk.katana.html:26:4*/ requestID(w) != "" {
-		/*line layouts/desk.katana.html:27*/ w.Raw("<p class=\"mt-8 px-5 pb-6 text-xs text-soft md:px-8\">Request ")
-		/*line layouts/desk.katana.html:27:60*/ katana.Escape(w /*line layouts/desk.katana.html:27:62*/, requestID(w))
-		/*line layouts/desk.katana.html:27:78*/ w.Raw("</p>\n")
+	/*line layouts/desk.katana.html:22*/ w.Raw("        </div>\n        <div class=\"px-5 md:px-8\">\n")
+	/*line layouts/desk.katana.html:24*/ if value, ok := katana.Session(w /*line layouts/desk.katana.html:24:8*/, "status"); ok {
+		/*line layouts/desk.katana.html:25*/ w.Raw("            <p role=\"status\" class=\"mb-4 rounded-lg bg-mint px-4 py-3 font-semibold text-pine\">")
+		/*line layouts/desk.katana.html:25:95*/ katana.Escape(w /*line layouts/desk.katana.html:25:97*/, value)
+		/*line layouts/desk.katana.html:25:106*/ w.Raw("</p>\n")
 	}
-	/*line layouts/desk.katana.html:29*/ w.Raw("    </main>\n</div>\n<nav class=\"fixed inset-x-0 bottom-0 flex h-16 items-center justify-around bg-pine text-sm font-semibold text-mint md:hidden\">\n")
-	/*line layouts/desk.katana.html:32*/ for _, link := range /*line layouts/desk.katana.html:32:9*/ deskLinks {
-		/*line layouts/desk.katana.html:33*/ w.Raw("    <a href=\"")
-		/*line layouts/desk.katana.html:33:13*/ katana.Escape(w /*line layouts/desk.katana.html:33:15*/, katana.Route(w, link.Route))
-		/*line layouts/desk.katana.html:33:36*/ w.Raw("\" class=\"tab ")
-		/*line layouts/desk.katana.html:33:49*/ if /*line layouts/desk.katana.html:33:53*/ link.Name == active {
-			/*line layouts/desk.katana.html:33:73*/ w.Raw(" tab-on ")
+	/*line layouts/desk.katana.html:27*/ w.Raw("            ")
+	/*line layouts/desk.katana.html:27:12*/ w.Yield("content")
+	/*line layouts/desk.katana.html:28*/ w.Raw("        </div>\n")
+	/*line layouts/desk.katana.html:29*/ if /*line layouts/desk.katana.html:29:4*/ requestID(w) != "" {
+		/*line layouts/desk.katana.html:30*/ w.Raw("<p class=\"mt-8 px-5 pb-6 text-xs text-soft md:px-8\">Request ")
+		/*line layouts/desk.katana.html:30:60*/ katana.Escape(w /*line layouts/desk.katana.html:30:62*/, requestID(w))
+		/*line layouts/desk.katana.html:30:78*/ w.Raw("</p>\n")
+	}
+	/*line layouts/desk.katana.html:32*/ w.Raw("    </main>\n</div>\n<nav class=\"fixed inset-x-0 bottom-0 flex h-16 items-center justify-around bg-pine text-sm font-semibold text-mint md:hidden\">\n")
+	/*line layouts/desk.katana.html:35*/ for _, link := range /*line layouts/desk.katana.html:35:9*/ deskLinks {
+		/*line layouts/desk.katana.html:36*/ w.Raw("    <a href=\"")
+		/*line layouts/desk.katana.html:36:13*/ katana.Escape(w /*line layouts/desk.katana.html:36:15*/, katana.Route(w, link.Route))
+		/*line layouts/desk.katana.html:36:36*/ w.Raw("\" class=\"tab ")
+		/*line layouts/desk.katana.html:36:49*/ if /*line layouts/desk.katana.html:36:53*/ link.Name == active {
+			/*line layouts/desk.katana.html:36:73*/ w.Raw(" tab-on ")
 		}
-		/*line layouts/desk.katana.html:33:87*/ w.Raw("\">")
-		/*line layouts/desk.katana.html:33:89*/ {
+		/*line layouts/desk.katana.html:36:87*/ w.Raw("\">")
+		/*line layouts/desk.katana.html:36:89*/ {
 			__c5 := ComponentsIconData{}
-			__c5.Name = /*line layouts/desk.katana.html:33:104*/ link.Name
-			/*line layouts/desk.katana.html:33:89*/ if err := ComponentsIcon(w, __c5); err != nil {
+			__c5.Name = /*line layouts/desk.katana.html:36:104*/ link.Name
+			/*line layouts/desk.katana.html:36:89*/ if err := ComponentsIcon(w, __c5); err != nil {
 				return err
 			}
 		}
-		/*line layouts/desk.katana.html:33:117*/ katana.Escape(w /*line layouts/desk.katana.html:33:119*/, link.Label)
-		/*line layouts/desk.katana.html:33:133*/ w.Raw("</a>\n")
+		/*line layouts/desk.katana.html:36:117*/ katana.Escape(w /*line layouts/desk.katana.html:36:119*/, link.Label)
+		/*line layouts/desk.katana.html:36:133*/ w.Raw("</a>\n")
 	}
-	/*line layouts/desk.katana.html:35*/ w.Raw("</nav>\n</body>\n</html>\n")
+	/*line layouts/desk.katana.html:38*/ w.Raw("</nav>\n</body>\n</html>\n")
 	return w.Err()
 }
 
