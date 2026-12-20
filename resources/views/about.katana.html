@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About - {{ config("app.name") }}</title>
+@vite(["resources/css/app.css"])
+</head>
+<body class="bg-emerald-950 font-sans text-white antialiased">
+<main class="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-16">
+    <h1 class="text-5xl font-bold tracking-tight text-balance">A person answers every ticket</h1>
+    <p class="mt-6 text-lg text-emerald-100">This is the help desk of Northlight Bikes. Tell us what happened, and we answer within one working day. Urgent tickets get an answer within two hours.</p>
+    <p class="mt-10">
+        <a href="{{ route("home") }}" class="inline-block rounded-lg bg-amber-300 px-6 py-3 font-semibold text-emerald-950 hover:bg-amber-200">Back to the start page</a>
+    </p>
+</main>
+</body>
+</html>

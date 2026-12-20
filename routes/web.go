@@ -22,6 +22,10 @@ func Web(r *routing.Router) {
 		return http.RenderView(c, 200, views.Welcome, views.WelcomeData{})
 	}).As("home")
 
+	r.Get("/about", func(c *http.Ctx) error {
+		return http.RenderView(c, 200, views.About, views.AboutData{})
+	}).As("about")
+
 	r.Get("/dashboard", func(c *http.Ctx) error {
 		return http.RenderView(c, 200, views.Dashboard, views.DashboardData{})
 	}).Middleware("auth", "verified").As("dashboard")
