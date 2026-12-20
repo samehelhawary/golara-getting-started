@@ -13,7 +13,7 @@ func TestTicketAddresses(t *testing.T) {
 
 	app.Get("/tickets").AssertOk().AssertSee("/tickets/1048")
 	app.Get("/tickets/create").AssertOk().AssertSee("Send a ticket")
-	app.Get("/tickets/1048").AssertOk().AssertSee("Ticket 1048")
+	app.Get("/tickets/1048").AssertOk().AssertSee("Front wheel arrived bent")
 	app.Get("/tickets/hello").AssertNotFound()
 	app.Get("/faq").AssertRedirect("/help/returns")
 }

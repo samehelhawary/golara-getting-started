@@ -1,0 +1,34 @@
+package feature
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/samehelhawary/golara-framework/view"
+
+	gtest "github.com/samehelhawary/golara-framework/testing"
+
+	"helpdesk/app/example"
+	"helpdesk/bootstrap"
+	"helpdesk/resources/views"
+)
+
+func TestTheTicketPages(t *testing.T) {
+	app := gtest.NewApp(t, bootstrap.App)
+
+	app.Get("/tickets").AssertOk().AssertSeeInOrder("1042", "late", "1048", "due at")
+	app.Get("/tickets/1048").AssertOk().AssertSee("The money, please.", "We have to answer.")
+}
+
+func TestWhatPeopleWriteIsNeverCode(t *testing.T) {
+	app := gtest.NewApp(t, bootstrap.App)
+
+	evil := example.Ticket{Number: 1, Subject: "<script>alert(1)</script>"}
+	page, err := view.RenderString(app.Context(), "tickets.index", views.TicketsIndexData{Tickets: []example.Ticket{evil}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(page, evil.Subject) {
+		t.Error("the page would run this script")
+	}
+}

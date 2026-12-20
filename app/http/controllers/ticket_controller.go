@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"github.com/samehelhawary/golara-framework/http"
-	"github.com/samehelhawary/golara-framework/routing"
 
 	"helpdesk/app/deadline"
 	"helpdesk/app/example"
@@ -18,8 +17,9 @@ type TicketController struct{ Controller }
 
 // Index shows all tickets: GET /tickets.
 func (TicketController) Index(c *http.Ctx) error {
-	first := routing.URLFor(c).MustRoute("tickets.show", 1048)
-	return c.String(200, "All tickets. The first one: "+first)
+	return http.RenderView(c, 200, views.TicketsIndex, views.TicketsIndexData{
+		Tickets: example.Tickets,
+	})
 }
 
 // Create shows the form for a new ticket: GET /tickets/create.
@@ -57,5 +57,5 @@ func (TicketController) Show(c *http.Ctx) error {
 	if c.ExpectsJSON() {
 		return c.JSON(200, ticket)
 	}
-	return c.String(200, fmt.Sprintf("Ticket %d\n%s\nfrom %s", ticket.Number, ticket.Subject, ticket.Customer))
+	return http.RenderView(c, 200, views.TicketsShow, views.TicketsShowData{Ticket: ticket})
 }

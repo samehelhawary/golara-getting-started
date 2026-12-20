@@ -1,0 +1,34 @@
+@use("helpdesk/app/example")
+@props(tickets []example.Ticket)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickets - {{ config("app.name") }}</title>
+@vite(["resources/css/app.css"])
+</head>
+<body class="font-sans text-emerald-950 antialiased">
+<main class="mx-auto max-w-4xl px-6 py-12">
+    <h1 class="text-3xl font-bold tracking-tight">Tickets</h1>
+    <p class="mt-2">{{ len(tickets) }} open</p>
+    <ul class="mt-8 divide-y">
+@forelse(tickets as ticket)
+        <li class="py-4">
+            <a href="{{ route("tickets.show", ticket.Number) }}" class="font-semibold hover:underline">{{ ticket.Number }} {{ ticket.Subject }}</a>
+            <p>
+                {{ ticket.Customer }},
+@if(ticket.Late())
+                <strong class="text-red-700">late</strong>
+@else
+                due at {{ ticket.Due.Format("15:04") }}
+@endif
+            </p>
+        </li>
+@empty
+        <li class="py-4">You've answered everyone.</li>
+@endforelse
+    </ul>
+</main>
+</body>
+</html>
