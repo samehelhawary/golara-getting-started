@@ -1,0 +1,118 @@
+package views
+
+import (
+	"fmt"
+	"hash/fnv"
+	"strings"
+	"time"
+
+	"helpdesk/app/deadline"
+	"helpdesk/app/example"
+)
+
+// deskLink is one link of the agents' menu.
+type deskLink struct{ Name, Label, Route string }
+
+// deskLinks is the agents' menu, on the left or, on a phone, at the bottom.
+var deskLinks = []deskLink{
+	{"tickets", "Tickets", "tickets.index"},
+	{"help", "Help centre", "home"},
+}
+
+// statusName is the status as people say it.
+func statusName(status string) string {
+	switch status {
+	case "new":
+		return "New"
+	case "waiting":
+		return "Waiting for customer"
+	case "solved":
+		return "Solved"
+	default:
+		return "Waiting for us"
+	}
+}
+
+// statusKind is the badge for a status.
+func statusKind(status string) string {
+	if status == "new" {
+		return "ok"
+	}
+	return ""
+}
+
+// badgeClass is the look of a badge of this kind.
+func badgeClass(kind string) string {
+	base := "inline-flex h-6 items-center gap-1.5 rounded-md px-2.5 text-sm font-semibold whitespace-nowrap "
+	switch kind {
+	case "ok":
+		return base + "bg-emerald-100 text-emerald-900"
+	case "late":
+		return base + "bg-red-100 text-red-700"
+	case "soon":
+		return base + "bg-amber-100 text-amber-800"
+	default:
+		return base + "bg-stone-100"
+	}
+}
+
+// left says how long until the ticket is due, or how late it is.
+func left(t example.Ticket) string {
+	d := t.Left().Round(time.Minute)
+	word := "left"
+	if d < 0 {
+		d, word = -d, "late"
+	}
+	h, m := int(d.Hours()), int(d.Minutes())%60
+	switch {
+	case h == 0:
+		return fmt.Sprintf("%d min %s", m, word)
+	case h >= 10 || m == 0:
+		return fmt.Sprintf("%d h %s", h, word)
+	default:
+		return fmt.Sprintf("%d h %d min %s", h, m, word)
+	}
+}
+
+// timeClass colours the time: red when late, amber within the hour.
+func timeClass(t example.Ticket) string {
+	switch left := t.Left(); {
+	case left < 0:
+		return "late"
+	case left < time.Hour:
+		return "soon"
+	}
+	return ""
+}
+
+// fuse is how much of its time the ticket has left, in percent.
+func fuse(t example.Ticket) int {
+	hours, err := deadline.Default.Hours(t.Priority)
+	if err != nil || t.Late() {
+		return 0
+	}
+	return min(100, int(100*t.Left().Hours()/float64(hours)))
+}
+
+// initials are the first letters of a name: "Ada Lovelace" is "AL".
+func initials(name string) string {
+	var b strings.Builder
+	for _, word := range strings.Fields(name) {
+		b.WriteString(strings.ToUpper(word[:1]))
+	}
+	return b.String()
+}
+
+// avatarColours are pairs of a background and a text colour.
+var avatarColours = [][2]string{
+	{"#cfe3ff", "#123a6b"}, {"#ffdcc7", "#6b2e08"}, {"#e5d9ff", "#40217a"}, {"#ffd9e6", "#751d42"},
+	{"#dcedc2", "#35510a"}, {"#cdeef0", "#0c4b50"}, {"#f5e2b0", "#5c4300"}, {"#ffd6d1", "#741f16"},
+}
+
+// avatarStyle gives each name its own colours, the same every time.
+func avatarStyle(name string) string {
+	h := fnv.New32a()
+	h.Write([]byte(name))
+	c := avatarColours[h.Sum32()%uint32(len(avatarColours))]
+	return "background:" + c[0] + ";color:" + c[1]
+}

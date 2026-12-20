@@ -1,6 +1,7 @@
 package feature
 
 import (
+	"html"
 	"strings"
 	"testing"
 
@@ -16,8 +17,8 @@ import (
 func TestTheTicketPages(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App)
 
-	app.Get("/tickets").AssertOk().AssertSeeInOrder("1042", "late", "1048", "due at")
-	app.Get("/tickets/1048").AssertOk().AssertSee("The money, please.", "We have to answer.")
+	app.Get("/tickets").AssertOk().AssertSeeInOrder("1042", "min late", "1048", "min left")
+	app.Get("/tickets/1048").AssertOk().AssertSee("The money, please.", "Answer by")
 }
 
 func TestWhatPeopleWriteIsNeverCode(t *testing.T) {
@@ -31,4 +32,9 @@ func TestWhatPeopleWriteIsNeverCode(t *testing.T) {
 	if strings.Contains(page, evil.Subject) {
 		t.Error("the page would run this script")
 	}
+}
+
+// contains tells whether a page shows the text, as a browser would.
+func contains(page, text string) bool {
+	return strings.Contains(html.UnescapeString(page), text)
 }

@@ -1,0 +1,7 @@
+@props(kind string = "", icon string = "")
+<span {{ attributes.Merge("class", badgeClass(kind)) }}>
+@if(icon != "")
+    <x-icon :name="icon" />
+@endif
+    {{ slot }}
+</span>

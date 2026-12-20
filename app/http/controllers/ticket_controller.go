@@ -17,9 +17,12 @@ type TicketController struct{ Controller }
 
 // Index shows all tickets: GET /tickets.
 func (TicketController) Index(c *http.Ctx) error {
-	return http.RenderView(c, 200, views.TicketsIndex, views.TicketsIndexData{
-		Tickets: example.Tickets,
-	})
+	data := views.TicketsIndexData{Tickets: example.Tickets}
+	if c.Query("part") == "list" {
+		// Only the list, for a page that updates it without a reload.
+		return c.ViewFragment(200, "tickets.index", data, "list")
+	}
+	return http.RenderView(c, 200, views.TicketsIndex, data)
 }
 
 // Create shows the form for a new ticket: GET /tickets/create.

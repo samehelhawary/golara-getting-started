@@ -1,34 +1,34 @@
 @use("helpdesk/app/example")
 @props(tickets []example.Ticket)
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tickets - {{ config("app.name") }}</title>
-@vite(["resources/css/app.css"])
-</head>
-<body class="font-sans text-emerald-950 antialiased">
-<main class="mx-auto max-w-4xl px-6 py-12">
-    <h1 class="text-3xl font-bold tracking-tight">Tickets</h1>
-    <p class="mt-2">{{ len(tickets) }} open</p>
-    <ul class="mt-8 divide-y">
-@forelse(tickets as ticket)
-        <li class="py-4">
-            <a href="{{ route("tickets.show", ticket.Number) }}" class="font-semibold hover:underline">{{ ticket.Number }} {{ ticket.Subject }}</a>
-            <p>
-                {{ ticket.Customer }},
-@if(ticket.Late())
-                <strong class="text-red-700">late</strong>
-@else
-                due at {{ ticket.Due.Format("15:04") }}
-@endif
-            </p>
-        </li>
+@extends("layouts.desk", {title: "Tickets", active: "tickets"})
+
+@section("bar")
+<h1 class="text-3xl font-bold tracking-tight">Tickets</h1>
+<a href="{{ route("tickets.create") }}" class="button button-go"><x-icon name="plus" />New ticket</a>
+@endsection
+
+@section("content")
+@fragment("list")
+@forelse(example.Groups(tickets) as group)
+<section>
+    <h2 class="flex items-baseline gap-2.5 border-b border-stone-200 pt-5 pb-2 text-base font-bold @if(group.Late) text-red-700 @endif">
+        {{ group.Name }} <span class="text-sm font-normal text-stone-500">{{ len(group.Tickets) }}</span>
+    </h2>
+@foreach(group.Tickets as ticket)
+    <a href="{{ route("tickets.show", ticket.Number) }}" class="ticket">
+        <span class="ticket-key"><x-key :number="ticket.Number" /></span>
+        <span class="ticket-subject min-w-0">
+            <span class="block truncate font-semibold">{{ ticket.Subject }}</span>
+            <span class="block truncate text-sm text-stone-500">{{ ticket.Customer }}</span>
+        </span>
+        <span class="ticket-status"><x-badge :kind="statusKind(ticket.Status)">{{ statusName(ticket.Status) }}</x-badge></span>
+        <span class="ticket-time"><x-deadline :ticket="ticket" /></span>
+        <span class="ticket-agent"><x-avatar :name="ticket.Agent" /></span>
+    </a>
+@endforeach
+</section>
 @empty
-        <li class="py-4">You've answered everyone.</li>
+<x-empty title="You've answered everyone">Nobody is waiting for us.</x-empty>
 @endforelse
-    </ul>
-</main>
-</body>
-</html>
+@endfragment
+@endsection

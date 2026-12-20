@@ -1,0 +1,22 @@
+@props(title string)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} - {{ config("app.name") }}</title>
+@vite(["resources/css/app.css"])
+</head>
+<body class="bg-white font-sans text-stone-900 antialiased">
+<header class="flex h-16 items-center justify-between border-b border-stone-200 px-5 md:h-[72px] md:px-12">
+    <x-logo class="text-emerald-900" />
+    <nav class="flex items-center gap-6 font-semibold">
+        <a href="{{ route("home") }}" class="hidden sm:inline">Help centre</a>
+        <a href="{{ route("tickets.create") }}">Send a ticket</a>
+    </nav>
+</header>
+<main class="mx-auto max-w-2xl px-5 py-8 md:py-10">
+    @yield("content")
+</main>
+</body>
+</html>

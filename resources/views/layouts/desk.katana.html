@@ -1,0 +1,33 @@
+@props(title string, active string = "tickets")
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} - {{ config("app.name") }}</title>
+@vite(["resources/css/app.css"])
+</head>
+<body class="bg-white font-sans text-stone-900 antialiased">
+<div class="md:grid md:min-h-screen md:grid-cols-[232px_1fr]">
+    <aside class="hidden flex-col gap-1 bg-emerald-950 px-3.5 py-5 text-emerald-50 md:flex">
+        <x-logo :shop="false" class="px-2.5 pb-5 text-white" />
+@foreach(deskLinks as link)
+        <a href="{{ route(link.Route) }}" class="nav @if(link.Name == active) nav-on @endif"><x-icon :name="link.Name" />{{ link.Label }}</a>
+@endforeach
+    </aside>
+    <main class="min-w-0 pb-24 md:pb-10">
+        <div class="flex flex-wrap items-center justify-between gap-4 px-5 pt-5 pb-4 md:px-8 md:pt-6">
+            @yield("bar")
+        </div>
+        <div class="px-5 md:px-8">
+            @yield("content")
+        </div>
+    </main>
+</div>
+<nav class="fixed inset-x-0 bottom-0 flex h-16 items-center justify-around bg-emerald-950 text-sm font-semibold text-emerald-50 md:hidden">
+@foreach(deskLinks as link)
+    <a href="{{ route(link.Route) }}" class="tab @if(link.Name == active) tab-on @endif"><x-icon :name="link.Name" />{{ link.Label }}</a>
+@endforeach
+</nav>
+</body>
+</html>

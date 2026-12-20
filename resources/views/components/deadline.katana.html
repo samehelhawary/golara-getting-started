@@ -1,0 +1,11 @@
+@use("helpdesk/app/example")
+@props(ticket example.Ticket)
+<span class="block">
+    <span class="mb-1.5 flex items-center gap-1 text-sm font-semibold whitespace-nowrap tabular-nums {{ timeClass(ticket) }}">
+@if(ticket.Late())
+        <x-icon name="late" />
+@endif
+        {{ left(ticket) }}
+    </span>
+    <span class="fuse {{ timeClass(ticket) }}"><i style="width: {{ fuse(ticket) }}%"></i></span>
+</span>

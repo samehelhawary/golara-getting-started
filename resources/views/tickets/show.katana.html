@@ -1,32 +1,42 @@
 @use("helpdesk/app/example")
 @props(ticket example.Ticket)
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ ticket.Subject }} - {{ config("app.name") }}</title>
-@vite(["resources/css/app.css"])
-</head>
-<body class="font-sans text-emerald-950 antialiased">
-<main class="mx-auto max-w-2xl px-6 py-12">
-    <a href="{{ route("tickets.index") }}" class="underline">All tickets</a>
-    <h1 class="mt-4 text-3xl font-bold tracking-tight">{{ ticket.Subject }}</h1>
-    <p class="mt-2">Ticket {{ ticket.Number }} from {{ ticket.Customer }}, priority {{ ticket.Priority }}</p>
-@switch(ticket.Status)
-    @case("new")
-    <p>Nobody has answered yet.</p>
-    @case("waiting")
-    <p>We wait for the customer.</p>
-    @default
-    <p>We have to answer.</p>
-@endswitch
-@foreach(ticket.Messages as message)
-    <article class="mt-6 rounded-xl p-4 @if(message.ByTeam) bg-emerald-100 @else bg-stone-100 @endif">
-        <p class="text-sm"><strong>{{ message.From }}</strong> {{ message.Sent }}</p>
-        <p>{{ message.Text }}</p>
-    </article>
-@endforeach
-</main>
-</body>
-</html>
+@extends("layouts.desk", {title: ticket.Subject, active: "tickets"})
+
+@section("bar")
+<div class="flex min-w-0 flex-wrap items-center gap-3.5">
+    <a href="{{ route("tickets.index") }}" class="text-stone-500" aria-label="All tickets"><x-icon name="back" /></a>
+    <x-key :number="ticket.Number" :big="true" />
+    <h1 class="text-2xl font-bold tracking-tight">{{ ticket.Subject }}</h1>
+</div>
+@endsection
+
+@section("content")
+<div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+    <div class="flex flex-col gap-4">
+@forelse(ticket.Messages as message)
+        <article class="flex gap-3.5 @if(message.ByTeam) flex-row-reverse @endif">
+            <x-avatar :name="message.From" />
+            <div class="max-w-2xl rounded-xl px-4 py-3 @if(message.ByTeam) bg-emerald-100 @else bg-stone-100 @endif">
+                <p class="mb-1 text-sm"><strong>{{ message.From }}</strong> <span class="text-stone-500">{{ message.Sent }}</span></p>
+                <p>{{ message.Text }}</p>
+            </div>
+        </article>
+@empty
+        <x-empty title="No messages yet">The customer's words appear here.</x-empty>
+@endforelse
+    </div>
+    <aside class="order-first lg:order-none">
+        <x-card class="p-5">
+            <div class="text-3xl font-bold tracking-tight tabular-nums {{ timeClass(ticket) }}">{{ left(ticket) }}</div>
+            <p class="mt-1 mb-3 text-sm">Answer by {{ ticket.Due.Format("15:04") }}.</p>
+            <span class="fuse {{ timeClass(ticket) }}"><i style="width: {{ fuse(ticket) }}%"></i></span>
+        </x-card>
+        <dl class="mt-6 grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-2">
+            <dt class="text-stone-500">Status</dt><dd class="font-semibold">{{ statusName(ticket.Status) }}</dd>
+            <dt class="text-stone-500">Priority</dt><dd class="font-semibold capitalize">{{ ticket.Priority }}</dd>
+            <dt class="text-stone-500">Agent</dt><dd class="font-semibold">@if(ticket.Agent != ""){{ ticket.Agent }}@else Nobody yet @endif</dd>
+            <dt class="text-stone-500">Customer</dt><dd class="font-semibold">{{ ticket.Customer }}</dd>
+        </dl>
+    </aside>
+</div>
+@endsection

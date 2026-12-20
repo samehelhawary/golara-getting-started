@@ -8,7 +8,6 @@ import (
 
 	"github.com/samehelhawary/golara-framework/katana"
 	"github.com/samehelhawary/golara-framework/view"
-	"github.com/samehelhawary/golara-framework/vite"
 )
 
 // TicketsCreateData is the data of the tickets.create view (its @props).
@@ -40,19 +39,19 @@ func TicketsCreate(w *katana.Writer, d TicketsCreateData) error {
 	d = view.Compose(w, "tickets.create", d)
 	subject := d.Subject
 	_ = subject
-	/*line tickets/create.katana.html:2*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Send a ticket - ")
-	/*line tickets/create.katana.html:7:23*/ katana.Escape(w /*line tickets/create.katana.html:7:25*/, katana.Config(w, "app.name"))
-	/*line tickets/create.katana.html:7:47*/ w.Raw("</title>\n")
-	/*line tickets/create.katana.html:8*/ if err := vite.Render(w, []string{ /*line tickets/create.katana.html:8:7*/ "resources/css/app.css"}); err != nil {
+	/*line tickets/create.katana.html:3*/ w.Raw("\n")
+	/*line tickets/create.katana.html:4*/ w.StartSection("content")
+	/*line tickets/create.katana.html:5*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">Send a ticket</h1>\n<form method=\"POST\" action=\"")
+	/*line tickets/create.katana.html:6:28*/ katana.Escape(w /*line tickets/create.katana.html:6:30*/, katana.Route(w, "tickets.store"))
+	/*line tickets/create.katana.html:6:56*/ w.Raw("\" class=\"mt-8 space-y-6\">\n    ")
+	/*line tickets/create.katana.html:7:4*/ katana.CSRFField(w)
+	/*line tickets/create.katana.html:8*/ w.Raw("    <label class=\"block font-semibold\">What is it about?\n        <input name=\"subject\" value=\"")
+	/*line tickets/create.katana.html:9:37*/ katana.Escape(w /*line tickets/create.katana.html:9:39*/, subject)
+	/*line tickets/create.katana.html:9:50*/ w.Raw("\" class=\"mt-2 block w-full rounded-lg border-emerald-900/30 font-normal\">\n    </label>\n    <label class=\"block font-semibold\">What happened?\n        <textarea name=\"message\" rows=\"4\" class=\"mt-2 block w-full rounded-lg border-emerald-900/30 font-normal\"></textarea>\n    </label>\n    <label class=\"block font-semibold\">How urgent is it?\n        <select name=\"priority\" class=\"mt-2 block w-full rounded-lg border-emerald-900/30 font-normal\">\n            <option value=\"low\">Low: 3 working days</option>\n            <option value=\"normal\" selected>Normal: 1 working day</option>\n            <option value=\"high\">High: 8 hours</option>\n            <option value=\"urgent\">Urgent: 2 hours</option>\n        </select>\n    </label>\n    <button class=\"button button-go\">Send ticket</button>\n</form>\n")
+	/*line tickets/create.katana.html:24*/ w.StopSection(false)
+	/*line tickets/create.katana.html:2*/ if err := LayoutsSite(w, LayoutsSiteData{Title: "Send a ticket"}); err != nil {
 		return err
 	}
-	/*line tickets/create.katana.html:9*/ w.Raw("</head>\n<body class=\"bg-white font-sans text-emerald-950 antialiased\">\n<main class=\"mx-auto max-w-2xl px-6 py-12\">\n    <h1 class=\"text-3xl font-bold tracking-tight\">Send a ticket</h1>\n    <form method=\"POST\" action=\"")
-	/*line tickets/create.katana.html:13:32*/ katana.Escape(w /*line tickets/create.katana.html:13:34*/, katana.Route(w, "tickets.store"))
-	/*line tickets/create.katana.html:13:60*/ w.Raw("\" class=\"mt-8 space-y-6\">\n        ")
-	/*line tickets/create.katana.html:14:8*/ katana.CSRFField(w)
-	/*line tickets/create.katana.html:15*/ w.Raw("        <label class=\"block font-semibold\">What is it about?\n            <input name=\"subject\" value=\"")
-	/*line tickets/create.katana.html:16:41*/ katana.Escape(w /*line tickets/create.katana.html:16:43*/, subject)
-	/*line tickets/create.katana.html:16:54*/ w.Raw("\" class=\"mt-2 block w-full rounded-lg border-emerald-900/30 font-normal\">\n        </label>\n        <label class=\"block font-semibold\">What happened?\n            <textarea name=\"message\" rows=\"4\" class=\"mt-2 block w-full rounded-lg border-emerald-900/30 font-normal\"></textarea>\n        </label>\n        <label class=\"block font-semibold\">How urgent is it?\n            <select name=\"priority\" class=\"mt-2 block w-full rounded-lg border-emerald-900/30 font-normal\">\n                <option value=\"low\">Low: 3 working days</option>\n                <option value=\"normal\" selected>Normal: 1 working day</option>\n                <option value=\"high\">High: 8 hours</option>\n                <option value=\"urgent\">Urgent: 2 hours</option>\n            </select>\n        </label>\n        <button class=\"rounded-lg bg-emerald-700 px-6 py-3 font-semibold text-white hover:bg-emerald-800\">Send</button>\n    </form>\n</main>\n</body>\n</html>\n")
 	return w.Err()
 }
 
