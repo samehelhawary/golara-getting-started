@@ -15,6 +15,7 @@ package views
 import (
 	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/http"
+	"github.com/samehelhawary/golara-framework/http/middleware"
 	"github.com/samehelhawary/golara-framework/katana"
 	"github.com/samehelhawary/golara-framework/routing"
 )
@@ -44,6 +45,15 @@ func hasRoute(w *katana.Writer, name string) bool {
 	}
 	_, err := routing.URLFor(c).Route(name)
 	return err == nil
+}
+
+// requestID is the number of the request, to quote when something went
+// wrong. Empty outside a request.
+func requestID(w *katana.Writer) string {
+	if c := ctxOf(w); c != nil {
+		return middleware.RequestIDFrom(c)
+	}
+	return ""
 }
 
 // version is the framework version.

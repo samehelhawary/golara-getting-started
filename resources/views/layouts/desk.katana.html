@@ -23,6 +23,9 @@
         <div class="px-5 md:px-8">
             @yield("content")
         </div>
+@if(requestID(w) != "")
+<p class="mt-8 px-5 pb-6 text-xs text-soft md:px-8">Request {{ requestID(w) }}</p>
+@endif
     </main>
 </div>
 <nav class="fixed inset-x-0 bottom-0 flex h-16 items-center justify-around bg-pine text-sm font-semibold text-mint md:hidden">

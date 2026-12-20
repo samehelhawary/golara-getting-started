@@ -12,6 +12,7 @@ import (
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/schedule"
 
+	appmiddleware "helpdesk/app/http/middleware"
 	"helpdesk/config"
 	"helpdesk/routes"
 
@@ -33,6 +34,13 @@ func App() *foundation.Builder {
 			r.Group(routes.API, routing.Prefix("api"), routing.Middleware("api"))
 		}).
 		WithMiddleware(func(m *foundation.Middleware) {
+			// A number for each request: in the X-Request-Id header and on
+			// every log line. First, so all the others log with it.
+			m.Prepend(middleware.RequestID(middleware.RequestIDOptions{}))
+			// Headers that make browsers stricter with our pages.
+			m.Append(middleware.SecurityHeaders(middleware.DefaultSecurityHeaders()))
+			m.Alias("area", appmiddleware.InArea)
+
 			// Tell the browser about the CSS and fonts of a page in a
 			// header, so it can fetch them before it reads the HTML.
 			m.Append(middleware.AddLinkHeadersForPreloadedAssets(0))

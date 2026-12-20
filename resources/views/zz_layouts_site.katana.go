@@ -62,7 +62,13 @@ func LayoutsSite(w *katana.Writer, d LayoutsSiteData) error {
 	/*line layouts/site.katana.html:16:17*/ katana.Escape(w /*line layouts/site.katana.html:16:19*/, katana.Route(w, "tickets.create"))
 	/*line layouts/site.katana.html:16:46*/ w.Raw("\">Send a ticket</a>\n    </nav>\n</header>\n<main class=\"mx-auto max-w-2xl px-5 py-8 md:py-10\">\n    ")
 	/*line layouts/site.katana.html:20:4*/ w.Yield("content")
-	/*line layouts/site.katana.html:21*/ w.Raw("</main>\n</body>\n</html>\n")
+	/*line layouts/site.katana.html:21*/ w.Raw("</main>\n")
+	/*line layouts/site.katana.html:22*/ if /*line layouts/site.katana.html:22:4*/ requestID(w) != "" {
+		/*line layouts/site.katana.html:23*/ w.Raw("<p class=\"mx-auto max-w-2xl px-5 pb-6 text-xs text-soft\">Request ")
+		/*line layouts/site.katana.html:23:65*/ katana.Escape(w /*line layouts/site.katana.html:23:67*/, requestID(w))
+		/*line layouts/site.katana.html:23:83*/ w.Raw("</p>\n")
+	}
+	/*line layouts/site.katana.html:25*/ w.Raw("</body>\n</html>\n")
 	return w.Err()
 }
 

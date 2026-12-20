@@ -19,5 +19,8 @@
 <main class="mx-auto max-w-2xl px-5 py-8 md:py-10">
     @yield("content")
 </main>
+@if(requestID(w) != "")
+<p class="mx-auto max-w-2xl px-5 pb-6 text-xs text-soft">Request {{ requestID(w) }}</p>
+@endif
 </body>
 </html>

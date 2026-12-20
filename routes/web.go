@@ -37,7 +37,7 @@ func Web(r *routing.Router) {
 		r.Post("/", tickets.Store).As("store")
 		r.Get("/export", controllers.ExportTickets{}.Handle).As("export")
 		r.Get("/{ticket}", tickets.Show).WhereNumber("ticket").As("show")
-	}, routing.Prefix("tickets"), routing.As("tickets."))
+	}, routing.Prefix("tickets"), routing.As("tickets."), routing.Middleware("area:desk"))
 
 	r.Get("/dashboard", func(c *http.Ctx) error {
 		return http.RenderView(c, 200, views.Dashboard, views.DashboardData{})
