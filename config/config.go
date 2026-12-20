@@ -10,10 +10,16 @@ package config
 
 import (
 	"github.com/samehelhawary/golara-framework/config"
+	"github.com/samehelhawary/golara-framework/config/env"
 )
 
 // Configure sets application-specific configuration values.
 func Configure(r *config.Repository) error {
+	// Where customers can write when they cannot send a ticket.
+	if err := r.Set("support.address", env.String("SUPPORT_ADDRESS", "help@example.com")); err != nil {
+		return err
+	}
+
 	// config/auth.php: the "web" session guard signs in models.User
 	// (registered in AppServiceProvider) through the "users" provider;
 	// password reset tokens live in password_reset_tokens for 60
