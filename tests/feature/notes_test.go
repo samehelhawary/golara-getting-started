@@ -11,7 +11,7 @@ import (
 
 func TestOneNoteBoxInTwoPlaces(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
-	app.Seed()
+	app.Seed("StorySeeder")
 	ticket := ticketURL(t, app, "Front wheel arrived bent")
 
 	app.Post(ticket+"/comments", map[string]any{"body": "Refund approved."}).AssertRedirect(ticket)
@@ -34,7 +34,7 @@ func TestOneNoteBoxInTwoPlaces(t *testing.T) {
 
 func TestTagsAreSynced(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
-	app.Seed()
+	app.Seed("StorySeeder")
 	ticket := ticketURL(t, app, "Front wheel arrived bent")
 
 	app.Post(ticket+"/tags", map[string]any{"tags": "Refund, wheels, refund"}).AssertRedirect(ticket)

@@ -31,6 +31,8 @@ golara dock app key:generate                # your own secret key
 golara dock npm ci                          # the packages for CSS and JavaScript
 golara dock npm run build
 golara dock app migrate:fresh --seed        # a new database (deletes the old data)
+# or, with only the six tickets the episodes talk about:
+# golara dock app migrate:fresh --seeder=StorySeeder
 ```
 
 Open <http://localhost:8000>.

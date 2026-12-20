@@ -31,7 +31,7 @@ func TestTheListRunsAFewQueriesForFiftyTickets(t *testing.T) {
 
 func TestATicketShowsItsConversation(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
-	app.Seed()
+	app.Seed("StorySeeder")
 
 	app.Get(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().
 		AssertSeeInOrder("Ada Lovelace", "the front wheel is bent", "Grace Hopper", "money back", "Ada Lovelace", "The money, please.")

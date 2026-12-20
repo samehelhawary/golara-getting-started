@@ -32,7 +32,7 @@ func TestTheExportIsComplete(t *testing.T) {
 func TestATicketAsPageAndAsJSON(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
-	app.Seed()
+	app.Seed("StorySeeder")
 	app.Get(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().AssertSee("Front wheel arrived bent")
 	app.GetJSON(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().AssertJSONPath("customer.name", "Ada Lovelace")
 	app.Get("/tickets/7").AssertNotFound().AssertSee("Nothing hangs here")

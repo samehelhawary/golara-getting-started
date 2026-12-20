@@ -14,7 +14,7 @@ import (
 
 func TestTheDeskLayout(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
-	app.Seed()
+	app.Seed("StorySeeder")
 
 	app.Get("/tickets").AssertOk().
 		AssertSeeHTML("<title>Tickets - ").
