@@ -30,9 +30,10 @@ func TestTheExportIsComplete(t *testing.T) {
 }
 
 func TestATicketAsPageAndAsJSON(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
-	app.Get("/tickets/1048").AssertOk().AssertSee("Front wheel arrived bent")
-	app.GetJSON("/tickets/1048").AssertOk().AssertJSONPath("customer", "Ada Lovelace")
+	app.Seed()
+	app.Get(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().AssertSee("Front wheel arrived bent")
+	app.GetJSON(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().AssertJSONPath("customer.name", "Ada Lovelace")
 	app.Get("/tickets/7").AssertNotFound().AssertSee("Nothing hangs here")
 }

@@ -18,4 +18,22 @@ type Ticket struct {
 	Status         string     `db:"status"`
 	DueAt          time.Time  `db:"due_at"`
 	SolvedAt       *time.Time `db:"solved_at"`
+
+	Customer *Customer `rel:"belongsTo"`
+	Agent    *User     `rel:"belongsTo,foreignKey=agent_id"`
+	Replies  []*Reply  `rel:"hasMany"`
+}
+
+// Late reports whether the ticket is past its deadline and not solved.
+func (t *Ticket) Late() bool { return t.SolvedAt == nil && time.Now().After(t.DueAt) }
+
+// Left is the time until the deadline; below zero when late.
+func (t *Ticket) Left() time.Duration { return time.Until(t.DueAt) }
+
+// AgentName is the name of the agent, or "" when nobody has the ticket.
+func (t *Ticket) AgentName() string {
+	if t.Agent == nil {
+		return ""
+	}
+	return t.Agent.Name
 }

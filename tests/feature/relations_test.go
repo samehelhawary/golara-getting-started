@@ -1,0 +1,39 @@
+package feature
+
+import (
+	"fmt"
+	"testing"
+	"time"
+
+	gtest "github.com/samehelhawary/golara-framework/testing"
+
+	"helpdesk/app/desk"
+	"helpdesk/bootstrap"
+)
+
+func TestTheListRunsAFewQueriesForFiftyTickets(t *testing.T) {
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	for i := range 50 {
+		_, err := desk.OpenTicket(app.Context(), desk.NewTicket{
+			Email: fmt.Sprintf("customer%d@example.com", i), Subject: fmt.Sprintf("Question %d", i),
+			Priority: "normal", Due: time.Now().Add(time.Duration(i) * time.Hour),
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	// The numbers, the tickets, and their customers. (No ticket has an
+	// agent yet, so the agents need no query.)
+	app.ExpectsDatabaseQueryCount(3)
+	app.Get("/tickets").AssertOk().AssertSee("customer0", "customer49")
+}
+
+func TestATicketShowsItsConversation(t *testing.T) {
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app.Seed()
+
+	app.Get(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().
+		AssertSeeInOrder("Ada Lovelace", "the front wheel is bent", "Grace Hopper", "money back", "Ada Lovelace", "The money, please.")
+	app.Get("/tickets/7777").AssertNotFound()
+}

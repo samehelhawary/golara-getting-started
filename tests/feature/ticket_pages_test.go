@@ -9,23 +9,24 @@ import (
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
-	"helpdesk/app/example"
+	"helpdesk/app/models"
 	"helpdesk/bootstrap"
 	"helpdesk/resources/views"
 )
 
 func TestTheTicketPages(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app.Seed()
 
-	app.Get("/tickets").AssertOk().AssertSeeInOrder("1042", "min late", "1048", "min left")
-	app.Get("/tickets/1048").AssertOk().AssertSee("The money, please.", "Answer by")
+	app.Get("/tickets").AssertOk().AssertSeeInOrder("Brakes don't hold", "min late", "Front wheel arrived bent", "min left")
+	app.Get(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().AssertSee("The money, please.", "Answer by")
 }
 
 func TestWhatPeopleWriteIsNeverCode(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
-	evil := example.Ticket{Number: 1, Subject: "<script>alert(1)</script>"}
-	page, err := view.RenderString(app.Context(), "tickets.index", views.TicketsIndexData{Tickets: []example.Ticket{evil}})
+	evil := &models.Ticket{Subject: "<script>alert(1)</script>", Customer: &models.Customer{Name: "<b>Eve</b>"}}
+	page, err := view.RenderString(app.Context(), "tickets.index", views.TicketsIndexData{Tickets: []*models.Ticket{evil}})
 	if err != nil {
 		t.Fatal(err)
 	}

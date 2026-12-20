@@ -1,5 +1,5 @@
-@use("helpdesk/app/example")
-@props(ticket example.Ticket)
+@use("helpdesk/app/models")
+@props(ticket *models.Ticket)
 <span class="block">
     <span class="mb-1.5 flex items-center gap-1 text-sm font-semibold whitespace-nowrap tabular-nums {{ timeClass(ticket) }}">
 @if(ticket.Late())

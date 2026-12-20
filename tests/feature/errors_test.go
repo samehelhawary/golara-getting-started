@@ -33,5 +33,5 @@ func TestFriendlyErrorPages(t *testing.T) {
 	res.AssertSee(res.Header().Get("X-Request-Id")) // the number to quote
 
 	// Programs still get JSON.
-	app.GetJSON("/tickets/7").AssertNotFound().AssertExactJSON(map[string]any{"message": "Not Found"})
+	app.GetJSON("/tickets/7").AssertNotFound().AssertExactJSON(map[string]any{"message": "No query results for model [Ticket] 7"})
 }

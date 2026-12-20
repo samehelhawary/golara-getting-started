@@ -52,13 +52,29 @@ func (DatabaseSeeder) Run(ctx context.Context) error {
 			"agent_id": agents[agent], "due_at": now.Add(due), "created_at": now, "updated_at": now,
 		}
 	}
-	return query.Table(conn, "tickets").Insert(ctx,
+	if err := query.Table(conn, "tickets").Insert(ctx,
 		ticket("Brakes don't hold after the repair", "Mary Jackson", "urgent", "open", "Grace Hopper", -25*time.Minute),
 		ticket("Refund still not on my card", "Dorothy Vaughan", "high", "open", "", -10*time.Minute),
 		ticket("Front wheel arrived bent", "Ada Lovelace", "urgent", "open", "Grace Hopper", 38*time.Minute),
 		ticket("Change the delivery address", "Katherine Johnson", "normal", "new", "Alan Turing", 130*time.Minute),
 		ticket("Is the red frame coming back?", "Jocelyn Bell", "normal", "waiting", "Grace Hopper", 200*time.Minute),
 		ticket("Which size for a 12-year-old?", "Dorothy Vaughan", "low", "new", "", 20*time.Hour),
+	); err != nil {
+		return err
+	}
+
+	// Ada's ticket has a conversation.
+	ada, err := query.Table(conn, "tickets").Where("subject", "Front wheel arrived bent").Value(ctx, "id")
+	if err != nil {
+		return err
+	}
+	reply := func(agent, body string, ago time.Duration) map[string]any {
+		return map[string]any{"ticket_id": ada, "user_id": agents[agent], "body": body, "created_at": now.Add(-ago), "updated_at": now.Add(-ago)}
+	}
+	return query.Table(conn, "replies").Insert(ctx,
+		reply("", "Hi, my new Aurora 3 came today and the front wheel is bent. I wanted to ride it on Saturday. Can you help?", 82*time.Minute),
+		reply("Grace Hopper", "Sorry about that, Ada. I can send a new wheel today, or give you the money back for it. Which do you prefer?", 39*time.Minute),
+		reply("", "The money, please. My local shop has one in stock.", 2*time.Minute),
 	)
 }
 

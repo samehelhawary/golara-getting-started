@@ -12,4 +12,6 @@ type Customer struct {
 	Name  string  `db:"name" fillable:""`
 	Email string  `db:"email" fillable:""`
 	Phone *string `db:"phone" fillable:""`
+
+	Tickets []*Ticket `rel:"hasMany"`
 }

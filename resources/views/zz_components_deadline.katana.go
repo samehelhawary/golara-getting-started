@@ -5,7 +5,7 @@ package views
 
 import (
 	"fmt"
-	"helpdesk/app/example"
+	"helpdesk/app/models"
 
 	"github.com/samehelhawary/golara-framework/katana"
 	"github.com/samehelhawary/golara-framework/view"
@@ -14,7 +14,7 @@ import (
 // ComponentsDeadlineData is the data of the components.deadline view (its @props).
 type ComponentsDeadlineData struct {
 	katana.Component
-	Ticket example.Ticket
+	Ticket *models.Ticket
 }
 
 // ComponentsDeadlineDataFromMap builds ComponentsDeadlineData from a map keyed by prop name.
@@ -27,9 +27,9 @@ func ComponentsDeadlineDataFromMap(m map[string]any) (ComponentsDeadlineData, er
 		}
 		switch k {
 		case "ticket":
-			x, ok := v.(example.Ticket)
+			x, ok := v.(*models.Ticket)
 			if !ok {
-				return d, fmt.Errorf("%w: prop ticket of view components.deadline is %T, want example.Ticket", view.ErrDataType, v)
+				return d, fmt.Errorf("%w: prop ticket of view components.deadline is %T, want *models.Ticket", view.ErrDataType, v)
 			}
 			d.Ticket = x
 			given |= 1 << 0
@@ -61,7 +61,7 @@ func ComponentsDeadlineDataFromMap(m map[string]any) (ComponentsDeadlineData, er
 // given, and drops the props from d.Attributes.
 func takeComponentsDeadlineProps(d *ComponentsDeadlineData, given uint64) error {
 	if v, ok := katana.TakeProp(&d.Attributes, &d.Ticket, given&(1<<0) != 0, "ticket"); !ok {
-		return fmt.Errorf("%w: attribute ticket of component components.deadline is %T, want example.Ticket", view.ErrDataType, v)
+		return fmt.Errorf("%w: attribute ticket of component components.deadline is %T, want *models.Ticket", view.ErrDataType, v)
 	}
 	return nil
 }

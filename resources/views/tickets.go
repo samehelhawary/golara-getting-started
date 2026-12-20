@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"helpdesk/app/deadline"
-	"helpdesk/app/example"
+	"helpdesk/app/models"
 )
 
 // deskLink is one link of the agents' menu.
@@ -57,7 +57,7 @@ func badgeClass(kind string) string {
 }
 
 // left says how long until the ticket is due, or how late it is.
-func left(t example.Ticket) string {
+func left(t *models.Ticket) string {
 	d := t.Left().Round(time.Minute)
 	word := "left"
 	if d < 0 {
@@ -75,7 +75,7 @@ func left(t example.Ticket) string {
 }
 
 // timeClass colours the time: red when late, amber within the hour.
-func timeClass(t example.Ticket) string {
+func timeClass(t *models.Ticket) string {
 	switch left := t.Left(); {
 	case left < 0:
 		return "late"
@@ -86,7 +86,7 @@ func timeClass(t example.Ticket) string {
 }
 
 // fuse is how much of its time the ticket has left, in percent.
-func fuse(t example.Ticket) int {
+func fuse(t *models.Ticket) int {
 	hours, err := deadline.Default.Hours(t.Priority)
 	if err != nil || t.Late() {
 		return 0
@@ -136,4 +136,15 @@ var priorities = []priority{
 	{"normal", "Normal", "1 working day"},
 	{"high", "High", "8 hours"},
 	{"urgent", "Urgent", "2 hours"},
+}
+
+// author is who wrote a reply: the agent, or else the ticket's customer.
+func author(t *models.Ticket, r *models.Reply) string {
+	if r.User != nil {
+		return r.User.Name
+	}
+	if t.Customer != nil {
+		return t.Customer.Name
+	}
+	return ""
 }

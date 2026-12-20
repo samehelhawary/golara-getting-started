@@ -2,8 +2,8 @@ package controllers
 
 import (
 	"fmt"
-	"strconv"
 
+	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/support/chrono"
@@ -11,8 +11,8 @@ import (
 
 	"helpdesk/app/deadline"
 	"helpdesk/app/desk"
-	"helpdesk/app/example"
 	"helpdesk/app/http/requests"
+	"helpdesk/app/models"
 	"helpdesk/resources/views"
 )
 
@@ -25,7 +25,17 @@ func (TicketController) Index(c *http.Ctx) error {
 	if err != nil {
 		return err
 	}
-	data := views.TicketsIndexData{Tickets: example.Tickets, Numbers: numbers}
+	// The open tickets, soonest first, with their customer and agent:
+	// three queries, however many tickets there are.
+	tickets, err := strata.Query[*models.Ticket](c.Context()).
+		Where(models.TicketColStatus, "<>", "solved").
+		With(models.TicketRel.Customer, models.TicketRel.Agent).
+		OrderBy(models.TicketColDueAt).
+		Get(c.Context())
+	if err != nil {
+		return err
+	}
+	data := views.TicketsIndexData{Tickets: tickets, Numbers: numbers}
 	if c.Query("part") == "list" {
 		// Only the list, for a page that updates it without a reload.
 		return c.ViewFragment(200, "tickets.index", data, "list")
@@ -94,8 +104,11 @@ func (TicketController) Store(c *http.Ctx) error {
 
 // Show shows one ticket: GET /tickets/1048.
 func (TicketController) Show(c *http.Ctx) error {
-	number, _ := strconv.Atoi(c.Param("ticket")) // the route allows only digits
-	ticket, err := example.Find(number)
+	ticket, err := strata.Query[*models.Ticket](c.Context()).
+		With(models.TicketRel.Customer, models.TicketRel.Agent,
+								models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
+									With(models.ReplyRel.User)).
+		FindOrFail(c.Context(), c.Param("ticket")) // a 404 when there is no such ticket
 	if err != nil {
 		return err
 	}

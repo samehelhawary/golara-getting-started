@@ -1,6 +1,6 @@
 @use("helpdesk/app/desk")
-@use("helpdesk/app/example")
-@props(tickets []example.Ticket, numbers desk.Numbers)
+@use("helpdesk/app/models")
+@props(tickets []*models.Ticket, numbers desk.Numbers)
 @extends("layouts.desk", {title: "Tickets", active: "tickets"})
 
 @section("bar")
@@ -15,21 +15,21 @@
     <div class="number"><dt>Solved today</dt><dd>{{ numbers.SolvedToday }}</dd></div>
 </dl>
 @fragment("list")
-@forelse(example.Groups(tickets) as group)
+@forelse(desk.Groups(tickets) as group)
 <section>
     <h2 class="flex items-baseline gap-2.5 border-b border-line pt-5 pb-2 text-base font-bold @if(group.Late) text-late @endif">
         {{ group.Name }} <span class="text-sm font-normal text-soft">{{ len(group.Tickets) }}</span>
     </h2>
 @foreach(group.Tickets as ticket)
-    <a href="{{ route("tickets.show", ticket.Number) }}" class="ticket">
-        <span class="ticket-key"><x-key :number="ticket.Number" /></span>
+    <a href="{{ route("tickets.show", ticket.ID) }}" class="ticket">
+        <span class="ticket-key"><x-key :number="int(ticket.ID)" /></span>
         <span class="ticket-subject min-w-0">
             <span class="block truncate font-semibold">{{ ticket.Subject }}</span>
-            <span class="block truncate text-sm text-soft">{{ ticket.Customer }}</span>
+            <span class="block truncate text-sm text-soft">{{ ticket.Customer.Name }}</span>
         </span>
         <span class="ticket-status"><x-badge :kind="statusKind(ticket.Status)">{{ statusName(ticket.Status) }}</x-badge></span>
         <span class="ticket-time"><x-deadline :ticket="ticket" /></span>
-        <span class="ticket-agent"><x-avatar :name="ticket.Agent" /></span>
+        <span class="ticket-agent"><x-avatar :name="ticket.AgentName()" /></span>
     </a>
 @endforeach
 </section>
