@@ -83,10 +83,10 @@ func (TicketController) Store(c *http.Ctx) error {
 
 // Show shows one ticket: GET /tickets/1048.
 func (TicketController) Show(c *http.Ctx) error {
-	number, err := strconv.Atoi(c.Param("ticket"))
-	ticket, found := example.Find(number)
-	if err != nil || !found {
-		return c.String(404, "There is no ticket "+c.Param("ticket")+".")
+	number, _ := strconv.Atoi(c.Param("ticket")) // the route allows only digits
+	ticket, err := example.Find(number)
+	if err != nil {
+		return err
 	}
 	if c.ExpectsJSON() {
 		return c.JSON(200, ticket)

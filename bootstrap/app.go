@@ -7,11 +7,13 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/samehelhawary/golara-framework/errors"
 	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/http/middleware"
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/schedule"
 
+	"helpdesk/app/example"
 	appmiddleware "helpdesk/app/http/middleware"
 	"helpdesk/config"
 	"helpdesk/routes"
@@ -44,6 +46,12 @@ func App() *foundation.Builder {
 			// Tell the browser about the CSS and fonts of a page in a
 			// header, so it can fetch them before it reads the HTML.
 			m.Append(middleware.AddLinkHeadersForPreloadedAssets(0))
+		}).
+		WithExceptions(func(h *errors.Handler) {
+			// No such ticket: a 404 page, not a 500.
+			errors.Map(h, func(err *example.NotFoundError) error {
+				return errors.HTTP(404, "Not Found").Wrap(err)
+			})
 		}).
 		WithCommands(routes.Commands()...).
 		WithSchedule(func(s *schedule.Schedule) {

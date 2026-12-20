@@ -1,0 +1,26 @@
+@props(status int = 500, title string = "Something went wrong")
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} - {{ config("app.name") }}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%2724%27 width=%2726%27 height=%274.5%27 rx=%272.2%27 fill=%27%230d3b33%27/%3E%3Cpath d=%27M6 21.5a10 10 0 0 1 20 0z%27 fill=%27%23f0c35a%27/%3E%3Crect x=%2714.2%27 y=%275%27 width=%273.6%27 height=%277.5%27 rx=%271.8%27 fill=%27%230d3b33%27/%3E%3C/svg%3E">
+@vite(["resources/css/app.css"])
+</head>
+<body class="flex min-h-screen flex-col bg-pine font-sans text-white antialiased">
+<header class="flex h-16 items-center px-5 md:h-[72px] md:px-12">
+    <x-logo />
+</header>
+<main class="grid flex-1 place-items-center px-5 pb-24 text-center">
+    <div>
+        @yield("picture")
+        <p class="mt-6 text-sm font-semibold text-brass">Error {{ status }}</p>
+        @yield("content")
+@if(requestID(w) != "")
+        <p class="mt-8 text-sm text-mint/80">Please quote this number if you write to us: {{ requestID(w) }}</p>
+@endif
+    </div>
+</main>
+</body>
+</html>

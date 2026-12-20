@@ -1,0 +1,7 @@
+@props(status int = 419)
+@extends("errors.layout", {status: status, title: "Page expired"})
+
+@section("content")
+<h1 class="mt-2 text-4xl font-bold tracking-tight">This page was open too long</h1>
+<p class="mt-2.5 mb-6 text-lg text-mint">Go back, reload the page, and send the form again.</p>
+@endsection

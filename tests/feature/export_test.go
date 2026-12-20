@@ -34,5 +34,5 @@ func TestATicketAsPageAndAsJSON(t *testing.T) {
 
 	app.Get("/tickets/1048").AssertOk().AssertSee("Front wheel arrived bent")
 	app.GetJSON("/tickets/1048").AssertOk().AssertJSONPath("customer", "Ada Lovelace")
-	app.Get("/tickets/7").AssertNotFound().AssertSee("There is no ticket 7")
+	app.Get("/tickets/7").AssertNotFound().AssertSee("Nothing hangs here")
 }

@@ -1,0 +1,7 @@
+@props(status int = 503)
+@extends("errors.layout", {status: status, title: "Back soon"})
+
+@section("content")
+<h1 class="mt-2 text-4xl font-bold tracking-tight">Back soon</h1>
+<p class="mt-2.5 text-lg text-mint">We are updating the help desk. Please try again in a few minutes.</p>
+@endsection

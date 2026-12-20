@@ -3,6 +3,7 @@
 package example
 
 import (
+	"fmt"
 	"iter"
 	"time"
 )
@@ -50,14 +51,19 @@ var Tickets = []Ticket{
 // in gives the time after d, counted from the start of the app.
 func in(d time.Duration) time.Time { return time.Now().Add(d).Truncate(time.Minute) }
 
-// Find returns the ticket with this number, and whether there is one.
-func Find(number int) (Ticket, bool) {
+// NotFoundError means that there is no ticket with this number.
+type NotFoundError struct{ Number int }
+
+func (e *NotFoundError) Error() string { return fmt.Sprintf("there is no ticket %d", e.Number) }
+
+// Find returns the ticket with this number.
+func Find(number int) (Ticket, error) {
 	for _, t := range Tickets {
 		if t.Number == number {
-			return t, true
+			return t, nil
 		}
 	}
-	return Ticket{}, false
+	return Ticket{}, &NotFoundError{Number: number}
 }
 
 // Many gives n tickets, one after the other. Only one is in memory at a

@@ -1,0 +1,8 @@
+@props(status int = 500)
+@extends("errors.layout", {status: status, title: "Something went wrong"})
+
+@section("content")
+<h1 class="mt-2 text-4xl font-bold tracking-tight">Something went wrong on our side</h1>
+<p class="mt-2.5 mb-6 text-lg text-mint">It's not your fault, and we've been told. Please try again in a minute.</p>
+<a href="{{ route("home") }}" class="button h-12.5 border-brass bg-brass px-6 text-base text-deep">Go to the help centre</a>
+@endsection

@@ -54,7 +54,7 @@ func Web(r *routing.Router) {
 
 	// Every address that no route knows.
 	r.Fallback(func(c *http.Ctx) error {
-		return c.String(404, "Nothing hangs here. Is the address right?")
+		return errors.Abort(404)
 	})
 
 	// The frontend assets "npm run build" writes to public/build. In
