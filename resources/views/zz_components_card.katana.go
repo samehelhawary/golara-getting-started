@@ -54,8 +54,8 @@ func ComponentsCard(w *katana.Writer, d ComponentsCardData) error {
 	slot := d.Slot
 	_ = slot
 	/*line components/card.katana.html:1*/ w.Raw("<div ")
-	/*line components/card.katana.html:1:5*/ katana.Escape(w /*line components/card.katana.html:1:7*/, attributes.Merge("class", "rounded-xl border border-stone-200 bg-white"))
-	/*line components/card.katana.html:1:83*/ w.Raw(">\n    ")
+	/*line components/card.katana.html:1:5*/ katana.Escape(w /*line components/card.katana.html:1:7*/, attributes.Merge("class", "rounded-xl border border-line bg-white"))
+	/*line components/card.katana.html:1:78*/ w.Raw(">\n    ")
 	/*line components/card.katana.html:2:4*/ katana.Escape(w /*line components/card.katana.html:2:6*/, slot)
 	/*line components/card.katana.html:2:14*/ w.Raw("\n</div>\n")
 	return w.Err()

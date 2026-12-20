@@ -61,15 +61,15 @@ func TicketsIndex(w *katana.Writer, d TicketsIndexData) error {
 		__empty1 := true
 		for _, group := range /*line tickets/index.katana.html:12:9*/ example.Groups(tickets) {
 			__empty1 = false
-			/*line tickets/index.katana.html:13*/ w.Raw("<section>\n    <h2 class=\"flex items-baseline gap-2.5 border-b border-stone-200 pt-5 pb-2 text-base font-bold ")
-			/*line tickets/index.katana.html:14:99*/ if /*line tickets/index.katana.html:14:103*/ group.Late {
-				/*line tickets/index.katana.html:14:114*/ w.Raw(" text-red-700 ")
+			/*line tickets/index.katana.html:13*/ w.Raw("<section>\n    <h2 class=\"flex items-baseline gap-2.5 border-b border-line pt-5 pb-2 text-base font-bold ")
+			/*line tickets/index.katana.html:14:94*/ if /*line tickets/index.katana.html:14:98*/ group.Late {
+				/*line tickets/index.katana.html:14:109*/ w.Raw(" text-late ")
 			}
-			/*line tickets/index.katana.html:14:134*/ w.Raw("\">\n        ")
+			/*line tickets/index.katana.html:14:126*/ w.Raw("\">\n        ")
 			/*line tickets/index.katana.html:15:8*/ katana.Escape(w /*line tickets/index.katana.html:15:10*/, group.Name)
-			/*line tickets/index.katana.html:15:24*/ w.Raw(" <span class=\"text-sm font-normal text-stone-500\">")
-			/*line tickets/index.katana.html:15:74*/ katana.Escape(w /*line tickets/index.katana.html:15:76*/, len(group.Tickets))
-			/*line tickets/index.katana.html:15:98*/ w.Raw("</span>\n    </h2>\n")
+			/*line tickets/index.katana.html:15:24*/ w.Raw(" <span class=\"text-sm font-normal text-soft\">")
+			/*line tickets/index.katana.html:15:69*/ katana.Escape(w /*line tickets/index.katana.html:15:71*/, len(group.Tickets))
+			/*line tickets/index.katana.html:15:93*/ w.Raw("</span>\n    </h2>\n")
 			/*line tickets/index.katana.html:17*/ for _, ticket := range /*line tickets/index.katana.html:17:9*/ group.Tickets {
 				/*line tickets/index.katana.html:18*/ w.Raw("    <a href=\"")
 				/*line tickets/index.katana.html:18:13*/ katana.Escape(w /*line tickets/index.katana.html:18:15*/, katana.Route(w, "tickets.show", ticket.Number))
@@ -83,9 +83,9 @@ func TicketsIndex(w *katana.Writer, d TicketsIndexData) error {
 				}
 				/*line tickets/index.katana.html:19:66*/ w.Raw("</span>\n        <span class=\"ticket-subject min-w-0\">\n            <span class=\"block truncate font-semibold\">")
 				/*line tickets/index.katana.html:21:55*/ katana.Escape(w /*line tickets/index.katana.html:21:57*/, ticket.Subject)
-				/*line tickets/index.katana.html:21:75*/ w.Raw("</span>\n            <span class=\"block truncate text-sm text-stone-500\">")
-				/*line tickets/index.katana.html:22:64*/ katana.Escape(w /*line tickets/index.katana.html:22:66*/, ticket.Customer)
-				/*line tickets/index.katana.html:22:85*/ w.Raw("</span>\n        </span>\n        <span class=\"ticket-status\">")
+				/*line tickets/index.katana.html:21:75*/ w.Raw("</span>\n            <span class=\"block truncate text-sm text-soft\">")
+				/*line tickets/index.katana.html:22:59*/ katana.Escape(w /*line tickets/index.katana.html:22:61*/, ticket.Customer)
+				/*line tickets/index.katana.html:22:80*/ w.Raw("</span>\n        </span>\n        <span class=\"ticket-status\">")
 				/*line tickets/index.katana.html:24:36*/ {
 					__c6 := NewComponentsBadgeData()
 					__c6.Kind = /*line tickets/index.katana.html:24:52*/ statusKind(ticket.Status)

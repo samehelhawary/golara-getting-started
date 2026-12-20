@@ -46,13 +46,13 @@ func badgeClass(kind string) string {
 	base := "inline-flex h-6 items-center gap-1.5 rounded-md px-2.5 text-sm font-semibold whitespace-nowrap "
 	switch kind {
 	case "ok":
-		return base + "bg-emerald-100 text-emerald-900"
+		return base + "bg-mint text-pine"
 	case "late":
-		return base + "bg-red-100 text-red-700"
+		return base + "bg-late-light text-late"
 	case "soon":
-		return base + "bg-amber-100 text-amber-800"
+		return base + "bg-soon-light text-soon"
 	default:
-		return base + "bg-stone-100"
+		return base + "bg-mist"
 	}
 }
 
@@ -115,4 +115,14 @@ func avatarStyle(name string) string {
 	h.Write([]byte(name))
 	c := avatarColours[h.Sum32()%uint32(len(avatarColours))]
 	return "background:" + c[0] + ";color:" + c[1]
+}
+
+// helpArticle is one answer of the help centre.
+type helpArticle struct{ Slug, Title, Summary string }
+
+// helpArticles are the answers people look for most.
+var helpArticles = []helpArticle{
+	{"damaged-parcel", "My parcel is damaged", "Take a photo before you unpack the rest. We replace or refund it."},
+	{"returns", "Returning a bike or a part", "You have 30 days. Parts must not have been ridden."},
+	{"frame-size", "Finding the right frame size", "Measure your inside leg, then use the table."},
 }

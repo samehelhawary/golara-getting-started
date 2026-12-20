@@ -1,5 +1,25 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
 @plugin '@tailwindcss/forms';
+
+/* The colours and the font of Porter. Each colour becomes classes such as
+   bg-pine, text-pine and border-pine. */
+@theme {
+    --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-pine: #0d3b33;
+    --color-deep: #092b25;
+    --color-mint: #d5ebe1;
+    --color-mist: #eff4f1;
+    --color-ink: #12241f;
+    --color-soft: #55685f;
+    --color-line: #d7e1dc;
+    --color-go: #0f7557;
+    --color-brass: #f0c35a;
+    --color-late: #b3261e;
+    --color-late-light: #fbe6e3;
+    --color-soon: #7a4d00;
+    --color-soon-light: #fdf0cf;
+}
 
 /* Tailwind scans the Katana views, and the Go helpers that return classes. */
 @source '../views/**/*.katana.html';
@@ -7,30 +27,30 @@
 
 /* The parts that many pages share. */
 @layer components {
-    .button { @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-stone-200 bg-white px-5 font-semibold whitespace-nowrap; }
-    .button-go { @apply border-emerald-700 bg-emerald-700 text-white hover:bg-emerald-800; }
+    .button { @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-white px-5 font-semibold whitespace-nowrap; }
+    .button-go { @apply border-go bg-go text-white hover:bg-pine; }
 
     .nav { @apply flex h-11 items-center gap-3 rounded-lg px-3 font-medium hover:bg-white/10; }
-    .nav-on { @apply bg-white font-bold text-emerald-950 hover:bg-white; }
+    .nav-on { @apply bg-white font-bold text-pine hover:bg-white; }
     .tab { @apply grid justify-items-center gap-1 rounded-lg px-3 py-1.5 text-xs; }
     .tab svg { @apply size-5; }
-    .tab-on { @apply bg-white text-emerald-950; }
+    .tab-on { @apply bg-white text-pine; }
 
-    .key { @apply inline-flex h-6.5 items-center gap-1.5 rounded-md rounded-s-full bg-emerald-100 ps-2 pe-2.5 text-sm font-bold whitespace-nowrap text-emerald-900 tabular-nums; }
-    .key::before { @apply size-2.5 rounded-full bg-white ring-[1.5px] ring-emerald-900 ring-inset; content: ""; }
+    .key { @apply inline-flex h-6.5 items-center gap-1.5 rounded-md rounded-s-full bg-mint ps-2 pe-2.5 text-sm font-bold whitespace-nowrap text-pine tabular-nums; }
+    .key::before { @apply size-2.5 rounded-full bg-white ring-[1.5px] ring-pine ring-inset; content: ""; }
     .key-big { @apply h-8.5 ps-2.5 pe-3 text-lg; }
 
     .avatar { @apply inline-grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold; }
 
-    .fuse { @apply block h-1.5 overflow-hidden rounded-full bg-stone-200; }
-    .fuse i { @apply block h-full rounded-full bg-emerald-700; }
-    .fuse.soon i { @apply bg-amber-600; }
-    .fuse.late { @apply bg-red-700; }
-    .late { @apply text-red-700; }
-    .soon { @apply text-amber-800; }
+    .fuse { @apply block h-1.5 overflow-hidden rounded-full bg-line; }
+    .fuse i { @apply block h-full rounded-full bg-go; }
+    .fuse.soon i { @apply bg-[#d18b00]; }
+    .fuse.late { @apply bg-late; }
+    .late { @apply text-late; }
+    .soon { @apply text-soon; }
 
     /* One ticket in the list: five columns on a desk, two lines on a phone. */
-    .ticket { @apply grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-b border-stone-200 py-3 hover:bg-stone-50; }
+    .ticket { @apply grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-b border-line py-3 hover:bg-mist; }
     .ticket-subject { @apply order-last col-span-full; }
     .ticket-status, .ticket-agent { @apply hidden; }
     @variant md {

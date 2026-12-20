@@ -44,25 +44,25 @@ func LayoutsSite(w *katana.Writer, d LayoutsSiteData) error {
 	/*line layouts/site.katana.html:7:7*/ katana.Escape(w /*line layouts/site.katana.html:7:9*/, title)
 	/*line layouts/site.katana.html:7:18*/ w.Raw(" - ")
 	/*line layouts/site.katana.html:7:21*/ katana.Escape(w /*line layouts/site.katana.html:7:23*/, katana.Config(w, "app.name"))
-	/*line layouts/site.katana.html:7:45*/ w.Raw("</title>\n")
-	/*line layouts/site.katana.html:8*/ if err := vite.Render(w, []string{ /*line layouts/site.katana.html:8:7*/ "resources/css/app.css"}); err != nil {
+	/*line layouts/site.katana.html:7:45*/ w.Raw("</title>\n<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%2724%27 width=%2726%27 height=%274.5%27 rx=%272.2%27 fill=%27%230d3b33%27/%3E%3Cpath d=%27M6 21.5a10 10 0 0 1 20 0z%27 fill=%27%23f0c35a%27/%3E%3Crect x=%2714.2%27 y=%275%27 width=%273.6%27 height=%277.5%27 rx=%271.8%27 fill=%27%230d3b33%27/%3E%3C/svg%3E\">\n")
+	/*line layouts/site.katana.html:9*/ if err := vite.Render(w, []string{ /*line layouts/site.katana.html:9:7*/ "resources/css/app.css"}); err != nil {
 		return err
 	}
-	/*line layouts/site.katana.html:9*/ w.Raw("</head>\n<body class=\"bg-white font-sans text-stone-900 antialiased\">\n<header class=\"flex h-16 items-center justify-between border-b border-stone-200 px-5 md:h-[72px] md:px-12\">\n    ")
-	/*line layouts/site.katana.html:12:4*/ {
+	/*line layouts/site.katana.html:10*/ w.Raw("</head>\n<body class=\"bg-white font-sans text-ink antialiased\">\n<header class=\"flex h-16 items-center justify-between border-b border-line px-5 md:h-[72px] md:px-12\">\n    ")
+	/*line layouts/site.katana.html:13:4*/ {
 		__c1 := NewComponentsLogoData()
-		__c1.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("text-emerald-900")})
-		/*line layouts/site.katana.html:12:4*/ if err := ComponentsLogo(w, __c1); err != nil {
+		__c1.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("text-pine")})
+		/*line layouts/site.katana.html:13:4*/ if err := ComponentsLogo(w, __c1); err != nil {
 			return err
 		}
 	}
-	/*line layouts/site.katana.html:13*/ w.Raw("    <nav class=\"flex items-center gap-6 font-semibold\">\n        <a href=\"")
-	/*line layouts/site.katana.html:14:17*/ katana.Escape(w /*line layouts/site.katana.html:14:19*/, katana.Route(w, "home"))
-	/*line layouts/site.katana.html:14:36*/ w.Raw("\" class=\"hidden sm:inline\">Help centre</a>\n        <a href=\"")
-	/*line layouts/site.katana.html:15:17*/ katana.Escape(w /*line layouts/site.katana.html:15:19*/, katana.Route(w, "tickets.create"))
-	/*line layouts/site.katana.html:15:46*/ w.Raw("\">Send a ticket</a>\n    </nav>\n</header>\n<main class=\"mx-auto max-w-2xl px-5 py-8 md:py-10\">\n    ")
-	/*line layouts/site.katana.html:19:4*/ w.Yield("content")
-	/*line layouts/site.katana.html:20*/ w.Raw("</main>\n</body>\n</html>\n")
+	/*line layouts/site.katana.html:14*/ w.Raw("    <nav class=\"flex items-center gap-6 font-semibold\">\n        <a href=\"")
+	/*line layouts/site.katana.html:15:17*/ katana.Escape(w /*line layouts/site.katana.html:15:19*/, katana.Route(w, "home"))
+	/*line layouts/site.katana.html:15:36*/ w.Raw("\" class=\"hidden sm:inline\">Help centre</a>\n        <a href=\"")
+	/*line layouts/site.katana.html:16:17*/ katana.Escape(w /*line layouts/site.katana.html:16:19*/, katana.Route(w, "tickets.create"))
+	/*line layouts/site.katana.html:16:46*/ w.Raw("\">Send a ticket</a>\n    </nav>\n</header>\n<main class=\"mx-auto max-w-2xl px-5 py-8 md:py-10\">\n    ")
+	/*line layouts/site.katana.html:20:4*/ w.Yield("content")
+	/*line layouts/site.katana.html:21*/ w.Raw("</main>\n</body>\n</html>\n")
 	return w.Err()
 }
 

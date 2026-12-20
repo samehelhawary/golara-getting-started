@@ -4,7 +4,7 @@
 
 @section("bar")
 <div class="flex min-w-0 flex-wrap items-center gap-3.5">
-    <a href="{{ route("tickets.index") }}" class="text-stone-500" aria-label="All tickets"><x-icon name="back" /></a>
+    <a href="{{ route("tickets.index") }}" class="text-soft" aria-label="All tickets"><x-icon name="back" /></a>
     <x-key :number="ticket.Number" :big="true" />
     <h1 class="text-2xl font-bold tracking-tight">{{ ticket.Subject }}</h1>
 </div>
@@ -16,8 +16,8 @@
 @forelse(ticket.Messages as message)
         <article class="flex gap-3.5 @if(message.ByTeam) flex-row-reverse @endif">
             <x-avatar :name="message.From" />
-            <div class="max-w-2xl rounded-xl px-4 py-3 @if(message.ByTeam) bg-emerald-100 @else bg-stone-100 @endif">
-                <p class="mb-1 text-sm"><strong>{{ message.From }}</strong> <span class="text-stone-500">{{ message.Sent }}</span></p>
+            <div class="max-w-2xl rounded-xl px-4 py-3 @if(message.ByTeam) bg-mint @else bg-mist @endif">
+                <p class="mb-1 text-sm"><strong>{{ message.From }}</strong> <span class="text-soft">{{ message.Sent }}</span></p>
                 <p>{{ message.Text }}</p>
             </div>
         </article>
@@ -31,11 +31,11 @@
             <p class="mt-1 mb-3 text-sm">Answer by {{ ticket.Due.Format("15:04") }}.</p>
             <span class="fuse {{ timeClass(ticket) }}"><i style="width: {{ fuse(ticket) }}%"></i></span>
         </x-card>
-        <dl class="mt-6 grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-2">
-            <dt class="text-stone-500">Status</dt><dd class="font-semibold">{{ statusName(ticket.Status) }}</dd>
-            <dt class="text-stone-500">Priority</dt><dd class="font-semibold capitalize">{{ ticket.Priority }}</dd>
-            <dt class="text-stone-500">Agent</dt><dd class="font-semibold">@if(ticket.Agent != ""){{ ticket.Agent }}@else Nobody yet @endif</dd>
-            <dt class="text-stone-500">Customer</dt><dd class="font-semibold">{{ ticket.Customer }}</dd>
+        <dl class="mt-6 hidden lg:grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-2">
+            <dt class="text-soft">Status</dt><dd class="font-semibold">{{ statusName(ticket.Status) }}</dd>
+            <dt class="text-soft">Priority</dt><dd class="font-semibold capitalize">{{ ticket.Priority }}</dd>
+            <dt class="text-soft">Agent</dt><dd class="font-semibold">@if(ticket.Agent != ""){{ ticket.Agent }}@else Nobody yet @endif</dd>
+            <dt class="text-soft">Customer</dt><dd class="font-semibold">{{ ticket.Customer }}</dd>
         </dl>
     </aside>
 </div>

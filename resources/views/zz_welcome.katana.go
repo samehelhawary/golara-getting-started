@@ -6,6 +6,7 @@ package views
 import (
 	"github.com/samehelhawary/golara-framework/katana"
 	"github.com/samehelhawary/golara-framework/view"
+	"github.com/samehelhawary/golara-framework/vite"
 )
 
 // WelcomeData is the data of the welcome view (its @props).
@@ -21,33 +22,42 @@ func WelcomeDataFromMap(m map[string]any) (WelcomeData, error) {
 // Welcome renders the welcome view.
 func Welcome(w *katana.Writer, d WelcomeData) error {
 	d = view.Compose(w, "welcome", d)
-	/*line welcome.katana.html:1*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>")
-	/*line welcome.katana.html:6:7*/ katana.Escape(w /*line welcome.katana.html:6:9*/, katana.Config(w, "app.name"))
-	/*line welcome.katana.html:6:31*/ w.Raw("</title>\n<style>\nbody { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: #fdfdfc; color: #1b1b18; }\nnav { display: flex; justify-content: flex-end; gap: .75rem; padding: 1.5rem; }\nnav a { color: inherit; text-decoration: none; border: 1px solid #19140035; border-radius: .25rem; padding: .375rem 1.25rem; font-size: .875rem; }\nmain { max-width: 42rem; margin: 4rem auto; padding: 0 1.5rem; }\nh1 { font-size: 1.5rem; margin-bottom: .5rem; }\np { color: #706f6c; line-height: 1.6; }\nul { padding-left: 1.25rem; line-height: 1.9; }\na { color: #f53003; }\nfooter { margin-top: 3rem; font-size: .8rem; color: #a1a09a; }\n</style>\n</head>\n<body>\n")
-	/*line welcome.katana.html:20*/ if /*line welcome.katana.html:20:5*/ hasRoute(w, "login") {
-		/*line welcome.katana.html:21*/ w.Raw("<nav>\n")
-		/*line welcome.katana.html:22*/ if katana.Authenticated(w) {
-			/*line welcome.katana.html:23*/ w.Raw("<a href=\"")
-			/*line welcome.katana.html:23:9*/ katana.Escape(w /*line welcome.katana.html:23:11*/, katana.Route(w, "dashboard"))
-			/*line welcome.katana.html:23:33*/ w.Raw("\">Dashboard</a>\n")
-			/*line welcome.katana.html:24:1*/
-		} else {
-			/*line welcome.katana.html:25*/ w.Raw("<a href=\"")
-			/*line welcome.katana.html:25:9*/ katana.Escape(w /*line welcome.katana.html:25:11*/, katana.Route(w, "login"))
-			/*line welcome.katana.html:25:29*/ w.Raw("\">Log in</a>\n")
-			/*line welcome.katana.html:26*/ if /*line welcome.katana.html:26:5*/ hasRoute(w, "register") {
-				/*line welcome.katana.html:27*/ w.Raw("<a href=\"")
-				/*line welcome.katana.html:27:9*/ katana.Escape(w /*line welcome.katana.html:27:11*/, katana.Route(w, "register"))
-				/*line welcome.katana.html:27:32*/ w.Raw("\">Register</a>\n")
-			}
-		}
-		/*line welcome.katana.html:30*/ w.Raw("</nav>\n")
+	/*line welcome.katana.html:1*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Help centre - ")
+	/*line welcome.katana.html:6:21*/ katana.Escape(w /*line welcome.katana.html:6:23*/, katana.Config(w, "app.name"))
+	/*line welcome.katana.html:6:45*/ w.Raw("</title>\n<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%2724%27 width=%2726%27 height=%274.5%27 rx=%272.2%27 fill=%27%230d3b33%27/%3E%3Cpath d=%27M6 21.5a10 10 0 0 1 20 0z%27 fill=%27%23f0c35a%27/%3E%3Crect x=%2714.2%27 y=%275%27 width=%273.6%27 height=%277.5%27 rx=%271.8%27 fill=%27%230d3b33%27/%3E%3C/svg%3E\">\n")
+	/*line welcome.katana.html:8*/ if err := vite.Render(w, []string{ /*line welcome.katana.html:8:7*/ "resources/css/app.css"}); err != nil {
+		return err
 	}
-	/*line welcome.katana.html:32*/ w.Raw("<main>\n<h1>Let's get started</h1>\n<p>")
-	/*line welcome.katana.html:34:3*/ katana.Escape(w /*line welcome.katana.html:34:5*/, katana.Config(w, "app.name"))
-	/*line welcome.katana.html:34:27*/ w.Raw(" runs on Golara. Edit <code>routes/web.go</code> and <code>resources/views/welcome.katana.html</code>, then run <code>golara serve ./cmd/app</code> again.</p>\n<ul>\n<li>Create a model, migration, factory and controller: <code>golara make:model Post -mfc</code></li>\n<li>Migrate the database: <code>go run ./cmd/app migrate</code></li>\n<li>Run the tests: <code>go test ./...</code></li>\n</ul>\n<footer>Golara ")
-	/*line welcome.katana.html:40:15*/ katana.Escape(w /*line welcome.katana.html:40:17*/, version())
-	/*line welcome.katana.html:40:30*/ w.Raw("</footer>\n</main>\n</body>\n</html>\n")
+	/*line welcome.katana.html:9*/ w.Raw("</head>\n<body class=\"bg-white font-sans text-ink antialiased\">\n<div class=\"bg-pine pb-12 text-white md:pb-16\">\n    <header class=\"flex h-16 items-center justify-between px-5 md:h-[72px] md:px-12\">\n        ")
+	/*line welcome.katana.html:13:8*/ {
+		__c2 := NewComponentsLogoData()
+		/*line welcome.katana.html:13:8*/ if err := ComponentsLogo(w, __c2); err != nil {
+			return err
+		}
+	}
+	/*line welcome.katana.html:14*/ w.Raw("        <nav class=\"flex items-center gap-6 font-semibold\">\n            <a href=\"")
+	/*line welcome.katana.html:15:21*/ katana.Escape(w /*line welcome.katana.html:15:23*/, katana.Route(w, "tickets.index"))
+	/*line welcome.katana.html:15:49*/ w.Raw("\" class=\"hidden sm:inline\">For our team</a>\n")
+	/*line welcome.katana.html:16*/ if /*line welcome.katana.html:16:4*/ hasRoute(w, "login") {
+		/*line welcome.katana.html:17*/ w.Raw("            <a href=\"")
+		/*line welcome.katana.html:17:21*/ katana.Escape(w /*line welcome.katana.html:17:23*/, katana.Route(w, "login"))
+		/*line welcome.katana.html:17:41*/ w.Raw("\">Log in</a>\n")
+	}
+	/*line welcome.katana.html:19*/ w.Raw("        </nav>\n    </header>\n    <div class=\"mx-auto grid max-w-[1080px] items-center gap-8 px-5 pt-6 md:grid-cols-[1.25fr_.75fr] md:px-8\">\n        <div>\n            <h1 class=\"text-4xl leading-none font-bold tracking-tighter text-balance md:text-6xl\">Need a hand with your bike?</h1>\n            <p class=\"mt-5 mb-6 max-w-[30em] text-lg text-mint\">Search the answers below, or send us a ticket. A person replies, usually in under two hours.</p>\n            <form action=\"")
+	/*line welcome.katana.html:25:26*/ katana.Escape(w /*line welcome.katana.html:25:28*/, katana.Route(w, "tickets.create"))
+	/*line welcome.katana.html:25:55*/ w.Raw("\" class=\"flex h-14 max-w-[540px] items-center gap-2 rounded-lg bg-white ps-4 pe-1.5 text-ink\">\n                <input name=\"subject\" placeholder=\"Try &ldquo;flat tyre&rdquo; or &ldquo;return&rdquo;\" class=\"min-w-0 flex-1 border-0 p-0 focus:ring-0\" aria-label=\"What is it about?\">\n                <button class=\"button h-11 border-brass bg-brass text-deep\">Ask us</button>\n            </form>\n        </div>\n        <svg viewBox=\"0 0 32 32\" class=\"hidden w-72 justify-self-end md:block\" aria-hidden=\"true\"><rect x=\"3\" y=\"24\" width=\"26\" height=\"4.5\" rx=\"2.2\" fill=\"#fff\"/><path d=\"M6 21.5a10 10 0 0 1 20 0z\" fill=\"#f0c35a\"/><rect x=\"14.2\" y=\"5\" width=\"3.6\" height=\"7.5\" rx=\"1.8\" fill=\"#fff\"/></svg>\n    </div>\n</div>\n<main class=\"mx-auto grid max-w-[1080px] gap-14 px-5 pt-9 pb-16 md:grid-cols-[1.6fr_1fr] md:px-8\">\n    <section>\n        <h2 class=\"mb-3.5 text-xl font-bold tracking-tight\">What people ask most</h2>\n")
+	/*line welcome.katana.html:36*/ for _, article := range /*line welcome.katana.html:36:9*/ helpArticles {
+		/*line welcome.katana.html:37*/ w.Raw("        <a href=\"")
+		/*line welcome.katana.html:37:17*/ katana.Escape(w /*line welcome.katana.html:37:19*/, katana.Route(w, "help.show", article.Slug))
+		/*line welcome.katana.html:37:55*/ w.Raw("\" class=\"block border-t border-line py-4.5\">\n            <h3 class=\"font-bold\">")
+		/*line welcome.katana.html:38:34*/ katana.Escape(w /*line welcome.katana.html:38:36*/, article.Title)
+		/*line welcome.katana.html:38:53*/ w.Raw("</h3>\n            <p class=\"mt-1 text-soft\">")
+		/*line welcome.katana.html:39:38*/ katana.Escape(w /*line welcome.katana.html:39:40*/, article.Summary)
+		/*line welcome.katana.html:39:59*/ w.Raw("</p>\n        </a>\n")
+	}
+	/*line welcome.katana.html:42*/ w.Raw("    </section>\n    <section>\n        <h2 class=\"text-xl font-bold tracking-tight\">Can't find it?</h2>\n        <p class=\"mt-2 mb-4.5 text-soft\">Tell us what happened and add a photo if it helps.</p>\n        <a href=\"")
+	/*line welcome.katana.html:46:17*/ katana.Escape(w /*line welcome.katana.html:46:19*/, katana.Route(w, "tickets.create"))
+	/*line welcome.katana.html:46:46*/ w.Raw("\" class=\"button button-go h-12.5 px-6 text-base\">Send a ticket</a>\n    </section>\n</main>\n</body>\n</html>\n")
 	return w.Err()
 }
 

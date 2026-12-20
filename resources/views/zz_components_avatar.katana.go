@@ -71,15 +71,15 @@ func ComponentsAvatar(w *katana.Writer, d ComponentsAvatarData) error {
 	name := d.Name
 	_ = name
 	/*line components/avatar.katana.html:2*/ if /*line components/avatar.katana.html:2:4*/ name == "" {
-		/*line components/avatar.katana.html:3*/ w.Raw("<span class=\"avatar border border-dashed border-stone-400 text-stone-500\" title=\"Nobody yet\">")
-		/*line components/avatar.katana.html:3:93*/ {
+		/*line components/avatar.katana.html:3*/ w.Raw("<span class=\"avatar border border-dashed border-[#9db0a7] text-soft\" title=\"Nobody yet\">")
+		/*line components/avatar.katana.html:3:88*/ {
 			__c1 := ComponentsIconData{}
 			__c1.Name = "nobody"
-			/*line components/avatar.katana.html:3:93*/ if err := ComponentsIcon(w, __c1); err != nil {
+			/*line components/avatar.katana.html:3:88*/ if err := ComponentsIcon(w, __c1); err != nil {
 				return err
 			}
 		}
-		/*line components/avatar.katana.html:3:117*/ w.Raw("</span>\n")
+		/*line components/avatar.katana.html:3:112*/ w.Raw("</span>\n")
 		/*line components/avatar.katana.html:4:1*/
 	} else {
 		/*line components/avatar.katana.html:5*/ w.Raw("<span class=\"avatar\" style=\"")

@@ -54,10 +54,10 @@ func ComponentsDangerButton(w *katana.Writer, d ComponentsDangerButtonData) erro
 	slot := d.Slot
 	_ = slot
 	/*line components/danger-button.katana.html:1*/ w.Raw("<button ")
-	/*line components/danger-button.katana.html:1:8*/ katana.Escape(w /*line components/danger-button.katana.html:1:10*/, attributes.Merge("type", "submit", "class", "inline-flex items-center px-4 py-2 bg-red-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-500 active:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150"))
-	/*line components/danger-button.katana.html:1:344*/ w.Raw(">")
-	/*line components/danger-button.katana.html:1:345*/ katana.Escape(w /*line components/danger-button.katana.html:1:347*/, slot)
-	/*line components/danger-button.katana.html:1:355*/ w.Raw("</button>\n")
+	/*line components/danger-button.katana.html:1:8*/ katana.Escape(w /*line components/danger-button.katana.html:1:10*/, attributes.Merge("type", "submit", "class", "inline-flex items-center px-4 py-2 bg-red-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-500 active:bg-late focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150"))
+	/*line components/danger-button.katana.html:1:341*/ w.Raw(">")
+	/*line components/danger-button.katana.html:1:342*/ katana.Escape(w /*line components/danger-button.katana.html:1:344*/, slot)
+	/*line components/danger-button.katana.html:1:352*/ w.Raw("</button>\n")
 	return w.Err()
 }
 

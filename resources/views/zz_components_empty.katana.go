@@ -80,16 +80,16 @@ func ComponentsEmpty(w *katana.Writer, d ComponentsEmptyData) error {
 	/*line components/empty.katana.html:4:8*/ {
 		__c1 := NewComponentsLogoData()
 		__c1.Shop = /*line components/empty.katana.html:4:23*/ false
-		__c1.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("justify-center text-emerald-900 [&_svg]:size-24 [&_svg+*]:hidden")})
+		__c1.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("justify-center text-pine [&_svg]:size-24 [&_svg+*]:hidden")})
 		/*line components/empty.katana.html:4:8*/ if err := ComponentsLogo(w, __c1); err != nil {
 			return err
 		}
 	}
 	/*line components/empty.katana.html:5*/ w.Raw("        <h2 class=\"mt-5 text-2xl font-bold tracking-tight\">")
 	/*line components/empty.katana.html:5:59*/ katana.Escape(w /*line components/empty.katana.html:5:61*/, title)
-	/*line components/empty.katana.html:5:70*/ w.Raw("</h2>\n        <div class=\"mt-2 text-stone-600\">")
-	/*line components/empty.katana.html:6:41*/ katana.Escape(w /*line components/empty.katana.html:6:43*/, slot)
-	/*line components/empty.katana.html:6:51*/ w.Raw("</div>\n    </div>\n</div>\n")
+	/*line components/empty.katana.html:5:70*/ w.Raw("</h2>\n        <div class=\"mt-2 text-soft\">")
+	/*line components/empty.katana.html:6:36*/ katana.Escape(w /*line components/empty.katana.html:6:38*/, slot)
+	/*line components/empty.katana.html:6:46*/ w.Raw("</div>\n    </div>\n</div>\n")
 	return w.Err()
 }
 

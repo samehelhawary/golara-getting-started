@@ -5,11 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title }} - {{ config("app.name") }}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%2724%27 width=%2726%27 height=%274.5%27 rx=%272.2%27 fill=%27%230d3b33%27/%3E%3Cpath d=%27M6 21.5a10 10 0 0 1 20 0z%27 fill=%27%23f0c35a%27/%3E%3Crect x=%2714.2%27 y=%275%27 width=%273.6%27 height=%277.5%27 rx=%271.8%27 fill=%27%230d3b33%27/%3E%3C/svg%3E">
 @vite(["resources/css/app.css"])
 </head>
-<body class="bg-white font-sans text-stone-900 antialiased">
-<header class="flex h-16 items-center justify-between border-b border-stone-200 px-5 md:h-[72px] md:px-12">
-    <x-logo class="text-emerald-900" />
+<body class="bg-white font-sans text-ink antialiased">
+<header class="flex h-16 items-center justify-between border-b border-line px-5 md:h-[72px] md:px-12">
+    <x-logo class="text-pine" />
     <nav class="flex items-center gap-6 font-semibold">
         <a href="{{ route("home") }}" class="hidden sm:inline">Help centre</a>
         <a href="{{ route("tickets.create") }}">Send a ticket</a>

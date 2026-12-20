@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 
 	"github.com/samehelhawary/golara-framework/foundation"
+	"github.com/samehelhawary/golara-framework/http/middleware"
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/schedule"
 
@@ -32,7 +33,9 @@ func App() *foundation.Builder {
 			r.Group(routes.API, routing.Prefix("api"), routing.Middleware("api"))
 		}).
 		WithMiddleware(func(m *foundation.Middleware) {
-			//
+			// Tell the browser about the CSS and fonts of a page in a
+			// header, so it can fetch them before it reads the HTML.
+			m.Append(middleware.AddLinkHeadersForPreloadedAssets(0))
 		}).
 		WithCommands(routes.Commands()...).
 		WithSchedule(func(s *schedule.Schedule) {

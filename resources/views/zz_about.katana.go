@@ -28,15 +28,15 @@ func About(w *katana.Writer, d AboutData) error {
 	/*line about.katana.html:7*/ if err := vite.Render(w, []string{ /*line about.katana.html:7:7*/ "resources/css/app.css"}); err != nil {
 		return err
 	}
-	/*line about.katana.html:8*/ w.Raw("</head>\n<body class=\"bg-emerald-950 font-sans text-white antialiased\">\n<main class=\"mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-16\">\n    <h1 class=\"text-5xl font-bold tracking-tight text-balance\">A person answers every ticket</h1>\n    <p class=\"mt-6 text-lg text-emerald-100\">This is ")
-	/*line about.katana.html:12:53*/ katana.Escape(w /*line about.katana.html:12:55*/, katana.Config(w, "app.name"))
-	/*line about.katana.html:12:77*/ w.Raw(", the help desk of Northlight Bikes. Tell us what happened, and we answer within one working day. Urgent tickets get an answer within two hours.</p>\n    <p class=\"mt-4 text-lg text-emerald-100\">Can't send a ticket? Write to <a href=\"mailto:")
-	/*line about.katana.html:13:91*/ katana.Escape(w /*line about.katana.html:13:93*/, katana.Config(w, "support.address"))
-	/*line about.katana.html:13:122*/ w.Raw("\" class=\"font-semibold text-white underline\">")
-	/*line about.katana.html:13:167*/ katana.Escape(w /*line about.katana.html:13:169*/, katana.Config(w, "support.address"))
-	/*line about.katana.html:13:198*/ w.Raw("</a>.</p>\n    <p class=\"mt-10\">\n        <a href=\"")
+	/*line about.katana.html:8*/ w.Raw("</head>\n<body class=\"bg-pine font-sans text-white antialiased\">\n<main class=\"mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-16\">\n    <h1 class=\"text-5xl font-bold tracking-tight text-balance\">A person answers every ticket</h1>\n    <p class=\"mt-6 text-lg text-mint\">This is ")
+	/*line about.katana.html:12:46*/ katana.Escape(w /*line about.katana.html:12:48*/, katana.Config(w, "app.name"))
+	/*line about.katana.html:12:70*/ w.Raw(", the help desk of Northlight Bikes. Tell us what happened, and we answer within one working day. Urgent tickets get an answer within two hours.</p>\n    <p class=\"mt-4 text-lg text-mint\">Can't send a ticket? Write to <a href=\"mailto:")
+	/*line about.katana.html:13:84*/ katana.Escape(w /*line about.katana.html:13:86*/, katana.Config(w, "support.address"))
+	/*line about.katana.html:13:115*/ w.Raw("\" class=\"font-semibold text-white underline\">")
+	/*line about.katana.html:13:160*/ katana.Escape(w /*line about.katana.html:13:162*/, katana.Config(w, "support.address"))
+	/*line about.katana.html:13:191*/ w.Raw("</a>.</p>\n    <p class=\"mt-10\">\n        <a href=\"")
 	/*line about.katana.html:15:17*/ katana.Escape(w /*line about.katana.html:15:19*/, katana.Route(w, "home"))
-	/*line about.katana.html:15:36*/ w.Raw("\" class=\"inline-block rounded-lg bg-amber-300 px-6 py-3 font-semibold text-emerald-950 hover:bg-amber-200\">Back to the start page</a>\n    </p>\n</main>\n</body>\n</html>\n")
+	/*line about.katana.html:15:36*/ w.Raw("\" class=\"inline-block rounded-lg bg-amber-300 px-6 py-3 font-semibold text-pine hover:bg-amber-200\">Back to the start page</a>\n    </p>\n</main>\n</body>\n</html>\n")
 	return w.Err()
 }
 

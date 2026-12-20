@@ -1,6 +1,6 @@
 @props(name string)
 @if(name == "")
-<span class="avatar border border-dashed border-stone-400 text-stone-500" title="Nobody yet"><x-icon name="nobody" /></span>
+<span class="avatar border border-dashed border-[#9db0a7] text-soft" title="Nobody yet"><x-icon name="nobody" /></span>
 @else
 <span class="avatar" style="{{ avatarStyle(name) }}" title="{{ name }}">{{ initials(name) }}</span>
 @endif

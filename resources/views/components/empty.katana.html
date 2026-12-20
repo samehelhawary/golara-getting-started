@@ -1,8 +1,8 @@
 @props(title string)
 <div {{ attributes.Merge("class", "grid place-items-center py-24 text-center") }}>
     <div>
-        <x-logo :shop="false" class="justify-center text-emerald-900 [&_svg]:size-24 [&_svg+*]:hidden" />
+        <x-logo :shop="false" class="justify-center text-pine [&_svg]:size-24 [&_svg+*]:hidden" />
         <h2 class="mt-5 text-2xl font-bold tracking-tight">{{ title }}</h2>
-        <div class="mt-2 text-stone-600">{{ slot }}</div>
+        <div class="mt-2 text-soft">{{ slot }}</div>
     </div>
 </div>
