@@ -4,7 +4,11 @@ package seeders
 
 import (
 	"context"
+	"strings"
+	"time"
 
+	"github.com/samehelhawary/golara-framework/database"
+	"github.com/samehelhawary/golara-framework/database/query"
 	"github.com/samehelhawary/golara-framework/database/seed"
 
 	"helpdesk/database/factories"
@@ -15,13 +19,50 @@ func init() { seed.Register("DatabaseSeeder", DatabaseSeeder{}) }
 // DatabaseSeeder seeds the application's database.
 type DatabaseSeeder struct{}
 
-// Run seeds the database.
+// Run seeds the team, six customers and their tickets.
 func (DatabaseSeeder) Run(ctx context.Context) error {
-	// _, err := factories.UserFactory.Count(10).Create(ctx)
+	agents := map[string]any{}
+	for _, name := range []string{"Grace Hopper", "Alan Turing", "Margaret Hamilton"} {
+		user, err := factories.UserFactory.CreateOne(ctx, map[string]any{"name": name, "email": emailOf(name, "northlight.test")})
+		if err != nil {
+			return err
+		}
+		agents[name] = user.ID
+	}
 
-	_, err := factories.UserFactory.CreateOne(ctx, map[string]any{
-		"name":  "Test User",
-		"email": "test@example.com",
-	})
-	return err
+	conn, err := database.ManagerFrom(ctx).Connection()
+	if err != nil {
+		return err
+	}
+	now := time.Now()
+	customers := map[string]int64{}
+	for _, name := range []string{"Ada Lovelace", "Mary Jackson", "Dorothy Vaughan", "Katherine Johnson", "Jocelyn Bell"} {
+		id, err := query.Table(conn, "customers").InsertGetID(ctx, map[string]any{
+			"name": name, "email": emailOf(name, "example.com"), "created_at": now, "updated_at": now,
+		})
+		if err != nil {
+			return err
+		}
+		customers[name] = id
+	}
+
+	ticket := func(subject, customer, priority, status, agent string, due time.Duration) map[string]any {
+		return map[string]any{
+			"subject": subject, "customer_id": customers[customer], "priority": priority, "status": status,
+			"agent_id": agents[agent], "due_at": now.Add(due), "created_at": now, "updated_at": now,
+		}
+	}
+	return query.Table(conn, "tickets").Insert(ctx,
+		ticket("Brakes don't hold after the repair", "Mary Jackson", "urgent", "open", "Grace Hopper", -25*time.Minute),
+		ticket("Refund still not on my card", "Dorothy Vaughan", "high", "open", "", -10*time.Minute),
+		ticket("Front wheel arrived bent", "Ada Lovelace", "urgent", "open", "Grace Hopper", 38*time.Minute),
+		ticket("Change the delivery address", "Katherine Johnson", "normal", "new", "Alan Turing", 130*time.Minute),
+		ticket("Is the red frame coming back?", "Jocelyn Bell", "normal", "waiting", "Grace Hopper", 200*time.Minute),
+		ticket("Which size for a 12-year-old?", "Dorothy Vaughan", "low", "new", "", 20*time.Hour),
+	)
+}
+
+// emailOf makes "grace.hopper@northlight.test" from "Grace Hopper".
+func emailOf(name, domain string) string {
+	return strings.ToLower(strings.ReplaceAll(name, " ", ".")) + "@" + domain
 }

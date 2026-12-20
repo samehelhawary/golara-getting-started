@@ -14,7 +14,7 @@ import (
 )
 
 func TestFriendlyErrorPages(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App,
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(),
 		gtest.Config("app.debug", false), // as in production
 		gtest.Builder(func(b *foundation.Builder) {
 			b.WithRouting(func(r *routing.Router) {

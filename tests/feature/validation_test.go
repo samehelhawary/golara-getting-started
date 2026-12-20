@@ -9,10 +9,10 @@ import (
 )
 
 func TestAWrongFormComesBackWithMessages(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
 	app.From("/tickets/create").
-		Post("/tickets", map[string]any{"subject": "WHEEL IS BENT", "message": "Help!", "priority": "urgent"}).
+		Post("/tickets", map[string]any{"email": "ada@example.com", "subject": "WHEEL IS BENT", "message": "Help!", "priority": "urgent"}).
 		AssertRedirect("/tickets/create").
 		AssertInvalid(map[string]any{
 			"subject": "Please write the subject without capitals only. We read every ticket.",
@@ -27,8 +27,8 @@ func TestAWrongFormComesBackWithMessages(t *testing.T) {
 }
 
 func TestShortWordsInCapitalsAreFine(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
-	app.Post("/tickets", map[string]any{"subject": "SOS: bent wheel", "message": "It came bent today.", "priority": "urgent"}).
+	app.Post("/tickets", map[string]any{"email": "ada@example.com", "subject": "SOS: bent wheel", "message": "It came bent today.", "priority": "urgent"}).
 		AssertSessionHasNoErrors()
 }

@@ -9,7 +9,7 @@ import (
 )
 
 func TestTicketAddresses(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
 	app.Get("/tickets").AssertOk().AssertSee("/tickets/1048")
 	app.Get("/tickets/create").AssertOk().AssertSee("Send a ticket")

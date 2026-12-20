@@ -31,6 +31,11 @@
     .button-go { @apply border-go bg-go text-white hover:bg-pine; }
 
     .field { @apply mt-2 block w-full rounded-lg border-[#b9c8c1] font-normal focus:border-go focus:ring-go/20 focus:ring-3; }
+    .number { @apply rounded-xl border border-line bg-white px-3.5 py-3 md:px-5 md:py-4; }
+    .number dt { @apply text-sm font-semibold text-soft; }
+    .number dd { @apply mt-0.5 text-2xl font-bold tabular-nums md:text-3xl; }
+    .number-late { @apply border-late/30 bg-late-light text-late; }
+    .number-late dt { @apply text-late; }
     .field-bad { @apply border-late focus:border-late focus:ring-late/20; }
     .err { @apply mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-late; }
     .choice { @apply block cursor-pointer rounded-lg border border-[#b9c8c1] px-3 py-2 font-normal has-checked:border-2 has-checked:border-go has-checked:bg-mint has-focus-visible:ring-3 has-focus-visible:ring-go/30; }

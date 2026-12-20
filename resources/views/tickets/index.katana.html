@@ -1,5 +1,6 @@
+@use("helpdesk/app/desk")
 @use("helpdesk/app/example")
-@props(tickets []example.Ticket)
+@props(tickets []example.Ticket, numbers desk.Numbers)
 @extends("layouts.desk", {title: "Tickets", active: "tickets"})
 
 @section("bar")
@@ -8,6 +9,11 @@
 @endsection
 
 @section("content")
+<dl class="mb-2 grid grid-cols-3 gap-2.5 md:max-w-xl md:gap-4">
+    <div class="number"><dt>Open</dt><dd>{{ numbers.Open }}</dd></div>
+    <div class="number @if(numbers.Late > 0) number-late @endif"><dt>Late</dt><dd>{{ numbers.Late }}</dd></div>
+    <div class="number"><dt>Solved today</dt><dd>{{ numbers.SolvedToday }}</dd></div>
+</dl>
 @fragment("list")
 @forelse(example.Groups(tickets) as group)
 <section>

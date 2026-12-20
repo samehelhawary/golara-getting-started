@@ -8,6 +8,12 @@
 @endif
 <form method="POST" action="{{ route("tickets.store") }}" class="mt-8 space-y-6">
     @csrf
+    <label class="block font-semibold">Your email
+        <input name="email" type="email" value="{{ old("email") }}" autocomplete="email" class="field @error("email") field-bad @enderror">
+        @error("email")
+        <p class="err"><x-icon name="late" /> {{ message }}</p>
+        @enderror
+    </label>
     <label class="block font-semibold">What is it about?
         <input name="subject" value="{{ old("subject", subject) }}" class="field @error("subject") field-bad @enderror">
         @error("subject")

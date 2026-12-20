@@ -10,6 +10,7 @@ import (
 	"github.com/samehelhawary/golara-framework/validation"
 
 	"helpdesk/app/deadline"
+	"helpdesk/app/desk"
 	"helpdesk/app/example"
 	"helpdesk/app/http/requests"
 	"helpdesk/resources/views"
@@ -20,7 +21,11 @@ type TicketController struct{ Controller }
 
 // Index shows all tickets: GET /tickets.
 func (TicketController) Index(c *http.Ctx) error {
-	data := views.TicketsIndexData{Tickets: example.Tickets}
+	numbers, err := desk.CountNumbers(c.Context(), time.Now())
+	if err != nil {
+		return err
+	}
+	data := views.TicketsIndexData{Tickets: example.Tickets, Numbers: numbers}
 	if c.Query("part") == "list" {
 		// Only the list, for a page that updates it without a reload.
 		return c.ViewFragment(200, "tickets.index", data, "list")
@@ -68,16 +73,22 @@ func (TicketController) Store(c *http.Ctx) error {
 	if err := deadline.Default.SetDue(&ticket); err != nil {
 		return err
 	}
+	number, err := desk.OpenTicket(c.Context(), desk.NewTicket{
+		Email: req.Email, Subject: ticket.Subject, Priority: ticket.Priority, Due: ticket.Due,
+	})
+	if err != nil {
+		return err
+	}
 
 	if c.ExpectsJSON() {
-		return c.JSON(201, map[string]any{"subject": ticket.Subject, "due": ticket.Due})
+		return c.JSON(201, map[string]any{"number": number, "subject": ticket.Subject, "due": ticket.Due})
 	}
 
 	c.Session().Forget("draft")
 	c.SetCookie(http.NewCookie("priority", ticket.Priority, 60*24*365))
 	// Send the browser on, so a reload doesn't send the ticket again.
 	return routing.Redirect(c).Route("tickets.create").
-		With("status", fmt.Sprintf("We got your ticket %q. We answer by %s.", ticket.Subject, ticket.Due.Format("Mon 2 Jan 15:04"))).
+		With("status", fmt.Sprintf("We got your ticket %d, %q. We answer by %s.", number, ticket.Subject, ticket.Due.Format("Mon 2 Jan 15:04"))).
 		Send()
 }
 

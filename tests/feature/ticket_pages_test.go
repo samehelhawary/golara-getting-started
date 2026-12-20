@@ -15,14 +15,14 @@ import (
 )
 
 func TestTheTicketPages(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
 	app.Get("/tickets").AssertOk().AssertSeeInOrder("1042", "min late", "1048", "min left")
 	app.Get("/tickets/1048").AssertOk().AssertSee("The money, please.", "Answer by")
 }
 
 func TestWhatPeopleWriteIsNeverCode(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
 	evil := example.Ticket{Number: 1, Subject: "<script>alert(1)</script>"}
 	page, err := view.RenderString(app.Context(), "tickets.index", views.TicketsIndexData{Tickets: []example.Ticket{evil}})

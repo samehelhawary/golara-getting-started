@@ -13,7 +13,7 @@ import (
 )
 
 func TestTheDeskLayout(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
 	app.Get("/tickets").AssertOk().
 		AssertSeeHTML("<title>Tickets - ").
@@ -24,7 +24,7 @@ func TestTheDeskLayout(t *testing.T) {
 }
 
 func TestAnEmptyListSaysSo(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
 	page, err := view.RenderString(app.Context(), "tickets.index", views.TicketsIndexData{Tickets: []example.Ticket{}})
 	if err != nil {

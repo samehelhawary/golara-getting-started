@@ -9,11 +9,11 @@ import (
 )
 
 func TestTheFormAnswersWithYourOwnWords(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
 	app.Get("/tickets/create?subject=Flat+tyre").AssertOk().AssertSeeHTML(`value="Flat tyre"`)
 
-	form := map[string]any{"subject": "Flat tyre", "message": "It happened on the way to work.", "priority": "urgent"}
+	form := map[string]any{"email": "ada@example.com", "subject": "Flat tyre", "message": "It happened on the way to work.", "priority": "urgent"}
 	app.Post("/tickets", form).
 		AssertRedirect("/tickets/create").
 		AssertSessionHas("status").

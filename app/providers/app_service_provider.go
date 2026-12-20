@@ -3,7 +3,10 @@ package providers
 
 import (
 	"context"
+	"log/slog"
+	"time"
 
+	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/foundation"
 
 	"helpdesk/app/models"
@@ -21,5 +24,16 @@ func (AppServiceProvider) Register(ctx context.Context, app *foundation.App) err
 
 // Boot bootstraps services.
 func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
+	// Write slow queries to the log, once for the whole app. With the
+	// request's context, the line has the request ID too.
+	conn, err := app.DB().Connection()
+	if err != nil {
+		return err
+	}
+	conn.Listen(func(ctx context.Context, e database.QueryExecuted) {
+		if e.Time > 100*time.Millisecond {
+			slog.WarnContext(ctx, "slow query", "sql", e.SQL, "ms", e.Time.Milliseconds())
+		}
+	})
 	return nil
 }
