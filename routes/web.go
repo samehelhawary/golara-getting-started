@@ -38,7 +38,14 @@ func Web(r *routing.Router) {
 		r.Post("/draft", tickets.SaveDraft).As("draft")
 		r.Get("/export", controllers.ExportTickets{}.Handle).As("export")
 		r.Get("/{ticket}", tickets.Show).WhereNumber("ticket").As("show")
+		r.Post("/{ticket}/tags", controllers.TicketTags{}.Handle).WhereNumber("ticket").As("tags")
+		r.Post("/{ticket}/comments", controllers.CommentController{}.OnTicket).WhereNumber("ticket").As("comments")
 	}, routing.Prefix("tickets"), routing.As("tickets."), routing.Middleware("area:desk"))
+
+	r.Group(func(r *routing.Router) {
+		r.Get("/{customer}", controllers.CustomerController{}.Show).WhereNumber("customer").As("show")
+		r.Post("/{customer}/comments", controllers.CommentController{}.OnCustomer).WhereNumber("customer").As("comments")
+	}, routing.Prefix("customers"), routing.As("customers."), routing.Middleware("area:desk"))
 
 	r.Get("/dashboard", func(c *http.Ctx) error {
 		return http.RenderView(c, 200, views.Dashboard, views.DashboardData{})

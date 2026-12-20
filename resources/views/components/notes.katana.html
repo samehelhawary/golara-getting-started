@@ -1,0 +1,21 @@
+@use("helpdesk/app/models")
+@props(notes []*models.Comment, action string)
+<section {{ attributes.Merge("class", "rounded-xl border border-brass/60 bg-[#fdf6e3] p-5") }}>
+    <h2 class="font-bold">Notes for the team</h2>
+    <p class="text-sm text-soft">The customer never sees these.</p>
+@foreach(notes as note)
+    <article class="mt-4 border-t border-brass/30 pt-3">
+        <p class="text-sm"><strong>{{ note.AuthorName() }}</strong> <span class="text-soft">{{ note.CreatedAt.Format("Mon 2 Jan 15:04") }}</span></p>
+        <p class="mt-1 whitespace-pre-line">{{ note.Body }}</p>
+    </article>
+@endforeach
+    <form method="POST" action="{{ action }}" class="mt-4">
+        @csrf
+        <label class="sr-only" for="note-body">A note for the team</label>
+        <textarea id="note-body" name="body" rows="2" class="field mt-0 bg-white @error("body") field-bad @enderror" placeholder="Write a note for the team"></textarea>
+        @error("body")
+        <p class="err"><x-icon name="late" /> {{ message }}</p>
+        @enderror
+        <button class="button mt-3 h-10 px-4">Add note</button>
+    </form>
+</section>

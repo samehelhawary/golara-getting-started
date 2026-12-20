@@ -11,14 +11,152 @@ import (
 	"github.com/samehelhawary/golara-framework/database/strata/genapi"
 )
 
+// CommentRel holds the relations of Comment.
+var CommentRel = struct {
+	Commentable *strata.Relation[*Comment, *strata.Morph]
+	User        *strata.Relation[*Comment, *User]
+}{
+	Commentable: &strata.Relation[*Comment, *strata.Morph]{
+		Name:      "commentable",
+		Kind:      strata.MorphTo,
+		MorphName: "commentable",
+		One:       func(m *Comment) **strata.Morph { return &m.Commentable },
+	},
+	User: &strata.Relation[*Comment, *User]{
+		Name: "user",
+		Kind: strata.BelongsTo,
+		One:  func(m *Comment) **User { return &m.User },
+	},
+}
+
+// Column names of Comment.
+const (
+	CommentColID              = "id"
+	CommentColCreatedAt       = "created_at"
+	CommentColUpdatedAt       = "updated_at"
+	CommentColCommentableType = "commentable_type"
+	CommentColCommentableID   = "commentable_id"
+	CommentColUserID          = "user_id"
+	CommentColBody            = "body"
+)
+
+// CommentCols holds the column names of Comment.
+var CommentCols = struct {
+	ID              string
+	CreatedAt       string
+	UpdatedAt       string
+	CommentableType string
+	CommentableID   string
+	UserID          string
+	Body            string
+}{
+	ID:              CommentColID,
+	CreatedAt:       CommentColCreatedAt,
+	UpdatedAt:       CommentColUpdatedAt,
+	CommentableType: CommentColCommentableType,
+	CommentableID:   CommentColCommentableID,
+	UserID:          CommentColUserID,
+	Body:            CommentColBody,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*Comment]{
+		Name:         "Comment",
+		Table:        "comments",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{CommentColID, CommentColCreatedAt, CommentColUpdatedAt, CommentColCommentableType, CommentColCommentableID, CommentColUserID, CommentColBody},
+		Track:        true,
+		Fillable:     []string{CommentColBody},
+		Guarded:      []string{"*"},
+		Relations:    []strata.Relationship[*Comment]{CommentRel.Commentable, CommentRel.User},
+		Ptr: func(m *Comment, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullString)(&m.CommentableType)
+			case 4:
+				return (*strataNullInt64)(&m.CommentableID)
+			case 5:
+				return &m.UserID
+			case 6:
+				return (*strataNullString)(&m.Body)
+			}
+			return nil
+		},
+		Value: func(m *Comment, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.CommentableType
+			case 4:
+				return m.CommentableID
+			case 5:
+				return m.UserID
+			case 6:
+				return m.Body
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *Comment, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			case 3:
+				return genapi.AppendJSONString(b, m.CommentableType), nil
+			case 4:
+				return strconv.AppendInt(b, m.CommentableID, 10), nil
+			case 5:
+				if m.UserID == nil {
+					return append(b, "null"...), nil
+				}
+				return strconv.AppendInt(b, *m.UserID, 10), nil
+			}
+			return genapi.AppendJSONString(b, m.Body), nil
+		},
+		Model: func(m *Comment) *strata.Model { return &m.Model },
+		New:   func() *Comment { return new(Comment) },
+		NewN:  func(n int) *Comment { return &make([]Comment, n)[0] },
+		Copy:  func(dst, src *Comment) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes Comment as the source framework's toJson.
+func (m Comment) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
 // CustomerRel holds the relations of Customer.
 var CustomerRel = struct {
-	Tickets *strata.Relation[*Customer, *Ticket]
+	Tickets  *strata.Relation[*Customer, *Ticket]
+	Comments *strata.Relation[*Customer, *Comment]
 }{
 	Tickets: &strata.Relation[*Customer, *Ticket]{
 		Name: "tickets",
 		Kind: strata.HasMany,
 		Many: func(m *Customer) *[]*Ticket { return &m.Tickets },
+	},
+	Comments: &strata.Relation[*Customer, *Comment]{
+		Name:      "comments",
+		Kind:      strata.MorphMany,
+		MorphName: "commentable",
+		Many:      func(m *Customer) *[]*Comment { return &m.Comments },
 	},
 }
 
@@ -63,7 +201,7 @@ func init() {
 		Track:        true,
 		Fillable:     []string{CustomerColName, CustomerColEmail, CustomerColPhone},
 		Guarded:      []string{"*"},
-		Relations:    []strata.Relationship[*Customer]{CustomerRel.Tickets},
+		Relations:    []strata.Relationship[*Customer]{CustomerRel.Tickets, CustomerRel.Comments},
 		Ptr: func(m *Customer, i int) any {
 			switch i {
 			case 0:
@@ -247,11 +385,107 @@ func init() {
 // MarshalJSON encodes Reply as the source framework's toJson.
 func (m Reply) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
 
+// TagRel holds the relations of Tag.
+var TagRel = struct {
+	Tickets *strata.Relation[*Tag, *Ticket]
+}{
+	Tickets: &strata.Relation[*Tag, *Ticket]{
+		Name: "tickets",
+		Kind: strata.BelongsToMany,
+		Many: func(m *Tag) *[]*Ticket { return &m.Tickets },
+	},
+}
+
+// Column names of Tag.
+const (
+	TagColID        = "id"
+	TagColCreatedAt = "created_at"
+	TagColUpdatedAt = "updated_at"
+	TagColName      = "name"
+)
+
+// TagCols holds the column names of Tag.
+var TagCols = struct {
+	ID        string
+	CreatedAt string
+	UpdatedAt string
+	Name      string
+}{
+	ID:        TagColID,
+	CreatedAt: TagColCreatedAt,
+	UpdatedAt: TagColUpdatedAt,
+	Name:      TagColName,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*Tag]{
+		Name:         "Tag",
+		Table:        "tags",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{TagColID, TagColCreatedAt, TagColUpdatedAt, TagColName},
+		Track:        true,
+		Fillable:     []string{TagColName},
+		Guarded:      []string{"*"},
+		Relations:    []strata.Relationship[*Tag]{TagRel.Tickets},
+		Ptr: func(m *Tag, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullString)(&m.Name)
+			}
+			return nil
+		},
+		Value: func(m *Tag, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.Name
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *Tag, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			}
+			return genapi.AppendJSONString(b, m.Name), nil
+		},
+		Model: func(m *Tag) *strata.Model { return &m.Model },
+		New:   func() *Tag { return new(Tag) },
+		NewN:  func(n int) *Tag { return &make([]Tag, n)[0] },
+		Copy:  func(dst, src *Tag) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes Tag as the source framework's toJson.
+func (m Tag) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
 // TicketRel holds the relations of Ticket.
 var TicketRel = struct {
 	Customer *strata.Relation[*Ticket, *Customer]
 	Agent    *strata.Relation[*Ticket, *User]
 	Replies  *strata.Relation[*Ticket, *Reply]
+	Tags     *strata.Relation[*Ticket, *Tag]
+	Comments *strata.Relation[*Ticket, *Comment]
 }{
 	Customer: &strata.Relation[*Ticket, *Customer]{
 		Name: "customer",
@@ -268,6 +502,17 @@ var TicketRel = struct {
 		Name: "replies",
 		Kind: strata.HasMany,
 		Many: func(m *Ticket) *[]*Reply { return &m.Replies },
+	},
+	Tags: &strata.Relation[*Ticket, *Tag]{
+		Name: "tags",
+		Kind: strata.BelongsToMany,
+		Many: func(m *Ticket) *[]*Tag { return &m.Tags },
+	},
+	Comments: &strata.Relation[*Ticket, *Comment]{
+		Name:      "comments",
+		Kind:      strata.MorphMany,
+		MorphName: "commentable",
+		Many:      func(m *Ticket) *[]*Comment { return &m.Comments },
 	},
 }
 
@@ -324,7 +569,7 @@ func init() {
 		Track:        true,
 		Fillable:     []string{TicketColSubject, TicketColPriority},
 		Guarded:      []string{"*"},
-		Relations:    []strata.Relationship[*Ticket]{TicketRel.Customer, TicketRel.Agent, TicketRel.Replies},
+		Relations:    []strata.Relationship[*Ticket]{TicketRel.Customer, TicketRel.Agent, TicketRel.Replies, TicketRel.Tags, TicketRel.Comments},
 		Ptr: func(m *Ticket, i int) any {
 			switch i {
 			case 0:

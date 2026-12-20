@@ -148,3 +148,12 @@ func author(t *models.Ticket, r *models.Reply) string {
 	}
 	return ""
 }
+
+// tagList is the names of a ticket's tags, for its form: "refund, wheels".
+func tagList(t *models.Ticket) string {
+	names := make([]string, len(t.Tags))
+	for i, tag := range t.Tags {
+		names[i] = tag.Name
+	}
+	return strings.Join(names, ", ")
+}

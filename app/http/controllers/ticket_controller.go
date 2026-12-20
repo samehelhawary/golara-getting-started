@@ -106,8 +106,11 @@ func (TicketController) Store(c *http.Ctx) error {
 func (TicketController) Show(c *http.Ctx) error {
 	ticket, err := strata.Query[*models.Ticket](c.Context()).
 		With(models.TicketRel.Customer, models.TicketRel.Agent,
-								models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
-									With(models.ReplyRel.User)).
+			models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
+				With(models.ReplyRel.User),
+			models.TicketRel.Tags,
+								models.TicketRel.Comments.Constrain(func(q *strata.Q[*models.Comment]) { q.OrderBy(models.CommentColID) }).
+									With(models.CommentRel.User)).
 		FindOrFail(c.Context(), c.Param("ticket")) // a 404 when there is no such ticket
 	if err != nil {
 		return err

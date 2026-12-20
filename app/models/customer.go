@@ -13,5 +13,6 @@ type Customer struct {
 	Email string  `db:"email" fillable:""`
 	Phone *string `db:"phone" fillable:""`
 
-	Tickets []*Ticket `rel:"hasMany"`
+	Tickets  []*Ticket  `rel:"hasMany"`
+	Comments []*Comment `rel:"morphMany,name=commentable"`
 }

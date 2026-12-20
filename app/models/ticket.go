@@ -19,9 +19,11 @@ type Ticket struct {
 	DueAt          time.Time  `db:"due_at"`
 	SolvedAt       *time.Time `db:"solved_at"`
 
-	Customer *Customer `rel:"belongsTo"`
-	Agent    *User     `rel:"belongsTo,foreignKey=agent_id"`
-	Replies  []*Reply  `rel:"hasMany"`
+	Customer *Customer  `rel:"belongsTo"`
+	Agent    *User      `rel:"belongsTo,foreignKey=agent_id"`
+	Replies  []*Reply   `rel:"hasMany"`
+	Tags     []*Tag     `rel:"belongsToMany"`
+	Comments []*Comment `rel:"morphMany,name=commentable"`
 }
 
 // Late reports whether the ticket is past its deadline and not solved.
