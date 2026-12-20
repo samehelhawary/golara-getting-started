@@ -1,5 +1,6 @@
+@use("helpdesk/app/enums")
 @use("helpdesk/app/models")
-@props(ticket *models.Ticket)
+@props(ticket *models.Ticket, agents []*models.User)
 @extends("layouts.desk", {title: ticket.Subject, active: "tickets"})
 
 @section("bar")
@@ -24,6 +25,14 @@
 @empty
         <x-empty title="No messages yet">The customer's words appear here.</x-empty>
 @endforelse
+        <section class="mt-6">
+            <h2 class="border-b border-line pb-2 font-bold">History</h2>
+            <ol class="mt-2 grid gap-1.5 text-sm">
+@foreach(ticket.History as event)
+                <li><span class="text-soft tabular-nums">{{ event.CreatedAt.Format("Mon 15:04") }}</span> <strong>{{ event.Who() }}</strong> {{ event.Line() }}</li>
+@endforeach
+            </ol>
+        </section>
         <x-notes class="mt-4" :notes="ticket.Comments" :action='route("tickets.comments", ticket.ID)' />
     </div>
     <aside class="order-first lg:order-none">
@@ -38,6 +47,26 @@
             <dt class="text-soft">Agent</dt><dd class="font-semibold">@if(ticket.Agent != nil){{ ticket.Agent.Name }}@else Nobody yet @endif</dd>
             <dt class="text-soft">Customer</dt><dd class="font-semibold"><a href="{{ route("customers.show", ticket.CustomerID) }}" class="underline decoration-line underline-offset-4 hover:decoration-go">{{ ticket.Customer.Name }}</a></dd>
         </dl>
+        <form method="POST" action="{{ route("tickets.status", ticket.ID) }}" class="mt-6 grid gap-3">
+            @csrf
+            @method("PATCH")
+            <label class="text-soft">Status
+                <select name="status" class="field h-10">
+@foreach(enums.Statuses as status)
+                    <option value="{{ status }}" @selected(status == ticket.Status)>{{ status.Label() }}</option>
+@endforeach
+                </select>
+            </label>
+            <label class="text-soft">Agent
+                <select name="agent_id" class="field h-10">
+                    <option value="">Nobody yet</option>
+@foreach(agents as agent)
+                    <option value="{{ agent.ID }}" @selected(ticket.AgentID != nil && *ticket.AgentID == agent.ID)>{{ agent.Name }}</option>
+@endforeach
+                </select>
+            </label>
+            <button class="button h-9 justify-self-start px-3.5 text-sm">Save</button>
+        </form>
         <form method="POST" action="{{ route("tickets.tags", ticket.ID) }}" class="mt-6">
             @csrf
             <p class="text-soft">Tags</p>

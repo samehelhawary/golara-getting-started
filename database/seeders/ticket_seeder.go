@@ -19,6 +19,8 @@ type TicketSeeder struct{}
 
 // Run seeds the tickets.
 func (TicketSeeder) Run(ctx context.Context) error {
+	// Fake tickets have no real history: no observer runs while seeding.
+	ctx = strata.WithoutEvents(ctx)
 	customers, err := factories.CustomerFactory.Count(120).Create(ctx)
 	if err != nil {
 		return err

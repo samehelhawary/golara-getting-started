@@ -28,6 +28,8 @@ func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
 	// The names stored in commentable_type. Strata stores these, never Go
 	// type names, so renaming a type does not break old rows.
 	strata.MorphAlias[*models.Ticket]("ticket")
+	// The history of every ticket.
+	strata.MustObserve[*models.Ticket](models.TicketObserver{})
 	strata.MorphAlias[*models.Customer]("customer")
 
 	// A new ticket left without a status or priority gets the default of

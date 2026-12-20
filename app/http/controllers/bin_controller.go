@@ -17,11 +17,11 @@ type BinController struct{}
 
 // Store moves a ticket to the bin: DELETE /tickets/{ticket}.
 func (BinController) Store(c *http.Ctx) error {
-	ticket, err := strata.FindOrFail[*models.Ticket](c.Context(), c.Param("ticket"))
+	ticket, err := strata.FindOrFail[*models.Ticket](c, c.Param("ticket"))
 	if err != nil {
 		return err
 	}
-	if err := strata.Delete(c.Context(), ticket); err != nil {
+	if err := strata.Delete(c, ticket); err != nil {
 		return err
 	}
 	return routing.Redirect(c).Route("tickets.index").
@@ -30,11 +30,11 @@ func (BinController) Store(c *http.Ctx) error {
 
 // Index lists the bin, the most recently deleted first.
 func (BinController) Index(c *http.Ctx) error {
-	tickets, err := strata.Query[*models.Ticket](c.Context()).
+	tickets, err := strata.Query[*models.Ticket](c).
 		OnlyTrashed().
 		With(models.TicketRel.Customer).
 		OrderByDesc(models.TicketColDeletedAt).
-		Get(c.Context())
+		Get(c)
 	if err != nil {
 		return err
 	}
@@ -43,11 +43,11 @@ func (BinController) Index(c *http.Ctx) error {
 
 // Restore takes a ticket out of the bin: POST /tickets/{ticket}/restore.
 func (BinController) Restore(c *http.Ctx) error {
-	ticket, err := strata.Query[*models.Ticket](c.Context()).OnlyTrashed().FindOrFail(c.Context(), c.Param("ticket"))
+	ticket, err := strata.Query[*models.Ticket](c).OnlyTrashed().FindOrFail(c, c.Param("ticket"))
 	if err != nil {
 		return err
 	}
-	if err := strata.Restore(c.Context(), ticket); err != nil {
+	if err := strata.Restore(c, ticket); err != nil {
 		return err
 	}
 	return routing.Redirect(c).Route("tickets.show", ticket.ID).

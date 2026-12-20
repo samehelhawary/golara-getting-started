@@ -41,6 +41,7 @@ func Web(r *routing.Router) {
 		r.Delete("/{ticket}", controllers.BinController{}.Store).WhereNumber("ticket").As("destroy")
 		r.Get("/bin", controllers.BinController{}.Index).As("bin")
 		r.Post("/{ticket}/restore", controllers.BinController{}.Restore).WhereNumber("ticket").As("restore")
+		r.Patch("/{ticket}/status", controllers.TicketStatus{}.Handle).WhereNumber("ticket").As("status")
 		r.Post("/{ticket}/tags", controllers.TicketTags{}.Handle).WhereNumber("ticket").As("tags")
 		r.Post("/{ticket}/comments", controllers.CommentController{}.OnTicket).WhereNumber("ticket").As("comments")
 	}, routing.Prefix("tickets"), routing.As("tickets."), routing.Middleware("area:desk"))

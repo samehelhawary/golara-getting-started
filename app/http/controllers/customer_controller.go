@@ -13,13 +13,13 @@ type CustomerController struct{}
 
 // Show is a customer with their tickets and the team's notes.
 func (CustomerController) Show(c *http.Ctx) error {
-	customer, err := strata.Query[*models.Customer](c.Context()).
+	customer, err := strata.Query[*models.Customer](c).
 		With(
 			models.CustomerRel.Tickets.Constrain(func(q *strata.Q[*models.Ticket]) { q.Latest() }),
 			models.CustomerRel.Comments.Constrain(func(q *strata.Q[*models.Comment]) { q.OrderBy(models.CommentColID) }).
 				With(models.CommentRel.User),
 		).
-		FindOrFail(c.Context(), c.Param("customer"))
+		FindOrFail(c, c.Param("customer"))
 	if err != nil {
 		return err
 	}

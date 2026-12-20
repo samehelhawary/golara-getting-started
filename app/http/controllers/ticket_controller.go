@@ -20,19 +20,19 @@ type TicketController struct{ Controller }
 
 // Index shows all tickets: GET /tickets.
 func (TicketController) Index(c *http.Ctx) error {
-	numbers, err := desk.CountNumbers(c.Context(), chrono.Now(c.Context()))
+	numbers, err := desk.CountNumbers(c, chrono.Now(c))
 	if err != nil {
 		return err
 	}
 	// The open tickets, soonest first, with their customer and agent:
 	// three queries, however many tickets there are.
 	late := c.Query("late") != ""
-	tickets, err := strata.Query[*models.Ticket](c.Context()).
+	tickets, err := strata.Query[*models.Ticket](c).
 		Scope(models.Open).
-		When(late, func(q *strata.Q[*models.Ticket]) { q.Scope(models.LateAt(chrono.Now(c.Context()))) }).
+		When(late, func(q *strata.Q[*models.Ticket]) { q.Scope(models.LateAt(chrono.Now(c))) }).
 		With(models.TicketRel.Customer, models.TicketRel.Agent).
 		OrderBy(models.TicketColDueAt).
-		Get(c.Context())
+		Get(c)
 	if err != nil {
 		return err
 	}
@@ -81,7 +81,7 @@ func (TicketController) Store(c *http.Ctx) error {
 		return err // back to the form, with the messages and what was typed
 	}
 	// The ticket works out its own deadline from its priority.
-	ticket, err := desk.OpenTicket(c.Context(), desk.NewTicket{Email: req.Email, Subject: req.Subject, Priority: req.Priority})
+	ticket, err := desk.OpenTicket(c, desk.NewTicket{Email: req.Email, Subject: req.Subject, Priority: req.Priority})
 	if err != nil {
 		return err
 	}
@@ -100,19 +100,25 @@ func (TicketController) Store(c *http.Ctx) error {
 
 // Show shows one ticket: GET /tickets/1048.
 func (TicketController) Show(c *http.Ctx) error {
-	ticket, err := strata.Query[*models.Ticket](c.Context()).
+	ticket, err := strata.Query[*models.Ticket](c).
 		With(models.TicketRel.Customer, models.TicketRel.Agent,
 			models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
 				With(models.ReplyRel.User),
 			models.TicketRel.Tags,
-								models.TicketRel.Comments.Constrain(func(q *strata.Q[*models.Comment]) { q.OrderBy(models.CommentColID) }).
-									With(models.CommentRel.User)).
-		FindOrFail(c.Context(), c.Param("ticket")) // a 404 when there is no such ticket
+			models.TicketRel.History.Constrain(func(q *strata.Q[*models.TicketEvent]) { q.OrderBy(models.TicketEventColID) }).
+				With(models.TicketEventRel.User),
+							models.TicketRel.Comments.Constrain(func(q *strata.Q[*models.Comment]) { q.OrderBy(models.CommentColID) }).
+								With(models.CommentRel.User)).
+		FindOrFail(c, c.Param("ticket")) // a 404 when there is no such ticket
 	if err != nil {
 		return err
 	}
 	if c.ExpectsJSON() {
 		return c.JSON(200, ticket)
 	}
-	return http.RenderView(c, 200, views.TicketsShow, views.TicketsShowData{Ticket: ticket})
+	agents, err := strata.Query[*models.User](c).OrderBy(models.UserColName).Get(c)
+	if err != nil {
+		return err
+	}
+	return http.RenderView(c, 200, views.TicketsShow, views.TicketsShowData{Ticket: ticket, Agents: agents})
 }

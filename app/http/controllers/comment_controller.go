@@ -15,7 +15,7 @@ type CommentController struct{}
 
 // OnTicket adds a note to a ticket.
 func (CommentController) OnTicket(c *http.Ctx) error {
-	ticket, err := strata.FindOrFail[*models.Ticket](c.Context(), c.Param("ticket"))
+	ticket, err := strata.FindOrFail[*models.Ticket](c, c.Param("ticket"))
 	if err != nil {
 		return err
 	}
@@ -24,7 +24,7 @@ func (CommentController) OnTicket(c *http.Ctx) error {
 
 // OnCustomer adds a note to a customer.
 func (CommentController) OnCustomer(c *http.Ctx) error {
-	customer, err := strata.FindOrFail[*models.Customer](c.Context(), c.Param("customer"))
+	customer, err := strata.FindOrFail[*models.Customer](c, c.Param("customer"))
 	if err != nil {
 		return err
 	}
@@ -37,7 +37,7 @@ func addComment[P any](c *http.Ctx, rel *strata.Relation[P, *models.Comment], pa
 	if _, err := validation.ValidateRequest(c, validation.Rules{"body": "required|string|max:2000"}); err != nil {
 		return err
 	}
-	if _, err := rel.Create(c.Context(), parent, map[string]any{models.CommentColBody: c.InputString("body")}); err != nil {
+	if _, err := rel.Create(c, parent, map[string]any{models.CommentColBody: c.InputString("body")}); err != nil {
 		return err
 	}
 	return routing.Redirect(c).Route(route, id).Send()

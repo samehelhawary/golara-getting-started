@@ -16,7 +16,7 @@ type TicketTags struct{}
 
 // Handle saves the tags and goes back to the ticket.
 func (TicketTags) Handle(c *http.Ctx) error {
-	ctx := c.Context()
+	ctx := c
 	ticket, err := strata.FindOrFail[*models.Ticket](ctx, c.Param("ticket"))
 	if err != nil {
 		return err

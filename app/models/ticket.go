@@ -23,11 +23,12 @@ type Ticket struct {
 	DueAt              time.Time      `db:"due_at"`
 	SolvedAt           *time.Time     `db:"solved_at"`
 
-	Customer *Customer  `rel:"belongsTo"`
-	Agent    *User      `rel:"belongsTo,foreignKey=agent_id"`
-	Replies  []*Reply   `rel:"hasMany"`
-	Tags     []*Tag     `rel:"belongsToMany"`
-	Comments []*Comment `rel:"morphMany,name=commentable"`
+	Customer *Customer      `rel:"belongsTo"`
+	Agent    *User          `rel:"belongsTo,foreignKey=agent_id"`
+	Replies  []*Reply       `rel:"hasMany"`
+	Tags     []*Tag         `rel:"belongsToMany"`
+	Comments []*Comment     `rel:"morphMany,name=commentable"`
+	History  []*TicketEvent `rel:"hasMany"`
 }
 
 // ScheduleFrom sets when the ticket is due: its priority's working hours,

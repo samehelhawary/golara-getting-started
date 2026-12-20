@@ -490,6 +490,7 @@ var TicketRel = struct {
 	Replies  *strata.Relation[*Ticket, *Reply]
 	Tags     *strata.Relation[*Ticket, *Tag]
 	Comments *strata.Relation[*Ticket, *Comment]
+	History  *strata.Relation[*Ticket, *TicketEvent]
 }{
 	Customer: &strata.Relation[*Ticket, *Customer]{
 		Name: "customer",
@@ -517,6 +518,11 @@ var TicketRel = struct {
 		Kind:      strata.MorphMany,
 		MorphName: "commentable",
 		Many:      func(m *Ticket) *[]*Comment { return &m.Comments },
+	},
+	History: &strata.Relation[*Ticket, *TicketEvent]{
+		Name: "history",
+		Kind: strata.HasMany,
+		Many: func(m *Ticket) *[]*TicketEvent { return &m.History },
 	},
 }
 
@@ -577,7 +583,7 @@ func init() {
 		SoftDelete:   TicketColDeletedAt,
 		Fillable:     []string{TicketColSubject, TicketColPriority},
 		Guarded:      []string{"*"},
-		Relations:    []strata.Relationship[*Ticket]{TicketRel.Customer, TicketRel.Agent, TicketRel.Replies, TicketRel.Tags, TicketRel.Comments},
+		Relations:    []strata.Relationship[*Ticket]{TicketRel.Customer, TicketRel.Agent, TicketRel.Replies, TicketRel.Tags, TicketRel.Comments, TicketRel.History},
 		Ptr: func(m *Ticket, i int) any {
 			switch i {
 			case 0:
@@ -675,6 +681,144 @@ func init() {
 
 // MarshalJSON encodes Ticket as the source framework's toJson.
 func (m Ticket) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
+// TicketEventRel holds the relations of TicketEvent.
+var TicketEventRel = struct {
+	User *strata.Relation[*TicketEvent, *User]
+}{
+	User: &strata.Relation[*TicketEvent, *User]{
+		Name: "user",
+		Kind: strata.BelongsTo,
+		One:  func(m *TicketEvent) **User { return &m.User },
+	},
+}
+
+// Column names of TicketEvent.
+const (
+	TicketEventColID        = "id"
+	TicketEventColCreatedAt = "created_at"
+	TicketEventColUpdatedAt = "updated_at"
+	TicketEventColTicketID  = "ticket_id"
+	TicketEventColUserID    = "user_id"
+	TicketEventColWhat      = "what"
+	TicketEventColFrom      = "from"
+	TicketEventColTo        = "to"
+)
+
+// TicketEventCols holds the column names of TicketEvent.
+var TicketEventCols = struct {
+	ID        string
+	CreatedAt string
+	UpdatedAt string
+	TicketID  string
+	UserID    string
+	What      string
+	From      string
+	To        string
+}{
+	ID:        TicketEventColID,
+	CreatedAt: TicketEventColCreatedAt,
+	UpdatedAt: TicketEventColUpdatedAt,
+	TicketID:  TicketEventColTicketID,
+	UserID:    TicketEventColUserID,
+	What:      TicketEventColWhat,
+	From:      TicketEventColFrom,
+	To:        TicketEventColTo,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*TicketEvent]{
+		Name:         "TicketEvent",
+		Table:        "ticket_events",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{TicketEventColID, TicketEventColCreatedAt, TicketEventColUpdatedAt, TicketEventColTicketID, TicketEventColUserID, TicketEventColWhat, TicketEventColFrom, TicketEventColTo},
+		Track:        true,
+		Guarded:      []string{"*"},
+		Relations:    []strata.Relationship[*TicketEvent]{TicketEventRel.User},
+		Ptr: func(m *TicketEvent, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullInt64)(&m.TicketID)
+			case 4:
+				return &m.UserID
+			case 5:
+				return (*strataNullString)(&m.What)
+			case 6:
+				return &m.From
+			case 7:
+				return &m.To
+			}
+			return nil
+		},
+		Value: func(m *TicketEvent, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.TicketID
+			case 4:
+				return m.UserID
+			case 5:
+				return m.What
+			case 6:
+				return m.From
+			case 7:
+				return m.To
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *TicketEvent, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			case 3:
+				return strconv.AppendInt(b, m.TicketID, 10), nil
+			case 4:
+				if m.UserID == nil {
+					return append(b, "null"...), nil
+				}
+				return strconv.AppendInt(b, *m.UserID, 10), nil
+			case 5:
+				return genapi.AppendJSONString(b, m.What), nil
+			case 6:
+				if m.From == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONString(b, *m.From), nil
+			}
+			if m.To == nil {
+				return append(b, "null"...), nil
+			}
+			return genapi.AppendJSONString(b, *m.To), nil
+		},
+		Model: func(m *TicketEvent) *strata.Model { return &m.Model },
+		New:   func() *TicketEvent { return new(TicketEvent) },
+		NewN:  func(n int) *TicketEvent { return &make([]TicketEvent, n)[0] },
+		Copy:  func(dst, src *TicketEvent) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes TicketEvent as the source framework's toJson.
+func (m TicketEvent) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
 
 // Column names of User.
 const (
