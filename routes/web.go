@@ -27,24 +27,15 @@ func Web(r *routing.Router) {
 	}).As("about")
 
 	// The help centre: one address for each article.
-	r.Get("/help/{article}", func(c *http.Ctx) error {
-		return c.String(200, "The article: "+c.Param("article"))
-	}).As("help.show")
+	r.Get("/help/{article}", controllers.ShowArticle{}.Handle).As("help.show")
 	r.RedirectRoute("/faq", "/help/returns")
 
 	r.Group(func(r *routing.Router) {
-		r.Get("/", func(c *http.Ctx) error {
-			first := routing.URLFor(c).MustRoute("tickets.show", 1048)
-			return c.String(200, "All tickets. The first one: "+first)
-		}).As("index")
-
-		r.Get("/create", func(c *http.Ctx) error {
-			return c.String(200, "Send a ticket")
-		}).As("create")
-
-		r.Get("/{ticket}", func(c *http.Ctx) error {
-			return c.String(200, "Ticket "+c.Param("ticket"))
-		}).WhereNumber("ticket").As("show")
+		tickets := controllers.TicketController{}
+		r.Get("/", tickets.Index).As("index")
+		r.Get("/create", tickets.Create).As("create")
+		r.Post("/", tickets.Store).As("store")
+		r.Get("/{ticket}", tickets.Show).WhereNumber("ticket").As("show")
 	}, routing.Prefix("tickets"), routing.As("tickets."))
 
 	r.Get("/dashboard", func(c *http.Ctx) error {

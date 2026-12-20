@@ -1,0 +1,24 @@
+package feature
+
+import (
+	"testing"
+
+	gtest "github.com/samehelhawary/golara-framework/testing"
+
+	"helpdesk/bootstrap"
+)
+
+func TestTheFormAnswersWithYourOwnWords(t *testing.T) {
+	app := gtest.NewApp(t, bootstrap.App)
+
+	app.Get("/tickets/create?subject=Flat+tyre").AssertOk().AssertSeeHTML(`value="Flat tyre"`)
+
+	form := map[string]any{"subject": "Flat tyre", "message": "It happened on the way to work.", "priority": "urgent"}
+	app.Post("/tickets", form).AssertCreated().
+		AssertSee("Flat tyre").
+		AssertSee("It happened on the way to work.")
+	app.PostJSON("/tickets", form).AssertCreated().AssertJSONPath("subject", "Flat tyre")
+
+	form["priority"] = "asap"
+	app.Post("/tickets", form).AssertStatus(422).AssertSee("unknown priority")
+}
