@@ -2,12 +2,14 @@ package controllers
 
 import (
 	"fmt"
+	"strconv"
 	"time"
 
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
 
 	"helpdesk/app/deadline"
+	"helpdesk/app/example"
 	"helpdesk/resources/views"
 )
 
@@ -47,5 +49,13 @@ func (TicketController) Store(c *http.Ctx) error {
 
 // Show shows one ticket: GET /tickets/1048.
 func (TicketController) Show(c *http.Ctx) error {
-	return c.String(200, "Ticket "+c.Param("ticket"))
+	number, err := strconv.Atoi(c.Param("ticket"))
+	ticket, found := example.Find(number)
+	if err != nil || !found {
+		return c.String(404, "There is no ticket "+c.Param("ticket")+".")
+	}
+	if c.ExpectsJSON() {
+		return c.JSON(200, ticket)
+	}
+	return c.String(200, fmt.Sprintf("Ticket %d\n%s\nfrom %s", ticket.Number, ticket.Subject, ticket.Customer))
 }

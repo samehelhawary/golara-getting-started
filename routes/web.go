@@ -35,6 +35,7 @@ func Web(r *routing.Router) {
 		r.Get("/", tickets.Index).As("index")
 		r.Get("/create", tickets.Create).As("create")
 		r.Post("/", tickets.Store).As("store")
+		r.Get("/export", controllers.ExportTickets{}.Handle).As("export")
 		r.Get("/{ticket}", tickets.Show).WhereNumber("ticket").As("show")
 	}, routing.Prefix("tickets"), routing.As("tickets."))
 
