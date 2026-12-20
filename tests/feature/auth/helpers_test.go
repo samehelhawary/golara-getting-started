@@ -1,0 +1,46 @@
+// Package auth_test holds the authentication feature tests (the
+// tests/Feature/Auth of the source framework's starter kit).
+package auth_test
+
+import (
+	"testing"
+
+	"github.com/samehelhawary/golara-framework/notify"
+	gtest "github.com/samehelhawary/golara-framework/testing"
+	"github.com/samehelhawary/golara-framework/vite"
+
+	"helpdesk/app/models"
+	"helpdesk/bootstrap"
+	"helpdesk/database/factories"
+)
+
+// newApp boots the application on a fresh in-memory database.
+func newApp(t *testing.T) *gtest.App {
+	t.Helper()
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	vite.Fake(t) // the pages' @vite tags need no built assets in tests
+	return app
+}
+
+// createUser creates a user with the factory; states adjust it
+// ("unverified", or attributes).
+func createUser(t *testing.T, app *gtest.App, states ...any) *models.User {
+	t.Helper()
+	u, err := factories.UserFactory.CreateOne(app.Context(), states...)
+	if err != nil {
+		t.Fatalf("create user: %v", err)
+	}
+	return u
+}
+
+// sentTo returns the notifications of type N sent to the user (matched by
+// id: the application loads its own copy of the user).
+func sentTo[N notify.Notification](f *notify.NotificationFake, u *models.User) []N {
+	var out []N
+	for _, s := range notify.Sent[N](f, nil) {
+		if m, ok := s.Notifiable.(*models.User); ok && m.ID == u.ID {
+			out = append(out, s.Notification.(N))
+		}
+	}
+	return out
+}
