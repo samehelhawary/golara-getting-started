@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
@@ -19,25 +20,43 @@ import (
 // TicketController shows the tickets and takes new ones.
 type TicketController struct{ Controller }
 
-// Index shows all tickets: GET /tickets.
+// Index shows the desk: GET /tickets. The search, the status, the late
+// filter and the page all live in the address, so a page can be shared.
 func (TicketController) Index(c *http.Ctx) error {
-	numbers, err := desk.CountNumbers(c, chrono.Now(c))
+	now := chrono.Now(c)
+	numbers, err := desk.CountNumbers(c, now)
 	if err != nil {
 		return err
 	}
-	// The open tickets, soonest first, with their customer and agent:
-	// three queries, however many tickets there are.
-	late := c.Query("late") != ""
-	tickets, err := strata.Query[*models.Ticket](c).
-		Scope(models.Open).
-		When(late, func(q *strata.Q[*models.Ticket]) { q.Scope(models.LateAt(chrono.Now(c))) }).
+	filter := desk.Filter{
+		Search: strings.TrimSpace(c.Query("q")),
+		Status: c.Query("status"),
+		Late:   c.Query("late") != "",
+	}
+	// Soonest deadline first; the id makes the order unique, which cursor
+	// pagination needs.
+	tickets := strata.Query[*models.Ticket](c).
+		Scope(filter.Scope(now)).
 		With(models.TicketRel.Customer, models.TicketRel.Agent).
 		OrderBy(models.TicketColDueAt).
-		Get(c)
+		OrderBy(models.TicketColID)
+
+	if c.ExpectsJSON() {
+		// Programs read the tickets with a cursor: no count, and nothing is
+		// skipped or read twice while tickets come in.
+		page, err := tickets.CursorPaginate(c, 50, nil)
+		if err != nil {
+			return err
+		}
+		return c.JSON(200, page.WithQueryString())
+	}
+
+	page, err := tickets.Paginate(c, desk.PerPage, 0) // the page comes from ?page=
 	if err != nil {
 		return err
 	}
-	data := views.TicketsIndexData{Tickets: tickets, Numbers: numbers, OnlyLate: late}
+	page.WithQueryString() // the links keep the search and the filters
+	data := views.TicketsIndexData{Page: page, Numbers: numbers, Filter: filter}
 	if c.Query("part") == "list" {
 		// Only the list, for a page that updates it without a reload.
 		return c.ViewFragment(200, "tickets.index", data, "list")

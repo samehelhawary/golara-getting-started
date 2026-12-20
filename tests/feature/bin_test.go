@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/support/chrono"
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
@@ -69,7 +70,7 @@ func TestTheScopes(t *testing.T) {
 	if err != nil || open != 6 {
 		t.Fatalf("open: %d, %v", open, err)
 	}
-	late, err := strata.Query[*models.Ticket](ctx).Scope(models.LateAt(time.Now())).Count(ctx)
+	late, err := strata.Query[*models.Ticket](ctx).Scope(models.LateAt(chrono.Now(ctx))).Count(ctx)
 	if err != nil || late != 2 {
 		t.Fatalf("late: %d, %v", late, err)
 	}

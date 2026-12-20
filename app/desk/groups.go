@@ -3,6 +3,7 @@ package desk
 import (
 	"time"
 
+	"helpdesk/app/enums"
 	"helpdesk/app/models"
 )
 
@@ -16,10 +17,12 @@ type Group struct {
 // Groups puts the tickets in the parts of the list: late, in the next
 // hour, later today, and tomorrow or later. Empty parts are left out.
 func Groups(tickets []*models.Ticket) []Group {
-	groups := []Group{{Name: "Late", Late: true}, {Name: "In the next hour"}, {Name: "Later today"}, {Name: "Tomorrow or later"}}
+	groups := []Group{{Name: "Late", Late: true}, {Name: "In the next hour"}, {Name: "Later today"}, {Name: "Tomorrow or later"}, {Name: "Solved"}}
 	tomorrow := time.Now().Truncate(24*time.Hour).AddDate(0, 0, 1)
 	for _, t := range tickets {
 		switch {
+		case t.Status == enums.StatusSolved:
+			groups[4].Tickets = append(groups[4].Tickets, t)
 		case t.Late():
 			groups[0].Tickets = append(groups[0].Tickets, t)
 		case t.Left() < time.Hour:

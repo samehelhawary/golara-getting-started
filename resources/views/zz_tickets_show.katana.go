@@ -126,121 +126,128 @@ func TicketsShow(w *katana.Writer, d TicketsShowData) error {
 		}
 	}
 	/*line tickets/show.katana.html:29*/ w.Raw("        <section class=\"mt-6\">\n            <h2 class=\"border-b border-line pb-2 font-bold\">History</h2>\n            <ol class=\"mt-2 grid gap-1.5 text-sm\">\n")
-	/*line tickets/show.katana.html:32*/ for _, event := range /*line tickets/show.katana.html:32:9*/ ticket.History {
-		/*line tickets/show.katana.html:33*/ w.Raw("                <li><span class=\"text-soft tabular-nums\">")
-		/*line tickets/show.katana.html:33:57*/ katana.Escape(w /*line tickets/show.katana.html:33:59*/, event.CreatedAt.Format("Mon 15:04"))
-		/*line tickets/show.katana.html:33:98*/ w.Raw("</span> <strong>")
-		/*line tickets/show.katana.html:33:114*/ katana.Escape(w /*line tickets/show.katana.html:33:116*/, event.Who())
-		/*line tickets/show.katana.html:33:131*/ w.Raw("</strong> ")
-		/*line tickets/show.katana.html:33:141*/ katana.Escape(w /*line tickets/show.katana.html:33:143*/, event.Line())
-		/*line tickets/show.katana.html:33:159*/ w.Raw("</li>\n")
+	/*line tickets/show.katana.html:32*/ {
+		__empty2 := true
+		for _, event := range /*line tickets/show.katana.html:32:9*/ ticket.History {
+			__empty2 = false
+			/*line tickets/show.katana.html:33*/ w.Raw("                <li><span class=\"text-soft tabular-nums\">")
+			/*line tickets/show.katana.html:33:57*/ katana.Escape(w /*line tickets/show.katana.html:33:59*/, event.CreatedAt.Format("Mon 15:04"))
+			/*line tickets/show.katana.html:33:98*/ w.Raw("</span> <strong>")
+			/*line tickets/show.katana.html:33:114*/ katana.Escape(w /*line tickets/show.katana.html:33:116*/, event.Who())
+			/*line tickets/show.katana.html:33:131*/ w.Raw("</strong> ")
+			/*line tickets/show.katana.html:33:141*/ katana.Escape(w /*line tickets/show.katana.html:33:143*/, event.Line())
+			/*line tickets/show.katana.html:33:159*/ w.Raw("</li>\n")
+		}
+		/*line tickets/show.katana.html:34*/ if __empty2 {
+			/*line tickets/show.katana.html:35*/ w.Raw("                <li class=\"text-soft\">No changes yet.</li>\n")
+		}
 	}
-	/*line tickets/show.katana.html:35*/ w.Raw("            </ol>\n        </section>\n        ")
-	/*line tickets/show.katana.html:37:8*/ {
+	/*line tickets/show.katana.html:37*/ w.Raw("            </ol>\n        </section>\n        ")
+	/*line tickets/show.katana.html:39:8*/ {
 		__c12 := ComponentsNotesData{}
-		__c12.Notes = /*line tickets/show.katana.html:37:38*/ ticket.Comments
-		__c12.Action = /*line tickets/show.katana.html:37:64*/ katana.Route(w, "tickets.comments", ticket.ID)
+		__c12.Notes = /*line tickets/show.katana.html:39:38*/ ticket.Comments
+		__c12.Action = /*line tickets/show.katana.html:39:64*/ katana.Route(w, "tickets.comments", ticket.ID)
 		__c12.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-4")})
-		/*line tickets/show.katana.html:37:8*/ if err := ComponentsNotes(w, __c12); err != nil {
+		/*line tickets/show.katana.html:39:8*/ if err := ComponentsNotes(w, __c12); err != nil {
 			return err
 		}
 	}
-	/*line tickets/show.katana.html:38*/ w.Raw("    </div>\n    <aside class=\"order-first lg:order-none\">\n        ")
-	/*line tickets/show.katana.html:40:8*/ {
+	/*line tickets/show.katana.html:40*/ w.Raw("    </div>\n    <aside class=\"order-first lg:order-none\">\n        ")
+	/*line tickets/show.katana.html:42:8*/ {
 		__c13 := ComponentsCardData{}
 		__c13.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("p-5")})
 		__m14 := w.Mark()
-		/*line tickets/show.katana.html:41*/ if /*line tickets/show.katana.html:41:4*/ ticket.Status == enums.StatusSolved && ticket.SolvedAt != nil {
-			/*line tickets/show.katana.html:42*/ w.Raw("            <div class=\"text-3xl font-bold tracking-tight text-pine\">Solved</div>\n            <p class=\"mt-1 text-sm\">On ")
-			/*line tickets/show.katana.html:43:39*/ katana.Escape(w /*line tickets/show.katana.html:43:41*/, ticket.SolvedAt.Format("Mon 2 Jan, 15:04"))
-			/*line tickets/show.katana.html:43:87*/ w.Raw(".</p>\n")
-			/*line tickets/show.katana.html:44:1*/
+		/*line tickets/show.katana.html:43*/ if /*line tickets/show.katana.html:43:4*/ ticket.Status == enums.StatusSolved && ticket.SolvedAt != nil {
+			/*line tickets/show.katana.html:44*/ w.Raw("            <div class=\"text-3xl font-bold tracking-tight text-pine\">Solved</div>\n            <p class=\"mt-1 text-sm\">On ")
+			/*line tickets/show.katana.html:45:39*/ katana.Escape(w /*line tickets/show.katana.html:45:41*/, ticket.SolvedAt.Format("Mon 2 Jan, 15:04"))
+			/*line tickets/show.katana.html:45:87*/ w.Raw(".</p>\n")
+			/*line tickets/show.katana.html:46:1*/
 		} else {
-			/*line tickets/show.katana.html:45*/ w.Raw("            <div class=\"text-3xl font-bold tracking-tight tabular-nums ")
-			/*line tickets/show.katana.html:45:71*/ katana.Escape(w /*line tickets/show.katana.html:45:73*/, timeClass(ticket))
-			/*line tickets/show.katana.html:45:94*/ w.Raw("\">")
-			/*line tickets/show.katana.html:45:96*/ katana.Escape(w /*line tickets/show.katana.html:45:98*/, left(ticket))
-			/*line tickets/show.katana.html:45:114*/ w.Raw("</div>\n            <p class=\"mt-1 mb-3 text-sm\">Answer by ")
-			/*line tickets/show.katana.html:46:51*/ katana.Escape(w /*line tickets/show.katana.html:46:53*/, ticket.DueAt.Format("15:04"))
-			/*line tickets/show.katana.html:46:85*/ w.Raw(".</p>\n            <span class=\"fuse ")
-			/*line tickets/show.katana.html:47:30*/ katana.Escape(w /*line tickets/show.katana.html:47:32*/, timeClass(ticket))
-			/*line tickets/show.katana.html:47:53*/ w.Raw("\"><i style=\"width: ")
-			/*line tickets/show.katana.html:47:72*/ katana.Escape(w /*line tickets/show.katana.html:47:74*/, ticket.Fuse())
-			/*line tickets/show.katana.html:47:91*/ w.Raw("%\"></i></span>\n")
+			/*line tickets/show.katana.html:47*/ w.Raw("            <div class=\"text-3xl font-bold tracking-tight tabular-nums ")
+			/*line tickets/show.katana.html:47:71*/ katana.Escape(w /*line tickets/show.katana.html:47:73*/, timeClass(ticket))
+			/*line tickets/show.katana.html:47:94*/ w.Raw("\">")
+			/*line tickets/show.katana.html:47:96*/ katana.Escape(w /*line tickets/show.katana.html:47:98*/, left(ticket))
+			/*line tickets/show.katana.html:47:114*/ w.Raw("</div>\n            <p class=\"mt-1 mb-3 text-sm\">Answer by ")
+			/*line tickets/show.katana.html:48:51*/ katana.Escape(w /*line tickets/show.katana.html:48:53*/, ticket.DueAt.Format("15:04"))
+			/*line tickets/show.katana.html:48:85*/ w.Raw(".</p>\n            <span class=\"fuse ")
+			/*line tickets/show.katana.html:49:30*/ katana.Escape(w /*line tickets/show.katana.html:49:32*/, timeClass(ticket))
+			/*line tickets/show.katana.html:49:53*/ w.Raw("\"><i style=\"width: ")
+			/*line tickets/show.katana.html:49:72*/ katana.Escape(w /*line tickets/show.katana.html:49:74*/, ticket.Fuse())
+			/*line tickets/show.katana.html:49:91*/ w.Raw("%\"></i></span>\n")
 		}
-		/*line tickets/show.katana.html:49*/ w.Raw("        ")
-		/*line tickets/show.katana.html:49:8*/ __c13.Slot = w.TakeSlot(__m14, katana.Attributes{})
-		/*line tickets/show.katana.html:40:8*/ if err := ComponentsCard(w, __c13); err != nil {
+		/*line tickets/show.katana.html:51*/ w.Raw("        ")
+		/*line tickets/show.katana.html:51:8*/ __c13.Slot = w.TakeSlot(__m14, katana.Attributes{})
+		/*line tickets/show.katana.html:42:8*/ if err := ComponentsCard(w, __c13); err != nil {
 			return err
 		}
 	}
-	/*line tickets/show.katana.html:50*/ w.Raw("        <dl class=\"mt-6 hidden lg:grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-2\">\n            <dt class=\"text-soft\">Status</dt><dd class=\"font-semibold\">")
-	/*line tickets/show.katana.html:51:71*/ katana.Escape(w /*line tickets/show.katana.html:51:73*/, ticket.Status.Label())
-	/*line tickets/show.katana.html:51:98*/ w.Raw("</dd>\n            <dt class=\"text-soft\">Priority</dt><dd class=\"font-semibold\">")
-	/*line tickets/show.katana.html:52:73*/ katana.Escape(w /*line tickets/show.katana.html:52:75*/, ticket.Priority.Label())
-	/*line tickets/show.katana.html:52:102*/ w.Raw("</dd>\n            <dt class=\"text-soft\">Agent</dt><dd class=\"font-semibold\">")
-	/*line tickets/show.katana.html:53:70*/ if /*line tickets/show.katana.html:53:74*/ ticket.Agent != nil {
-		/*line tickets/show.katana.html:53:94*/ katana.Escape(w /*line tickets/show.katana.html:53:96*/, ticket.Agent.Name)
-		/*line tickets/show.katana.html:53:118*/
+	/*line tickets/show.katana.html:52*/ w.Raw("        <dl class=\"mt-6 hidden lg:grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-2\">\n            <dt class=\"text-soft\">Status</dt><dd class=\"font-semibold\">")
+	/*line tickets/show.katana.html:53:71*/ katana.Escape(w /*line tickets/show.katana.html:53:73*/, ticket.Status.Label())
+	/*line tickets/show.katana.html:53:98*/ w.Raw("</dd>\n            <dt class=\"text-soft\">Priority</dt><dd class=\"font-semibold\">")
+	/*line tickets/show.katana.html:54:73*/ katana.Escape(w /*line tickets/show.katana.html:54:75*/, ticket.Priority.Label())
+	/*line tickets/show.katana.html:54:102*/ w.Raw("</dd>\n            <dt class=\"text-soft\">Agent</dt><dd class=\"font-semibold\">")
+	/*line tickets/show.katana.html:55:70*/ if /*line tickets/show.katana.html:55:74*/ ticket.Agent != nil {
+		/*line tickets/show.katana.html:55:94*/ katana.Escape(w /*line tickets/show.katana.html:55:96*/, ticket.Agent.Name)
+		/*line tickets/show.katana.html:55:118*/
 	} else {
-		/*line tickets/show.katana.html:53:122*/ w.Raw(" Nobody yet ")
+		/*line tickets/show.katana.html:55:122*/ w.Raw(" Nobody yet ")
 	}
-	/*line tickets/show.katana.html:53:140*/ w.Raw("</dd>\n            <dt class=\"text-soft\">Customer</dt><dd class=\"font-semibold\"><a href=\"")
-	/*line tickets/show.katana.html:54:82*/ katana.Escape(w /*line tickets/show.katana.html:54:84*/, katana.Route(w, "customers.show", ticket.CustomerID))
-	/*line tickets/show.katana.html:54:130*/ w.Raw("\" class=\"underline decoration-line underline-offset-4 hover:decoration-go\">")
-	/*line tickets/show.katana.html:54:205*/ katana.Escape(w /*line tickets/show.katana.html:54:207*/, ticket.Customer.Name)
-	/*line tickets/show.katana.html:54:231*/ w.Raw("</a></dd>\n        </dl>\n        <form method=\"POST\" action=\"")
-	/*line tickets/show.katana.html:56:36*/ katana.Escape(w /*line tickets/show.katana.html:56:38*/, katana.Route(w, "tickets.status", ticket.ID))
-	/*line tickets/show.katana.html:56:76*/ w.Raw("\" class=\"mt-6 grid gap-3\">\n            ")
-	/*line tickets/show.katana.html:57:12*/ katana.CSRFField(w)
-	/*line tickets/show.katana.html:58*/ w.Raw("            ")
-	/*line tickets/show.katana.html:58:12*/ katana.MethodField(w /*line tickets/show.katana.html:58:19*/, "PATCH")
-	/*line tickets/show.katana.html:59*/ w.Raw("            <label class=\"text-soft\">Status\n                <select name=\"status\" class=\"field h-10\">\n")
-	/*line tickets/show.katana.html:61*/ for _, status := range /*line tickets/show.katana.html:61:9*/ enums.Statuses {
-		/*line tickets/show.katana.html:62*/ w.Raw("                    <option value=\"")
-		/*line tickets/show.katana.html:62:35*/ katana.Escape(w /*line tickets/show.katana.html:62:37*/, status)
-		/*line tickets/show.katana.html:62:47*/ w.Raw("\" ")
-		/*line tickets/show.katana.html:62:49*/ if /*line tickets/show.katana.html:62:59*/ status == ticket.Status {
+	/*line tickets/show.katana.html:55:140*/ w.Raw("</dd>\n            <dt class=\"text-soft\">Customer</dt><dd class=\"font-semibold\"><a href=\"")
+	/*line tickets/show.katana.html:56:82*/ katana.Escape(w /*line tickets/show.katana.html:56:84*/, katana.Route(w, "customers.show", ticket.CustomerID))
+	/*line tickets/show.katana.html:56:130*/ w.Raw("\" class=\"underline decoration-line underline-offset-4 hover:decoration-go\">")
+	/*line tickets/show.katana.html:56:205*/ katana.Escape(w /*line tickets/show.katana.html:56:207*/, ticket.Customer.Name)
+	/*line tickets/show.katana.html:56:231*/ w.Raw("</a></dd>\n        </dl>\n        <form method=\"POST\" action=\"")
+	/*line tickets/show.katana.html:58:36*/ katana.Escape(w /*line tickets/show.katana.html:58:38*/, katana.Route(w, "tickets.status", ticket.ID))
+	/*line tickets/show.katana.html:58:76*/ w.Raw("\" class=\"mt-6 grid gap-3\">\n            ")
+	/*line tickets/show.katana.html:59:12*/ katana.CSRFField(w)
+	/*line tickets/show.katana.html:60*/ w.Raw("            ")
+	/*line tickets/show.katana.html:60:12*/ katana.MethodField(w /*line tickets/show.katana.html:60:19*/, "PATCH")
+	/*line tickets/show.katana.html:61*/ w.Raw("            <label class=\"text-soft\">Status\n                <select name=\"status\" class=\"field h-10\">\n")
+	/*line tickets/show.katana.html:63*/ for _, status := range /*line tickets/show.katana.html:63:9*/ enums.Statuses {
+		/*line tickets/show.katana.html:64*/ w.Raw("                    <option value=\"")
+		/*line tickets/show.katana.html:64:35*/ katana.Escape(w /*line tickets/show.katana.html:64:37*/, status)
+		/*line tickets/show.katana.html:64:47*/ w.Raw("\" ")
+		/*line tickets/show.katana.html:64:49*/ if /*line tickets/show.katana.html:64:59*/ status == ticket.Status {
 			w.Raw("selected")
 		}
-		/*line tickets/show.katana.html:62:83*/ w.Raw(">")
-		/*line tickets/show.katana.html:62:84*/ katana.Escape(w /*line tickets/show.katana.html:62:86*/, status.Label())
-		/*line tickets/show.katana.html:62:104*/ w.Raw("</option>\n")
+		/*line tickets/show.katana.html:64:83*/ w.Raw(">")
+		/*line tickets/show.katana.html:64:84*/ katana.Escape(w /*line tickets/show.katana.html:64:86*/, status.Label())
+		/*line tickets/show.katana.html:64:104*/ w.Raw("</option>\n")
 	}
-	/*line tickets/show.katana.html:64*/ w.Raw("                </select>\n            </label>\n            <label class=\"text-soft\">Agent\n                <select name=\"agent_id\" class=\"field h-10\">\n                    <option value=\"\">Nobody yet</option>\n")
-	/*line tickets/show.katana.html:69*/ for _, agent := range /*line tickets/show.katana.html:69:9*/ agents {
-		/*line tickets/show.katana.html:70*/ w.Raw("                    <option value=\"")
-		/*line tickets/show.katana.html:70:35*/ katana.Escape(w /*line tickets/show.katana.html:70:37*/, agent.ID)
-		/*line tickets/show.katana.html:70:49*/ w.Raw("\" ")
-		/*line tickets/show.katana.html:70:51*/ if /*line tickets/show.katana.html:70:61*/ ticket.AgentID != nil && *ticket.AgentID == agent.ID {
+	/*line tickets/show.katana.html:66*/ w.Raw("                </select>\n            </label>\n            <label class=\"text-soft\">Agent\n                <select name=\"agent_id\" class=\"field h-10\">\n                    <option value=\"\">Nobody yet</option>\n")
+	/*line tickets/show.katana.html:71*/ for _, agent := range /*line tickets/show.katana.html:71:9*/ agents {
+		/*line tickets/show.katana.html:72*/ w.Raw("                    <option value=\"")
+		/*line tickets/show.katana.html:72:35*/ katana.Escape(w /*line tickets/show.katana.html:72:37*/, agent.ID)
+		/*line tickets/show.katana.html:72:49*/ w.Raw("\" ")
+		/*line tickets/show.katana.html:72:51*/ if /*line tickets/show.katana.html:72:61*/ ticket.AgentID != nil && *ticket.AgentID == agent.ID {
 			w.Raw("selected")
 		}
-		/*line tickets/show.katana.html:70:114*/ w.Raw(">")
-		/*line tickets/show.katana.html:70:115*/ katana.Escape(w /*line tickets/show.katana.html:70:117*/, agent.Name)
-		/*line tickets/show.katana.html:70:131*/ w.Raw("</option>\n")
+		/*line tickets/show.katana.html:72:114*/ w.Raw(">")
+		/*line tickets/show.katana.html:72:115*/ katana.Escape(w /*line tickets/show.katana.html:72:117*/, agent.Name)
+		/*line tickets/show.katana.html:72:131*/ w.Raw("</option>\n")
 	}
-	/*line tickets/show.katana.html:72*/ w.Raw("                </select>\n            </label>\n            <button class=\"button h-9 justify-self-start px-3.5 text-sm\">Save</button>\n        </form>\n        <form method=\"POST\" action=\"")
-	/*line tickets/show.katana.html:76:36*/ katana.Escape(w /*line tickets/show.katana.html:76:38*/, katana.Route(w, "tickets.tags", ticket.ID))
-	/*line tickets/show.katana.html:76:74*/ w.Raw("\" class=\"mt-6\">\n            ")
-	/*line tickets/show.katana.html:77:12*/ katana.CSRFField(w)
-	/*line tickets/show.katana.html:78*/ w.Raw("            <p class=\"text-soft\">Tags</p>\n            <div class=\"mt-2 flex flex-wrap gap-1.5\">\n")
-	/*line tickets/show.katana.html:80*/ for _, tag := range /*line tickets/show.katana.html:80:9*/ ticket.Tags {
-		/*line tickets/show.katana.html:81*/ w.Raw("                <span class=\"rounded-full bg-mist px-2.5 py-0.5 text-sm font-semibold\">")
-		/*line tickets/show.katana.html:81:87*/ katana.Escape(w /*line tickets/show.katana.html:81:89*/, tag.Name)
-		/*line tickets/show.katana.html:81:101*/ w.Raw("</span>\n")
+	/*line tickets/show.katana.html:74*/ w.Raw("                </select>\n            </label>\n            <button class=\"button h-9 justify-self-start px-3.5 text-sm\">Save</button>\n        </form>\n        <form method=\"POST\" action=\"")
+	/*line tickets/show.katana.html:78:36*/ katana.Escape(w /*line tickets/show.katana.html:78:38*/, katana.Route(w, "tickets.tags", ticket.ID))
+	/*line tickets/show.katana.html:78:74*/ w.Raw("\" class=\"mt-6\">\n            ")
+	/*line tickets/show.katana.html:79:12*/ katana.CSRFField(w)
+	/*line tickets/show.katana.html:80*/ w.Raw("            <p class=\"text-soft\">Tags</p>\n            <div class=\"mt-2 flex flex-wrap gap-1.5\">\n")
+	/*line tickets/show.katana.html:82*/ for _, tag := range /*line tickets/show.katana.html:82:9*/ ticket.Tags {
+		/*line tickets/show.katana.html:83*/ w.Raw("                <span class=\"rounded-full bg-mist px-2.5 py-0.5 text-sm font-semibold\">")
+		/*line tickets/show.katana.html:83:87*/ katana.Escape(w /*line tickets/show.katana.html:83:89*/, tag.Name)
+		/*line tickets/show.katana.html:83:101*/ w.Raw("</span>\n")
 	}
-	/*line tickets/show.katana.html:83*/ w.Raw("            </div>\n            <label class=\"sr-only\" for=\"tags\">Tags, separated by commas</label>\n            <input id=\"tags\" name=\"tags\" value=\"")
-	/*line tickets/show.katana.html:85:48*/ katana.Escape(w /*line tickets/show.katana.html:85:50*/, tagList(ticket))
-	/*line tickets/show.katana.html:85:69*/ w.Raw("\" class=\"field h-10\" placeholder=\"refund, wheels\">\n            <button class=\"button mt-2 h-9 px-3.5 text-sm\">Save tags</button>\n        </form>\n        <form method=\"POST\" action=\"")
-	/*line tickets/show.katana.html:88:36*/ katana.Escape(w /*line tickets/show.katana.html:88:38*/, katana.Route(w, "tickets.destroy", ticket.ID))
-	/*line tickets/show.katana.html:88:77*/ w.Raw("\" class=\"mt-8 border-t border-line pt-5\">\n            ")
-	/*line tickets/show.katana.html:89:12*/ katana.CSRFField(w)
-	/*line tickets/show.katana.html:90*/ w.Raw("            ")
-	/*line tickets/show.katana.html:90:12*/ katana.MethodField(w /*line tickets/show.katana.html:90:19*/, "DELETE")
-	/*line tickets/show.katana.html:91*/ w.Raw("            <button class=\"button h-9 px-3.5 text-sm text-late\">Move to bin</button>\n            <p class=\"mt-2 text-sm text-soft\">You can take it back for ")
-	/*line tickets/show.katana.html:92:71*/ katana.Escape(w /*line tickets/show.katana.html:92:73*/, models.BinDays)
-	/*line tickets/show.katana.html:92:91*/ w.Raw(" days.</p>\n        </form>\n    </aside>\n</div>\n")
-	/*line tickets/show.katana.html:96*/ w.StopSection(false)
+	/*line tickets/show.katana.html:85*/ w.Raw("            </div>\n            <label class=\"sr-only\" for=\"tags\">Tags, separated by commas</label>\n            <input id=\"tags\" name=\"tags\" value=\"")
+	/*line tickets/show.katana.html:87:48*/ katana.Escape(w /*line tickets/show.katana.html:87:50*/, tagList(ticket))
+	/*line tickets/show.katana.html:87:69*/ w.Raw("\" class=\"field h-10\" placeholder=\"refund, wheels\">\n            <button class=\"button mt-2 h-9 px-3.5 text-sm\">Save tags</button>\n        </form>\n        <form method=\"POST\" action=\"")
+	/*line tickets/show.katana.html:90:36*/ katana.Escape(w /*line tickets/show.katana.html:90:38*/, katana.Route(w, "tickets.destroy", ticket.ID))
+	/*line tickets/show.katana.html:90:77*/ w.Raw("\" class=\"mt-8 border-t border-line pt-5\">\n            ")
+	/*line tickets/show.katana.html:91:12*/ katana.CSRFField(w)
+	/*line tickets/show.katana.html:92*/ w.Raw("            ")
+	/*line tickets/show.katana.html:92:12*/ katana.MethodField(w /*line tickets/show.katana.html:92:19*/, "DELETE")
+	/*line tickets/show.katana.html:93*/ w.Raw("            <button class=\"button h-9 px-3.5 text-sm text-late\">Move to bin</button>\n            <p class=\"mt-2 text-sm text-soft\">You can take it back for ")
+	/*line tickets/show.katana.html:94:71*/ katana.Escape(w /*line tickets/show.katana.html:94:73*/, models.BinDays)
+	/*line tickets/show.katana.html:94:91*/ w.Raw(" days.</p>\n        </form>\n    </aside>\n</div>\n")
+	/*line tickets/show.katana.html:98*/ w.StopSection(false)
 	/*line tickets/show.katana.html:4*/ {
 		__d6 := NewLayoutsDeskData()
 		__d6.Title = ticket.Subject

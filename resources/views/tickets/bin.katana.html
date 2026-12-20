@@ -1,5 +1,6 @@
+@use("github.com/samehelhawary/golara-framework/pagination")
 @use("helpdesk/app/models")
-@props(tickets []*models.Ticket)
+@props(page *pagination.Simple[*models.Ticket])
 @extends("layouts.desk", {title: "Bin", active: "tickets"})
 
 @section("bar")
@@ -11,7 +12,7 @@
 
 @section("content")
 <p class="text-soft">Deleted tickets stay here for {{ models.BinDays }} days, then they are gone for good.</p>
-@forelse(tickets as ticket)
+@forelse(page.Items() as ticket)
 <div class="flex items-center gap-4 border-b border-line py-3.5">
     <x-key :number="int(ticket.ID)" />
     <span class="min-w-0 flex-1">
@@ -26,4 +27,5 @@
 @empty
 <x-empty title="The bin is empty">Deleted tickets wait here before they go.</x-empty>
 @endforelse
+<x-pages :current="page.CurrentPage()" :previous="page.PreviousPageURL()" :next="page.NextPageURL()" />
 @endsection

@@ -1,0 +1,34 @@
+@use("github.com/samehelhawary/golara-framework/pagination")
+@props(elements []pagination.Element, current int, previous string, next string)
+{{-- The page links of the desk: our own view of what a paginator knows. --}}
+@if(previous != "" || next != "")
+<nav class="mt-6 flex items-center justify-between gap-2" aria-label="Pages">
+    @if(previous != "")
+    <a href="{{ previous }}" rel="prev" class="button h-10 px-3.5 text-sm">Previous</a>
+    @else
+    <span class="button h-10 px-3.5 text-sm text-soft opacity-50" aria-disabled="true">Previous</span>
+    @endif
+    <ol class="hidden items-center gap-1 sm:flex">
+@foreach(elements as el)
+@if(el.Dots)
+        <li class="px-2 text-soft">&hellip;</li>
+@else
+@foreach(el.Pages as p)
+        <li>
+@if(p.Page == current)
+            <span aria-current="page" class="grid size-10 place-items-center rounded-lg bg-pine font-bold text-white tabular-nums">{{ p.Page }}</span>
+@else
+            <a href="{{ p.URL }}" class="grid size-10 place-items-center rounded-lg font-semibold tabular-nums hover:bg-mist" aria-label="Page {{ p.Page }}">{{ p.Page }}</a>
+@endif
+        </li>
+@endforeach
+@endif
+@endforeach
+    </ol>
+    @if(next != "")
+    <a href="{{ next }}" rel="next" class="button h-10 px-3.5 text-sm">Next</a>
+    @else
+    <span class="button h-10 px-3.5 text-sm text-soft opacity-50" aria-disabled="true">Next</span>
+    @endif
+</nav>
+@endif

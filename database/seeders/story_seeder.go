@@ -10,6 +10,7 @@ import (
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/query"
 	"github.com/samehelhawary/golara-framework/database/seed"
+	"github.com/samehelhawary/golara-framework/support/chrono"
 
 	"helpdesk/database/factories"
 )
@@ -36,7 +37,7 @@ func (StorySeeder) Run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	now := time.Now()
+	now := chrono.Now(ctx) // the app clock, in app.timezone
 	// Numbers as people type them; the Phone cast cleans them up on reading.
 	// Customers without one keep NULL.
 	phones := map[string]any{"Ada Lovelace": "0031 6-12345678", "Katherine Johnson": "+44 (0)20 7946 0018"}

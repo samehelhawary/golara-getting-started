@@ -29,9 +29,11 @@
         <section class="mt-6">
             <h2 class="border-b border-line pb-2 font-bold">History</h2>
             <ol class="mt-2 grid gap-1.5 text-sm">
-@foreach(ticket.History as event)
+@forelse(ticket.History as event)
                 <li><span class="text-soft tabular-nums">{{ event.CreatedAt.Format("Mon 15:04") }}</span> <strong>{{ event.Who() }}</strong> {{ event.Line() }}</li>
-@endforeach
+@empty
+                <li class="text-soft">No changes yet.</li>
+@endforelse
             </ol>
         </section>
         <x-notes class="mt-4" :notes="ticket.Comments" :action='route("tickets.comments", ticket.ID)' />

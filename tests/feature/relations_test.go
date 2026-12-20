@@ -23,10 +23,10 @@ func TestTheListRunsAFewQueriesForFiftyTickets(t *testing.T) {
 		}
 	}
 
-	// The numbers, the tickets, and their customers. (No ticket has an
-	// agent yet, so the agents need no query.)
-	app.ExpectsDatabaseQueryCount(3)
-	app.Get("/tickets").AssertOk().AssertSee("customer0", "customer49")
+	// The numbers, the count for the pages, one page of tickets, and their
+	// customers. (No ticket has an agent yet, so the agents need no query.)
+	app.ExpectsDatabaseQueryCount(4)
+	app.Get("/tickets").AssertOk().AssertSee("customer0", "customer19").AssertDontSee("customer20")
 }
 
 func TestATicketShowsItsConversation(t *testing.T) {

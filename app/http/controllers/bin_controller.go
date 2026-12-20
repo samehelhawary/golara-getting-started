@@ -8,6 +8,7 @@ import (
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
 
+	"helpdesk/app/desk"
 	"helpdesk/app/models"
 	"helpdesk/resources/views"
 )
@@ -19,15 +20,17 @@ type BinController struct{}
 
 // Index lists the bin, the most recently deleted first.
 func (BinController) Index(c *http.Ctx) error {
-	tickets, err := strata.Query[*models.Ticket](c).
+	// Simple pagination: no count query, only "is there a next page?".
+	page, err := strata.Query[*models.Ticket](c).
 		OnlyTrashed().
 		With(models.TicketRel.Customer).
 		OrderByDesc(models.TicketColDeletedAt).
-		Get(c)
+		OrderByDesc(models.TicketColID).
+		SimplePaginate(c, desk.PerPage, 0)
 	if err != nil {
 		return err
 	}
-	return http.RenderView(c, 200, views.TicketsBin, views.TicketsBinData{Tickets: tickets})
+	return http.RenderView(c, 200, views.TicketsBin, views.TicketsBinData{Page: page})
 }
 
 // Restore takes a ticket out of the bin: POST /tickets/{ticket}/restore.

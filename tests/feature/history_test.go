@@ -37,3 +37,10 @@ func TestOnlyRealChangesMakeHistory(t *testing.T) {
 	app.AssertDatabaseCount("ticket_events", 1).
 		AssertDatabaseHas("ticket_events", map[string]any{"what": "opened", "user_id": nil})
 }
+
+// A ticket without history says so, instead of an empty list.
+func TestNoHistoryYet(t *testing.T) {
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app.Seed("StorySeeder")
+	app.Get(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().AssertSee("No changes yet.")
+}

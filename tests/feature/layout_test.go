@@ -7,6 +7,7 @@ import (
 
 	"github.com/samehelhawary/golara-framework/view"
 
+	"github.com/samehelhawary/golara-framework/pagination"
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
@@ -44,7 +45,7 @@ func TestTheDeskLayout(t *testing.T) {
 func TestAnEmptyListSaysSo(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
-	page, err := view.RenderString(app.Context(), "tickets.index", views.TicketsIndexData{Tickets: []*models.Ticket{}})
+	page, err := view.RenderString(app.Context(), "tickets.index", views.TicketsIndexData{Page: pagination.NewLengthAware(app.Context(), []*models.Ticket{}, 0, 20, 1, pagination.Options{Path: "/tickets"})})
 	if err != nil {
 		t.Fatal(err)
 	}

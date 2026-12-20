@@ -1,5 +1,7 @@
 package enums
 
+import "slices"
+
 // Status is where a ticket is on its way from new to solved.
 type Status string
 
@@ -12,6 +14,9 @@ const (
 
 // Statuses are all cases, in order.
 var Statuses = []Status{StatusNew, StatusOpen, StatusWaiting, StatusSolved}
+
+// Valid reports whether s is one of the statuses.
+func (s Status) Valid() bool { return slices.Contains(Statuses, s) }
 
 // Label is what people read.
 func (s Status) Label() string {

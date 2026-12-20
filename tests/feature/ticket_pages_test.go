@@ -7,6 +7,7 @@ import (
 
 	"github.com/samehelhawary/golara-framework/view"
 
+	"github.com/samehelhawary/golara-framework/pagination"
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
@@ -26,7 +27,7 @@ func TestWhatPeopleWriteIsNeverCode(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 
 	evil := &models.Ticket{Subject: "<script>alert(1)</script>", Customer: &models.Customer{Name: "<b>Eve</b>"}}
-	page, err := view.RenderString(app.Context(), "tickets.index", views.TicketsIndexData{Tickets: []*models.Ticket{evil}})
+	page, err := view.RenderString(app.Context(), "tickets.index", views.TicketsIndexData{Page: pagination.NewLengthAware(app.Context(), []*models.Ticket{evil}, 1, 20, 1, pagination.Options{Path: "/tickets"})})
 	if err != nil {
 		t.Fatal(err)
 	}
