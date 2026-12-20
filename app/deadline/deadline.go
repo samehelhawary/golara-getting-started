@@ -2,9 +2,22 @@
 package deadline
 
 import (
+	"errors"
+	"fmt"
 	"slices"
 	"time"
 )
+
+// ErrUnknownPriority means that a ticket has a priority we don't have.
+var ErrUnknownPriority = errors.New("unknown priority")
+
+// ErrNeverOpen means that a policy has no working day in a whole year.
+var ErrNeverOpen = errors.New("the shop is never open")
+
+// Clock tells the time. A test can use one that stands still.
+type Clock interface {
+	Now() time.Time
+}
 
 // Policy holds the rules of one shop: the working hours allowed for each
 // priority, and when the shop is open.
@@ -40,24 +53,31 @@ type Ticket struct {
 }
 
 // Hours returns how many working hours we have to answer a ticket.
-func (p Policy) Hours(priority string) int {
+func (p Policy) Hours(priority string) (int, error) {
 	switch priority {
 	case "urgent":
-		return p.Urgent
+		return p.Urgent, nil
 	case "high":
-		return p.High
+		return p.High, nil
 	case "low":
-		return p.Low
+		return p.Low, nil
+	case "normal":
+		return p.Normal, nil
 	default:
-		return p.Normal
+		return 0, fmt.Errorf("%w %q: use low, normal, high or urgent", ErrUnknownPriority, priority)
 	}
 }
 
 // SetDue works out when the ticket is due, and writes it on the ticket.
-func (p Policy) SetDue(t *Ticket) {
-	left := time.Duration(p.Hours(t.Priority)) * time.Hour
+func (p Policy) SetDue(t *Ticket) error {
+	hours, err := p.Hours(t.Priority)
+	if err != nil {
+		return fmt.Errorf("ticket %q: %w", t.Subject, err)
+	}
+
+	left := time.Duration(hours) * time.Hour
 	now := t.Created
-	for {
+	for range 366 {
 		opens, closes := p.at(now, p.Opens), p.at(now, p.Closes)
 		if now.Before(opens) {
 			now = opens
@@ -66,12 +86,18 @@ func (p Policy) SetDue(t *Ticket) {
 			today := closes.Sub(now)
 			if left <= today {
 				t.Due = now.Add(left)
-				return
+				return nil
 			}
 			left -= today
 		}
 		now = p.at(now.AddDate(0, 0, 1), p.Opens)
 	}
+	return ErrNeverOpen
+}
+
+// Late tells whether the ticket should have had its answer by now.
+func (t Ticket) Late(clock Clock) bool {
+	return clock.Now().After(t.Due)
 }
 
 // Open tells whether the shop works on this day.
