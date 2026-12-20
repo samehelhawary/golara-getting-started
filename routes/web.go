@@ -26,6 +26,27 @@ func Web(r *routing.Router) {
 		return http.RenderView(c, 200, views.About, views.AboutData{})
 	}).As("about")
 
+	// The help centre: one address for each article.
+	r.Get("/help/{article}", func(c *http.Ctx) error {
+		return c.String(200, "The article: "+c.Param("article"))
+	}).As("help.show")
+	r.RedirectRoute("/faq", "/help/returns")
+
+	r.Group(func(r *routing.Router) {
+		r.Get("/", func(c *http.Ctx) error {
+			first := routing.URLFor(c).MustRoute("tickets.show", 1048)
+			return c.String(200, "All tickets. The first one: "+first)
+		}).As("index")
+
+		r.Get("/create", func(c *http.Ctx) error {
+			return c.String(200, "Send a ticket")
+		}).As("create")
+
+		r.Get("/{ticket}", func(c *http.Ctx) error {
+			return c.String(200, "Ticket "+c.Param("ticket"))
+		}).WhereNumber("ticket").As("show")
+	}, routing.Prefix("tickets"), routing.As("tickets."))
+
 	r.Get("/dashboard", func(c *http.Ctx) error {
 		return http.RenderView(c, 200, views.Dashboard, views.DashboardData{})
 	}).Middleware("auth", "verified").As("dashboard")
@@ -37,6 +58,11 @@ func Web(r *routing.Router) {
 	}, routing.Middleware("auth"))
 
 	Auth(r)
+
+	// Every address that no route knows.
+	r.Fallback(func(c *http.Ctx) error {
+		return c.String(404, "Nothing hangs here. Is the address right?")
+	})
 
 	// The frontend assets "npm run build" writes to public/build. In
 	// production a web server or CDN usually serves them instead.
