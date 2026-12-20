@@ -137,18 +137,18 @@ func TicketsShow(w *katana.Writer, d TicketsShowData) error {
 		/*line tickets/show.katana.html:32:85*/ w.Raw(".</p>\n            <span class=\"fuse ")
 		/*line tickets/show.katana.html:33:30*/ katana.Escape(w /*line tickets/show.katana.html:33:32*/, timeClass(ticket))
 		/*line tickets/show.katana.html:33:53*/ w.Raw("\"><i style=\"width: ")
-		/*line tickets/show.katana.html:33:72*/ katana.Escape(w /*line tickets/show.katana.html:33:74*/, fuse(ticket))
-		/*line tickets/show.katana.html:33:90*/ w.Raw("%\"></i></span>\n        ")
+		/*line tickets/show.katana.html:33:72*/ katana.Escape(w /*line tickets/show.katana.html:33:74*/, ticket.Fuse())
+		/*line tickets/show.katana.html:33:91*/ w.Raw("%\"></i></span>\n        ")
 		/*line tickets/show.katana.html:34:8*/ __c10.Slot = w.TakeSlot(__m11, katana.Attributes{})
 		/*line tickets/show.katana.html:30:8*/ if err := ComponentsCard(w, __c10); err != nil {
 			return err
 		}
 	}
 	/*line tickets/show.katana.html:35*/ w.Raw("        <dl class=\"mt-6 hidden lg:grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-2\">\n            <dt class=\"text-soft\">Status</dt><dd class=\"font-semibold\">")
-	/*line tickets/show.katana.html:36:71*/ katana.Escape(w /*line tickets/show.katana.html:36:73*/, statusName(ticket.Status))
-	/*line tickets/show.katana.html:36:102*/ w.Raw("</dd>\n            <dt class=\"text-soft\">Priority</dt><dd class=\"font-semibold capitalize\">")
-	/*line tickets/show.katana.html:37:84*/ katana.Escape(w /*line tickets/show.katana.html:37:86*/, ticket.Priority)
-	/*line tickets/show.katana.html:37:105*/ w.Raw("</dd>\n            <dt class=\"text-soft\">Agent</dt><dd class=\"font-semibold\">")
+	/*line tickets/show.katana.html:36:71*/ katana.Escape(w /*line tickets/show.katana.html:36:73*/, ticket.Status.Label())
+	/*line tickets/show.katana.html:36:98*/ w.Raw("</dd>\n            <dt class=\"text-soft\">Priority</dt><dd class=\"font-semibold\">")
+	/*line tickets/show.katana.html:37:73*/ katana.Escape(w /*line tickets/show.katana.html:37:75*/, ticket.Priority.Label())
+	/*line tickets/show.katana.html:37:102*/ w.Raw("</dd>\n            <dt class=\"text-soft\">Agent</dt><dd class=\"font-semibold\">")
 	/*line tickets/show.katana.html:38:70*/ if /*line tickets/show.katana.html:38:74*/ ticket.Agent != nil {
 		/*line tickets/show.katana.html:38:94*/ katana.Escape(w /*line tickets/show.katana.html:38:96*/, ticket.Agent.Name)
 		/*line tickets/show.katana.html:38:118*/

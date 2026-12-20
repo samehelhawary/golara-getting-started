@@ -54,7 +54,11 @@ func CustomersShow(w *katana.Writer, d CustomersShowData) error {
 	/*line customers/show.katana.html:9:63*/ katana.Escape(w /*line customers/show.katana.html:9:65*/, customer.Name)
 	/*line customers/show.katana.html:9:82*/ w.Raw("</h1>\n        <p class=\"truncate text-sm text-soft\">")
 	/*line customers/show.katana.html:10:46*/ katana.Escape(w /*line customers/show.katana.html:10:48*/, customer.Email)
-	/*line customers/show.katana.html:10:66*/ w.Raw("</p>\n    </div>\n</div>\n")
+	/*line customers/show.katana.html:10:66*/ if /*line customers/show.katana.html:10:70*/ customer.Phone != nil {
+		/*line customers/show.katana.html:10:92*/ w.Raw(" &middot; ")
+		/*line customers/show.katana.html:10:102*/ katana.Escape(w /*line customers/show.katana.html:10:104*/, customer.Phone.String())
+	}
+	/*line customers/show.katana.html:10:137*/ w.Raw("</p>\n    </div>\n</div>\n")
 	/*line customers/show.katana.html:13*/ w.StopSection(false)
 	/*line customers/show.katana.html:14*/ w.Raw("\n")
 	/*line customers/show.katana.html:15*/ w.StartSection("content")
@@ -80,10 +84,10 @@ func CustomersShow(w *katana.Writer, d CustomersShowData) error {
 			/*line customers/show.katana.html:22:84*/ w.Raw("</span>\n            ")
 			/*line customers/show.katana.html:23:12*/ {
 				__c5 := NewComponentsBadgeData()
-				__c5.Kind = /*line customers/show.katana.html:23:28*/ statusKind(ticket.Status)
+				__c5.Kind = /*line customers/show.katana.html:23:28*/ ticket.Status.Badge()
 				__m6 := w.Mark()
-				/*line customers/show.katana.html:23:55*/ katana.Escape(w /*line customers/show.katana.html:23:57*/, statusName(ticket.Status))
-				/*line customers/show.katana.html:23:86*/ __c5.Slot = w.TakeSlot(__m6, katana.Attributes{})
+				/*line customers/show.katana.html:23:51*/ katana.Escape(w /*line customers/show.katana.html:23:53*/, ticket.Status.Label())
+				/*line customers/show.katana.html:23:78*/ __c5.Slot = w.TakeSlot(__m6, katana.Attributes{})
 				/*line customers/show.katana.html:23:12*/ if err := ComponentsBadge(w, __c5); err != nil {
 					return err
 				}

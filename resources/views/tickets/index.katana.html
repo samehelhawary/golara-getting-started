@@ -27,7 +27,7 @@
             <span class="block truncate font-semibold">{{ ticket.Subject }}</span>
             <span class="block truncate text-sm text-soft">{{ ticket.Customer.Name }}</span>
         </span>
-        <span class="ticket-status"><x-badge :kind="statusKind(ticket.Status)">{{ statusName(ticket.Status) }}</x-badge></span>
+        <span class="ticket-status"><x-badge :kind="ticket.Status.Badge()">{{ ticket.Status.Label() }}</x-badge></span>
         <span class="ticket-time"><x-deadline :ticket="ticket" /></span>
         <span class="ticket-agent"><x-avatar :name="ticket.AgentName()" /></span>
     </a>

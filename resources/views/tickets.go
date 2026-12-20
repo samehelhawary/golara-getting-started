@@ -6,7 +6,6 @@ import (
 	"strings"
 	"time"
 
-	"helpdesk/app/deadline"
 	"helpdesk/app/models"
 )
 
@@ -17,28 +16,6 @@ type deskLink struct{ Name, Label, Route string }
 var deskLinks = []deskLink{
 	{"tickets", "Tickets", "tickets.index"},
 	{"help", "Help centre", "home"},
-}
-
-// statusName is the status as people say it.
-func statusName(status string) string {
-	switch status {
-	case "new":
-		return "New"
-	case "waiting":
-		return "Waiting for customer"
-	case "solved":
-		return "Solved"
-	default:
-		return "Waiting for us"
-	}
-}
-
-// statusKind is the badge for a status.
-func statusKind(status string) string {
-	if status == "new" {
-		return "ok"
-	}
-	return ""
 }
 
 // badgeClass is the look of a badge of this kind.
@@ -83,15 +60,6 @@ func timeClass(t *models.Ticket) string {
 		return "soon"
 	}
 	return ""
-}
-
-// fuse is how much of its time the ticket has left, in percent.
-func fuse(t *models.Ticket) int {
-	hours, err := deadline.Default.Hours(t.Priority)
-	if err != nil || t.Late() {
-		return 0
-	}
-	return min(100, int(100*t.Left().Hours()/float64(hours)))
 }
 
 // initials are the first letters of a name: "Ada Lovelace" is "AL".

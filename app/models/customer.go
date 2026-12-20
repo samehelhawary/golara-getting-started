@@ -2,6 +2,7 @@ package models
 
 import (
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"helpdesk/app/casts"
 )
 
 // Customer is somebody who writes to the shop.
@@ -9,10 +10,20 @@ import (
 //golara:model
 type Customer struct {
 	strata.IDModel
-	Name  string  `db:"name" fillable:""`
-	Email string  `db:"email" fillable:""`
-	Phone *string `db:"phone" fillable:""`
+	Name  string       `db:"name" fillable:""`
+	Email string       `db:"email" fillable:""`
+	Phone *casts.Phone `db:"phone" fillable:""` // nil: no number (NULL)
 
 	Tickets  []*Ticket  `rel:"hasMany"`
 	Comments []*Comment `rel:"morphMany,name=commentable"`
+}
+
+// SetPhone is a mutator: it takes the number as people type it, and an
+// empty one means no number.
+func (c *Customer) SetPhone(typed string) {
+	if p := casts.ParsePhone(typed); p.Number != "" {
+		c.Phone = &p
+		return
+	}
+	c.Phone = nil
 }

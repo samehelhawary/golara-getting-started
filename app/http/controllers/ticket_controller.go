@@ -9,7 +9,6 @@ import (
 	"github.com/samehelhawary/golara-framework/support/chrono"
 	"github.com/samehelhawary/golara-framework/validation"
 
-	"helpdesk/app/deadline"
 	"helpdesk/app/desk"
 	"helpdesk/app/http/requests"
 	"helpdesk/app/models"
@@ -79,26 +78,21 @@ func (TicketController) Store(c *http.Ctx) error {
 	if err != nil {
 		return err // back to the form, with the messages and what was typed
 	}
-	ticket := deadline.Ticket{Subject: req.Subject, Priority: req.Priority, Created: chrono.Now(c.Context())}
-	if err := deadline.Default.SetDue(&ticket); err != nil {
-		return err
-	}
-	saved, err := desk.OpenTicket(c.Context(), desk.NewTicket{
-		Email: req.Email, Subject: ticket.Subject, Priority: ticket.Priority, Due: ticket.Due,
-	})
+	// The ticket works out its own deadline from its priority.
+	ticket, err := desk.OpenTicket(c.Context(), desk.NewTicket{Email: req.Email, Subject: req.Subject, Priority: req.Priority})
 	if err != nil {
 		return err
 	}
 
 	if c.ExpectsJSON() {
-		return c.JSON(201, map[string]any{"number": saved.ID, "subject": ticket.Subject, "due": ticket.Due})
+		return c.JSON(201, map[string]any{"number": ticket.ID, "subject": ticket.Subject, "due": ticket.DueAt})
 	}
 
 	c.Session().Forget("draft")
-	c.SetCookie(http.NewCookie("priority", ticket.Priority, 60*24*365))
+	c.SetCookie(http.NewCookie("priority", string(ticket.Priority), 60*24*365))
 	// Send the browser on, so a reload doesn't send the ticket again.
 	return routing.Redirect(c).Route("tickets.create").
-		With("status", fmt.Sprintf("We got your ticket %d, %q. We answer by %s.", saved.ID, ticket.Subject, ticket.Due.Format("Mon 2 Jan 15:04"))).
+		With("status", fmt.Sprintf("We got your ticket %d, %q. We answer by %s.", ticket.ID, ticket.Subject, ticket.DueAt.Format("Mon 2 Jan 15:04"))).
 		Send()
 }
 

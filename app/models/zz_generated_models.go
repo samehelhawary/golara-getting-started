@@ -236,6 +236,13 @@ func init() {
 			}
 			return nil
 		},
+		Assign: func(m *Customer, i int, v any) (bool, error) {
+			switch i {
+			case 5:
+				return genapi.AssignPointer(&m.Phone, v)
+			}
+			return false, nil
+		},
 		AppendJSON: func(b []byte, m *Customer, i int, layout string) ([]byte, error) {
 			switch i {
 			case 0:
@@ -249,10 +256,7 @@ func init() {
 			case 4:
 				return genapi.AppendJSONString(b, m.Email), nil
 			}
-			if m.Phone == nil {
-				return append(b, "null"...), nil
-			}
-			return genapi.AppendJSONString(b, *m.Phone), nil
+			return genapi.AppendJSONValue(b, m.Phone, layout)
 		},
 		Model: func(m *Customer) *strata.Model { return &m.Model },
 		New:   func() *Customer { return new(Customer) },
@@ -585,9 +589,9 @@ func init() {
 			case 5:
 				return (*strataNullString)(&m.Subject)
 			case 6:
-				return (*strataNullString)(&m.Priority)
+				return &m.Priority
 			case 7:
-				return (*strataNullString)(&m.Status)
+				return &m.Status
 			case 8:
 				return (*strataNullTime)(&m.DueAt)
 			case 9:
@@ -638,9 +642,9 @@ func init() {
 			case 5:
 				return genapi.AppendJSONString(b, m.Subject), nil
 			case 6:
-				return genapi.AppendJSONString(b, m.Priority), nil
+				return genapi.AppendJSONValue(b, &m.Priority, layout)
 			case 7:
-				return genapi.AppendJSONString(b, m.Status), nil
+				return genapi.AppendJSONValue(b, &m.Status, layout)
 			case 8:
 				return genapi.AppendJSONTime(b, m.DueAt, layout), nil
 			}

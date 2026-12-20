@@ -6,7 +6,9 @@ import (
 
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/support/chrono"
 
+	"helpdesk/app/enums"
 	"helpdesk/app/models"
 )
 
@@ -14,8 +16,8 @@ import (
 type NewTicket struct {
 	Email    string
 	Subject  string
-	Priority string
-	Due      time.Time
+	Priority enums.Priority
+	Due      time.Time // empty: worked out from the priority, from now
 }
 
 // OpenTicket saves the customer, if they are new, and the ticket. Both
@@ -27,6 +29,11 @@ func OpenTicket(ctx context.Context, t NewTicket) (*models.Ticket, error) {
 		return nil, err
 	}
 	ticket := &models.Ticket{Subject: t.Subject, Priority: t.Priority, DueAt: t.Due}
+	if t.Due.IsZero() {
+		if err := ticket.ScheduleFrom(chrono.Now(ctx)); err != nil {
+			return nil, err
+		}
+	}
 	err = conn.Transaction(ctx, func(ctx context.Context) error {
 		customer, err := strata.Query[*models.Customer](ctx).FirstOrCreate(ctx,
 			map[string]any{models.CustomerColEmail: t.Email},

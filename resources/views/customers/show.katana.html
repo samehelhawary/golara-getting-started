@@ -7,7 +7,7 @@
     <x-avatar :name="customer.Name" />
     <div class="min-w-0">
         <h1 class="truncate text-2xl font-bold tracking-tight">{{ customer.Name }}</h1>
-        <p class="truncate text-sm text-soft">{{ customer.Email }}</p>
+        <p class="truncate text-sm text-soft">{{ customer.Email }}@if(customer.Phone != nil) &middot; {{ customer.Phone.String() }}@endif</p>
     </div>
 </div>
 @endsection
@@ -20,7 +20,7 @@
         <a href="{{ route("tickets.show", ticket.ID) }}" class="flex items-center gap-4 border-b border-line py-3.5 hover:bg-mist">
             <x-key :number="int(ticket.ID)" />
             <span class="min-w-0 flex-1 truncate font-semibold">{{ ticket.Subject }}</span>
-            <x-badge :kind="statusKind(ticket.Status)">{{ statusName(ticket.Status) }}</x-badge>
+            <x-badge :kind="ticket.Status.Badge()">{{ ticket.Status.Label() }}</x-badge>
         </a>
 @empty
         <p class="py-6 text-soft">No tickets yet.</p>

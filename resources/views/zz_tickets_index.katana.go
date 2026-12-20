@@ -109,15 +109,15 @@ func TicketsIndex(w *katana.Writer, d TicketsIndexData) error {
 				/*line tickets/index.katana.html:28:85*/ w.Raw("</span>\n        </span>\n        <span class=\"ticket-status\">")
 				/*line tickets/index.katana.html:30:36*/ {
 					__c6 := NewComponentsBadgeData()
-					__c6.Kind = /*line tickets/index.katana.html:30:52*/ statusKind(ticket.Status)
+					__c6.Kind = /*line tickets/index.katana.html:30:52*/ ticket.Status.Badge()
 					__m7 := w.Mark()
-					/*line tickets/index.katana.html:30:79*/ katana.Escape(w /*line tickets/index.katana.html:30:81*/, statusName(ticket.Status))
-					/*line tickets/index.katana.html:30:110*/ __c6.Slot = w.TakeSlot(__m7, katana.Attributes{})
+					/*line tickets/index.katana.html:30:75*/ katana.Escape(w /*line tickets/index.katana.html:30:77*/, ticket.Status.Label())
+					/*line tickets/index.katana.html:30:102*/ __c6.Slot = w.TakeSlot(__m7, katana.Attributes{})
 					/*line tickets/index.katana.html:30:36*/ if err := ComponentsBadge(w, __c6); err != nil {
 						return err
 					}
 				}
-				/*line tickets/index.katana.html:30:120*/ w.Raw("</span>\n        <span class=\"ticket-time\">")
+				/*line tickets/index.katana.html:30:112*/ w.Raw("</span>\n        <span class=\"ticket-time\">")
 				/*line tickets/index.katana.html:31:34*/ {
 					__c8 := ComponentsDeadlineData{}
 					__c8.Ticket = /*line tickets/index.katana.html:31:55*/ ticket

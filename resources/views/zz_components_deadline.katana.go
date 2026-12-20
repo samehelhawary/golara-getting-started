@@ -89,8 +89,8 @@ func ComponentsDeadline(w *katana.Writer, d ComponentsDeadlineData) error {
 	/*line components/deadline.katana.html:8:26*/ w.Raw("\n    </span>\n    <span class=\"fuse ")
 	/*line components/deadline.katana.html:10:22*/ katana.Escape(w /*line components/deadline.katana.html:10:24*/, timeClass(ticket))
 	/*line components/deadline.katana.html:10:45*/ w.Raw("\"><i style=\"width: ")
-	/*line components/deadline.katana.html:10:64*/ katana.Escape(w /*line components/deadline.katana.html:10:66*/, fuse(ticket))
-	/*line components/deadline.katana.html:10:82*/ w.Raw("%\"></i></span>\n</span>\n")
+	/*line components/deadline.katana.html:10:64*/ katana.Escape(w /*line components/deadline.katana.html:10:66*/, ticket.Fuse())
+	/*line components/deadline.katana.html:10:83*/ w.Raw("%\"></i></span>\n</span>\n")
 	return w.Err()
 }
 

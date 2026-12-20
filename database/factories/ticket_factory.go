@@ -6,6 +6,7 @@ import (
 	"github.com/samehelhawary/golara-framework/database/strata/factory"
 	"github.com/samehelhawary/golara-framework/support/chrono"
 
+	"helpdesk/app/enums"
 	"helpdesk/app/models"
 )
 
@@ -26,8 +27,8 @@ var TicketFactory = factory.New(func(f *factory.F) *models.Ticket {
 	created := now.Add(-time.Duration(f.IntRange(10, 60*24*3)) * time.Minute)
 	t := &models.Ticket{
 		Subject:  f.RandomString(subjects),
-		Priority: f.RandomString([]string{"low", "normal", "normal", "normal", "high", "urgent"}),
-		Status:   f.RandomString([]string{"new", "open", "open", "waiting"}),
+		Priority: pick(f, enums.PriorityLow, enums.PriorityNormal, enums.PriorityNormal, enums.PriorityNormal, enums.PriorityHigh, enums.PriorityUrgent),
+		Status:   pick(f, enums.StatusNew, enums.StatusOpen, enums.StatusOpen, enums.StatusWaiting),
 		DueAt:    now.Add(time.Duration(f.IntRange(20, 60*24*2)) * time.Minute),
 	}
 	t.CreatedAt = created // a set time is kept; an empty one becomes now
@@ -38,5 +39,8 @@ var TicketFactory = factory.New(func(f *factory.F) *models.Ticket {
 	}).
 	Define("solved", func(f *factory.F, t *models.Ticket) {
 		solved := t.CreatedAt.Add(time.Duration(f.IntRange(30, 600)) * time.Minute)
-		t.Status, t.SolvedAt, t.DueAt = "solved", &solved, solved.Add(time.Hour)
+		t.Status, t.SolvedAt, t.DueAt = enums.StatusSolved, &solved, solved.Add(time.Hour)
 	})
+
+// pick is one of the values, at random; repeat a value to make it likelier.
+func pick[T any](f *factory.F, values ...T) T { return values[f.IntN(len(values))] }

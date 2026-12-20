@@ -37,10 +37,13 @@ func (StorySeeder) Run(ctx context.Context) error {
 		return err
 	}
 	now := time.Now()
+	// Numbers as people type them; the Phone cast cleans them up on reading.
+	// Customers without one keep NULL.
+	phones := map[string]any{"Ada Lovelace": "0031 6-12345678", "Katherine Johnson": "+44 (0)20 7946 0018"}
 	customers := map[string]int64{}
 	for _, name := range []string{"Ada Lovelace", "Mary Jackson", "Dorothy Vaughan", "Katherine Johnson", "Jocelyn Bell"} {
 		id, err := query.Table(conn, "customers").InsertGetID(ctx, map[string]any{
-			"name": name, "email": emailOf(name, "example.com"), "created_at": now, "updated_at": now,
+			"name": name, "email": emailOf(name, "example.com"), "phone": phones[name], "created_at": now, "updated_at": now,
 		})
 		if err != nil {
 			return err

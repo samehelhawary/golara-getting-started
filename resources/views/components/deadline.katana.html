@@ -7,5 +7,5 @@
 @endif
         {{ left(ticket) }}
     </span>
-    <span class="fuse {{ timeClass(ticket) }}"><i style="width: {{ fuse(ticket) }}%"></i></span>
+    <span class="fuse {{ timeClass(ticket) }}"><i style="width: {{ ticket.Fuse() }}%"></i></span>
 </span>
