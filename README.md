@@ -54,7 +54,7 @@ git switch main                  # back to the newest episode
 | `golara dock down` | Remove the containers, and keep the data (`down -v` deletes it) |
 | `golara dock app migrate` | Run a console command (`golara dock app list` shows them all) |
 | `golara dock psql` | Open the database |
-| `golara dock npm run dev` | Update CSS and JavaScript while you work |
+| `golara dock npm run dev` | Update CSS and JavaScript while you work (on Windows from episode 5 on) |
 | `golara dock test` | Run the tests |
 
 | Address | What you find there |
