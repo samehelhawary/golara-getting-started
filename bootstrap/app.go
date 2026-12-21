@@ -41,6 +41,9 @@ func App() *foundation.Builder {
 			m.Prepend(middleware.RequestID(middleware.RequestIDOptions{}))
 			// Headers that make browsers stricter with our pages.
 			m.Append(middleware.SecurityHeaders(middleware.DefaultSecurityHeaders()))
+			// Three photos of up to 5 MB each, and the form: more than the
+			// 8 MiB a request may have by default.
+			m.MaxPostSize(16 << 20)
 			m.Alias("area", appmiddleware.InArea)
 			m.Alias("role", appmiddleware.HasRole)
 

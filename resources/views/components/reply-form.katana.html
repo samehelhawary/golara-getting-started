@@ -1,0 +1,11 @@
+@props(action string, placeholder string = "Write a reply")
+<form method="POST" action="{{ action }}" enctype="multipart/form-data" {{ attributes.Merge("class", "rounded-xl border border-line bg-white p-4") }}>
+    @csrf
+    <label class="sr-only" for="reply-message">Your reply</label>
+    <textarea id="reply-message" name="message" rows="3" class="field mt-0 @error("message") field-bad @enderror" placeholder="{{ placeholder }}">{{ old("message") }}</textarea>
+    @error("message")
+    <p class="err"><x-icon name="late" /> {{ message }}</p>
+    @enderror
+    <x-file-field class="mt-3" />
+    <button class="button button-go mt-3">Send reply</button>
+</form>

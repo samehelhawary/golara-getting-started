@@ -101,26 +101,43 @@ func TicketsMine(w *katana.Writer, d TicketsMineData) error {
 			/*line tickets/mine.katana.html:24:44*/ katana.Escape(w /*line tickets/mine.katana.html:24:46*/, author(ticket, reply))
 			/*line tickets/mine.katana.html:24:71*/ w.Raw("</strong> <span class=\"text-soft\">")
 			/*line tickets/mine.katana.html:24:105*/ katana.Escape(w /*line tickets/mine.katana.html:24:107*/, reply.CreatedAt.Format("Mon 15:04"))
-			/*line tickets/mine.katana.html:24:146*/ w.Raw("</span></p>\n            <p>")
-			/*line tickets/mine.katana.html:25:15*/ katana.Escape(w /*line tickets/mine.katana.html:25:17*/, reply.Body)
-			/*line tickets/mine.katana.html:25:31*/ w.Raw("</p>\n        </div>\n    </article>\n")
+			/*line tickets/mine.katana.html:24:146*/ w.Raw("</span></p>\n            <p class=\"whitespace-pre-line\">")
+			/*line tickets/mine.katana.html:25:43*/ katana.Escape(w /*line tickets/mine.katana.html:25:45*/, reply.Body)
+			/*line tickets/mine.katana.html:25:59*/ w.Raw("</p>\n            ")
+			/*line tickets/mine.katana.html:26:12*/ {
+				__c5 := NewComponentsAttachmentsData()
+				__c5.Files = /*line tickets/mine.katana.html:26:35*/ reply.Attachments
+				/*line tickets/mine.katana.html:26:12*/ if err := ComponentsAttachments(w, __c5); err != nil {
+					return err
+				}
+			}
+			/*line tickets/mine.katana.html:27*/ w.Raw("        </div>\n    </article>\n")
 		}
-		/*line tickets/mine.katana.html:28*/ if __empty1 {
-			/*line tickets/mine.katana.html:29*/ w.Raw("    ")
-			/*line tickets/mine.katana.html:29:4*/ {
-				__c5 := ComponentsEmptyData{}
-				__c5.Title = "We got your ticket"
-				__m6 := w.Mark()
-				/*line tickets/mine.katana.html:29:40*/ w.Raw("Our answer appears here.")
-				/*line tickets/mine.katana.html:29:64*/ __c5.Slot = w.TakeSlot(__m6, katana.Attributes{})
-				/*line tickets/mine.katana.html:29:4*/ if err := ComponentsEmpty(w, __c5); err != nil {
+		/*line tickets/mine.katana.html:29*/ if __empty1 {
+			/*line tickets/mine.katana.html:30*/ w.Raw("    ")
+			/*line tickets/mine.katana.html:30:4*/ {
+				__c6 := ComponentsEmptyData{}
+				__c6.Title = "We got your ticket"
+				__m7 := w.Mark()
+				/*line tickets/mine.katana.html:30:40*/ w.Raw("Our answer appears here.")
+				/*line tickets/mine.katana.html:30:64*/ __c6.Slot = w.TakeSlot(__m7, katana.Attributes{})
+				/*line tickets/mine.katana.html:30:4*/ if err := ComponentsEmpty(w, __c6); err != nil {
 					return err
 				}
 			}
 		}
 	}
-	/*line tickets/mine.katana.html:31*/ w.Raw("</div>\n")
-	/*line tickets/mine.katana.html:32*/ w.StopSection(false)
+	/*line tickets/mine.katana.html:32*/ w.Raw("    ")
+	/*line tickets/mine.katana.html:32:4*/ {
+		__c8 := NewComponentsReplyFormData()
+		__c8.Action = /*line tickets/mine.katana.html:32:27*/ katana.Route(w, "tickets.replies.store", ticket.ID)
+		__c8.Placeholder = "Add something, or answer our question"
+		/*line tickets/mine.katana.html:32:4*/ if err := ComponentsReplyForm(w, __c8); err != nil {
+			return err
+		}
+	}
+	/*line tickets/mine.katana.html:33*/ w.Raw("</div>\n")
+	/*line tickets/mine.katana.html:34*/ w.StopSection(false)
 	/*line tickets/mine.katana.html:4*/ if err := LayoutsSite(w, LayoutsSiteData{Title: ticket.Subject}); err != nil {
 		return err
 	}

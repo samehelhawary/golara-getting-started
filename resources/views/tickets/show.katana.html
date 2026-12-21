@@ -20,12 +20,14 @@
             <x-avatar :name="author(ticket, reply)" />
             <div class="max-w-2xl rounded-xl px-4 py-3 @if(reply.ByTeam()) bg-mint @else bg-mist @endif">
                 <p class="mb-1 text-sm"><strong>{{ author(ticket, reply) }}</strong> <span class="text-soft">{{ reply.CreatedAt.Format("15:04") }}</span></p>
-                <p>{{ reply.Body }}</p>
+                <p class="whitespace-pre-line">{{ reply.Body }}</p>
+                <x-attachments :files="reply.Attachments" :deletable="true" />
             </div>
         </article>
 @empty
         <x-empty title="No messages yet">The customer's words appear here.</x-empty>
 @endforelse
+        <x-reply-form :action='route("tickets.replies.store", ticket.ID)' placeholder="Answer the customer" />
         <section class="mt-6">
             <h2 class="border-b border-line pb-2 font-bold">History</h2>
             <ol class="mt-2 grid gap-1.5 text-sm">

@@ -74,7 +74,7 @@ func TicketsCreate(w *katana.Writer, d TicketsCreateData) error {
 	}
 	/*line tickets/create.katana.html:9*/ w.Raw("<form method=\"POST\" action=\"")
 	/*line tickets/create.katana.html:9:28*/ katana.Escape(w /*line tickets/create.katana.html:9:30*/, katana.Route(w, "tickets.store"))
-	/*line tickets/create.katana.html:9:56*/ w.Raw("\" class=\"mt-8 space-y-6\">\n    ")
+	/*line tickets/create.katana.html:9:56*/ w.Raw("\" enctype=\"multipart/form-data\" class=\"mt-8 space-y-6\">\n    ")
 	/*line tickets/create.katana.html:10:4*/ katana.CSRFField(w)
 	/*line tickets/create.katana.html:11*/ w.Raw("    <label class=\"block font-semibold\">Your email\n        <input name=\"email\" type=\"email\" value=\"")
 	/*line tickets/create.katana.html:12:48*/ katana.Escape(w /*line tickets/create.katana.html:12:50*/, katana.Old(w, "email"))
@@ -164,10 +164,17 @@ func TicketsCreate(w *katana.Writer, d TicketsCreateData) error {
 		/*line tickets/create.katana.html:41:46*/ katana.Escape(w /*line tickets/create.katana.html:41:48*/, message)
 		/*line tickets/create.katana.html:41:59*/ w.Raw("</p>\n        ")
 	}
-	/*line tickets/create.katana.html:43*/ w.Raw("    </fieldset>\n    <div class=\"flex flex-wrap gap-2.5\">\n        <button class=\"button button-go\">Send ticket</button>\n        <button formaction=\"")
-	/*line tickets/create.katana.html:46:28*/ katana.Escape(w /*line tickets/create.katana.html:46:30*/, katana.Route(w, "tickets.draft"))
-	/*line tickets/create.katana.html:46:56*/ w.Raw("\" class=\"button\">Save draft</button>\n    </div>\n</form>\n")
-	/*line tickets/create.katana.html:49*/ w.StopSection(false)
+	/*line tickets/create.katana.html:43*/ w.Raw("    </fieldset>\n    ")
+	/*line tickets/create.katana.html:44:4*/ {
+		__c6 := ComponentsFileFieldData{}
+		/*line tickets/create.katana.html:44:4*/ if err := ComponentsFileField(w, __c6); err != nil {
+			return err
+		}
+	}
+	/*line tickets/create.katana.html:45*/ w.Raw("    <div class=\"flex flex-wrap gap-2.5\">\n        <button class=\"button button-go\">Send ticket</button>\n        <button formaction=\"")
+	/*line tickets/create.katana.html:47:28*/ katana.Escape(w /*line tickets/create.katana.html:47:30*/, katana.Route(w, "tickets.draft"))
+	/*line tickets/create.katana.html:47:56*/ w.Raw("\" class=\"button\">Save draft</button>\n    </div>\n</form>\n")
+	/*line tickets/create.katana.html:50*/ w.StopSection(false)
 	/*line tickets/create.katana.html:2*/ if err := LayoutsSite(w, LayoutsSiteData{Title: "Send a ticket"}); err != nil {
 		return err
 	}

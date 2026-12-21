@@ -25,12 +25,13 @@ type Ticket struct {
 	DueAt              time.Time      `db:"due_at"`
 	SolvedAt           *time.Time     `db:"solved_at"`
 
-	Customer *Customer      `rel:"belongsTo"`
-	Agent    *User          `rel:"belongsTo,foreignKey=agent_id"`
-	Replies  []*Reply       `rel:"hasMany"`
-	Tags     []*Tag         `rel:"belongsToMany"`
-	Comments []*Comment     `rel:"morphMany,name=commentable"`
-	History  []*TicketEvent `rel:"hasMany"`
+	Customer    *Customer      `rel:"belongsTo"`
+	Agent       *User          `rel:"belongsTo,foreignKey=agent_id"`
+	Replies     []*Reply       `rel:"hasMany"`
+	Attachments []*Attachment  `rel:"hasMany"`
+	Tags        []*Tag         `rel:"belongsToMany"`
+	Comments    []*Comment     `rel:"morphMany,name=commentable"`
+	History     []*TicketEvent `rel:"hasMany"`
 }
 
 // Saving is a hook: Strata runs it before every insert and update. A solved

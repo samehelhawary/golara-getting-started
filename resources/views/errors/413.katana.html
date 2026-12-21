@@ -1,0 +1,7 @@
+@props(status int = 413)
+@extends("errors.layout", {status: status, title: "Too big"})
+
+@section("content")
+<h1 class="mt-2 text-4xl font-bold tracking-tight">Those files are too big together</h1>
+<p class="mt-2.5 mb-6 text-lg text-mint">Send at most 3 files of 5 MB each. Go back, choose smaller ones, and send the form again.</p>
+@endsection

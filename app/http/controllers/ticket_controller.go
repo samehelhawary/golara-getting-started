@@ -103,8 +103,12 @@ func (TicketController) Store(c *http.Ctx) error {
 		return err // back to the form, with the messages and what was typed
 	}
 	// The ticket works out its own deadline from its priority.
-	ticket, err := desk.OpenTicket(c, desk.NewTicket{Email: req.Email, Subject: req.Subject, Priority: req.Priority})
+	ticket, err := desk.OpenTicket(c, desk.NewTicket{Email: req.Email, Subject: req.Subject, Message: req.Message, Priority: req.Priority})
 	if err != nil {
+		return err
+	}
+	// The photos and PDFs go with the first message.
+	if _, err := desk.Attach(c, ticket, ticket.Replies[0], c.FormFiles("files")); err != nil {
 		return err
 	}
 
@@ -130,7 +134,7 @@ func (TicketController) Show(c *http.Ctx) error {
 	if gate.Denies(c, "update", ticket) {
 		err := strata.Load(c, ticket, models.TicketRel.Customer,
 			models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
-				With(models.ReplyRel.User))
+				With(models.ReplyRel.User, models.ReplyRel.Attachments))
 		if err != nil {
 			return err
 		}
@@ -140,7 +144,7 @@ func (TicketController) Show(c *http.Ctx) error {
 	err := strata.Load(c, ticket,
 		models.TicketRel.Customer, models.TicketRel.Agent, models.TicketRel.Tags,
 		models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
-			With(models.ReplyRel.User),
+			With(models.ReplyRel.User, models.ReplyRel.Attachments),
 		models.TicketRel.History.Constrain(func(q *strata.Q[*models.TicketEvent]) { q.OrderBy(models.TicketEventColID) }).
 			With(models.TicketEventRel.User),
 		models.TicketRel.Comments.Constrain(func(q *strata.Q[*models.Comment]) { q.OrderBy(models.CommentColID) }).

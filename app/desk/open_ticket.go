@@ -16,13 +16,14 @@ import (
 type NewTicket struct {
 	Email    string
 	Subject  string
+	Message  string // the first reply; empty: none
 	Priority enums.Priority
 	Due      time.Time // empty: worked out from the priority, from now
 }
 
-// OpenTicket saves the customer, if they are new, and the ticket. Both
-// happen, or neither: a ticket never loses its customer, and a failed
-// ticket leaves no customer behind.
+// OpenTicket saves the customer, if they are new, the ticket and its first
+// message, which ticket.Replies holds then. All happen, or none: a ticket
+// never loses its customer, and a failed ticket leaves no customer behind.
 func OpenTicket(ctx context.Context, t NewTicket) (*models.Ticket, error) {
 	conn, err := database.ManagerFrom(ctx).Connection()
 	if err != nil {
@@ -42,7 +43,15 @@ func OpenTicket(ctx context.Context, t NewTicket) (*models.Ticket, error) {
 			return err
 		}
 		ticket.CustomerID = customer.ID
-		return strata.Save(ctx, ticket)
+		if err := strata.Save(ctx, ticket); err != nil {
+			return err
+		}
+		if t.Message == "" {
+			return nil
+		}
+		first := &models.Reply{TicketID: ticket.ID, Body: t.Message}
+		ticket.Replies = []*models.Reply{first}
+		return strata.Save(ctx, first)
 	})
 	return ticket, err
 }

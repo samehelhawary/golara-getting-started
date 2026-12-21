@@ -61,7 +61,7 @@ func LayoutsDesk(w *katana.Writer, d LayoutsDeskData) error {
 	/*line layouts/desk.katana.html:7:18*/ w.Raw(" - ")
 	/*line layouts/desk.katana.html:7:21*/ katana.Escape(w /*line layouts/desk.katana.html:7:23*/, katana.Config(w, "app.name"))
 	/*line layouts/desk.katana.html:7:45*/ w.Raw("</title>\n<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%2724%27 width=%2726%27 height=%274.5%27 rx=%272.2%27 fill=%27%230d3b33%27/%3E%3Cpath d=%27M6 21.5a10 10 0 0 1 20 0z%27 fill=%27%23f0c35a%27/%3E%3Crect x=%2714.2%27 y=%275%27 width=%273.6%27 height=%277.5%27 rx=%271.8%27 fill=%27%230d3b33%27/%3E%3C/svg%3E\">\n")
-	/*line layouts/desk.katana.html:9*/ if err := vite.Render(w, []string{ /*line layouts/desk.katana.html:9:7*/ "resources/css/app.css"}); err != nil {
+	/*line layouts/desk.katana.html:9*/ if err := vite.Render(w, []string{ /*line layouts/desk.katana.html:9:7*/ "resources/css/app.css" /*line layouts/desk.katana.html:9:31*/, "resources/js/app.js"}); err != nil {
 		return err
 	}
 	/*line layouts/desk.katana.html:10*/ w.Raw("</head>\n<body class=\"bg-white font-sans text-ink antialiased\">\n<div class=\"md:grid md:min-h-screen md:grid-cols-[232px_1fr]\">\n    <aside class=\"hidden flex-col gap-1 bg-pine px-3.5 py-5 text-mint md:sticky md:top-0 md:flex md:h-screen\">\n        ")

@@ -11,6 +11,153 @@ import (
 	"github.com/samehelhawary/golara-framework/database/strata/genapi"
 )
 
+// AttachmentRel holds the relations of Attachment.
+var AttachmentRel = struct {
+	Ticket *strata.Relation[*Attachment, *Ticket]
+	Reply  *strata.Relation[*Attachment, *Reply]
+}{
+	Ticket: &strata.Relation[*Attachment, *Ticket]{
+		Name: "ticket",
+		Kind: strata.BelongsTo,
+		One:  func(m *Attachment) **Ticket { return &m.Ticket },
+	},
+	Reply: &strata.Relation[*Attachment, *Reply]{
+		Name: "reply",
+		Kind: strata.BelongsTo,
+		One:  func(m *Attachment) **Reply { return &m.Reply },
+	},
+}
+
+// Column names of Attachment.
+const (
+	AttachmentColID        = "id"
+	AttachmentColCreatedAt = "created_at"
+	AttachmentColUpdatedAt = "updated_at"
+	AttachmentColTicketID  = "ticket_id"
+	AttachmentColReplyID   = "reply_id"
+	AttachmentColName      = "name"
+	AttachmentColPath      = "path"
+	AttachmentColMimeType  = "mime_type"
+	AttachmentColSize      = "size"
+)
+
+// AttachmentCols holds the column names of Attachment.
+var AttachmentCols = struct {
+	ID        string
+	CreatedAt string
+	UpdatedAt string
+	TicketID  string
+	ReplyID   string
+	Name      string
+	Path      string
+	MimeType  string
+	Size      string
+}{
+	ID:        AttachmentColID,
+	CreatedAt: AttachmentColCreatedAt,
+	UpdatedAt: AttachmentColUpdatedAt,
+	TicketID:  AttachmentColTicketID,
+	ReplyID:   AttachmentColReplyID,
+	Name:      AttachmentColName,
+	Path:      AttachmentColPath,
+	MimeType:  AttachmentColMimeType,
+	Size:      AttachmentColSize,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*Attachment]{
+		Name:         "Attachment",
+		Table:        "attachments",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{AttachmentColID, AttachmentColCreatedAt, AttachmentColUpdatedAt, AttachmentColTicketID, AttachmentColReplyID, AttachmentColName, AttachmentColPath, AttachmentColMimeType, AttachmentColSize},
+		Track:        true,
+		Guarded:      []string{"*"},
+		Relations:    []strata.Relationship[*Attachment]{AttachmentRel.Ticket, AttachmentRel.Reply},
+		Ptr: func(m *Attachment, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullInt64)(&m.TicketID)
+			case 4:
+				return &m.ReplyID
+			case 5:
+				return (*strataNullString)(&m.Name)
+			case 6:
+				return (*strataNullString)(&m.Path)
+			case 7:
+				return (*strataNullString)(&m.MimeType)
+			case 8:
+				return (*strataNullInt64)(&m.Size)
+			}
+			return nil
+		},
+		Value: func(m *Attachment, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.TicketID
+			case 4:
+				return m.ReplyID
+			case 5:
+				return m.Name
+			case 6:
+				return m.Path
+			case 7:
+				return m.MimeType
+			case 8:
+				return m.Size
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *Attachment, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			case 3:
+				return strconv.AppendInt(b, m.TicketID, 10), nil
+			case 4:
+				if m.ReplyID == nil {
+					return append(b, "null"...), nil
+				}
+				return strconv.AppendInt(b, *m.ReplyID, 10), nil
+			case 5:
+				return genapi.AppendJSONString(b, m.Name), nil
+			case 6:
+				return genapi.AppendJSONString(b, m.Path), nil
+			case 7:
+				return genapi.AppendJSONString(b, m.MimeType), nil
+			}
+			return strconv.AppendInt(b, m.Size, 10), nil
+		},
+		Model: func(m *Attachment) *strata.Model { return &m.Model },
+		New:   func() *Attachment { return new(Attachment) },
+		NewN:  func(n int) *Attachment { return &make([]Attachment, n)[0] },
+		Copy:  func(dst, src *Attachment) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes Attachment as the source framework's toJson.
+func (m Attachment) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
 // CommentRel holds the relations of Comment.
 var CommentRel = struct {
 	Commentable *strata.Relation[*Comment, *strata.Morph]
@@ -288,8 +435,9 @@ func (m Customer) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) 
 
 // ReplyRel holds the relations of Reply.
 var ReplyRel = struct {
-	Ticket *strata.Relation[*Reply, *Ticket]
-	User   *strata.Relation[*Reply, *User]
+	Ticket      *strata.Relation[*Reply, *Ticket]
+	User        *strata.Relation[*Reply, *User]
+	Attachments *strata.Relation[*Reply, *Attachment]
 }{
 	Ticket: &strata.Relation[*Reply, *Ticket]{
 		Name: "ticket",
@@ -300,6 +448,11 @@ var ReplyRel = struct {
 		Name: "user",
 		Kind: strata.BelongsTo,
 		One:  func(m *Reply) **User { return &m.User },
+	},
+	Attachments: &strata.Relation[*Reply, *Attachment]{
+		Name: "attachments",
+		Kind: strata.HasMany,
+		Many: func(m *Reply) *[]*Attachment { return &m.Attachments },
 	},
 }
 
@@ -344,7 +497,7 @@ func init() {
 		Track:        true,
 		Fillable:     []string{ReplyColBody},
 		Guarded:      []string{"*"},
-		Relations:    []strata.Relationship[*Reply]{ReplyRel.Ticket, ReplyRel.User},
+		Relations:    []strata.Relationship[*Reply]{ReplyRel.Ticket, ReplyRel.User, ReplyRel.Attachments},
 		Ptr: func(m *Reply, i int) any {
 			switch i {
 			case 0:
@@ -603,12 +756,13 @@ func (m Tag) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
 
 // TicketRel holds the relations of Ticket.
 var TicketRel = struct {
-	Customer *strata.Relation[*Ticket, *Customer]
-	Agent    *strata.Relation[*Ticket, *User]
-	Replies  *strata.Relation[*Ticket, *Reply]
-	Tags     *strata.Relation[*Ticket, *Tag]
-	Comments *strata.Relation[*Ticket, *Comment]
-	History  *strata.Relation[*Ticket, *TicketEvent]
+	Customer    *strata.Relation[*Ticket, *Customer]
+	Agent       *strata.Relation[*Ticket, *User]
+	Replies     *strata.Relation[*Ticket, *Reply]
+	Attachments *strata.Relation[*Ticket, *Attachment]
+	Tags        *strata.Relation[*Ticket, *Tag]
+	Comments    *strata.Relation[*Ticket, *Comment]
+	History     *strata.Relation[*Ticket, *TicketEvent]
 }{
 	Customer: &strata.Relation[*Ticket, *Customer]{
 		Name: "customer",
@@ -625,6 +779,11 @@ var TicketRel = struct {
 		Name: "replies",
 		Kind: strata.HasMany,
 		Many: func(m *Ticket) *[]*Reply { return &m.Replies },
+	},
+	Attachments: &strata.Relation[*Ticket, *Attachment]{
+		Name: "attachments",
+		Kind: strata.HasMany,
+		Many: func(m *Ticket) *[]*Attachment { return &m.Attachments },
 	},
 	Tags: &strata.Relation[*Ticket, *Tag]{
 		Name: "tags",
@@ -701,7 +860,7 @@ func init() {
 		SoftDelete:   TicketColDeletedAt,
 		Fillable:     []string{TicketColSubject, TicketColPriority},
 		Guarded:      []string{"*"},
-		Relations:    []strata.Relationship[*Ticket]{TicketRel.Customer, TicketRel.Agent, TicketRel.Replies, TicketRel.Tags, TicketRel.Comments, TicketRel.History},
+		Relations:    []strata.Relationship[*Ticket]{TicketRel.Customer, TicketRel.Agent, TicketRel.Replies, TicketRel.Attachments, TicketRel.Tags, TicketRel.Comments, TicketRel.History},
 		Ptr: func(m *Ticket, i int) any {
 			switch i {
 			case 0:

@@ -6,7 +6,7 @@
 @if(draft)
 <p class="mt-2 text-soft">We kept your draft.</p>
 @endif
-<form method="POST" action="{{ route("tickets.store") }}" class="mt-8 space-y-6">
+<form method="POST" action="{{ route("tickets.store") }}" enctype="multipart/form-data" class="mt-8 space-y-6">
     @csrf
     <label class="block font-semibold">Your email
         <input name="email" type="email" value="{{ old("email") }}" autocomplete="email" class="field @error("email") field-bad @enderror">
@@ -41,6 +41,7 @@
         <p class="err"><x-icon name="late" /> {{ message }}</p>
         @enderror
     </fieldset>
+    <x-file-field />
     <div class="flex flex-wrap gap-2.5">
         <button class="button button-go">Send ticket</button>
         <button formaction="{{ route("tickets.draft") }}" class="button">Save draft</button>

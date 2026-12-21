@@ -37,8 +37,8 @@ func Web(r *routing.Router) {
 
 	// Customers open tickets without an account: the form, the draft and
 	// sending it.
-	r.Resource("tickets", controllers.TicketController{}).Only("create")
-	r.Resource("tickets", controllers.TicketController{}).Only("store").Middleware("throttle:tickets")
+	r.Resource("tickets", controllers.TicketController{}).Only("create", "store").
+		MiddlewareFor("store", "throttle:tickets")
 	r.Post("/tickets/draft", controllers.TicketController{}.SaveDraft).As("tickets.draft")
 
 	// The other five ticket pages are the desk: index, show, edit, update and
@@ -51,6 +51,16 @@ func Web(r *routing.Router) {
 	// decides (app/policies/ticket_policy.go).
 	r.Resource("tickets", controllers.TicketController{}).Only("show").
 		Middleware("auth", "verified", "can:view,ticket")
+
+	// Replies, from the customer of the ticket or the team, and their files.
+	// A file has no address of its own: its ticket's policy decides.
+	routebind.Model[*models.Attachment](r, "attachment")
+	r.Post("/tickets/{ticket}/replies", controllers.ReplyController{}.Store).
+		Middleware("auth", "verified", "can:view,ticket").As("tickets.replies.store")
+	r.Get("/attachments/{attachment}", controllers.AttachmentController{}.Show).
+		Middleware("auth", "verified").As("attachments.show")
+	r.Delete("/attachments/{attachment}", controllers.AttachmentController{}.Destroy).
+		Middleware("auth", "verified").As("attachments.destroy")
 
 	r.Group(func(r *routing.Router) {
 		r.Get("/export", controllers.ExportTickets{}.Handle).Middleware("password.confirm").As("export") // every ticket at once: the password again first

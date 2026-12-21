@@ -13,8 +13,9 @@ type Reply struct {
 	UserID   *int64 `db:"user_id"` // the agent who wrote it; nil for the customer
 	Body     string `db:"body" fillable:""`
 
-	Ticket *Ticket `rel:"belongsTo"`
-	User   *User   `rel:"belongsTo"`
+	Ticket      *Ticket       `rel:"belongsTo"`
+	User        *User         `rel:"belongsTo"`
+	Attachments []*Attachment `rel:"hasMany"`
 }
 
 // ByTeam reports whether an agent wrote the reply.

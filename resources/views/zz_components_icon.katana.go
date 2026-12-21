@@ -76,31 +76,37 @@ func ComponentsIcon(w *katana.Writer, d ComponentsIconData) error {
 	/*line components/icon.katana.html:2:5*/ katana.Escape(w /*line components/icon.katana.html:2:7*/, attributes.Merge("class", "size-[1.2em] shrink-0"))
 	/*line components/icon.katana.html:2:61*/ w.Raw(" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n")
 	/*line components/icon.katana.html:3*/ switch /*line components/icon.katana.html:3:8*/ name {
-	/*line components/icon.katana.html:4:4*/ case /*line components/icon.katana.html:4:10*/ "late":
-		/*line components/icon.katana.html:5*/ w.Raw("    <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>\n    ")
+	/*line components/icon.katana.html:4:4*/ case /*line components/icon.katana.html:4:10*/ "clip":
+		/*line components/icon.katana.html:5*/ w.Raw("    <path d=\"m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48\"/>\n    ")
 		/*line components/icon.katana.html:7:5*/
-	case /*line components/icon.katana.html:7:10*/ "clock":
-		/*line components/icon.katana.html:8*/ w.Raw("    <circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>\n    ")
+	case /*line components/icon.katana.html:7:10*/ "file":
+		/*line components/icon.katana.html:8*/ w.Raw("    <path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/>\n    ")
 		/*line components/icon.katana.html:10:5*/
-	case /*line components/icon.katana.html:10:10*/ "tickets":
-		/*line components/icon.katana.html:11*/ w.Raw("    <polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\"/>\n    ")
+	case /*line components/icon.katana.html:10:10*/ "late":
+		/*line components/icon.katana.html:11*/ w.Raw("    <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>\n    ")
 		/*line components/icon.katana.html:13:5*/
-	case /*line components/icon.katana.html:13:10*/ "help":
-		/*line components/icon.katana.html:14*/ w.Raw("    <circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.93 4.93 4.24 4.24\"/><path d=\"m14.83 9.17 4.24-4.24\"/><path d=\"m14.83 14.83 4.24 4.24\"/><path d=\"m9.17 14.83-4.24 4.24\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>\n    ")
+	case /*line components/icon.katana.html:13:10*/ "clock":
+		/*line components/icon.katana.html:14*/ w.Raw("    <circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>\n    ")
 		/*line components/icon.katana.html:16:5*/
-	case /*line components/icon.katana.html:16:10*/ "plus":
-		/*line components/icon.katana.html:17*/ w.Raw("    <path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>\n    ")
+	case /*line components/icon.katana.html:16:10*/ "tickets":
+		/*line components/icon.katana.html:17*/ w.Raw("    <polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\"/>\n    ")
 		/*line components/icon.katana.html:19:5*/
-	case /*line components/icon.katana.html:19:10*/ "nobody":
-		/*line components/icon.katana.html:20*/ w.Raw("    <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\"/><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\"/>\n    ")
+	case /*line components/icon.katana.html:19:10*/ "help":
+		/*line components/icon.katana.html:20*/ w.Raw("    <circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.93 4.93 4.24 4.24\"/><path d=\"m14.83 9.17 4.24-4.24\"/><path d=\"m14.83 14.83 4.24 4.24\"/><path d=\"m9.17 14.83-4.24 4.24\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>\n    ")
 		/*line components/icon.katana.html:22:5*/
-	case /*line components/icon.katana.html:22:10*/ "team":
-		/*line components/icon.katana.html:23*/ w.Raw("    <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>\n    ")
+	case /*line components/icon.katana.html:22:10*/ "plus":
+		/*line components/icon.katana.html:23*/ w.Raw("    <path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>\n    ")
 		/*line components/icon.katana.html:25:5*/
-	case /*line components/icon.katana.html:25:10*/ "back":
-		/*line components/icon.katana.html:26*/ w.Raw("    <path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>\n    ")
+	case /*line components/icon.katana.html:25:10*/ "nobody":
+		/*line components/icon.katana.html:26*/ w.Raw("    <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\"/><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\"/>\n    ")
+		/*line components/icon.katana.html:28:5*/
+	case /*line components/icon.katana.html:28:10*/ "team":
+		/*line components/icon.katana.html:29*/ w.Raw("    <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>\n    ")
+		/*line components/icon.katana.html:31:5*/
+	case /*line components/icon.katana.html:31:10*/ "back":
+		/*line components/icon.katana.html:32*/ w.Raw("    <path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>\n    ")
 	}
-	/*line components/icon.katana.html:29*/ w.Raw("</svg>\n")
+	/*line components/icon.katana.html:35*/ w.Raw("</svg>\n")
 	return w.Err()
 }
 
