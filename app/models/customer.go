@@ -1,6 +1,8 @@
 package models
 
 import (
+	"time"
+
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/mail"
 
@@ -18,6 +20,11 @@ type Customer struct {
 	// UserID is the customer's account; nil until they confirm their
 	// address.
 	UserID *int64 `db:"user_id"`
+	// From the company directory (episode 61); nil until it answered,
+	// and when it doesn't know the address.
+	Company    *string    `db:"company"`
+	TimeZone   *string    `db:"time_zone"`
+	LookedUpAt *time.Time `db:"looked_up_at"`
 
 	User *User `rel:"belongsTo"`
 

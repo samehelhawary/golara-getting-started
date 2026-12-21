@@ -14,6 +14,7 @@ func RegisterListeners(d *golaraevents.Dispatcher) {
 	golaraevents.ListenHandler[events.TicketTaken](d, AnnounceTake{})
 	golaraevents.ListenHandler[events.TicketOpened](d, CountTicket{})
 	golaraevents.ListenHandler[auth.Verified](d, LinkCustomer{})
+	golaraevents.ListenHandler[events.TicketOpened](d, LookUpCustomer{})
 	golaraevents.ListenHandler[events.TicketOpened](d, SendTicketReceived{})
 	golaraevents.ListenHandler[events.TicketOpened](d, TellTheRoom{})
 }
@@ -21,6 +22,7 @@ func RegisterListeners(d *golaraevents.Dispatcher) {
 // The queued listeners, which the queue worker builds by name.
 func init() {
 	queue.RegisterListener[AnnounceTake, events.TicketTaken]("listeners.AnnounceTake", func() AnnounceTake { return AnnounceTake{} })
+	queue.RegisterListener[LookUpCustomer, events.TicketOpened]("listeners.LookUpCustomer", func() LookUpCustomer { return LookUpCustomer{} })
 	queue.RegisterListener[SendTicketReceived, events.TicketOpened]("listeners.SendTicketReceived", func() SendTicketReceived { return SendTicketReceived{} })
 	queue.RegisterListener[TellTheRoom, events.TicketOpened]("listeners.TellTheRoom", func() TellTheRoom { return TellTheRoom{} })
 }

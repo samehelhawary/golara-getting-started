@@ -324,32 +324,41 @@ var CustomerRel = struct {
 
 // Column names of Customer.
 const (
-	CustomerColID        = "id"
-	CustomerColCreatedAt = "created_at"
-	CustomerColUpdatedAt = "updated_at"
-	CustomerColName      = "name"
-	CustomerColEmail     = "email"
-	CustomerColPhone     = "phone"
-	CustomerColUserID    = "user_id"
+	CustomerColID         = "id"
+	CustomerColCreatedAt  = "created_at"
+	CustomerColUpdatedAt  = "updated_at"
+	CustomerColName       = "name"
+	CustomerColEmail      = "email"
+	CustomerColPhone      = "phone"
+	CustomerColUserID     = "user_id"
+	CustomerColCompany    = "company"
+	CustomerColTimeZone   = "time_zone"
+	CustomerColLookedUpAt = "looked_up_at"
 )
 
 // CustomerCols holds the column names of Customer.
 var CustomerCols = struct {
-	ID        string
-	CreatedAt string
-	UpdatedAt string
-	Name      string
-	Email     string
-	Phone     string
-	UserID    string
+	ID         string
+	CreatedAt  string
+	UpdatedAt  string
+	Name       string
+	Email      string
+	Phone      string
+	UserID     string
+	Company    string
+	TimeZone   string
+	LookedUpAt string
 }{
-	ID:        CustomerColID,
-	CreatedAt: CustomerColCreatedAt,
-	UpdatedAt: CustomerColUpdatedAt,
-	Name:      CustomerColName,
-	Email:     CustomerColEmail,
-	Phone:     CustomerColPhone,
-	UserID:    CustomerColUserID,
+	ID:         CustomerColID,
+	CreatedAt:  CustomerColCreatedAt,
+	UpdatedAt:  CustomerColUpdatedAt,
+	Name:       CustomerColName,
+	Email:      CustomerColEmail,
+	Phone:      CustomerColPhone,
+	UserID:     CustomerColUserID,
+	Company:    CustomerColCompany,
+	TimeZone:   CustomerColTimeZone,
+	LookedUpAt: CustomerColLookedUpAt,
 }
 
 func init() {
@@ -362,7 +371,7 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{CustomerColID, CustomerColCreatedAt, CustomerColUpdatedAt, CustomerColName, CustomerColEmail, CustomerColPhone, CustomerColUserID},
+		Columns:      []string{CustomerColID, CustomerColCreatedAt, CustomerColUpdatedAt, CustomerColName, CustomerColEmail, CustomerColPhone, CustomerColUserID, CustomerColCompany, CustomerColTimeZone, CustomerColLookedUpAt},
 		Track:        true,
 		Fillable:     []string{CustomerColName, CustomerColEmail, CustomerColPhone},
 		Guarded:      []string{"*"},
@@ -383,6 +392,12 @@ func init() {
 				return &m.Phone
 			case 6:
 				return &m.UserID
+			case 7:
+				return &m.Company
+			case 8:
+				return &m.TimeZone
+			case 9:
+				return &m.LookedUpAt
 			}
 			return nil
 		},
@@ -402,6 +417,12 @@ func init() {
 				return m.Phone
 			case 6:
 				return m.UserID
+			case 7:
+				return m.Company
+			case 8:
+				return m.TimeZone
+			case 9:
+				return m.LookedUpAt
 			}
 			return nil
 		},
@@ -426,11 +447,26 @@ func init() {
 				return genapi.AppendJSONString(b, m.Email), nil
 			case 5:
 				return genapi.AppendJSONValue(b, m.Phone, layout)
+			case 6:
+				if m.UserID == nil {
+					return append(b, "null"...), nil
+				}
+				return strconv.AppendInt(b, *m.UserID, 10), nil
+			case 7:
+				if m.Company == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONString(b, *m.Company), nil
+			case 8:
+				if m.TimeZone == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONString(b, *m.TimeZone), nil
 			}
-			if m.UserID == nil {
+			if m.LookedUpAt == nil {
 				return append(b, "null"...), nil
 			}
-			return strconv.AppendInt(b, *m.UserID, 10), nil
+			return genapi.AppendJSONTime(b, *m.LookedUpAt, layout), nil
 		},
 		Model: func(m *Customer) *strata.Model { return &m.Model },
 		New:   func() *Customer { return new(Customer) },

@@ -116,6 +116,21 @@ services:
     volumes:
       - ./tools:/app/tools:ro
 
+  # A pretend company directory, for development only:
+  # tools/company-directory.mjs. For an email address it answers the
+  # company and the time zone (episode 61). The app calls it as
+  # directory:8083; this machine at localhost:8083.
+  directory:
+    image: node:24-bookworm-slim
+    working_dir: /app
+    command: ["node", "tools/company-directory.mjs"]
+    environment:
+      DIRECTORY_KEY: "${DIRECTORY_KEY:-local-only}"
+    ports:
+      - "${FORWARD_DIRECTORY_PORT:-8083}:8083"
+    volumes:
+      - ./tools:/app/tools:ro
+
   s3:
     image: rustfs/rustfs:1.0.7
     ports:
