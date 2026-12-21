@@ -74,10 +74,11 @@ func (t *Ticket) Saved(ctx context.Context) error {
 }
 
 // ScheduleFrom sets when the ticket is due: its priority's working hours,
-// counted from the given time with the shop's opening hours (chapter 2).
-func (t *Ticket) ScheduleFrom(from time.Time) error {
+// counted from the given time with the shop's opening hours (chapter 2),
+// by the rules the managers set (desk.Policy, episode 64).
+func (t *Ticket) ScheduleFrom(rules deadline.Policy, from time.Time) error {
 	d := deadline.Ticket{Subject: t.Subject, Priority: string(t.Priority), Created: from}
-	if err := deadline.Default.SetDue(&d); err != nil {
+	if err := rules.SetDue(&d); err != nil {
 		return err
 	}
 	t.DueAt = d.Due
@@ -91,13 +92,14 @@ func (t *Ticket) Late() bool { return t.SolvedAt == nil && time.Now().After(t.Du
 func (t *Ticket) Left() time.Duration { return time.Until(t.DueAt) }
 
 // Fuse is how much of its time the ticket has left, in percent: 100 when
-// it has just arrived, 0 when it is late.
+// it has just arrived, 0 when it is late. Its time runs from when it came
+// in to its deadline, whatever the rules were then (episode 64).
 func (t *Ticket) Fuse() int {
-	hours, err := t.Priority.Hours()
-	if err != nil || hours == 0 || t.Late() {
+	total := t.DueAt.Sub(t.CreatedAt)
+	if total <= 0 || t.Late() {
 		return 0
 	}
-	return min(100, int(100*t.Left().Hours()/float64(hours)))
+	return max(0, min(100, int(100*t.Left()/total)))
 }
 
 // AgentName is the name of the agent, or "" when nobody has the ticket.

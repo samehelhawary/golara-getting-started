@@ -34,7 +34,11 @@ func OpenTicket(ctx context.Context, t NewTicket) (*models.Ticket, error) {
 	}
 	ticket := &models.Ticket{Subject: t.Subject, Priority: t.Priority, DueAt: t.Due}
 	if t.Due.IsZero() {
-		if err := ticket.ScheduleFrom(chrono.Now(ctx)); err != nil {
+		rules, err := Policy(ctx)
+		if err != nil {
+			return nil, err
+		}
+		if err := ticket.ScheduleFrom(rules, chrono.Now(ctx)); err != nil {
 			return nil, err
 		}
 	}

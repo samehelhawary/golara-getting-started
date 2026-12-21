@@ -88,6 +88,8 @@ git switch main                  # back to the newest episode
 
 `/manager` is a React area next to the Katana pages, made with Golara Bridge: the controllers in `app/http/controllers/manager` answer with a component of `resources/js/Pages` and its props, and the Bridge client goes from page to page without loading them again. It has its own root view (`resources/views/app.katana.html`), CSS and JavaScript (`resources/css/manager.css`, `resources/js/manager.jsx`), so neither side loads the other's. After changing them, run `golara dock npm run build`. `migrate:fresh --seed` also seeds four weeks of history for the chart (`HistorySeeder`).
 
+From episode 64, managers set the deadline rules and the holidays at <http://localhost:8000/manager/rules>. They live in the tables `desk_rules` and `holidays`, and the cache keeps them until a manager saves (`desk.Policy`), so the app and the worker see a change at once. New tickets get the new rules; tickets that have a deadline keep it. The "Right now" box reloads only its numbers every 15 seconds (a partial reload), so the forms keep what is typed.
+
 ### Webhooks (from episode 62)
 
 Porter posts `ticket.opened` and `ticket.solved` to `WEBHOOK_URL`, signed with `WEBHOOK_SECRET`: the header `Porter-Signature: t=<unix time>,v1=<hex>` is the HMAC-SHA256 of the time, a dot and the body. A receiver checks the **bytes it received**, as they came: decoding the JSON and encoding it again changes them (Go writes `&` as `\u0026`). `Porter-Delivery` is the same for every retry of one webhook; a receiver that is down gets it again in 10 seconds, a minute, 10 minutes and an hour.

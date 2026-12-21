@@ -13,6 +13,10 @@ func Manager(r *routing.Router) {
 	r.Group(func(r *routing.Router) {
 		r.Get("/", manager.DashboardController{}.Show).As("dashboard")
 		r.Get("/agents", manager.DashboardController{}.Agents).As("agents")
+		r.Get("/rules", manager.RulesController{}.Edit).As("rules")
+		r.Put("/rules", manager.RulesController{}.Update).As("rules.update")
+		r.Post("/holidays", manager.RulesController{}.StoreHoliday).As("holidays.store")
+		r.Delete("/holidays/{holiday}", manager.RulesController{}.DestroyHoliday).As("holidays.destroy")
 	}, routing.Prefix("manager"), routing.As("manager."),
 		routing.Middleware("auth", "verified", "role:admin", "area:manager", middleware.HandleBridgeRequests))
 }

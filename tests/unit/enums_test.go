@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"helpdesk/app/casts"
+	"helpdesk/app/deadline"
 	"helpdesk/app/enums"
 	"helpdesk/app/models"
 )
@@ -29,7 +30,7 @@ func TestATicketKnowsWhenItIsDue(t *testing.T) {
 	// (8 hours) is due on Monday at 14:00.
 	friday := time.Date(2027, 1, 8, 16, 0, 0, 0, time.UTC)
 	ticket := &models.Ticket{Subject: "Gears skip", Priority: enums.PriorityHigh}
-	if err := ticket.ScheduleFrom(friday); err != nil {
+	if err := ticket.ScheduleFrom(deadline.Default, friday); err != nil {
 		t.Fatal(err)
 	}
 	if want := time.Date(2027, 1, 11, 14, 0, 0, 0, time.UTC); !ticket.DueAt.Equal(want) {
