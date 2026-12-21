@@ -63,7 +63,8 @@ git switch main                  # back to the newest episode
 |---|---|
 | <http://localhost:8000> | The help desk |
 | <http://localhost:8025> | Every mail it sends |
+| <http://localhost:8082> | The pretend company sign-in (from episode 36): pick a colleague, no password |
 
 Is a port already in use on your computer? Set another one in `.env`, such as
-`APP_PORT=8001`, change the port in `APP_URL` too, and run `golara dock up -d`
+`APP_PORT=8001` (or `FORWARD_MAILPIT_DASHBOARD_PORT`, `FORWARD_LOGIN_PORT`), change the port in `APP_URL` too, and run `golara dock up -d`
 again.

@@ -128,10 +128,17 @@ func AuthLogin(w *katana.Writer, d AuthLoginData) error {
 		/*line auth/login.katana.html:25:78*/ katana.Escape(w /*line auth/login.katana.html:25:80*/, katana.Route(w, "password.request"))
 		/*line auth/login.katana.html:25:109*/ w.Raw("\">Forgot your password?</a>\n        ")
 	}
-	/*line auth/login.katana.html:27*/ w.Raw("    </div>\n</form>\n<p class=\"mt-6 border-t border-line pt-5 text-soft\">New here? <a class=\"font-semibold text-pine underline underline-offset-4\" href=\"")
-	/*line auth/login.katana.html:29:132*/ katana.Escape(w /*line auth/login.katana.html:29:134*/, katana.Route(w, "register"))
-	/*line auth/login.katana.html:29:155*/ w.Raw("\">Make an account</a></p>\n")
-	/*line auth/login.katana.html:30*/ w.StopSection(false)
+	/*line auth/login.katana.html:27*/ w.Raw("    </div>\n</form>\n")
+	/*line auth/login.katana.html:29*/ {
+		__c12 := ComponentsSocialButtonsData{}
+		/*line auth/login.katana.html:29*/ if err := ComponentsSocialButtons(w, __c12); err != nil {
+			return err
+		}
+	}
+	/*line auth/login.katana.html:30*/ w.Raw("<p class=\"mt-6 border-t border-line pt-5 text-soft\">New here? <a class=\"font-semibold text-pine underline underline-offset-4\" href=\"")
+	/*line auth/login.katana.html:30:132*/ katana.Escape(w /*line auth/login.katana.html:30:134*/, katana.Route(w, "register"))
+	/*line auth/login.katana.html:30:155*/ w.Raw("\">Make an account</a></p>\n")
+	/*line auth/login.katana.html:31*/ w.StopSection(false)
 	/*line auth/login.katana.html:2*/ {
 		__d1 := NewLayoutsGuestData()
 		__d1.Title = "Sign in"

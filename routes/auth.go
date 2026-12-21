@@ -21,6 +21,10 @@ func Auth(r *routing.Router) {
 
 		r.Get("/reset-password/{token}", auth.NewPasswordController{}.Create).As("password.reset")
 		r.Post("/reset-password", auth.NewPasswordController{}.Store).As("password.store")
+
+		// Sign in with another service: the company account.
+		r.Get("/auth/{provider}/redirect", auth.SocialController{}.Redirect).As("social.redirect")
+		r.Get("/auth/{provider}/callback", auth.SocialController{}.Callback).As("social.callback")
 	}, routing.Middleware("guest"))
 
 	r.Group(func(r *routing.Router) {

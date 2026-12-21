@@ -1,6 +1,7 @@
 package bootstrap
 
 import (
+	"github.com/samehelhawary/golara-framework/contrib/social"
 	"github.com/samehelhawary/golara-framework/foundation"
 
 	"helpdesk/app/providers"
@@ -11,5 +12,6 @@ import (
 func Providers() []foundation.Provider {
 	return []foundation.Provider{
 		providers.AppServiceProvider{},
+		social.Provider{}, // sign in with another service: contrib/social
 	}
 }

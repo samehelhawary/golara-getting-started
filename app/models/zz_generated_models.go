@@ -407,6 +407,106 @@ func init() {
 // MarshalJSON encodes Reply as the source framework's toJson.
 func (m Reply) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
 
+// Column names of SocialAccount.
+const (
+	SocialAccountColID             = "id"
+	SocialAccountColCreatedAt      = "created_at"
+	SocialAccountColUpdatedAt      = "updated_at"
+	SocialAccountColUserID         = "user_id"
+	SocialAccountColProvider       = "provider"
+	SocialAccountColProviderUserID = "provider_user_id"
+)
+
+// SocialAccountCols holds the column names of SocialAccount.
+var SocialAccountCols = struct {
+	ID             string
+	CreatedAt      string
+	UpdatedAt      string
+	UserID         string
+	Provider       string
+	ProviderUserID string
+}{
+	ID:             SocialAccountColID,
+	CreatedAt:      SocialAccountColCreatedAt,
+	UpdatedAt:      SocialAccountColUpdatedAt,
+	UserID:         SocialAccountColUserID,
+	Provider:       SocialAccountColProvider,
+	ProviderUserID: SocialAccountColProviderUserID,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*SocialAccount]{
+		Name:         "SocialAccount",
+		Table:        "social_accounts",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{SocialAccountColID, SocialAccountColCreatedAt, SocialAccountColUpdatedAt, SocialAccountColUserID, SocialAccountColProvider, SocialAccountColProviderUserID},
+		Track:        true,
+		Fillable:     []string{SocialAccountColUserID, SocialAccountColProvider, SocialAccountColProviderUserID},
+		Guarded:      []string{"*"},
+		Ptr: func(m *SocialAccount, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullInt64)(&m.UserID)
+			case 4:
+				return (*strataNullString)(&m.Provider)
+			case 5:
+				return (*strataNullString)(&m.ProviderUserID)
+			}
+			return nil
+		},
+		Value: func(m *SocialAccount, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.UserID
+			case 4:
+				return m.Provider
+			case 5:
+				return m.ProviderUserID
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *SocialAccount, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			case 3:
+				return strconv.AppendInt(b, m.UserID, 10), nil
+			case 4:
+				return genapi.AppendJSONString(b, m.Provider), nil
+			}
+			return genapi.AppendJSONString(b, m.ProviderUserID), nil
+		},
+		Model: func(m *SocialAccount) *strata.Model { return &m.Model },
+		New:   func() *SocialAccount { return new(SocialAccount) },
+		NewN:  func(n int) *SocialAccount { return &make([]SocialAccount, n)[0] },
+		Copy:  func(dst, src *SocialAccount) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes SocialAccount as the source framework's toJson.
+func (m SocialAccount) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
 // TagRel holds the relations of Tag.
 var TagRel = struct {
 	Tickets *strata.Relation[*Tag, *Ticket]
