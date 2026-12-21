@@ -34,6 +34,14 @@ func Configure(r *config.Repository) error {
 	}
 
 	// Where customers can write when they cannot send a ticket.
+	// Our own cache store (episode 72): it counts the hits and the misses
+	// of the store inside, Redis here. CACHE_STORE=counted uses it.
+	if err := r.Set("cache.stores.counted", map[string]any{
+		"driver": "counting",
+		"store":  env.String("CACHE_COUNTED_STORE", "redis"),
+	}); err != nil {
+		return err
+	}
 	if err := r.Set("support.address", env.String("SUPPORT_ADDRESS", "help@example.com")); err != nil {
 		return err
 	}
