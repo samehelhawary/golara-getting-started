@@ -3,8 +3,11 @@ package notifications
 import (
 	"context"
 	"fmt"
+	"time"
 
+	"github.com/samehelhawary/golara-framework/log"
 	"github.com/samehelhawary/golara-framework/notify"
+	"github.com/samehelhawary/golara-framework/queue"
 
 	"helpdesk/app/notifications/chat"
 )
@@ -24,6 +27,23 @@ type UrgentTicket struct {
 // ShouldQueue: the worker calls the chat tool, so a slow chat never slows
 // the customer down.
 func (UrgentTicket) ShouldQueue() {}
+
+// Options: when the chat tool is down, try again later: five attempts in
+// about three minutes, each one cut off after 30 seconds. Backoff alone
+// isn't enough: without Tries, a job gets one attempt.
+func (UrgentTicket) Options() queue.Options {
+	return queue.Options{
+		Tries:   5,
+		Backoff: []time.Duration{10 * time.Second, 30 * time.Second, time.Minute},
+		Timeout: 30 * time.Second,
+	}
+}
+
+// Failed runs once, when the last attempt has failed: the job is kept in
+// failed_jobs, and queue:retry sends it again.
+func (n UrgentTicket) Failed(ctx context.Context, err error) {
+	log.Warn(ctx, "the team's room didn't hear about an urgent ticket", "ticket", n.Ticket, "error", err)
+}
 
 // Via returns the notification's delivery channels: our own chat channel.
 func (UrgentTicket) Via(ctx context.Context, notifiable any) []string {

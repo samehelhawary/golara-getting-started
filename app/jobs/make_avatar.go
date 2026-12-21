@@ -2,10 +2,13 @@ package jobs
 
 import (
 	"context"
+	"strconv"
+	"time"
 
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/log"
 	"github.com/samehelhawary/golara-framework/queue"
+	"github.com/samehelhawary/golara-framework/queue/middleware"
 
 	"helpdesk/app/desk"
 	"helpdesk/app/models"
@@ -20,6 +23,21 @@ func init() { queue.Register[MakeAvatar]("jobs.MakeAvatar") }
 type MakeAvatar struct {
 	UserID int64  `json:"user_id"`
 	Photo  string `json:"photo"` // on desk.UploadDisk
+}
+
+// Options: a job that waits for the lock below is put back and counts an
+// attempt, so it gets a few.
+func (MakeAvatar) Options() queue.Options {
+	return queue.Options{Tries: 3, Backoff: []time.Duration{5 * time.Second}}
+}
+
+// Middleware: never two avatars of one person at once. Each one replaces
+// the previous photo, so two quick uploads running together could delete
+// the photo the other just saved. The second waits five seconds instead.
+func (j MakeAvatar) Middleware() []queue.Middleware {
+	return []queue.Middleware{
+		middleware.WithoutOverlapping(strconv.FormatInt(j.UserID, 10)).ReleaseAfter(5 * time.Second).ExpireAfter(time.Minute),
+	}
 }
 
 // Handle makes the avatar. A user who deleted their account meanwhile
