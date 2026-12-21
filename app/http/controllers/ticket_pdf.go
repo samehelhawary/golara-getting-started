@@ -17,12 +17,15 @@ import (
 // TicketPDF prints a ticket as a PDF: GET /tickets/1086/pdf.
 type TicketPDF struct{}
 
-// Handle runs weasyprint and sends the PDF. That the agent printed the
-// ticket goes into its history after the response: the agent doesn't
-// wait for it.
-func (TicketPDF) Handle(c *http.Ctx) error {
+// Handle prints the ticket and sends the PDF. The container gives it the
+// printer (episode 66): the route uses HandleHandler, which "golara gen di"
+// wrote. That the agent printed the ticket goes into its history after
+// the response: the agent doesn't wait for it.
+//
+//golara:inject
+func (TicketPDF) Handle(c *http.Ctx, printer pdf.Printer) error {
 	ticket, _ := routebind.Get[*models.Ticket](c, "ticket")
-	file, err := pdf.Ticket(c, ticket)
+	file, err := printer.Ticket(c, ticket)
 	if err != nil {
 		return err
 	}

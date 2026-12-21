@@ -5,11 +5,13 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/process"
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
+	"helpdesk/app/desk"
 	"helpdesk/app/models"
 	"helpdesk/app/pdf"
 	"helpdesk/bootstrap"
@@ -102,4 +104,39 @@ func TestPrintSeveralTickets(t *testing.T) {
 	}
 
 	app.Command("tickets:pdf", "999").ExpectsOutputToContain("there is no ticket 999").AssertExitCode(1)
+}
+
+// fakePrinter is a Printer without weasyprint: its "PDF" is the subject.
+type fakePrinter struct{}
+
+func (fakePrinter) Ticket(ctx context.Context, ticket *models.Ticket) ([]byte, error) {
+	return []byte("%PDF-fake " + ticket.Subject), nil
+}
+
+// The printer is a service (episode 66): a test swaps it for a fake in one
+// line, and the route uses the fake. Swap names the type the container
+// resolves, pdf.Printer: Swap(fakePrinter{}) alone binds a fakePrinter,
+// which nothing asks for, and weasyprint runs.
+func TestThePrinterIsAService(t *testing.T) {
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), gtest.Swap[pdf.Printer](fakePrinter{}))
+	app.Seed("StorySeeder")
+	ticket, agent := bentWheel(t, app)
+	app.ActingAs(agent)
+
+	app.Get(fmt.Sprintf("/tickets/%d/pdf", ticket.ID)).AssertOk().AssertSeeText("%PDF-fake Front wheel arrived bent")
+}
+
+// The rules, the directory and the printer are singletons: the container
+// builds each once, when the app starts.
+func TestTheDeskServicesAreSingletons(t *testing.T) {
+	app := gtest.NewApp(t, bootstrap.App, gtest.Config("services.directory.url", "http://directory.test"))
+	if gtest.Make[*desk.Rulebook](app) != gtest.Make[*desk.Rulebook](app) {
+		t.Error("two Rulebooks")
+	}
+	if d := gtest.Make[*desk.Directory](app); d.BaseURL != "http://directory.test" || d.Timeout != 2*time.Second {
+		t.Errorf("the directory is %+v", d)
+	}
+	if _, ok := gtest.Make[pdf.Printer](app).(*pdf.Weasyprint); !ok {
+		t.Error("the printer isn't weasyprint")
+	}
 }

@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/samehelhawary/golara-framework/config"
+	"github.com/samehelhawary/golara-framework/container"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/http/client"
@@ -34,15 +34,19 @@ type Person struct {
 	TimeZone string `json:"time_zone"`
 }
 
-// TheDirectory is the directory of services.directory in the configuration.
-func TheDirectory(ctx context.Context) Directory {
-	cfg := foundation.FromContext(ctx).Config()
-	timeout, _ := time.ParseDuration(config.Get[string](cfg, "services.directory.timeout"))
-	return Directory{
-		BaseURL: config.Get[string](cfg, "services.directory.url"),
-		Key:     config.Get[string](cfg, "services.directory.key"),
-		Timeout: timeout,
-	}
+// NewDirectory is the directory of services.directory in the
+// configuration: the container builds it once (episode 66).
+//
+//golara:singleton
+//golara:inject url=config:services.directory.url key=config:services.directory.key timeout=config:services.directory.timeout
+func NewDirectory(url, key, timeout string) *Directory {
+	d, _ := time.ParseDuration(timeout)
+	return &Directory{BaseURL: url, Key: key, Timeout: d}
+}
+
+// TheDirectory is the container's Directory.
+func TheDirectory(ctx context.Context) *Directory {
+	return must(container.Make[*Directory](foundation.FromContext(ctx).Container()))
 }
 
 func (d Directory) request() *client.PendingRequest { return d.configure(client.New()) }
