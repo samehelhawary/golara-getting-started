@@ -21,6 +21,7 @@ import (
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/support/chrono"
 
+	"helpdesk/app/cachestore"
 	"helpdesk/app/enums"
 	"helpdesk/app/listeners"
 	"helpdesk/app/models"
@@ -38,6 +39,9 @@ func (AppServiceProvider) Register(ctx context.Context, app *foundation.App) err
 	foundation.AuthModel[*models.User](app, "User")
 	// Disks with the "s3" driver: the s3 disk of config/filesystems.
 	s3.Register(app.Storage())
+	// Our own cache driver, "counting": it counts hits and misses around
+	// another store (episode 72).
+	cachestore.Register(app.Cache())
 	// Pictures with libvips when the app is built with "-tags vips", as in
 	// golara dock: several times faster for photos. Elsewhere (go test on
 	// your computer, without cgo) they stay with the pure Go driver.

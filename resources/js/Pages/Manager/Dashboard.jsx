@@ -18,8 +18,27 @@ function Number({ label, value, late }) {
     );
 }
 
-// The props come from DashboardController.Show: the JSON of desk.Dashboard.
-export default function Dashboard({ numbers }) {
+// CacheHits is how often the cache found what the app asked for.
+function CacheHits({ cache }) {
+    const reads = cache.hits + cache.misses;
+    const rate = reads ? Math.round((cache.hits / reads) * 100) : 0;
+    const since = new Date(cache.since).toLocaleTimeString('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit' });
+    return (
+        <div className="mt-6 border-t border-line pt-5">
+            <h2 className="text-lg font-bold">Cache</h2>
+            <p className="mt-1 text-sm text-soft">Reads since {since}, when the app started.</p>
+            <p className="mt-3 text-2xl font-bold tabular-nums">{reads ? `${rate}% found` : 'No reads yet'}</p>
+            <div className="mt-2 h-2.5 rounded-full bg-mist" role="img" aria-label={`${cache.hits} hits and ${cache.misses} misses`}>
+                <div className="h-full rounded-full bg-go" style={{ width: `${rate}%` }} />
+            </div>
+            <p className="mt-2 flex justify-between text-sm"><span>{cache.hits.toLocaleString('en-GB')} hits</span><span className="text-soft">{cache.misses.toLocaleString('en-GB')} misses</span></p>
+        </div>
+    );
+}
+
+// The props come from DashboardController.Show: the JSON of desk.Dashboard,
+// and cache: the counts of our own cache driver (episode 72), if it is used.
+export default function Dashboard({ numbers, cache }) {
     const most = Math.max(1, ...numbers.priorities.map((p) => p.open));
     const total = numbers.days.reduce((n, d) => n + d.new, 0);
 
@@ -52,6 +71,7 @@ export default function Dashboard({ numbers }) {
                             </li>
                         ))}
                     </ul>
+                    {cache && <CacheHits cache={cache} />}
                 </section>
             </div>
         </>

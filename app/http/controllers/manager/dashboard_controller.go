@@ -4,9 +4,11 @@ package manager
 
 import (
 	"github.com/samehelhawary/golara-framework/bridge"
+	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/support/chrono"
 
+	"helpdesk/app/cachestore"
 	"helpdesk/app/desk"
 )
 
@@ -19,7 +21,15 @@ func (DashboardController) Show(c *http.Ctx) error {
 	if err != nil {
 		return err
 	}
-	return bridge.Render(c, "Manager/Dashboard", bridge.Props{"numbers": d})
+	props := bridge.Props{"numbers": d}
+	// The hits and misses of our own cache driver, when the default store
+	// is one (episode 72).
+	if s, err := foundation.FromContext(c.Context()).Cache().Store(); err == nil {
+		if counting, ok := cachestore.Of(s); ok {
+			props["cache"] = counting.Stats()
+		}
+	}
+	return bridge.Render(c, "Manager/Dashboard", props)
 }
 
 // Agents is every agent's work: resources/js/Pages/Manager/Agents.jsx.

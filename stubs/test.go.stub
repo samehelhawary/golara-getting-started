@@ -1,0 +1,13 @@
+package {{ package }}
+
+import (
+	"testing"
+
+	gtest "github.com/samehelhawary/golara-framework/testing"
+)
+
+func {{ name }}(t *testing.T) {
+	app := newApp(t, gtest.RefreshDatabase())
+
+	app.Get("/").AssertOk()
+}
