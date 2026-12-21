@@ -1,0 +1,58 @@
+{
+    "required": "حقل :attribute مطلوب.",
+    "email": "يجب أن يكون :attribute عنوان بريد إلكتروني صحيحًا.",
+    "string": "يجب أن يكون :attribute نصًا.",
+    "array": "يجب أن يكون :attribute قائمة.",
+    "file": "يجب أن يكون :attribute ملفًا.",
+    "confirmed": "تأكيد :attribute غير مطابق.",
+    "unique": ":attribute مستخدم من قبل.",
+    "in": "قيمة :attribute المختارة غير صحيحة.",
+    "enum": "قيمة :attribute المختارة غير صحيحة.",
+    "mimes": "يجب أن يكون :attribute ملفًا من نوع: :values.",
+    "max": {
+        "string": "يجب ألا يزيد :attribute على :max حرفًا.",
+        "numeric": "يجب ألا يزيد :attribute على :max.",
+        "file": "يجب ألا يزيد حجم :attribute على :max كيلوبايت.",
+        "array": "يجب ألا يحتوي :attribute على أكثر من :max عناصر."
+    },
+    "min": {
+        "string": "يجب أن يحتوي :attribute على :min أحرف على الأقل.",
+        "numeric": "يجب أن يكون :attribute :min على الأقل.",
+        "file": "يجب أن يكون حجم :attribute :min كيلوبايت على الأقل.",
+        "array": "يجب أن يحتوي :attribute على :min عناصر على الأقل."
+    },
+    "not_shouting": "من فضلك اكتب :attribute دون أحرف كبيرة فقط. نحن نقرأ كل تذكرة.",
+    "custom": {
+        "email": {
+            "required": "أخبرنا إلى أين نرسل الرد.",
+            "email": "لا يبدو هذا عنوان بريد إلكتروني."
+        },
+        "subject": {
+            "required": "أخبرنا في كلمات قليلة عن الموضوع."
+        },
+        "message": {
+            "required": "أخبرنا بما حدث.",
+            "min": "أخبرنا بما حدث، في ١٠ أحرف على الأقل."
+        },
+        "priority": {
+            "required": "اختر مدى الاستعجال.",
+            "in": "اختر واحدًا من الأربعة."
+        },
+        "files": {
+            "max": "أرسل ٣ ملفات على الأكثر.",
+            "*": {
+                "mimes": "أرسل صورة (JPG أو PNG أو WebP) أو ملف PDF.",
+                "max": "يمكن أن يكون حجم الملف ٥ ميغابايت على الأكثر."
+            }
+        }
+    },
+    "attributes": {
+        "email": "البريد الإلكتروني",
+        "subject": "الموضوع",
+        "message": "الرسالة",
+        "priority": "الأولوية",
+        "files": "الملفات",
+        "name": "الاسم",
+        "password": "كلمة المرور"
+    }
+}

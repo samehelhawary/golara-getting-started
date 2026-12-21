@@ -1,10 +1,10 @@
 <div {{ attributes }}>
     <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-pine hover:underline">
         <x-icon name="clip" />
-        Add photos or a PDF
+        {{ __("Add photos or a PDF") }}
         <input type="file" name="files[]" multiple accept="image/jpeg,image/png,image/webp,application/pdf" class="sr-only" data-file-list>
     </label>
-    <span class="mt-1 block text-sm text-soft sm:mt-0 sm:ml-2 sm:inline" data-file-names data-empty="Up to 3 files, 5 MB each">Up to 3 files, 5 MB each</span>
+    <span class="mt-1 block text-sm text-soft sm:mt-0 sm:ms-2 sm:inline" data-file-names data-empty="{{ __("Up to 3 files, 5 MB each") }}">{{ __("Up to 3 files, 5 MB each") }}</span>
     @error("files")
     <p class="err"><x-icon name="late" /> {{ message }}</p>
     @enderror

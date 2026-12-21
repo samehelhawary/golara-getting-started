@@ -8,10 +8,12 @@ import (
 
 	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/katana"
+	"github.com/samehelhawary/golara-framework/translation"
 
 	"helpdesk/app/deadline"
 	"helpdesk/app/desk"
 	"helpdesk/app/enums"
+	"helpdesk/app/lang"
 	"helpdesk/app/models"
 )
 
@@ -120,11 +122,12 @@ func priorities(w *katana.Writer) []priority {
 		}
 	}
 	day := p.Closes - p.Opens
+	ctx := w.Context() // in the page's language (episode 67)
 	return []priority{
-		{"low", "Low", desk.Promise(p.Low, day)},
-		{"normal", "Normal", desk.Promise(p.Normal, day)},
-		{"high", "High", desk.Promise(p.High, day)},
-		{"urgent", "Urgent", desk.Promise(p.Urgent, day)},
+		{"low", translation.T(ctx, "Low"), lang.Promise(ctx, p.Low, day)},
+		{"normal", translation.T(ctx, "Normal"), lang.Promise(ctx, p.Normal, day)},
+		{"high", translation.T(ctx, "High"), lang.Promise(ctx, p.High, day)},
+		{"urgent", translation.T(ctx, "Urgent"), lang.Promise(ctx, p.Urgent, day)},
 	}
 }
 

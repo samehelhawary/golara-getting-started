@@ -9,6 +9,7 @@ import (
 	"helpdesk/app/models"
 
 	"github.com/samehelhawary/golara-framework/katana"
+	"github.com/samehelhawary/golara-framework/translation"
 	"github.com/samehelhawary/golara-framework/view"
 )
 
@@ -43,70 +44,75 @@ func MyTickets(w *katana.Writer, d MyTicketsData) error {
 	_ = tickets
 	/*line my-tickets.katana.html:5*/ w.Raw("\n")
 	/*line my-tickets.katana.html:6*/ w.StartSection("content")
-	/*line my-tickets.katana.html:7*/ w.Raw("<div class=\"flex flex-wrap items-center justify-between gap-4\">\n    <h1 class=\"text-3xl font-bold tracking-tight\">Your tickets</h1>\n    <a href=\"")
-	/*line my-tickets.katana.html:9:13*/ katana.Escape(w /*line my-tickets.katana.html:9:15*/, katana.Route(w, "tickets.create"))
-	/*line my-tickets.katana.html:9:42*/ w.Raw("\" class=\"button button-go\">")
-	/*line my-tickets.katana.html:9:69*/ {
+	/*line my-tickets.katana.html:7*/ w.Raw("<div class=\"flex flex-wrap items-center justify-between gap-4\">\n    <div>\n        <h1 class=\"text-3xl font-bold tracking-tight\">")
+	/*line my-tickets.katana.html:9:54*/ katana.Escape(w /*line my-tickets.katana.html:9:56*/, translation.T(w.Context(), "Your tickets"))
+	/*line my-tickets.katana.html:9:78*/ w.Raw("</h1>\n        <p class=\"mt-1 text-soft\">")
+	/*line my-tickets.katana.html:10:34*/ katana.Escape(w /*line my-tickets.katana.html:10:36*/, translation.Choice(w.Context(), "tickets.open", openTickets(tickets), map[string]any{"count": num(w, openTickets(tickets))}))
+	/*line my-tickets.katana.html:10:145*/ w.Raw("</p>\n    </div>\n    <a href=\"")
+	/*line my-tickets.katana.html:12:13*/ katana.Escape(w /*line my-tickets.katana.html:12:15*/, katana.Route(w, "tickets.create"))
+	/*line my-tickets.katana.html:12:42*/ w.Raw("\" class=\"button button-go\">")
+	/*line my-tickets.katana.html:12:69*/ {
 		__c2 := ComponentsIconData{}
 		__c2.Name = "plus"
-		/*line my-tickets.katana.html:9:69*/ if err := ComponentsIcon(w, __c2); err != nil {
+		/*line my-tickets.katana.html:12:69*/ if err := ComponentsIcon(w, __c2); err != nil {
 			return err
 		}
 	}
-	/*line my-tickets.katana.html:9:91*/ w.Raw("New ticket</a>\n</div>\n")
-	/*line my-tickets.katana.html:11*/ if /*line my-tickets.katana.html:11:4*/ len(tickets) == 0 {
-		/*line my-tickets.katana.html:12*/ {
+	/*line my-tickets.katana.html:12:91*/ katana.Escape(w /*line my-tickets.katana.html:12:93*/, translation.T(w.Context(), "New ticket"))
+	/*line my-tickets.katana.html:12:113*/ w.Raw("</a>\n</div>\n")
+	/*line my-tickets.katana.html:14*/ if /*line my-tickets.katana.html:14:4*/ len(tickets) == 0 {
+		/*line my-tickets.katana.html:15*/ {
 			__c3 := ComponentsEmptyData{}
-			__c3.Title = "No tickets yet"
+			__c3.Title = /*line my-tickets.katana.html:15:17*/ translation.T(w.Context(), "No tickets yet")
 			__m4 := w.Mark()
-			/*line my-tickets.katana.html:12:32*/ w.Raw("When something isn't right with your bike, send us a ticket.")
-			/*line my-tickets.katana.html:12:92*/ __c3.Slot = w.TakeSlot(__m4, katana.Attributes{})
-			/*line my-tickets.katana.html:12*/ if err := ComponentsEmpty(w, __c3); err != nil {
+			/*line my-tickets.katana.html:15:39*/ katana.Escape(w /*line my-tickets.katana.html:15:41*/, translation.T(w.Context(), "When something isn't right with your bike, send us a ticket."))
+			/*line my-tickets.katana.html:15:111*/ __c3.Slot = w.TakeSlot(__m4, katana.Attributes{})
+			/*line my-tickets.katana.html:15*/ if err := ComponentsEmpty(w, __c3); err != nil {
 				return err
 			}
 		}
-		/*line my-tickets.katana.html:13:1*/
+		/*line my-tickets.katana.html:16:1*/
 	} else {
-		/*line my-tickets.katana.html:14*/ w.Raw("<ul class=\"mt-6 divide-y divide-line border-y border-line\">\n")
-		/*line my-tickets.katana.html:15*/ for _, ticket := range /*line my-tickets.katana.html:15:9*/ tickets {
-			/*line my-tickets.katana.html:16*/ w.Raw("    <li class=\"grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 py-3.5 sm:flex sm:gap-x-4\">\n        ")
-			/*line my-tickets.katana.html:17:8*/ {
+		/*line my-tickets.katana.html:17*/ w.Raw("<ul class=\"mt-6 divide-y divide-line border-y border-line\">\n")
+		/*line my-tickets.katana.html:18*/ for _, ticket := range /*line my-tickets.katana.html:18:9*/ tickets {
+			/*line my-tickets.katana.html:19*/ w.Raw("    <li class=\"grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 py-3.5 sm:flex sm:gap-x-4\">\n        ")
+			/*line my-tickets.katana.html:20:8*/ {
 				__c5 := NewComponentsKeyData()
-				__c5.Number = /*line my-tickets.katana.html:17:24*/ int(ticket.ID)
-				/*line my-tickets.katana.html:17:8*/ if err := ComponentsKey(w, __c5); err != nil {
+				__c5.Number = /*line my-tickets.katana.html:20:24*/ int(ticket.ID)
+				/*line my-tickets.katana.html:20:8*/ if err := ComponentsKey(w, __c5); err != nil {
 					return err
 				}
 			}
-			/*line my-tickets.katana.html:18*/ w.Raw("        <a href=\"")
-			/*line my-tickets.katana.html:18:17*/ katana.Escape(w /*line my-tickets.katana.html:18:19*/, katana.Route(w, "tickets.show", ticket.ID))
-			/*line my-tickets.katana.html:18:55*/ w.Raw("\" class=\"min-w-0 flex-1 font-semibold hover:underline\">")
-			/*line my-tickets.katana.html:18:110*/ katana.Escape(w /*line my-tickets.katana.html:18:112*/, ticket.Subject)
-			/*line my-tickets.katana.html:18:130*/ w.Raw("</a>\n")
-			/*line my-tickets.katana.html:19*/ if /*line my-tickets.katana.html:19:4*/ ticket.Status == enums.StatusSolved {
-				/*line my-tickets.katana.html:20*/ w.Raw("        ")
-				/*line my-tickets.katana.html:20:8*/ {
+			/*line my-tickets.katana.html:21*/ w.Raw("        <a href=\"")
+			/*line my-tickets.katana.html:21:17*/ katana.Escape(w /*line my-tickets.katana.html:21:19*/, katana.Route(w, "tickets.show", ticket.ID))
+			/*line my-tickets.katana.html:21:55*/ w.Raw("\" class=\"min-w-0 flex-1 font-semibold hover:underline\"><bdi>")
+			/*line my-tickets.katana.html:21:115*/ katana.Escape(w /*line my-tickets.katana.html:21:117*/, ticket.Subject)
+			/*line my-tickets.katana.html:21:135*/ w.Raw("</bdi></a>\n")
+			/*line my-tickets.katana.html:22*/ if /*line my-tickets.katana.html:22:4*/ ticket.Status == enums.StatusSolved {
+				/*line my-tickets.katana.html:23*/ w.Raw("        ")
+				/*line my-tickets.katana.html:23:8*/ {
 					__c6 := NewComponentsBadgeData()
 					__c6.Kind = "ok"
 					__c6.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("col-start-2 justify-self-start")})
 					__m7 := w.Mark()
-					/*line my-tickets.katana.html:20:66*/ w.Raw("Solved")
-					/*line my-tickets.katana.html:20:72*/ __c6.Slot = w.TakeSlot(__m7, katana.Attributes{})
-					/*line my-tickets.katana.html:20:8*/ if err := ComponentsBadge(w, __c6); err != nil {
+					/*line my-tickets.katana.html:23:66*/ katana.Escape(w /*line my-tickets.katana.html:23:68*/, translation.T(w.Context(), "Solved"))
+					/*line my-tickets.katana.html:23:84*/ __c6.Slot = w.TakeSlot(__m7, katana.Attributes{})
+					/*line my-tickets.katana.html:23:8*/ if err := ComponentsBadge(w, __c6); err != nil {
 						return err
 					}
 				}
-				/*line my-tickets.katana.html:21:1*/
+				/*line my-tickets.katana.html:24:1*/
 			} else {
-				/*line my-tickets.katana.html:22*/ w.Raw("        <span class=\"col-start-2 text-sm text-soft\">We answer by ")
-				/*line my-tickets.katana.html:22:65*/ katana.Escape(w /*line my-tickets.katana.html:22:67*/, ticket.DueAt.Format("Mon 2 Jan, 15:04"))
-				/*line my-tickets.katana.html:22:110*/ w.Raw("</span>\n")
+				/*line my-tickets.katana.html:25*/ w.Raw("        <span class=\"col-start-2 text-sm text-soft\">")
+				/*line my-tickets.katana.html:25:52*/ katana.Escape(w /*line my-tickets.katana.html:25:54*/, translation.T(w.Context(), "tickets.answer_by", map[string]any{"day": day(w, ticket.DueAt)}))
+				/*line my-tickets.katana.html:25:126*/ w.Raw("</span>\n")
 			}
-			/*line my-tickets.katana.html:24*/ w.Raw("    </li>\n")
+			/*line my-tickets.katana.html:27*/ w.Raw("    </li>\n")
 		}
-		/*line my-tickets.katana.html:26*/ w.Raw("</ul>\n")
+		/*line my-tickets.katana.html:29*/ w.Raw("</ul>\n")
 	}
-	/*line my-tickets.katana.html:28*/ w.StopSection(false)
-	/*line my-tickets.katana.html:4*/ if err := LayoutsSite(w, LayoutsSiteData{Title: "Your tickets"}); err != nil {
+	/*line my-tickets.katana.html:31*/ w.StopSection(false)
+	/*line my-tickets.katana.html:4*/ if err := LayoutsSite(w, LayoutsSiteData{Title: translation.T(w.Context(), "Your tickets")}); err != nil {
 		return err
 	}
 	return w.Err()

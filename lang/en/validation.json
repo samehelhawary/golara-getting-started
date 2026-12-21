@@ -1,0 +1,27 @@
+{
+    "not_shouting": "Please write the :attribute without capitals only. We read every ticket.",
+    "custom": {
+        "email": {
+            "required": "Tell us where to send the answer.",
+            "email": "This doesn't look like an email address."
+        },
+        "subject": {
+            "required": "Tell us in a few words what it is about."
+        },
+        "message": {
+            "required": "Tell us what happened.",
+            "min": "Tell us what happened, in at least 10 characters."
+        },
+        "priority": {
+            "required": "Choose how urgent it is.",
+            "in": "Choose one of the four."
+        },
+        "files": {
+            "max": "Send at most 3 files.",
+            "*": {
+                "mimes": "Send a photo (JPG, PNG or WebP) or a PDF.",
+                "max": "A file can be at most 5 MB."
+            }
+        }
+    }
+}

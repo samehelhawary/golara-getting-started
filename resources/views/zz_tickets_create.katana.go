@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"github.com/samehelhawary/golara-framework/katana"
+	"github.com/samehelhawary/golara-framework/translation"
 	"github.com/samehelhawary/golara-framework/view"
 )
 
@@ -69,19 +70,31 @@ func TicketsCreate(w *katana.Writer, d TicketsCreateData) error {
 	/*line tickets/create.katana.html:3*/ w.Raw("\n")
 	/*line tickets/create.katana.html:4*/ w.StartSection("content")
 	/*line tickets/create.katana.html:5*/ if value, ok := katana.Session(w /*line tickets/create.katana.html:5:8*/, "ticket_link"); ok {
-		/*line tickets/create.katana.html:6*/ w.Raw("<div class=\"mb-8 rounded-xl border border-line bg-white p-5\">\n    <p class=\"font-semibold\">Keep this link to follow your ticket</p>\n    <p class=\"mt-1 text-soft\">It works for 30 days, without an account. Anyone who has it can read the ticket.</p>\n    <a href=\"")
+		/*line tickets/create.katana.html:6*/ w.Raw("<div class=\"mb-8 rounded-xl border border-line bg-white p-5\">\n    <p class=\"font-semibold\">")
+		/*line tickets/create.katana.html:7:29*/ katana.Escape(w /*line tickets/create.katana.html:7:31*/, translation.T(w.Context(), "Keep this link to follow your ticket"))
+		/*line tickets/create.katana.html:7:77*/ w.Raw("</p>\n    <p class=\"mt-1 text-soft\">")
+		/*line tickets/create.katana.html:8:30*/ katana.Escape(w /*line tickets/create.katana.html:8:32*/, translation.T(w.Context(), "It works for 30 days, without an account. Anyone who has it can read the ticket."))
+		/*line tickets/create.katana.html:8:122*/ w.Raw("</p>\n    <a href=\"")
 		/*line tickets/create.katana.html:9:13*/ katana.Escape(w /*line tickets/create.katana.html:9:15*/, value)
-		/*line tickets/create.katana.html:9:24*/ w.Raw("\" class=\"mt-3 inline-flex items-center gap-1.5 font-semibold text-pine underline underline-offset-4\">Open your ticket</a>\n</div>\n")
+		/*line tickets/create.katana.html:9:24*/ w.Raw("\" class=\"mt-3 inline-flex items-center gap-1.5 font-semibold text-pine underline underline-offset-4\">")
+		/*line tickets/create.katana.html:9:125*/ katana.Escape(w /*line tickets/create.katana.html:9:127*/, translation.T(w.Context(), "Open your ticket"))
+		/*line tickets/create.katana.html:9:153*/ w.Raw("</a>\n</div>\n")
 	}
-	/*line tickets/create.katana.html:12*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">Send a ticket</h1>\n")
+	/*line tickets/create.katana.html:12*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">")
+	/*line tickets/create.katana.html:12:46*/ katana.Escape(w /*line tickets/create.katana.html:12:48*/, translation.T(w.Context(), "Send a ticket"))
+	/*line tickets/create.katana.html:12:71*/ w.Raw("</h1>\n")
 	/*line tickets/create.katana.html:13*/ if /*line tickets/create.katana.html:13:4*/ draft {
-		/*line tickets/create.katana.html:14*/ w.Raw("<p class=\"mt-2 text-soft\">We kept your draft.</p>\n")
+		/*line tickets/create.katana.html:14*/ w.Raw("<p class=\"mt-2 text-soft\">")
+		/*line tickets/create.katana.html:14:26*/ katana.Escape(w /*line tickets/create.katana.html:14:28*/, translation.T(w.Context(), "We kept your draft."))
+		/*line tickets/create.katana.html:14:57*/ w.Raw("</p>\n")
 	}
 	/*line tickets/create.katana.html:16*/ w.Raw("<form method=\"POST\" action=\"")
 	/*line tickets/create.katana.html:16:28*/ katana.Escape(w /*line tickets/create.katana.html:16:30*/, katana.Route(w, "tickets.store"))
 	/*line tickets/create.katana.html:16:56*/ w.Raw("\" enctype=\"multipart/form-data\" class=\"mt-8 space-y-6\">\n    ")
 	/*line tickets/create.katana.html:17:4*/ katana.CSRFField(w)
-	/*line tickets/create.katana.html:18*/ w.Raw("    <label class=\"block font-semibold\">Your email\n        <input name=\"email\" type=\"email\" value=\"")
+	/*line tickets/create.katana.html:18*/ w.Raw("    <label class=\"block font-semibold\">")
+	/*line tickets/create.katana.html:18:39*/ katana.Escape(w /*line tickets/create.katana.html:18:41*/, translation.T(w.Context(), "Your email"))
+	/*line tickets/create.katana.html:18:61*/ w.Raw("\n        <input name=\"email\" type=\"email\" value=\"")
 	/*line tickets/create.katana.html:19:48*/ katana.Escape(w /*line tickets/create.katana.html:19:50*/, katana.Old(w, "email"))
 	/*line tickets/create.katana.html:19:66*/ w.Raw("\" autocomplete=\"email\" class=\"field ")
 	/*line tickets/create.katana.html:19:102*/ if _, ok := katana.ErrorMessage(w /*line tickets/create.katana.html:19:108*/, "email"); ok {
@@ -101,7 +114,9 @@ func TicketsCreate(w *katana.Writer, d TicketsCreateData) error {
 		/*line tickets/create.katana.html:21:46*/ katana.Escape(w /*line tickets/create.katana.html:21:48*/, message)
 		/*line tickets/create.katana.html:21:59*/ w.Raw("</p>\n        ")
 	}
-	/*line tickets/create.katana.html:23*/ w.Raw("    </label>\n    <label class=\"block font-semibold\">What is it about?\n        <input name=\"subject\" value=\"")
+	/*line tickets/create.katana.html:23*/ w.Raw("    </label>\n    <label class=\"block font-semibold\">")
+	/*line tickets/create.katana.html:24:39*/ katana.Escape(w /*line tickets/create.katana.html:24:41*/, translation.T(w.Context(), "What is it about?"))
+	/*line tickets/create.katana.html:24:68*/ w.Raw("\n        <input name=\"subject\" value=\"")
 	/*line tickets/create.katana.html:25:37*/ katana.Escape(w /*line tickets/create.katana.html:25:39*/, katana.Old(w, "subject", subject))
 	/*line tickets/create.katana.html:25:66*/ w.Raw("\" class=\"field ")
 	/*line tickets/create.katana.html:25:81*/ if _, ok := katana.ErrorMessage(w /*line tickets/create.katana.html:25:87*/, "subject"); ok {
@@ -121,13 +136,17 @@ func TicketsCreate(w *katana.Writer, d TicketsCreateData) error {
 		/*line tickets/create.katana.html:27:46*/ katana.Escape(w /*line tickets/create.katana.html:27:48*/, message)
 		/*line tickets/create.katana.html:27:59*/ w.Raw("</p>\n        ")
 	}
-	/*line tickets/create.katana.html:29*/ w.Raw("    </label>\n    <label class=\"block font-semibold\">What happened?\n        <textarea name=\"message\" rows=\"4\" class=\"field ")
+	/*line tickets/create.katana.html:29*/ w.Raw("    </label>\n    <label class=\"block font-semibold\">")
+	/*line tickets/create.katana.html:30:39*/ katana.Escape(w /*line tickets/create.katana.html:30:41*/, translation.T(w.Context(), "What happened?"))
+	/*line tickets/create.katana.html:30:65*/ w.Raw("\n        <textarea name=\"message\" rows=\"4\" class=\"field ")
 	/*line tickets/create.katana.html:31:55*/ if _, ok := katana.ErrorMessage(w /*line tickets/create.katana.html:31:61*/, "message"); ok {
 		/*line tickets/create.katana.html:31:72*/ w.Raw(" field-bad ")
 	}
-	/*line tickets/create.katana.html:31:92*/ w.Raw("\" placeholder=\"The more we know, the faster we can help\">")
-	/*line tickets/create.katana.html:31:149*/ katana.Escape(w /*line tickets/create.katana.html:31:151*/, katana.Old(w, "message", message))
-	/*line tickets/create.katana.html:31:178*/ w.Raw("</textarea>\n        ")
+	/*line tickets/create.katana.html:31:92*/ w.Raw("\" placeholder=\"")
+	/*line tickets/create.katana.html:31:107*/ katana.Escape(w /*line tickets/create.katana.html:31:109*/, translation.T(w.Context(), "The more we know, the faster we can help"))
+	/*line tickets/create.katana.html:31:159*/ w.Raw("\">")
+	/*line tickets/create.katana.html:31:161*/ katana.Escape(w /*line tickets/create.katana.html:31:163*/, katana.Old(w, "message", message))
+	/*line tickets/create.katana.html:31:190*/ w.Raw("</textarea>\n        ")
 	/*line tickets/create.katana.html:32:8*/ if message, ok := katana.ErrorMessage(w /*line tickets/create.katana.html:32:14*/, "message"); ok {
 		/*line tickets/create.katana.html:33*/ w.Raw("        <p class=\"err\">")
 		/*line tickets/create.katana.html:33:23*/ {
@@ -141,7 +160,9 @@ func TicketsCreate(w *katana.Writer, d TicketsCreateData) error {
 		/*line tickets/create.katana.html:33:46*/ katana.Escape(w /*line tickets/create.katana.html:33:48*/, message)
 		/*line tickets/create.katana.html:33:59*/ w.Raw("</p>\n        ")
 	}
-	/*line tickets/create.katana.html:35*/ w.Raw("    </label>\n    <fieldset>\n        <legend class=\"mb-2 font-semibold\">How urgent is it?</legend>\n        <div class=\"grid grid-cols-2 gap-2.5 sm:grid-cols-4\">\n")
+	/*line tickets/create.katana.html:35*/ w.Raw("    </label>\n    <fieldset>\n        <legend class=\"mb-2 font-semibold\">")
+	/*line tickets/create.katana.html:37:43*/ katana.Escape(w /*line tickets/create.katana.html:37:45*/, translation.T(w.Context(), "How urgent is it?"))
+	/*line tickets/create.katana.html:37:72*/ w.Raw("</legend>\n        <div class=\"grid grid-cols-2 gap-2.5 sm:grid-cols-4\">\n")
 	/*line tickets/create.katana.html:39*/ for _, p := range /*line tickets/create.katana.html:39:9*/ priorities(w) {
 		/*line tickets/create.katana.html:40*/ w.Raw("            <label class=\"choice\">\n                <input type=\"radio\" name=\"priority\" value=\"")
 		/*line tickets/create.katana.html:41:59*/ katana.Escape(w /*line tickets/create.katana.html:41:61*/, p.Value)
@@ -176,11 +197,15 @@ func TicketsCreate(w *katana.Writer, d TicketsCreateData) error {
 			return err
 		}
 	}
-	/*line tickets/create.katana.html:52*/ w.Raw("    <div class=\"flex flex-wrap gap-2.5\">\n        <button class=\"button button-go\">Send ticket</button>\n        <button formaction=\"")
+	/*line tickets/create.katana.html:52*/ w.Raw("    <div class=\"flex flex-wrap gap-2.5\">\n        <button class=\"button button-go\">")
+	/*line tickets/create.katana.html:53:41*/ katana.Escape(w /*line tickets/create.katana.html:53:43*/, translation.T(w.Context(), "Send ticket"))
+	/*line tickets/create.katana.html:53:64*/ w.Raw("</button>\n        <button formaction=\"")
 	/*line tickets/create.katana.html:54:28*/ katana.Escape(w /*line tickets/create.katana.html:54:30*/, katana.Route(w, "tickets.draft"))
-	/*line tickets/create.katana.html:54:56*/ w.Raw("\" class=\"button\">Save draft</button>\n    </div>\n</form>\n")
+	/*line tickets/create.katana.html:54:56*/ w.Raw("\" class=\"button\">")
+	/*line tickets/create.katana.html:54:73*/ katana.Escape(w /*line tickets/create.katana.html:54:75*/, translation.T(w.Context(), "Save draft"))
+	/*line tickets/create.katana.html:54:95*/ w.Raw("</button>\n    </div>\n</form>\n")
 	/*line tickets/create.katana.html:57*/ w.StopSection(false)
-	/*line tickets/create.katana.html:2*/ if err := LayoutsSite(w, LayoutsSiteData{Title: "Send a ticket"}); err != nil {
+	/*line tickets/create.katana.html:2*/ if err := LayoutsSite(w, LayoutsSiteData{Title: translation.T(w.Context(), "Send a ticket")}); err != nil {
 		return err
 	}
 	return w.Err()

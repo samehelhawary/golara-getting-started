@@ -91,6 +91,10 @@ git switch main                  # back to the newest episode
 
 From episode 64, managers set the deadline rules and the holidays at <http://localhost:8000/manager/rules>. They live in the tables `desk_rules` and `holidays`, and the cache keeps them until a manager saves (`desk.Policy`), so the app and the worker see a change at once. New tickets get the new rules; tickets that have a deadline keep it. The "Right now" box reloads only its numbers every 15 seconds (a partial reload), so the forms keep what is typed.
 
+### English and Arabic (from episode 67)
+
+The customer pages are in English and Arabic. The language is the one chosen with the switch in the header (the `lang` cookie, `/language/ar`), else the browser's (`Accept-Language`). The texts are in `lang/`: `ar.json` translates the English sentences of the pages, `{en,ar}/tickets.json` and `dates.json` hold the plural forms and the names of days and months (Go writes them in English), and `{en,ar}/validation.json` the form's messages and the names of its fields. Arabic pages are read from the right (`dir="rtl"`) and use Arabic digits. Golara v1.7.25 or later is needed: it writes Arabic numbers in Arabic digits (v1.7.24) and lets `__()` give a layout its title (v1.7.25).
+
 ### Services and generated wiring (from episode 66)
 
 The deadline rules (`desk.Rulebook`), the company directory (`desk.NewDirectory`) and the PDF printer (`pdf.Printer`, with `pdf.Weasyprint`) are services: `DeskServiceProvider` registers them, and the container builds each once when the app starts. Their wiring is generated from the `//golara:` comments: after changing one, run `golara gen di` in `app/desk`, `app/pdf` or `app/http/controllers` (which writes `TicketPDF.HandleHandler`, the route that gets its printer from the container). `golara gen di --check` fails when a `wire_gen.go` is out of date. In a test, `gtest.Swap[pdf.Printer](fakePrinter{})` replaces the printer: name the type the container resolves.

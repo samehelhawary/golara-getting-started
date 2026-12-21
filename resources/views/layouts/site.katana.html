@@ -1,6 +1,6 @@
 @props(title string)
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ pageLang(w) }}" dir="{{ pageDir(w) }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,20 +9,21 @@
 @vite(["resources/css/app.css", "resources/js/app.js"])
 </head>
 <body class="bg-white font-sans text-ink antialiased">
-<header class="flex h-16 items-center justify-between border-b border-line px-5 md:h-[72px] md:px-12">
+<header class="flex h-16 items-center justify-between gap-4 border-b border-line px-5 md:h-[72px] md:px-12">
     <x-logo class="text-pine" />
-    <nav class="flex items-center gap-6 font-semibold">
-        <a href="{{ route("home") }}" class="hidden sm:inline">Help centre</a>
-        <a href="{{ route("status") }}" class="hidden md:inline">Status</a>
+    <nav class="flex items-center gap-3.5 font-semibold whitespace-nowrap sm:gap-6">
+        <a href="{{ route("home") }}" class="hidden sm:inline">{{ __("Help centre") }}</a>
+        <a href="{{ route("status") }}" class="hidden md:inline">{{ __("Status") }}</a>
 @auth
-        <a href="{{ route("tickets.create") }}" class="hidden sm:inline">Send a ticket</a>
-        <a href="{{ route("dashboard") }}">@if(isStaff(w)) Desk @else Your tickets @endif</a>
-        <form method="POST" action="{{ route("logout") }}">@csrf<button class="font-semibold text-pine underline underline-offset-4">Sign out</button></form>
-        <a href="{{ route("profile.edit") }}" title="Your profile" aria-label="Your profile"><x-avatar :name="userName(w)" :src="userPhoto(w)" /></a>
+        <a href="{{ route("tickets.create") }}" class="hidden sm:inline">{{ __("Send a ticket") }}</a>
+        <a href="{{ route("dashboard") }}">@if(isStaff(w)) {{ __("Desk") }} @else {{ __("Your tickets") }} @endif</a>
+        <form method="POST" action="{{ route("logout") }}">@csrf<button class="font-semibold text-pine underline underline-offset-4">{{ __("Sign out") }}</button></form>
+        <a href="{{ route("profile.edit") }}" title="{{ __("Your profile") }}" aria-label="{{ __("Your profile") }}"><x-avatar :name="userName(w)" :src="userPhoto(w)" /></a>
 @else
-        <a href="{{ route("tickets.create") }}">Send a ticket</a>
-        <a href="{{ route("login") }}">Sign in</a>
+        <a href="{{ route("tickets.create") }}">{{ __("Send a ticket") }}</a>
+        <a href="{{ route("login") }}">{{ __("Sign in") }}</a>
 @endauth
+        <a href="{{ route("language", otherLang(w)) }}" lang="{{ otherLang(w) }}" hreflang="{{ otherLang(w) }}" title="{{ __("Language") }}" class="font-semibold text-pine"><span class="sm:hidden">{{ otherLangShort(w) }}</span><span class="hidden sm:inline">{{ otherLangName(w) }}</span></a>
     </nav>
 </header>
 <main class="mx-auto max-w-2xl px-5 py-8 md:py-10">
@@ -32,7 +33,7 @@
     @yield("content")
 </main>
 @if(requestID(w) != "")
-<p class="mx-auto max-w-2xl px-5 pb-6 text-xs text-soft">Request {{ requestID(w) }}@if(madeIn(w) != "") · made in {{ madeIn(w) }}@endif</p>
+<p class="mx-auto max-w-2xl px-5 pb-6 text-xs text-soft" dir="ltr">Request {{ requestID(w) }}@if(madeIn(w) != "") · made in {{ madeIn(w) }}@endif</p>
 @endif
 </body>
 </html>

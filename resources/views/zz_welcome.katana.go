@@ -8,6 +8,7 @@ import (
 	"helpdesk/app/help"
 
 	"github.com/samehelhawary/golara-framework/katana"
+	"github.com/samehelhawary/golara-framework/translation"
 	"github.com/samehelhawary/golara-framework/view"
 	"github.com/samehelhawary/golara-framework/vite"
 )
@@ -41,9 +42,15 @@ func Welcome(w *katana.Writer, d WelcomeData) error {
 	d = view.Compose(w, "welcome", d)
 	articles := d.Articles
 	_ = articles
-	/*line welcome.katana.html:3*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Help centre - ")
-	/*line welcome.katana.html:8:21*/ katana.Escape(w /*line welcome.katana.html:8:23*/, katana.Config(w, "app.name"))
-	/*line welcome.katana.html:8:45*/ w.Raw("</title>\n<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%2724%27 width=%2726%27 height=%274.5%27 rx=%272.2%27 fill=%27%230d3b33%27/%3E%3Cpath d=%27M6 21.5a10 10 0 0 1 20 0z%27 fill=%27%23f0c35a%27/%3E%3Crect x=%2714.2%27 y=%275%27 width=%273.6%27 height=%277.5%27 rx=%271.8%27 fill=%27%230d3b33%27/%3E%3C/svg%3E\">\n")
+	/*line welcome.katana.html:3*/ w.Raw("<!DOCTYPE html>\n<html lang=\"")
+	/*line welcome.katana.html:4:12*/ katana.Escape(w /*line welcome.katana.html:4:14*/, pageLang(w))
+	/*line welcome.katana.html:4:29*/ w.Raw("\" dir=\"")
+	/*line welcome.katana.html:4:36*/ katana.Escape(w /*line welcome.katana.html:4:38*/, pageDir(w))
+	/*line welcome.katana.html:4:52*/ w.Raw("\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>")
+	/*line welcome.katana.html:8:7*/ katana.Escape(w /*line welcome.katana.html:8:9*/, translation.T(w.Context(), "Help centre"))
+	/*line welcome.katana.html:8:30*/ w.Raw(" - ")
+	/*line welcome.katana.html:8:33*/ katana.Escape(w /*line welcome.katana.html:8:35*/, katana.Config(w, "app.name"))
+	/*line welcome.katana.html:8:57*/ w.Raw("</title>\n<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%2724%27 width=%2726%27 height=%274.5%27 rx=%272.2%27 fill=%27%230d3b33%27/%3E%3Cpath d=%27M6 21.5a10 10 0 0 1 20 0z%27 fill=%27%23f0c35a%27/%3E%3Crect x=%2714.2%27 y=%275%27 width=%273.6%27 height=%277.5%27 rx=%271.8%27 fill=%27%230d3b33%27/%3E%3C/svg%3E\">\n")
 	/*line welcome.katana.html:10*/ if err := vite.Render(w, []string{ /*line welcome.katana.html:10:7*/ "resources/css/app.css"}); err != nil {
 		return err
 	}
@@ -54,39 +61,73 @@ func Welcome(w *katana.Writer, d WelcomeData) error {
 			return err
 		}
 	}
-	/*line welcome.katana.html:16*/ w.Raw("        <nav class=\"flex items-center gap-6 font-semibold\">\n            <a href=\"")
+	/*line welcome.katana.html:16*/ w.Raw("        <nav class=\"flex items-center gap-3.5 font-semibold whitespace-nowrap sm:gap-6\">\n            <a href=\"")
 	/*line welcome.katana.html:17:21*/ katana.Escape(w /*line welcome.katana.html:17:23*/, katana.Route(w, "tickets.index"))
-	/*line welcome.katana.html:17:49*/ w.Raw("\" class=\"hidden sm:inline\">For our team</a>\n")
+	/*line welcome.katana.html:17:49*/ w.Raw("\" class=\"hidden sm:inline\">")
+	/*line welcome.katana.html:17:76*/ katana.Escape(w /*line welcome.katana.html:17:78*/, translation.T(w.Context(), "For our team"))
+	/*line welcome.katana.html:17:100*/ w.Raw("</a>\n")
 	/*line welcome.katana.html:18*/ if /*line welcome.katana.html:18:4*/ hasRoute(w, "login") {
 		/*line welcome.katana.html:19*/ w.Raw("            <a href=\"")
 		/*line welcome.katana.html:19:21*/ katana.Escape(w /*line welcome.katana.html:19:23*/, katana.Route(w, "login"))
-		/*line welcome.katana.html:19:41*/ w.Raw("\">Log in</a>\n")
+		/*line welcome.katana.html:19:41*/ w.Raw("\">")
+		/*line welcome.katana.html:19:43*/ katana.Escape(w /*line welcome.katana.html:19:45*/, translation.T(w.Context(), "Log in"))
+		/*line welcome.katana.html:19:61*/ w.Raw("</a>\n")
 	}
-	/*line welcome.katana.html:21*/ w.Raw("        </nav>\n    </header>\n    <div class=\"mx-auto grid max-w-[1080px] items-center gap-8 px-5 pt-6 md:grid-cols-[1.25fr_.75fr] md:px-8\">\n        <div>\n            <h1 class=\"text-4xl leading-none font-bold tracking-tighter text-balance md:text-6xl\">Need a hand with your bike?</h1>\n            <p class=\"mt-5 mb-6 max-w-[30em] text-lg text-mint\">Search the answers below, or send us a ticket. A person replies, usually in under two hours.</p>\n            <form action=\"")
-	/*line welcome.katana.html:27:26*/ katana.Escape(w /*line welcome.katana.html:27:28*/, katana.Route(w, "tickets.create"))
-	/*line welcome.katana.html:27:55*/ w.Raw("\" class=\"flex h-14 max-w-[540px] items-center gap-2 rounded-lg bg-white ps-4 pe-1.5 text-ink\">\n                <input name=\"subject\" placeholder=\"Try &ldquo;flat tyre&rdquo; or &ldquo;return&rdquo;\" class=\"min-w-0 flex-1 border-0 p-0 focus:ring-0\" aria-label=\"What is it about?\">\n                <button class=\"button h-11 border-brass bg-brass text-deep\">Ask us</button>\n            </form>\n        </div>\n        <svg viewBox=\"0 0 32 32\" class=\"hidden w-72 justify-self-end md:block\" aria-hidden=\"true\"><rect x=\"3\" y=\"24\" width=\"26\" height=\"4.5\" rx=\"2.2\" fill=\"#fff\"/><path d=\"M6 21.5a10 10 0 0 1 20 0z\" fill=\"#f0c35a\"/><rect x=\"14.2\" y=\"5\" width=\"3.6\" height=\"7.5\" rx=\"1.8\" fill=\"#fff\"/></svg>\n    </div>\n</div>\n<main class=\"mx-auto grid max-w-[1080px] gap-14 px-5 pt-9 pb-16 md:grid-cols-[1.6fr_1fr] md:px-8\">\n    <section>\n        <h2 class=\"mb-3.5 text-xl font-bold tracking-tight\">What people ask most</h2>\n")
-	/*line welcome.katana.html:38*/ for _, article := range /*line welcome.katana.html:38:9*/ articles {
-		/*line welcome.katana.html:39*/ w.Raw("        <a href=\"")
-		/*line welcome.katana.html:39:17*/ katana.Escape(w /*line welcome.katana.html:39:19*/, katana.Route(w, "help.show", article.Slug))
-		/*line welcome.katana.html:39:55*/ w.Raw("\" class=\"block border-t border-line py-4.5\">\n            <h3 class=\"font-bold\">")
-		/*line welcome.katana.html:40:34*/ katana.Escape(w /*line welcome.katana.html:40:36*/, article.Title)
-		/*line welcome.katana.html:40:53*/ w.Raw("</h3>\n            <p class=\"mt-1 text-soft\">")
-		/*line welcome.katana.html:41:38*/ katana.Escape(w /*line welcome.katana.html:41:40*/, article.Summary)
-		/*line welcome.katana.html:41:59*/ w.Raw("</p>\n        </a>\n")
+	/*line welcome.katana.html:21*/ w.Raw("            <a href=\"")
+	/*line welcome.katana.html:21:21*/ katana.Escape(w /*line welcome.katana.html:21:23*/, katana.Route(w, "language", otherLang(w)))
+	/*line welcome.katana.html:21:58*/ w.Raw("\" lang=\"")
+	/*line welcome.katana.html:21:66*/ katana.Escape(w /*line welcome.katana.html:21:68*/, otherLang(w))
+	/*line welcome.katana.html:21:84*/ w.Raw("\" hreflang=\"")
+	/*line welcome.katana.html:21:96*/ katana.Escape(w /*line welcome.katana.html:21:98*/, otherLang(w))
+	/*line welcome.katana.html:21:114*/ w.Raw("\" title=\"")
+	/*line welcome.katana.html:21:123*/ katana.Escape(w /*line welcome.katana.html:21:125*/, translation.T(w.Context(), "Language"))
+	/*line welcome.katana.html:21:143*/ w.Raw("\"><span class=\"sm:hidden\">")
+	/*line welcome.katana.html:21:169*/ katana.Escape(w /*line welcome.katana.html:21:171*/, otherLangShort(w))
+	/*line welcome.katana.html:21:192*/ w.Raw("</span><span class=\"hidden sm:inline\">")
+	/*line welcome.katana.html:21:230*/ katana.Escape(w /*line welcome.katana.html:21:232*/, otherLangName(w))
+	/*line welcome.katana.html:21:252*/ w.Raw("</span></a>\n        </nav>\n    </header>\n    <div class=\"mx-auto grid max-w-[1080px] items-center gap-8 px-5 pt-6 md:grid-cols-[1.25fr_.75fr] md:px-8\">\n        <div>\n            <h1 class=\"text-4xl leading-none font-bold tracking-tighter text-balance md:text-6xl\">")
+	/*line welcome.katana.html:26:98*/ katana.Escape(w /*line welcome.katana.html:26:100*/, translation.T(w.Context(), "Need a hand with your bike?"))
+	/*line welcome.katana.html:26:137*/ w.Raw("</h1>\n            <p class=\"mt-5 mb-6 max-w-[30em] text-lg text-mint\">")
+	/*line welcome.katana.html:27:64*/ katana.Escape(w /*line welcome.katana.html:27:66*/, translation.T(w.Context(), "Search the answers below, or send us a ticket. A person replies, usually in under two hours."))
+	/*line welcome.katana.html:27:168*/ w.Raw("</p>\n            <form action=\"")
+	/*line welcome.katana.html:28:26*/ katana.Escape(w /*line welcome.katana.html:28:28*/, katana.Route(w, "tickets.create"))
+	/*line welcome.katana.html:28:55*/ w.Raw("\" class=\"flex h-14 max-w-[540px] items-center gap-2 rounded-lg bg-white ps-4 pe-1.5 text-ink\">\n                <input name=\"subject\" placeholder=\"")
+	/*line welcome.katana.html:29:51*/ katana.Escape(w /*line welcome.katana.html:29:53*/, translation.T(w.Context(), "Try “flat tyre” or “return”"))
+	/*line welcome.katana.html:29:98*/ w.Raw("\" class=\"min-w-0 flex-1 border-0 p-0 focus:ring-0\" aria-label=\"")
+	/*line welcome.katana.html:29:161*/ katana.Escape(w /*line welcome.katana.html:29:163*/, translation.T(w.Context(), "What is it about?"))
+	/*line welcome.katana.html:29:190*/ w.Raw("\">\n                <button class=\"button h-11 border-brass bg-brass text-deep\">")
+	/*line welcome.katana.html:30:76*/ katana.Escape(w /*line welcome.katana.html:30:78*/, translation.T(w.Context(), "Ask us"))
+	/*line welcome.katana.html:30:94*/ w.Raw("</button>\n            </form>\n        </div>\n        <svg viewBox=\"0 0 32 32\" class=\"hidden w-72 justify-self-end md:block\" aria-hidden=\"true\"><rect x=\"3\" y=\"24\" width=\"26\" height=\"4.5\" rx=\"2.2\" fill=\"#fff\"/><path d=\"M6 21.5a10 10 0 0 1 20 0z\" fill=\"#f0c35a\"/><rect x=\"14.2\" y=\"5\" width=\"3.6\" height=\"7.5\" rx=\"1.8\" fill=\"#fff\"/></svg>\n    </div>\n</div>\n<main class=\"mx-auto grid max-w-[1080px] gap-14 px-5 pt-9 pb-16 md:grid-cols-[1.6fr_1fr] md:px-8\">\n    <section>\n        <h2 class=\"mb-3.5 text-xl font-bold tracking-tight\">")
+	/*line welcome.katana.html:38:60*/ katana.Escape(w /*line welcome.katana.html:38:62*/, translation.T(w.Context(), "What people ask most"))
+	/*line welcome.katana.html:38:92*/ w.Raw("</h2>\n")
+	/*line welcome.katana.html:39*/ for _, article := range /*line welcome.katana.html:39:9*/ articles {
+		/*line welcome.katana.html:40*/ w.Raw("        <a href=\"")
+		/*line welcome.katana.html:40:17*/ katana.Escape(w /*line welcome.katana.html:40:19*/, katana.Route(w, "help.show", article.Slug))
+		/*line welcome.katana.html:40:55*/ w.Raw("\" class=\"block border-t border-line py-4.5\">\n            <h3 class=\"font-bold\"><bdi>")
+		/*line welcome.katana.html:41:39*/ katana.Escape(w /*line welcome.katana.html:41:41*/, article.Title)
+		/*line welcome.katana.html:41:58*/ w.Raw("</bdi></h3>\n            <p class=\"mt-1 text-soft\"><bdi>")
+		/*line welcome.katana.html:42:43*/ katana.Escape(w /*line welcome.katana.html:42:45*/, article.Summary)
+		/*line welcome.katana.html:42:64*/ w.Raw("</bdi></p>\n        </a>\n")
 	}
-	/*line welcome.katana.html:44*/ w.Raw("    </section>\n    <section>\n        <h2 class=\"text-xl font-bold tracking-tight\">Can't find it?</h2>\n        <p class=\"mt-2 mb-4.5 text-soft\">Tell us what happened and add a photo if it helps.</p>\n        <a href=\"")
-	/*line welcome.katana.html:48:17*/ katana.Escape(w /*line welcome.katana.html:48:19*/, katana.Route(w, "tickets.create"))
-	/*line welcome.katana.html:48:46*/ w.Raw("\" class=\"button button-go h-12.5 px-6 text-base\">Send a ticket</a>\n    </section>\n</main>\n")
-	/*line welcome.katana.html:51*/ if /*line welcome.katana.html:51:4*/ requestID(w) != "" {
-		/*line welcome.katana.html:52*/ w.Raw("<p class=\"mx-auto max-w-[1080px] px-5 pb-6 text-xs text-soft md:px-8\">Request ")
-		/*line welcome.katana.html:52:78*/ katana.Escape(w /*line welcome.katana.html:52:80*/, requestID(w))
-		/*line welcome.katana.html:52:96*/ if /*line welcome.katana.html:52:100*/ madeIn(w) != "" {
-			/*line welcome.katana.html:52:116*/ w.Raw(" · made in ")
-			/*line welcome.katana.html:52:128*/ katana.Escape(w /*line welcome.katana.html:52:130*/, madeIn(w))
+	/*line welcome.katana.html:45*/ w.Raw("    </section>\n    <section>\n        <h2 class=\"text-xl font-bold tracking-tight\">")
+	/*line welcome.katana.html:47:53*/ katana.Escape(w /*line welcome.katana.html:47:55*/, translation.T(w.Context(), "Can't find it?"))
+	/*line welcome.katana.html:47:79*/ w.Raw("</h2>\n        <p class=\"mt-2 mb-4.5 text-soft\">")
+	/*line welcome.katana.html:48:41*/ katana.Escape(w /*line welcome.katana.html:48:43*/, translation.T(w.Context(), "Tell us what happened and add a photo if it helps."))
+	/*line welcome.katana.html:48:103*/ w.Raw("</p>\n        <a href=\"")
+	/*line welcome.katana.html:49:17*/ katana.Escape(w /*line welcome.katana.html:49:19*/, katana.Route(w, "tickets.create"))
+	/*line welcome.katana.html:49:46*/ w.Raw("\" class=\"button button-go h-12.5 px-6 text-base\">")
+	/*line welcome.katana.html:49:95*/ katana.Escape(w /*line welcome.katana.html:49:97*/, translation.T(w.Context(), "Send a ticket"))
+	/*line welcome.katana.html:49:120*/ w.Raw("</a>\n    </section>\n</main>\n")
+	/*line welcome.katana.html:52*/ if /*line welcome.katana.html:52:4*/ requestID(w) != "" {
+		/*line welcome.katana.html:53*/ w.Raw("<p class=\"mx-auto max-w-[1080px] px-5 pb-6 text-xs text-soft md:px-8\" dir=\"ltr\">Request ")
+		/*line welcome.katana.html:53:88*/ katana.Escape(w /*line welcome.katana.html:53:90*/, requestID(w))
+		/*line welcome.katana.html:53:106*/ if /*line welcome.katana.html:53:110*/ madeIn(w) != "" {
+			/*line welcome.katana.html:53:126*/ w.Raw(" · made in ")
+			/*line welcome.katana.html:53:138*/ katana.Escape(w /*line welcome.katana.html:53:140*/, madeIn(w))
 		}
-		/*line welcome.katana.html:52:149*/ w.Raw("</p>\n")
+		/*line welcome.katana.html:53:159*/ w.Raw("</p>\n")
 	}
-	/*line welcome.katana.html:54*/ w.Raw("</body>\n</html>\n")
+	/*line welcome.katana.html:55*/ w.Raw("</body>\n</html>\n")
 	return w.Err()
 }
 

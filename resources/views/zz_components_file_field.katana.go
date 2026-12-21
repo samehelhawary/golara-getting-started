@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"github.com/samehelhawary/golara-framework/katana"
+	"github.com/samehelhawary/golara-framework/translation"
 	"github.com/samehelhawary/golara-framework/view"
 )
 
@@ -61,7 +62,13 @@ func ComponentsFileField(w *katana.Writer, d ComponentsFileFieldData) error {
 			return err
 		}
 	}
-	/*line components/file-field.katana.html:4*/ w.Raw("        Add photos or a PDF\n        <input type=\"file\" name=\"files[]\" multiple accept=\"image/jpeg,image/png,image/webp,application/pdf\" class=\"sr-only\" data-file-list>\n    </label>\n    <span class=\"mt-1 block text-sm text-soft sm:mt-0 sm:ml-2 sm:inline\" data-file-names data-empty=\"Up to 3 files, 5 MB each\">Up to 3 files, 5 MB each</span>\n    ")
+	/*line components/file-field.katana.html:4*/ w.Raw("        ")
+	/*line components/file-field.katana.html:4:8*/ katana.Escape(w /*line components/file-field.katana.html:4:10*/, translation.T(w.Context(), "Add photos or a PDF"))
+	/*line components/file-field.katana.html:4:39*/ w.Raw("\n        <input type=\"file\" name=\"files[]\" multiple accept=\"image/jpeg,image/png,image/webp,application/pdf\" class=\"sr-only\" data-file-list>\n    </label>\n    <span class=\"mt-1 block text-sm text-soft sm:mt-0 sm:ms-2 sm:inline\" data-file-names data-empty=\"")
+	/*line components/file-field.katana.html:7:101*/ katana.Escape(w /*line components/file-field.katana.html:7:103*/, translation.T(w.Context(), "Up to 3 files, 5 MB each"))
+	/*line components/file-field.katana.html:7:137*/ w.Raw("\">")
+	/*line components/file-field.katana.html:7:139*/ katana.Escape(w /*line components/file-field.katana.html:7:141*/, translation.T(w.Context(), "Up to 3 files, 5 MB each"))
+	/*line components/file-field.katana.html:7:175*/ w.Raw("</span>\n    ")
 	/*line components/file-field.katana.html:8:4*/ if message, ok := katana.ErrorMessage(w /*line components/file-field.katana.html:8:10*/, "files"); ok {
 		/*line components/file-field.katana.html:9*/ w.Raw("    <p class=\"err\">")
 		/*line components/file-field.katana.html:9:19*/ {
