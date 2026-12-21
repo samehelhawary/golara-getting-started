@@ -45,6 +45,16 @@
 @endforeach
 @endfragment
         </div>
+@feature("suggested-replies")
+        <section class="mb-3" aria-labelledby="suggested">
+            <h2 id="suggested" class="mb-2 flex items-center gap-2 text-sm font-semibold text-soft">Suggested replies <x-badge>New</x-badge></h2>
+            <div class="grid gap-2 sm:grid-cols-3">
+@foreach(suggest(ticket) as text)
+                <button type="button" data-suggest="{{ text }}" class="rounded-lg border border-line bg-white px-3 py-2 text-start text-sm hover:border-go focus-visible:border-go"><span class="line-clamp-3">{{ text }}</span></button>
+@endforeach
+            </div>
+        </section>
+@endfeature
         <x-reply-form :action='route("tickets.replies.store", ticket.ID)' placeholder="Answer the customer" />
         <section class="mt-6">
             <h2 class="border-b border-line pb-2 font-bold">History</h2>

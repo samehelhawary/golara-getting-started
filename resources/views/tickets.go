@@ -170,3 +170,6 @@ func lateFilter(on bool) string {
 	}
 	return "?late=1"
 }
+
+// suggest is the suggested replies for a ticket (episode 68).
+func suggest(t *models.Ticket) []string { return desk.Suggest(t) }

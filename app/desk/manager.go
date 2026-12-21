@@ -9,6 +9,7 @@ import (
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/query"
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/feature"
 
 	"helpdesk/app/enums"
 	"helpdesk/app/models"
@@ -137,6 +138,8 @@ type AgentRow struct {
 	Open       int64  `json:"open"`
 	Late       int64  `json:"late"`
 	SolvedWeek int64  `json:"solved_week"`
+	// Suggestions is whether the agent has suggested replies (episode 68).
+	Suggestions bool `json:"suggestions"`
 }
 
 // AgentRows is every agent with their open, late and recently solved
@@ -168,7 +171,8 @@ func AgentRows(ctx context.Context, now time.Time) ([]AgentRow, error) {
 	out := make([]AgentRow, 0, len(staff))
 	for _, u := range staff {
 		l := loads[u.ID]
-		out = append(out, AgentRow{ID: u.ID, Name: u.Name, Role: u.Role.Label(), Open: l.Open, Late: l.Late, SolvedWeek: solved[u.ID]})
+		out = append(out, AgentRow{ID: u.ID, Name: u.Name, Role: u.Role.Label(), Open: l.Open, Late: l.Late, SolvedWeek: solved[u.ID],
+			Suggestions: feature.For(u).Active(ctx, SuggestedReplies)})
 	}
 	slices.SortStableFunc(out, func(a, b AgentRow) int { return int(b.Open - a.Open) })
 	return out, nil

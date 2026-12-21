@@ -22,7 +22,8 @@ func (DeskServiceProvider) Register(ctx context.Context, app *foundation.App) er
 	return pdf.RegisterDI(app.Container())
 }
 
-// Boot bootstraps services.
+// Boot defines the desk's feature flags (episode 68).
 func (DeskServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
+	desk.DefineFeatures(app.Features())
 	return nil
 }
