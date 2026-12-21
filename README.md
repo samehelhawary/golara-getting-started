@@ -91,6 +91,10 @@ git switch main                  # back to the newest episode
 
 From episode 64, managers set the deadline rules and the holidays at <http://localhost:8000/manager/rules>. They live in the tables `desk_rules` and `holidays`, and the cache keeps them until a manager saves (`desk.Policy`), so the app and the worker see a change at once. New tickets get the new rules; tickets that have a deadline keep it. The "Right now" box reloads only its numbers every 15 seconds (a partial reload), so the forms keep what is typed.
 
+### Services and generated wiring (from episode 66)
+
+The deadline rules (`desk.Rulebook`), the company directory (`desk.NewDirectory`) and the PDF printer (`pdf.Printer`, with `pdf.Weasyprint`) are services: `DeskServiceProvider` registers them, and the container builds each once when the app starts. Their wiring is generated from the `//golara:` comments: after changing one, run `golara gen di` in `app/desk`, `app/pdf` or `app/http/controllers` (which writes `TicketPDF.HandleHandler`, the route that gets its printer from the container). `golara gen di --check` fails when a `wire_gen.go` is out of date. In a test, `gtest.Swap[pdf.Printer](fakePrinter{})` replaces the printer: name the type the container resolves.
+
 ### Server-side rendering (from episode 65)
 
 `golara dock:add ssr` added the `ssr` service, which runs `bootstrap/ssr/ssr.js`, and set `BRIDGE_SSR_ENABLED` and `BRIDGE_SSR_URL`. `golara dock npm run build` builds that bundle too (`vite build --ssr`). **After each build, run `golara dock restart ssr`**: the server keeps the bundle it started with, and a page it renders from an old bundle doesn't match the new JavaScript (React error #418 in the console). The status page is rendered there; the managers' pages are private, so they skip it (`bridge.WithoutSSR`). When the server is down, pages still work: the browser renders them, and the log says why, but each first visit waits up to 3 seconds for it.

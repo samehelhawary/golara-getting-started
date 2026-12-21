@@ -35,8 +35,20 @@ func Command(html string) *process.Pending {
 	return process.Command("weasyprint", "--quiet", "-", "-").Input(html).Timeout(Timeout)
 }
 
+// Printer prints tickets as PDFs (episode 66). The container gives the
+// app Weasyprint; a test can give it a fake in one line.
+type Printer interface {
+	Ticket(ctx context.Context, ticket *models.Ticket) ([]byte, error)
+}
+
+// Weasyprint is the Printer that runs weasyprint.
+//
+//golara:singleton iface=Printer
+//golara:inject
+type Weasyprint struct{}
+
 // Ticket prints a ticket as a PDF with weasyprint.
-func Ticket(ctx context.Context, ticket *models.Ticket) ([]byte, error) {
+func (Weasyprint) Ticket(ctx context.Context, ticket *models.Ticket) ([]byte, error) {
 	html, err := HTML(ctx, ticket)
 	if err != nil {
 		return nil, err
