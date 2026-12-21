@@ -37,7 +37,8 @@ func Web(r *routing.Router) {
 
 	// Customers open tickets without an account: the form, the draft and
 	// sending it.
-	r.Resource("tickets", controllers.TicketController{}).Only("create", "store")
+	r.Resource("tickets", controllers.TicketController{}).Only("create")
+	r.Resource("tickets", controllers.TicketController{}).Only("store").Middleware("throttle:tickets")
 	r.Post("/tickets/draft", controllers.TicketController{}.SaveDraft).As("tickets.draft")
 
 	// The other five ticket pages are the desk: index, show, edit, update and

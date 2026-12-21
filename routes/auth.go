@@ -11,7 +11,7 @@ import (
 func Auth(r *routing.Router) {
 	r.Group(func(r *routing.Router) {
 		r.Get("/register", auth.RegisteredUserController{}.Create).As("register")
-		r.Post("/register", auth.RegisteredUserController{}.Store)
+		r.Post("/register", auth.RegisteredUserController{}.Store).Middleware("throttle:signup")
 
 		r.Get("/login", auth.AuthenticatedSessionController{}.Create).As("login")
 		r.Post("/login", auth.AuthenticatedSessionController{}.Store)

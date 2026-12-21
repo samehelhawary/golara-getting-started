@@ -1,0 +1,7 @@
+@props(status int = 429, message string = "Too Many Requests")
+@extends("errors.layout", {status: status, title: "Slow down"})
+
+@section("content")
+<h1 class="mt-2 text-4xl font-bold tracking-tight">That was a lot at once</h1>
+<p class="mt-2.5 mb-6 text-lg text-mint">You sent this a few times in a row. Please wait a minute, then try again.</p>
+@endsection

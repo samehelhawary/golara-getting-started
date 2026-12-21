@@ -3,11 +3,13 @@ package providers
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"time"
 
 	"github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/auth/gate"
+	"github.com/samehelhawary/golara-framework/cache/ratelimit"
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/events"
@@ -33,6 +35,7 @@ func (AppServiceProvider) Register(ctx context.Context, app *foundation.App) err
 
 // Boot bootstraps services.
 func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
+	limiters(app)
 	// The names stored in commentable_type. Strata stores these, never Go
 	// type names, so renaming a type does not break old rows.
 	strata.MorphAlias[*models.Ticket]("ticket")
@@ -83,4 +86,23 @@ func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
 		}
 	})
 	return nil
+}
+
+// limiters names the rate limits that routes use with "throttle:name".
+func limiters(app *foundation.App) {
+	// New tickets: a signed-in customer by their account, a guest by their
+	// IP. Three a minute is plenty for a person and slows down a script.
+	app.RateLimiter().For("tickets", func(c *http.Ctx) []ratelimit.Limit {
+		if u, err := auth.User(c); err == nil && u != nil {
+			return []ratelimit.Limit{ratelimit.PerMinute(3).By(fmt.Sprint("user|", u.AuthIdentifier()))}
+		}
+		return []ratelimit.Limit{ratelimit.PerMinute(3).By(c.IP())}
+	})
+	// New accounts: ten an hour from one address, and three a minute.
+	app.RateLimiter().For("signup", func(c *http.Ctx) []ratelimit.Limit {
+		return []ratelimit.Limit{
+			ratelimit.PerMinute(3).By("minute|" + c.IP()),
+			ratelimit.PerHour(10).By("hour|" + c.IP()),
+		}
+	})
 }
