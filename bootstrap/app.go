@@ -61,6 +61,8 @@ func App() *foundation.Builder {
 			})
 		}).
 		WithCommands(routes.Commands()...).
+		// Who may listen to the private channels, and /broadcasting/auth.
+		WithBroadcasting(routes.Channels).
 		WithSchedule(func(s *schedule.Schedule) {
 			routes.Schedule(s)
 		})

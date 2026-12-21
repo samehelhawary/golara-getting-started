@@ -1,6 +1,8 @@
 package controllers
 
 import (
+	"strconv"
+
 	"fmt"
 	"strings"
 
@@ -164,6 +166,9 @@ func (TicketController) Follow(c *http.Ctx) error {
 // ticket already (or answered 404); Show loads what the page needs.
 func (TicketController) Show(c *http.Ctx) error {
 	ticket, _ := routebind.Get[*models.Ticket](c, "ticket")
+	if c.Query("part") == "messages" {
+		return newMessages(c, ticket)
+	}
 	// A customer: the "can:view,ticket" middleware let them in, but they
 	// may not change it. They see their side: the conversation, no notes
 	// for the team and no history.
@@ -200,6 +205,25 @@ func (TicketController) Show(c *http.Ctx) error {
 		return err
 	}
 	return http.RenderView(c, 200, views.TicketsShow, views.TicketsShowData{Ticket: ticket, Agents: agents})
+}
+
+// newMessages renders only the messages after the one the page has:
+// GET /tickets/1048?part=messages&after=5210. The page asks for them when
+// the ticket's private channel says there is a new one, and after a lost
+// connection, to catch up (episode 55). Same route, so the same policy.
+func newMessages(c *http.Ctx, ticket *models.Ticket) error {
+	after, _ := strconv.ParseInt(c.Query("after"), 10, 64)
+	err := strata.Load(c, ticket, models.TicketRel.Customer.With(models.CustomerRel.User),
+		models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) {
+			q.Where(models.ReplyColID, ">", after).OrderBy(models.ReplyColID)
+		}).With(models.ReplyRel.User, models.ReplyRel.Attachments))
+	if err != nil {
+		return err
+	}
+	if gate.Denies(c, "update", ticket) {
+		return c.ViewFragment(200, "tickets.mine", views.TicketsMineData{Ticket: ticket}, "messages")
+	}
+	return c.ViewFragment(200, "tickets.show", views.TicketsShowData{Ticket: ticket}, "messages")
 }
 
 // Edit shows the form to change the subject and the priority:

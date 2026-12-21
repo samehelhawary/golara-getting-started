@@ -18,8 +18,13 @@
 @section("content")
 <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
     <div class="flex flex-col gap-4">
-@forelse(ticket.Replies as reply)
-        <article class="flex gap-3.5 @if(reply.ByTeam()) flex-row-reverse @endif">
+@if(len(ticket.Replies) == 0)
+        <x-empty title="No messages yet" data-empty>The customer's words appear here.</x-empty>
+@endif
+        <div class="flex flex-col gap-4" x-data="liveConversation({{ ticket.ID }})">
+@fragment("messages")
+@foreach(ticket.Replies as reply)
+        <article data-reply="{{ reply.ID }}" class="flex gap-3.5 @if(reply.ByTeam()) flex-row-reverse @endif">
             <x-avatar :name="author(ticket, reply)" :src="authorPhoto(ticket, reply)" />
             <div class="max-w-2xl rounded-xl px-4 py-3 @if(reply.ByTeam()) bg-mint @else bg-mist @endif">
                 <p class="mb-1 text-sm"><strong>{{ author(ticket, reply) }}</strong> <span class="text-soft">{{ reply.CreatedAt.Format("15:04") }}</span></p>
@@ -27,15 +32,15 @@
                 <x-attachments :files="reply.Attachments" :deletable="true" />
             </div>
         </article>
-@empty
-        <x-empty title="No messages yet">The customer's words appear here.</x-empty>
-@endforelse
+@endforeach
+@endfragment
+        </div>
         <x-reply-form :action='route("tickets.replies.store", ticket.ID)' placeholder="Answer the customer" />
         <section class="mt-6">
             <h2 class="border-b border-line pb-2 font-bold">History</h2>
             <ol class="mt-2 grid gap-1.5 text-sm">
 @forelse(ticket.History as event)
-                <li><span class="text-soft tabular-nums">{{ event.CreatedAt.Format("Mon 15:04") }}</span> <strong>{{ event.Who() }}</strong> {{ event.Line() }}</li>
+                <li><span class="text-soft">{{ event.CreatedAt.Format("Mon 15:04") }}</span> <strong>{{ event.Who() }}</strong> {{ event.Line() }}</li>
 @empty
                 <li class="text-soft">No changes yet.</li>
 @endforelse

@@ -108,6 +108,36 @@ window.liveList = () => ({
     },
 });
 
+// One ticket's conversation, for its customer and the team: the ticket's
+// private channel says a message was added, and the page fetches the
+// messages after the last one it has, with its session (episode 55). It
+// does the same each time the connection comes back, so nothing written
+// while it was away is missed.
+window.liveConversation = (ticket) => ({
+    busy: Promise.resolve(),
+    init() {
+        live().private(`tickets.${ticket}`).listen('.reply.posted', () => this.catchUp());
+        live().connector.pusher.connection.bind('connected', () => this.catchUp());
+    },
+    catchUp() {
+        // One fetch at a time: an event and a reconnection can come
+        // together.
+        this.busy = this.busy.then(() => this.fetchNew()).catch(() => {});
+        return this.busy;
+    },
+    async fetchNew() {
+        const ids = [...this.$el.querySelectorAll('[data-reply]')].map((a) => +a.dataset.reply);
+        const after = Math.max(0, ...ids);
+        const r = await fetch(`/tickets/${ticket}?part=messages&after=${after}`);
+        if (!r.ok) return;
+        const html = (await r.text()).trim();
+        if (html === '') return;
+        this.$el.insertAdjacentHTML('beforeend', html);
+        document.querySelector('[data-empty]')?.remove();
+        this.$el.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    },
+});
+
 Alpine.start();
 
 // A file field says which files are chosen: <input data-file-list> and
