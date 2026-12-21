@@ -13,13 +13,13 @@
 @else
 <ul class="mt-6 divide-y divide-line border-y border-line">
 @foreach(tickets as ticket)
-    <li class="flex flex-wrap items-center gap-x-4 gap-y-1 py-3.5">
+    <li class="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 py-3.5 sm:flex sm:gap-x-4">
         <x-key :number="int(ticket.ID)" />
-        <p class="min-w-0 flex-1 font-semibold">{{ ticket.Subject }}</p>
+        <a href="{{ route("tickets.show", ticket.ID) }}" class="min-w-0 flex-1 font-semibold hover:underline">{{ ticket.Subject }}</a>
 @if(ticket.Status == enums.StatusSolved)
-        <x-badge kind="ok">Solved</x-badge>
+        <x-badge kind="ok" class="col-start-2 justify-self-start">Solved</x-badge>
 @else
-        <span class="text-sm text-soft">We answer by {{ ticket.DueAt.Format("Mon 2 Jan, 15:04") }}</span>
+        <span class="col-start-2 text-sm text-soft">We answer by {{ ticket.DueAt.Format("Mon 2 Jan, 15:04") }}</span>
 @endif
     </li>
 @endforeach

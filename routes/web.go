@@ -43,8 +43,13 @@ func Web(r *routing.Router) {
 	// The other five ticket pages are the desk: index, show, edit, update and
 	// destroy (to the bin). Only signed-in people get in; "auth" sends
 	// everyone else to the login page.
-	r.Resource("tickets", controllers.TicketController{}).Except("create", "store").
+	r.Resource("tickets", controllers.TicketController{}).Except("create", "store", "show").
 		Middleware("auth", "verified", "role:agent,admin", "area:desk")
+
+	// One ticket: the team, and the customer it belongs to. The policy
+	// decides (app/policies/ticket_policy.go).
+	r.Resource("tickets", controllers.TicketController{}).Only("show").
+		Middleware("auth", "verified", "can:view,ticket")
 
 	r.Group(func(r *routing.Router) {
 		r.Get("/export", controllers.ExportTickets{}.Handle).Middleware("password.confirm").As("export") // every ticket at once: the password again first

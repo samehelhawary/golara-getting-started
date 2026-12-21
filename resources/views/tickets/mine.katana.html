@@ -1,0 +1,32 @@
+@use("helpdesk/app/enums")
+@use("helpdesk/app/models")
+@props(ticket *models.Ticket)
+@extends("layouts.site", {title: ticket.Subject})
+
+@section("content")
+<a href="{{ route("dashboard") }}" class="inline-flex items-center gap-1.5 font-semibold text-pine"><x-icon name="back" />Your tickets</a>
+<div class="mt-4 flex flex-wrap items-center gap-3">
+    <x-key :number="int(ticket.ID)" :big="true" />
+    <h1 class="text-2xl font-bold tracking-tight">{{ ticket.Subject }}</h1>
+</div>
+<p class="mt-2 text-soft">
+@if(ticket.Status == enums.StatusSolved)
+    Solved. Write to us if it isn't.
+@else
+    We answer by {{ ticket.DueAt.Format("Mon 2 Jan, 15:04") }}.
+@endif
+</p>
+<div class="mt-8 flex flex-col gap-4">
+@forelse(ticket.Replies as reply)
+    <article class="flex gap-3.5 @if(!reply.ByTeam()) flex-row-reverse @endif">
+        <x-avatar :name="author(ticket, reply)" />
+        <div class="max-w-xl rounded-xl px-4 py-3 @if(reply.ByTeam()) bg-mint @else bg-mist @endif">
+            <p class="mb-1 text-sm"><strong>{{ author(ticket, reply) }}</strong> <span class="text-soft">{{ reply.CreatedAt.Format("Mon 15:04") }}</span></p>
+            <p>{{ reply.Body }}</p>
+        </div>
+    </article>
+@empty
+    <x-empty title="We got your ticket">Our answer appears here.</x-empty>
+@endforelse
+</div>
+@endsection

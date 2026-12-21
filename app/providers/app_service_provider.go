@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/samehelhawary/golara-framework/auth"
+	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/events"
@@ -14,8 +15,10 @@ import (
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/support/chrono"
 
+	"helpdesk/app/enums"
 	"helpdesk/app/listeners"
 	"helpdesk/app/models"
+	"helpdesk/app/policies"
 )
 
 // AppServiceProvider registers and boots the application's services.
@@ -42,6 +45,13 @@ func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
 	if err := strata.UseDatabaseDefaults[*models.Ticket](models.TicketColStatus, models.TicketColPriority); err != nil {
 		return err
 	}
+
+	// Who may do what: the policies of app/policies ("golara gen policies"
+	// lists them), and one gate of its own: only admins run the team.
+	policies.RegisterPolicies(app.Gate())
+	app.Gate().Define("manage-team", gate.Func(func(ctx context.Context, user *models.User) gate.Response {
+		return gate.When(user.Role == enums.RoleAdmin)
+	}))
 
 	// The listeners of app/listeners ("golara gen events" lists them).
 	listeners.RegisterListeners(app.Events())

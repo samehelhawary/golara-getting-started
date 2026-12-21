@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/katana"
 
 	"helpdesk/app/enums"
@@ -24,7 +25,7 @@ var deskLinks = []deskLink{
 
 // deskMenu is the menu of the signed-in user: admins also get the team.
 func deskMenu(w *katana.Writer) []deskLink {
-	if u := currentUser(w); u != nil && u.Role == enums.RoleAdmin {
+	if c := ctxOf(w); c != nil && gate.Allows(c, "manage-team") {
 		return append(slices.Clone(deskLinks[:1]), deskLink{"team", "Team", "dashboard"}, deskLinks[1])
 	}
 	return deskLinks

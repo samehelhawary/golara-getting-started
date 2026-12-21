@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
@@ -12,6 +13,7 @@ import (
 	"github.com/samehelhawary/golara-framework/validation"
 
 	"helpdesk/app/desk"
+	"helpdesk/app/enums"
 	"helpdesk/app/http/requests"
 	"helpdesk/app/models"
 	"helpdesk/resources/views"
@@ -122,6 +124,19 @@ func (TicketController) Store(c *http.Ctx) error {
 // ticket already (or answered 404); Show loads what the page needs.
 func (TicketController) Show(c *http.Ctx) error {
 	ticket, _ := routebind.Get[*models.Ticket](c, "ticket")
+	// A customer: the "can:view,ticket" middleware let them in, but they
+	// may not change it. They see their side: the conversation, no notes
+	// for the team and no history.
+	if gate.Denies(c, "update", ticket) {
+		err := strata.Load(c, ticket, models.TicketRel.Customer,
+			models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
+				With(models.ReplyRel.User))
+		if err != nil {
+			return err
+		}
+		return http.RenderView(c, 200, views.TicketsMine, views.TicketsMineData{Ticket: ticket})
+	}
+
 	err := strata.Load(c, ticket,
 		models.TicketRel.Customer, models.TicketRel.Agent, models.TicketRel.Tags,
 		models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
@@ -137,7 +152,10 @@ func (TicketController) Show(c *http.Ctx) error {
 	if c.ExpectsJSON() {
 		return c.JSON(200, ticket)
 	}
-	agents, err := strata.Query[*models.User](c).OrderBy(models.UserColName).Get(c)
+	// The people a ticket can go to: the team, not the customers.
+	agents, err := strata.Query[*models.User](c).
+		WhereIn(models.UserColRole, []any{enums.RoleAgent, enums.RoleAdmin}).
+		OrderBy(models.UserColName).Get(c)
 	if err != nil {
 		return err
 	}
