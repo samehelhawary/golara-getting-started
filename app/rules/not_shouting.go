@@ -31,7 +31,7 @@ func (NotShouting) Validate(v *validation.Value) error {
 			other++
 		}
 	}
-	if upper < 6 || lower > 0 || other >= upper {
+	if upper < 60 || lower > 0 || other >= upper {
 		return nil
 	}
 	// The message is in the language files (episode 67); validation puts
