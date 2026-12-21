@@ -7,6 +7,7 @@ import (
 	"github.com/samehelhawary/golara-framework/notify"
 
 	"helpdesk/app/models"
+	"helpdesk/app/notifications/chat"
 )
 
 // The queue rebuilds the notification and the agent it goes to, so both
@@ -33,12 +34,21 @@ func (CustomerReplied) ShouldQueue() {}
 // ViaConnections: the bell's row is written at once ("sync"), the mail
 // goes right after the response ("deferred"), as in episode 41.
 func (CustomerReplied) ViaConnections() map[string]string {
-	return map[string]string{notify.Database: "sync", notify.Mail: "deferred"}
+	return map[string]string{notify.Database: "sync", notify.Mail: "deferred", chat.Name: "deferred"}
 }
 
-// Via returns the notification's delivery channels: the bell and mail.
+// Via returns the notification's delivery channels: the bell and mail,
+// and the agent's own chat room when they have one (episode 43).
 func (CustomerReplied) Via(ctx context.Context, notifiable any) []string {
+	if agent, ok := notifiable.(*models.User); ok && agent.ChatWebhookURL != nil {
+		return []string{notify.Database, notify.Mail, chat.Name}
+	}
 	return []string{notify.Database, notify.Mail}
+}
+
+// ToChat is the news in the agent's chat room.
+func (n CustomerReplied) ToChat(ctx context.Context, notifiable any) (chat.Message, error) {
+	return chat.Message{Text: fmt.Sprintf("%s answered ticket %d, %q:\n“%s”\n%s", n.Customer, n.Ticket, n.Subject, n.Excerpt, n.Link)}, nil
 }
 
 // ToMail returns the mail: Golara's notification mail, in Porter's theme.

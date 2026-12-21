@@ -34,7 +34,13 @@ func (ProfileController) Edit(c *http.Ctx) error {
 	if err != nil {
 		return err
 	}
-	return http.RenderView(c, 200, views.ProfileEdit, views.ProfileEditData{Name: u.Name, Email: u.Email, Verified: u.HasVerifiedEmail(), Photo: u.AvatarURL()})
+	chat := ""
+	if u.ChatWebhookURL != nil {
+		chat = *u.ChatWebhookURL
+	}
+	return http.RenderView(c, 200, views.ProfileEdit, views.ProfileEditData{
+		Name: u.Name, Email: u.Email, Verified: u.HasVerifiedEmail(), Photo: u.AvatarURL(), Staff: u.IsStaff(), Chat: chat,
+	})
 }
 
 // Update updates the user's profile information; a new address must be
@@ -76,6 +82,28 @@ func (ProfileController) UpdateAvatar(c *http.Ctx) error {
 		return err
 	}
 	return routing.Redirect(c).Route("profile.edit").With("status", "Your photo is saved.").Send()
+}
+
+// UpdateChat saves the agent's own chat room: PUT /profile/chat. Empty
+// stops the messages.
+func (ProfileController) UpdateChat(c *http.Ctx) error {
+	u, err := currentUser(c)
+	if err != nil {
+		return err
+	}
+	req, err := validation.Validated[requests.UpdateChatRequest](c)
+	if err != nil {
+		return err
+	}
+	status := "News about your tickets goes to your chat room too."
+	u.ChatWebhookURL = &req.ChatWebhookURL
+	if req.ChatWebhookURL == "" {
+		u.ChatWebhookURL, status = nil, "No more chat messages: your news stays in the bell and your mail."
+	}
+	if err := strata.Save(c, u); err != nil {
+		return err
+	}
+	return routing.Redirect(c).Route("profile.edit").With("status", status).Send()
 }
 
 // DestroyAvatar removes the user's photo: DELETE /profile/avatar.

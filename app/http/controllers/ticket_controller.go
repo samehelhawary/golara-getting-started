@@ -9,6 +9,7 @@ import (
 	"github.com/samehelhawary/golara-framework/bus"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
+	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/mail"
 	"github.com/samehelhawary/golara-framework/routing"
@@ -129,6 +130,14 @@ func (TicketController) Store(c *http.Ctx) error {
 	received := appmail.TicketReceived{Number: ticket.ID, Subject: ticket.Subject, Name: ticket.Customer.Name, Due: due, Link: link}
 	if err := mail.To(ticket.Customer).Queue(c, received, bus.OnConnection("deferred")); err != nil {
 		return err
+	}
+
+	// An urgent ticket also goes to the team's chat room, on demand: the
+	// room is an address, not a user.
+	if ticket.Priority == enums.PriorityUrgent {
+		if err := desk.TellTheRoom(c, ticket, due); err != nil {
+			foundation.FromContext(c).Report(c, err) // the ticket is saved: don't fail the customer
+		}
 	}
 
 	if c.ExpectsJSON() {

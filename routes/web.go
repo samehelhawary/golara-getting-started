@@ -96,6 +96,7 @@ func Web(r *routing.Router) {
 		r.Patch("/profile", controllers.ProfileController{}.Update).As("profile.update")
 		r.Delete("/profile", controllers.ProfileController{}.Destroy).As("profile.destroy")
 		r.Post("/profile/avatar", controllers.ProfileController{}.UpdateAvatar).As("profile.avatar.update")
+		r.Put("/profile/chat", controllers.ProfileController{}.UpdateChat).Middleware("role:agent,admin").As("profile.chat.update")
 		r.Delete("/profile/avatar", controllers.ProfileController{}.DestroyAvatar).As("profile.avatar.destroy")
 	}, routing.Middleware("auth"))
 

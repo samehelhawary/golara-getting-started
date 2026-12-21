@@ -1,0 +1,14 @@
+@props(chat string)
+<section class="py-8">
+    <h2 class="text-xl font-bold">Your chat room</h2>
+    <p class="mt-1 max-w-xl text-soft">News about your tickets can reach you in the team's chat tool too. Make an incoming webhook for a room there, and paste its address here.</p>
+    <form method="POST" action="{{ route("profile.chat.update") }}" class="mt-5">
+        @csrf
+        @method("PUT")
+        <x-input-label for="chat_webhook_url" value="Webhook address" />
+        <x-text-input id="chat_webhook_url" name="chat_webhook_url" type="url" class="mt-1 block w-full" value="{{ old("chat_webhook_url", chat) }}" placeholder="https://chat.example.com/hooks/your-room" />
+        <x-input-error field="chat_webhook_url" />
+        <p class="mt-1 text-sm text-soft">Leave it empty to stop the messages.</p>
+        <div class="mt-4"><x-primary-button>Save chat room</x-primary-button></div>
+    </form>
+</section>

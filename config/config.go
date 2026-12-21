@@ -20,6 +20,11 @@ func Configure(r *config.Repository) error {
 		return err
 	}
 
+	// config/services.php: the team's room in the chat tool, where urgent
+	// tickets go (episode 43). Empty: no chat.
+	if err := r.Set("services.chat.webhook", env.String("CHAT_WEBHOOK_URL", "")); err != nil {
+		return err
+	}
 	// config/filesystems.php: the application serves the public disk
 	// (avatars) at /storage, so the private disk's signed links move to
 	// /private: two disks can't share an address.

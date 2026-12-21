@@ -30,7 +30,8 @@ type User struct {
 	Password        string     `db:"password" fillable:"" hidden:""`
 	Remember        *string    `db:"remember_token" hidden:""`
 	LastLoginAt     *time.Time `db:"last_login_at"`
-	AvatarPath      *string    `db:"avatar_path"` // on the public disk
+	AvatarPath      *string    `db:"avatar_path"`      // on the public disk
+	ChatWebhookURL  *string    `db:"chat_webhook_url"` // the agent's own chat room; nil: none
 	// Role is not fillable: nobody gives themselves a role through a form.
 	Role enums.Role `db:"role"`
 }
@@ -86,13 +87,18 @@ func (u *User) EmailForPasswordReset() string { return u.Email }
 func (u *User) MailAddress() mail.Address { return mail.Addr(u.Email, u.Name) }
 
 // RouteNotificationFor tells notifications where to find the user: mail
-// goes to their address, and the bell's rows are theirs by their key.
+// goes to their address, the bell's rows are theirs by their key, and
+// chat messages go to their own room, if they have one.
 func (u *User) RouteNotificationFor(_ context.Context, channel string, _ notify.Notification) any {
 	switch channel {
 	case notify.Mail:
 		return u.MailAddress()
 	case notify.Database:
 		return notify.ModelRoute(u)
+	case "chat": // the channel of episode 43, in app/notifications/chat
+		if u.ChatWebhookURL != nil {
+			return *u.ChatWebhookURL
+		}
 	}
 	return nil
 }

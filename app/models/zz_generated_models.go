@@ -1118,6 +1118,7 @@ const (
 	UserColRemember        = "remember_token"
 	UserColLastLoginAt     = "last_login_at"
 	UserColAvatarPath      = "avatar_path"
+	UserColChatWebhookURL  = "chat_webhook_url"
 	UserColRole            = "role"
 )
 
@@ -1133,6 +1134,7 @@ var UserCols = struct {
 	Remember        string
 	LastLoginAt     string
 	AvatarPath      string
+	ChatWebhookURL  string
 	Role            string
 }{
 	ID:              UserColID,
@@ -1145,6 +1147,7 @@ var UserCols = struct {
 	Remember:        UserColRemember,
 	LastLoginAt:     UserColLastLoginAt,
 	AvatarPath:      UserColAvatarPath,
+	ChatWebhookURL:  UserColChatWebhookURL,
 	Role:            UserColRole,
 }
 
@@ -1158,7 +1161,7 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{UserColID, UserColCreatedAt, UserColUpdatedAt, UserColName, UserColEmail, UserColEmailVerifiedAt, UserColPassword, UserColRemember, UserColLastLoginAt, UserColAvatarPath, UserColRole},
+		Columns:      []string{UserColID, UserColCreatedAt, UserColUpdatedAt, UserColName, UserColEmail, UserColEmailVerifiedAt, UserColPassword, UserColRemember, UserColLastLoginAt, UserColAvatarPath, UserColChatWebhookURL, UserColRole},
 		Track:        true,
 		Fillable:     []string{UserColName, UserColEmail, UserColPassword},
 		Guarded:      []string{"*"},
@@ -1186,6 +1189,8 @@ func init() {
 			case 9:
 				return &m.AvatarPath
 			case 10:
+				return &m.ChatWebhookURL
+			case 11:
 				return &m.Role
 			}
 			return nil
@@ -1213,6 +1218,8 @@ func init() {
 			case 9:
 				return m.AvatarPath
 			case 10:
+				return m.ChatWebhookURL
+			case 11:
 				return m.Role
 			}
 			return nil
@@ -1251,6 +1258,11 @@ func init() {
 					return append(b, "null"...), nil
 				}
 				return genapi.AppendJSONString(b, *m.AvatarPath), nil
+			case 10:
+				if m.ChatWebhookURL == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONString(b, *m.ChatWebhookURL), nil
 			}
 			return genapi.AppendJSONValue(b, &m.Role, layout)
 		},

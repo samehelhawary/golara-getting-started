@@ -23,6 +23,7 @@ import (
 	"helpdesk/app/enums"
 	"helpdesk/app/listeners"
 	"helpdesk/app/models"
+	"helpdesk/app/notifications/chat"
 	"helpdesk/app/policies"
 	"helpdesk/resources/mailtheme"
 )
@@ -51,6 +52,8 @@ func (AppServiceProvider) Register(ctx context.Context, app *foundation.App) err
 func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
 	// Porter's mail theme; MAIL_MARKDOWN_THEME=porter in .env picks it.
 	app.Mail().Markdown().AddTheme(mailtheme.Name, mailtheme.CSS)
+	// Our own notification channel: messages in the team's chat tool.
+	app.Notifications().Extend(chat.Name, chat.Channel{Timeout: 5 * time.Second})
 	limiters(app)
 	// The names stored in commentable_type. Strata stores these, never Go
 	// type names, so renaming a type does not break old rows.

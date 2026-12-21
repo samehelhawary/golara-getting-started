@@ -33,6 +33,8 @@ services:
         condition: service_healthy
       s3:
         condition: service_healthy
+      chat:
+        condition: service_started
 
   pgsql:
     image: postgres:17-alpine
@@ -72,6 +74,14 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+
+  # A stand-in for the team's chat tool, for development only
+  # (docker/chat): it takes messages on Slack-style webhooks, and its page
+  # at localhost:8065 shows the rooms. The app posts to it as chat:8080.
+  chat:
+    build: ./docker/chat
+    ports:
+      - "${FORWARD_CHAT_PORT:-8065}:8080"
 
   # A pretend company sign-in (OpenID Connect), for development only:
   # tools/company-login.mjs. The browser and the app both reach it as

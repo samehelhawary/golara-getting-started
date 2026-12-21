@@ -1,4 +1,4 @@
-@props(name string, email string, verified bool, photo string = "")
+@props(name string, email string, verified bool, photo string = "", staff bool = false, chat string = "")
 @extends("layouts.site", {title: "Your profile"})
 @section("content")
 <h1 class="text-3xl font-bold tracking-tight">Your profile</h1>
@@ -6,6 +6,9 @@
 <div class="mt-6 divide-y divide-line">
     @include("profile.partials.update-avatar-form", {name: name, photo: photo})
     @include("profile.partials.update-profile-information-form", {name: name, email: email, verified: verified})
+@if(staff)
+    @include("profile.partials.update-chat-form", {chat: chat})
+@endif
     @include("profile.partials.update-password-form")
     @include("profile.partials.delete-user-form")
 </div>

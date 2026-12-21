@@ -63,6 +63,7 @@ git switch main                  # back to the newest episode
 |---|---|
 | <http://localhost:8000> | The help desk |
 | <http://localhost:8025> | Every mail it sends |
+| <http://localhost:8065> | Teamchat, a stand-in for the team's chat tool: urgent tickets, and agents' own rooms |
 | <http://localhost:8082> | The pretend company sign-in (from episode 36): pick a colleague, no password |
 | <http://localhost:9001/rustfs/console/> | The files on S3 (from episode 39): user `golara`, password `password` |
 

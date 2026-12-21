@@ -1,7 +1,9 @@
 package desk
 
 import (
+	"github.com/samehelhawary/golara-framework/config"
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/notify"
 	"github.com/samehelhawary/golara-framework/routing"
@@ -9,6 +11,7 @@ import (
 
 	"helpdesk/app/models"
 	"helpdesk/app/notifications"
+	"helpdesk/app/notifications/chat"
 )
 
 // TellAgent tells the ticket's agent that the customer answered, in the
@@ -30,5 +33,22 @@ func TellAgent(c *http.Ctx, ticket *models.Ticket, reply *models.Reply) error {
 	return notify.Send(c, ticket.Agent, notifications.CustomerReplied{
 		Ticket: ticket.ID, Subject: ticket.Subject, Customer: ticket.Customer.Name,
 		Excerpt: str.Limit(reply.Body, 120), Link: link,
+	})
+}
+
+// TellTheRoom posts a new urgent ticket in the team's chat room, the
+// webhook in services.chat.webhook (CHAT_WEBHOOK_URL). Without one,
+// nothing is posted.
+func TellTheRoom(c *http.Ctx, ticket *models.Ticket, due string) error {
+	room := config.Get[string](foundation.FromContext(c).Config(), "services.chat.webhook")
+	if room == "" {
+		return nil
+	}
+	link, err := routing.URLFor(c).Route("tickets.show", ticket.ID)
+	if err != nil {
+		return err
+	}
+	return notify.Route(chat.Name, room).Notify(c, notifications.UrgentTicket{
+		Ticket: ticket.ID, Subject: ticket.Subject, Customer: ticket.Customer.Name, Due: due, Link: link,
 	})
 }
