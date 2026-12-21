@@ -54,6 +54,12 @@
             <span class="fuse {{ timeClass(ticket) }}"><i style="width: {{ ticket.Fuse() }}%"></i></span>
 @endif
         </x-card>
+@if(ticket.AgentID == nil && ticket.Status != enums.StatusSolved)
+        <form method="POST" action="{{ route("tickets.take", ticket.ID) }}" class="mt-4">
+            @csrf
+            <button class="button button-go w-full">Take this ticket</button>
+        </form>
+@endif
         <dl class="mt-6 hidden lg:grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-2">
             <dt class="text-soft">Status</dt><dd class="font-semibold">{{ ticket.Status.Label() }}</dd>
             <dt class="text-soft">Priority</dt><dd class="font-semibold">{{ ticket.Priority.Label() }}</dd>
