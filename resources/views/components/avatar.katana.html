@@ -1,6 +1,8 @@
-@props(name string)
-@if(name == "")
-<span class="avatar border border-dashed border-[#9db0a7] text-soft" title="Nobody yet"><x-icon name="nobody" /></span>
+@props(name string, src string = "")
+@if(src != "")
+<img src="{{ src }}" alt="" title="{{ name }}" {{ attributes.Merge("class", "avatar object-cover") }}>
+@elseif(name == "")
+<span {{ attributes.Merge("class", "avatar border border-dashed border-[#9db0a7] text-soft") }} title="Nobody yet"><x-icon name="nobody" /></span>
 @else
-<span class="avatar" style="{{ avatarStyle(name) }}" title="{{ name }}">{{ initials(name) }}</span>
+<span {{ attributes.Merge("class", "avatar") }} style="{{ avatarStyle(name) }}" title="{{ name }}">{{ initials(name) }}</span>
 @endif

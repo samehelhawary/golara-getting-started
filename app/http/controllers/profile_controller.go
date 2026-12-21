@@ -9,6 +9,7 @@ import (
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/validation"
 
+	"helpdesk/app/desk"
 	"helpdesk/app/http/requests"
 	"helpdesk/app/models"
 	"helpdesk/resources/views"
@@ -33,7 +34,7 @@ func (ProfileController) Edit(c *http.Ctx) error {
 	if err != nil {
 		return err
 	}
-	return http.RenderView(c, 200, views.ProfileEdit, views.ProfileEditData{Name: u.Name, Email: u.Email, Verified: u.HasVerifiedEmail()})
+	return http.RenderView(c, 200, views.ProfileEdit, views.ProfileEditData{Name: u.Name, Email: u.Email, Verified: u.HasVerifiedEmail(), Photo: u.AvatarURL()})
 }
 
 // Update updates the user's profile information; a new address must be
@@ -57,6 +58,38 @@ func (ProfileController) Update(c *http.Ctx) error {
 	return routing.Redirect(c).Route("profile.edit").With("status", "profile-updated").Send()
 }
 
+// UpdateAvatar turns the uploaded photo into the user's avatar: POST
+// /profile/avatar.
+func (ProfileController) UpdateAvatar(c *http.Ctx) error {
+	u, err := currentUser(c)
+	if err != nil {
+		return err
+	}
+	if _, err := validation.Validated[requests.UpdateAvatarRequest](c); err != nil {
+		return err
+	}
+	photo, err := c.FormFile("avatar")
+	if err != nil {
+		return err
+	}
+	if err := desk.SetAvatar(c, u, photo); err != nil {
+		return err
+	}
+	return routing.Redirect(c).Route("profile.edit").With("status", "Your photo is saved.").Send()
+}
+
+// DestroyAvatar removes the user's photo: DELETE /profile/avatar.
+func (ProfileController) DestroyAvatar(c *http.Ctx) error {
+	u, err := currentUser(c)
+	if err != nil {
+		return err
+	}
+	if err := desk.RemoveAvatar(c, u); err != nil {
+		return err
+	}
+	return routing.Redirect(c).Route("profile.edit").With("status", "Your photo is removed. Your initials show instead.").Send()
+}
+
 // Destroy deletes the user's account once they confirm their password.
 func (ProfileController) Destroy(c *http.Ctx) error {
 	u, err := currentUser(c)
@@ -73,6 +106,9 @@ func (ProfileController) Destroy(c *http.Ctx) error {
 		return err
 	}
 	if err := guard.Logout(); err != nil {
+		return err
+	}
+	if err := desk.RemoveAvatar(c, u); err != nil { // the photo goes too
 		return err
 	}
 	if err := strata.Delete(c, u); err != nil {

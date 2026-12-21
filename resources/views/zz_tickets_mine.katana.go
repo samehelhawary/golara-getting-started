@@ -106,8 +106,9 @@ func TicketsMine(w *katana.Writer, d TicketsMineData) error {
 			}
 			/*line tickets/mine.katana.html:25:77*/ w.Raw("\">\n        ")
 			/*line tickets/mine.katana.html:26:8*/ {
-				__c4 := ComponentsAvatarData{}
+				__c4 := NewComponentsAvatarData()
 				__c4.Name = /*line tickets/mine.katana.html:26:25*/ author(ticket, reply)
+				__c4.Src = /*line tickets/mine.katana.html:26:54*/ authorPhoto(ticket, reply)
 				/*line tickets/mine.katana.html:26:8*/ if err := ComponentsAvatar(w, __c4); err != nil {
 					return err
 				}

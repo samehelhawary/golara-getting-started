@@ -21,13 +21,13 @@ func ProfilePartialsDeleteUserFormDataFromMap(m map[string]any) (ProfilePartials
 // ProfilePartialsDeleteUserForm renders the profile.partials.delete-user-form view.
 func ProfilePartialsDeleteUserForm(w *katana.Writer, d ProfilePartialsDeleteUserFormData) error {
 	d = view.Compose(w, "profile.partials.delete-user-form", d)
-	/*line profile/partials/delete-user-form.katana.html:1*/ w.Raw("<section class=\"space-y-6\">\n    <header>\n        <h2 class=\"text-lg font-medium text-gray-900\">Delete Account</h2>\n        <p class=\"mt-1 text-sm text-gray-600\">Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.</p>\n    </header>\n    ")
+	/*line profile/partials/delete-user-form.katana.html:1*/ w.Raw("<section class=\"space-y-5 py-8\">\n    <div>\n        <h2 class=\"text-xl font-bold\">Delete your account</h2>\n        <p class=\"mt-1 text-soft\">Your account and your photo go for good. Your tickets stay with us, so we can still answer them.</p>\n    </div>\n    ")
 	/*line profile/partials/delete-user-form.katana.html:6:4*/ {
 		__c1 := ComponentsDangerButtonData{}
 		__c1.Attributes = katana.NewAttributes(katana.Attr{Key: "type", Value: katana.HTML("button")}, katana.Attr{Key: "x-data", Value: katana.HTML("")}, katana.Attr{Key: "x-on:click.prevent", Value: katana.HTML("$dispatch('open-modal', 'confirm-user-deletion')")})
 		__m2 := w.Mark()
-		/*line profile/partials/delete-user-form.katana.html:6:115*/ w.Raw("Delete Account")
-		/*line profile/partials/delete-user-form.katana.html:6:129*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
+		/*line profile/partials/delete-user-form.katana.html:6:115*/ w.Raw("Delete my account")
+		/*line profile/partials/delete-user-form.katana.html:6:132*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
 		/*line profile/partials/delete-user-form.katana.html:6:4*/ if err := ComponentsDangerButton(w, __c1); err != nil {
 			return err
 		}
@@ -44,7 +44,7 @@ func ProfilePartialsDeleteUserForm(w *katana.Writer, d ProfilePartialsDeleteUser
 		/*line profile/partials/delete-user-form.katana.html:9:12*/ katana.CSRFField(w)
 		/*line profile/partials/delete-user-form.katana.html:10*/ w.Raw("            ")
 		/*line profile/partials/delete-user-form.katana.html:10:12*/ katana.MethodField(w /*line profile/partials/delete-user-form.katana.html:10:19*/, "DELETE")
-		/*line profile/partials/delete-user-form.katana.html:11*/ w.Raw("            <h2 class=\"text-lg font-medium text-gray-900\">Are you sure you want to delete your account?</h2>\n            <p class=\"mt-1 text-sm text-gray-600\">Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.</p>\n            <div class=\"mt-6\">\n                ")
+		/*line profile/partials/delete-user-form.katana.html:11*/ w.Raw("            <h2 class=\"text-xl font-bold\">Delete your account?</h2>\n            <p class=\"mt-1 text-soft\">This can't be undone. Type your password to go ahead.</p>\n            <div class=\"mt-6\">\n                ")
 		/*line profile/partials/delete-user-form.katana.html:14:16*/ {
 			__c5 := NewComponentsInputLabelData()
 			__c5.Value = "Password"
@@ -87,8 +87,8 @@ func ProfilePartialsDeleteUserForm(w *katana.Writer, d ProfilePartialsDeleteUser
 			__c10 := ComponentsDangerButtonData{}
 			__c10.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("ms-3")})
 			__m11 := w.Mark()
-			/*line profile/partials/delete-user-form.katana.html:20:46*/ w.Raw("Delete Account")
-			/*line profile/partials/delete-user-form.katana.html:20:60*/ __c10.Slot = w.TakeSlot(__m11, katana.Attributes{})
+			/*line profile/partials/delete-user-form.katana.html:20:46*/ w.Raw("Delete my account")
+			/*line profile/partials/delete-user-form.katana.html:20:63*/ __c10.Slot = w.TakeSlot(__m11, katana.Attributes{})
 			/*line profile/partials/delete-user-form.katana.html:20:16*/ if err := ComponentsDangerButton(w, __c10); err != nil {
 				return err
 			}

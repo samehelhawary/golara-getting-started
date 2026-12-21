@@ -57,101 +57,101 @@ func ProfilePartialsUpdateProfileInformationForm(w *katana.Writer, d ProfilePart
 	_ = email
 	verified := d.Verified
 	_ = verified
-	/*line profile/partials/update-profile-information-form.katana.html:2*/ w.Raw("<section>\n    <header>\n        <h2 class=\"text-lg font-medium text-gray-900\">Profile Information</h2>\n        <p class=\"mt-1 text-sm text-gray-600\">Update your account's profile information and email address.</p>\n    </header>\n    <form method=\"POST\" action=\"")
-	/*line profile/partials/update-profile-information-form.katana.html:7:32*/ katana.Escape(w /*line profile/partials/update-profile-information-form.katana.html:7:34*/, katana.Route(w, "profile.update"))
-	/*line profile/partials/update-profile-information-form.katana.html:7:61*/ w.Raw("\" class=\"mt-6 space-y-6\">\n        ")
-	/*line profile/partials/update-profile-information-form.katana.html:8:8*/ katana.CSRFField(w)
-	/*line profile/partials/update-profile-information-form.katana.html:9*/ w.Raw("        ")
-	/*line profile/partials/update-profile-information-form.katana.html:9:8*/ katana.MethodField(w /*line profile/partials/update-profile-information-form.katana.html:9:15*/, "PATCH")
-	/*line profile/partials/update-profile-information-form.katana.html:10*/ w.Raw("        <div>\n            ")
-	/*line profile/partials/update-profile-information-form.katana.html:11:12*/ {
+	/*line profile/partials/update-profile-information-form.katana.html:2*/ w.Raw("<section class=\"py-8\">\n    <h2 class=\"text-xl font-bold\">Your name and email</h2>\n    <p class=\"mt-1 text-soft\">A new address needs to be confirmed again.</p>\n    <form method=\"POST\" action=\"")
+	/*line profile/partials/update-profile-information-form.katana.html:5:32*/ katana.Escape(w /*line profile/partials/update-profile-information-form.katana.html:5:34*/, katana.Route(w, "profile.update"))
+	/*line profile/partials/update-profile-information-form.katana.html:5:61*/ w.Raw("\" class=\"mt-5 space-y-5\">\n        ")
+	/*line profile/partials/update-profile-information-form.katana.html:6:8*/ katana.CSRFField(w)
+	/*line profile/partials/update-profile-information-form.katana.html:7*/ w.Raw("        ")
+	/*line profile/partials/update-profile-information-form.katana.html:7:8*/ katana.MethodField(w /*line profile/partials/update-profile-information-form.katana.html:7:15*/, "PATCH")
+	/*line profile/partials/update-profile-information-form.katana.html:8*/ w.Raw("        <div>\n            ")
+	/*line profile/partials/update-profile-information-form.katana.html:9:12*/ {
 		__c1 := NewComponentsInputLabelData()
 		__c1.Value = "Name"
 		__c1.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("name")})
-		/*line profile/partials/update-profile-information-form.katana.html:11:12*/ if err := ComponentsInputLabel(w, __c1); err != nil {
+		/*line profile/partials/update-profile-information-form.katana.html:9:12*/ if err := ComponentsInputLabel(w, __c1); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-profile-information-form.katana.html:12*/ w.Raw("            ")
-	/*line profile/partials/update-profile-information-form.katana.html:12:12*/ {
+	/*line profile/partials/update-profile-information-form.katana.html:10*/ w.Raw("            ")
+	/*line profile/partials/update-profile-information-form.katana.html:10:12*/ {
 		__m3 := w.Mark()
-		/*line profile/partials/update-profile-information-form.katana.html:12:93*/ katana.Escape(w /*line profile/partials/update-profile-information-form.katana.html:12:95*/, katana.Old(w, "name", name))
+		/*line profile/partials/update-profile-information-form.katana.html:10:93*/ katana.Escape(w /*line profile/partials/update-profile-information-form.katana.html:10:95*/, katana.Old(w, "name", name))
 		__v3 := w.TakeHTML(__m3)
 		__c2 := ComponentsTextInputData{}
 		__c2.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("name")}, katana.Attr{Key: "name", Value: katana.HTML("name")}, katana.Attr{Key: "type", Value: katana.HTML("text")}, katana.Attr{Key: "class", Value: katana.HTML("mt-1 block w-full")}, katana.Attr{Key: "value", Value: __v3}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autofocus", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("name")})
-		/*line profile/partials/update-profile-information-form.katana.html:12:12*/ if err := ComponentsTextInput(w, __c2); err != nil {
+		/*line profile/partials/update-profile-information-form.katana.html:10:12*/ if err := ComponentsTextInput(w, __c2); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-profile-information-form.katana.html:13*/ w.Raw("            ")
-	/*line profile/partials/update-profile-information-form.katana.html:13:12*/ {
+	/*line profile/partials/update-profile-information-form.katana.html:11*/ w.Raw("            ")
+	/*line profile/partials/update-profile-information-form.katana.html:11:12*/ {
 		__c4 := NewComponentsInputErrorData()
 		__c4.Field = "name"
 		__c4.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line profile/partials/update-profile-information-form.katana.html:13:12*/ if err := ComponentsInputError(w, __c4); err != nil {
+		/*line profile/partials/update-profile-information-form.katana.html:11:12*/ if err := ComponentsInputError(w, __c4); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-profile-information-form.katana.html:14*/ w.Raw("        </div>\n        <div>\n            ")
-	/*line profile/partials/update-profile-information-form.katana.html:16:12*/ {
+	/*line profile/partials/update-profile-information-form.katana.html:12*/ w.Raw("        </div>\n        <div>\n            ")
+	/*line profile/partials/update-profile-information-form.katana.html:14:12*/ {
 		__c5 := NewComponentsInputLabelData()
 		__c5.Value = "Email"
 		__c5.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("email")})
-		/*line profile/partials/update-profile-information-form.katana.html:16:12*/ if err := ComponentsInputLabel(w, __c5); err != nil {
+		/*line profile/partials/update-profile-information-form.katana.html:14:12*/ if err := ComponentsInputLabel(w, __c5); err != nil {
+			return err
+		}
+	}
+	/*line profile/partials/update-profile-information-form.katana.html:15*/ w.Raw("            ")
+	/*line profile/partials/update-profile-information-form.katana.html:15:12*/ {
+		__m7 := w.Mark()
+		/*line profile/partials/update-profile-information-form.katana.html:15:96*/ katana.Escape(w /*line profile/partials/update-profile-information-form.katana.html:15:98*/, katana.Old(w, "email", email))
+		__v7 := w.TakeHTML(__m7)
+		__c6 := ComponentsTextInputData{}
+		__c6.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("email")}, katana.Attr{Key: "name", Value: katana.HTML("email")}, katana.Attr{Key: "type", Value: katana.HTML("email")}, katana.Attr{Key: "class", Value: katana.HTML("mt-1 block w-full")}, katana.Attr{Key: "value", Value: __v7}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("username")})
+		/*line profile/partials/update-profile-information-form.katana.html:15:12*/ if err := ComponentsTextInput(w, __c6); err != nil {
+			return err
+		}
+	}
+	/*line profile/partials/update-profile-information-form.katana.html:16*/ w.Raw("            ")
+	/*line profile/partials/update-profile-information-form.katana.html:16:12*/ {
+		__c8 := NewComponentsInputErrorData()
+		__c8.Field = "email"
+		__c8.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
+		/*line profile/partials/update-profile-information-form.katana.html:16:12*/ if err := ComponentsInputError(w, __c8); err != nil {
 			return err
 		}
 	}
 	/*line profile/partials/update-profile-information-form.katana.html:17*/ w.Raw("            ")
-	/*line profile/partials/update-profile-information-form.katana.html:17:12*/ {
-		__m7 := w.Mark()
-		/*line profile/partials/update-profile-information-form.katana.html:17:96*/ katana.Escape(w /*line profile/partials/update-profile-information-form.katana.html:17:98*/, katana.Old(w, "email", email))
-		__v7 := w.TakeHTML(__m7)
-		__c6 := ComponentsTextInputData{}
-		__c6.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("email")}, katana.Attr{Key: "name", Value: katana.HTML("email")}, katana.Attr{Key: "type", Value: katana.HTML("email")}, katana.Attr{Key: "class", Value: katana.HTML("mt-1 block w-full")}, katana.Attr{Key: "value", Value: __v7}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("username")})
-		/*line profile/partials/update-profile-information-form.katana.html:17:12*/ if err := ComponentsTextInput(w, __c6); err != nil {
-			return err
+	/*line profile/partials/update-profile-information-form.katana.html:17:12*/ if /*line profile/partials/update-profile-information-form.katana.html:17:16*/ !verified {
+		/*line profile/partials/update-profile-information-form.katana.html:18*/ w.Raw("            <div>\n                <p class=\"mt-2 text-sm text-soon\">\n                    Your address isn't confirmed yet.\n                    <button form=\"send-verification\" class=\"font-semibold text-pine underline underline-offset-4\">Send the mail again</button>\n                </p>\n                ")
+		/*line profile/partials/update-profile-information-form.katana.html:23:16*/ if /*line profile/partials/update-profile-information-form.katana.html:23:20*/ katana.SessionGet(w, "status") == "verification-link-sent" {
+			/*line profile/partials/update-profile-information-form.katana.html:24*/ w.Raw("                <p class=\"mt-2 text-sm font-semibold text-go\">A new link is on its way to your inbox.</p>\n                ")
 		}
+		/*line profile/partials/update-profile-information-form.katana.html:26*/ w.Raw("            </div>\n            ")
 	}
-	/*line profile/partials/update-profile-information-form.katana.html:18*/ w.Raw("            ")
-	/*line profile/partials/update-profile-information-form.katana.html:18:12*/ {
-		__c8 := NewComponentsInputErrorData()
-		__c8.Field = "email"
-		__c8.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line profile/partials/update-profile-information-form.katana.html:18:12*/ if err := ComponentsInputError(w, __c8); err != nil {
-			return err
-		}
-	}
-	/*line profile/partials/update-profile-information-form.katana.html:19*/ w.Raw("            ")
-	/*line profile/partials/update-profile-information-form.katana.html:19:12*/ if /*line profile/partials/update-profile-information-form.katana.html:19:16*/ !verified {
-		/*line profile/partials/update-profile-information-form.katana.html:20*/ w.Raw("            <div>\n                <p class=\"text-sm mt-2 text-gray-800\">\n                    Your email address is unverified.\n                    <button form=\"send-verification\" class=\"underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500\">Click here to re-send the verification email.</button>\n                </p>\n                ")
-		/*line profile/partials/update-profile-information-form.katana.html:25:16*/ if /*line profile/partials/update-profile-information-form.katana.html:25:20*/ katana.SessionGet(w, "status") == "verification-link-sent" {
-			/*line profile/partials/update-profile-information-form.katana.html:26*/ w.Raw("                <p class=\"mt-2 font-medium text-sm text-green-600\">A new verification link has been sent to your email address.</p>\n                ")
-		}
-		/*line profile/partials/update-profile-information-form.katana.html:28*/ w.Raw("            </div>\n            ")
-	}
-	/*line profile/partials/update-profile-information-form.katana.html:30*/ w.Raw("        </div>\n        <div class=\"flex items-center gap-4\">\n            ")
-	/*line profile/partials/update-profile-information-form.katana.html:32:12*/ {
+	/*line profile/partials/update-profile-information-form.katana.html:28*/ w.Raw("        </div>\n        <div class=\"flex items-center gap-4\">\n            ")
+	/*line profile/partials/update-profile-information-form.katana.html:30:12*/ {
 		__c9 := ComponentsPrimaryButtonData{}
 		__m10 := w.Mark()
-		/*line profile/partials/update-profile-information-form.katana.html:32:30*/ w.Raw("Save")
-		/*line profile/partials/update-profile-information-form.katana.html:32:34*/ __c9.Slot = w.TakeSlot(__m10, katana.Attributes{})
-		/*line profile/partials/update-profile-information-form.katana.html:32:12*/ if err := ComponentsPrimaryButton(w, __c9); err != nil {
+		/*line profile/partials/update-profile-information-form.katana.html:30:30*/ w.Raw("Save")
+		/*line profile/partials/update-profile-information-form.katana.html:30:34*/ __c9.Slot = w.TakeSlot(__m10, katana.Attributes{})
+		/*line profile/partials/update-profile-information-form.katana.html:30:12*/ if err := ComponentsPrimaryButton(w, __c9); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-profile-information-form.katana.html:33*/ w.Raw("            ")
-	/*line profile/partials/update-profile-information-form.katana.html:33:12*/ if /*line profile/partials/update-profile-information-form.katana.html:33:16*/ katana.SessionGet(w, "status") == "profile-updated" {
-		/*line profile/partials/update-profile-information-form.katana.html:34*/ w.Raw("            <p x-data=\"{ show: true }\" x-show=\"show\" x-transition x-init=\"setTimeout(() => show = false, 2000)\" class=\"text-sm text-gray-600\">Saved.</p>\n            ")
+	/*line profile/partials/update-profile-information-form.katana.html:31*/ w.Raw("            ")
+	/*line profile/partials/update-profile-information-form.katana.html:31:12*/ if /*line profile/partials/update-profile-information-form.katana.html:31:16*/ katana.SessionGet(w, "status") == "profile-updated" {
+		/*line profile/partials/update-profile-information-form.katana.html:32*/ w.Raw("            <p x-data=\"{ show: true }\" x-show=\"show\" x-transition x-init=\"setTimeout(() => show = false, 2000)\" class=\"text-sm font-semibold text-go\">Saved.</p>\n            ")
 	}
-	/*line profile/partials/update-profile-information-form.katana.html:36*/ w.Raw("        </div>\n    </form>\n    ")
-	/*line profile/partials/update-profile-information-form.katana.html:38:4*/ if /*line profile/partials/update-profile-information-form.katana.html:38:8*/ !verified {
-		/*line profile/partials/update-profile-information-form.katana.html:39*/ w.Raw("    <form id=\"send-verification\" method=\"POST\" action=\"")
-		/*line profile/partials/update-profile-information-form.katana.html:39:55*/ katana.Escape(w /*line profile/partials/update-profile-information-form.katana.html:39:57*/, katana.Route(w, "verification.send"))
-		/*line profile/partials/update-profile-information-form.katana.html:39:87*/ w.Raw("\">\n        ")
-		/*line profile/partials/update-profile-information-form.katana.html:40:8*/ katana.CSRFField(w)
-		/*line profile/partials/update-profile-information-form.katana.html:41*/ w.Raw("    </form>\n    ")
+	/*line profile/partials/update-profile-information-form.katana.html:34*/ w.Raw("        </div>\n    </form>\n    ")
+	/*line profile/partials/update-profile-information-form.katana.html:36:4*/ if /*line profile/partials/update-profile-information-form.katana.html:36:8*/ !verified {
+		/*line profile/partials/update-profile-information-form.katana.html:37*/ w.Raw("    <form id=\"send-verification\" method=\"POST\" action=\"")
+		/*line profile/partials/update-profile-information-form.katana.html:37:55*/ katana.Escape(w /*line profile/partials/update-profile-information-form.katana.html:37:57*/, katana.Route(w, "verification.send"))
+		/*line profile/partials/update-profile-information-form.katana.html:37:87*/ w.Raw("\">\n        ")
+		/*line profile/partials/update-profile-information-form.katana.html:38:8*/ katana.CSRFField(w)
+		/*line profile/partials/update-profile-information-form.katana.html:39*/ w.Raw("    </form>\n    ")
 	}
-	/*line profile/partials/update-profile-information-form.katana.html:43*/ w.Raw("</section>\n")
+	/*line profile/partials/update-profile-information-form.katana.html:41*/ w.Raw("</section>\n")
 	return w.Err()
 }
 

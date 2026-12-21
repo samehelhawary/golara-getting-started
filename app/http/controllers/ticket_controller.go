@@ -140,7 +140,7 @@ func (TicketController) Store(c *http.Ctx) error {
 // work for five minutes.
 func (TicketController) Follow(c *http.Ctx) error {
 	ticket, _ := routebind.Get[*models.Ticket](c, "ticket")
-	err := strata.Load(c, ticket, models.TicketRel.Customer,
+	err := strata.Load(c, ticket, models.TicketRel.Customer.With(models.CustomerRel.User),
 		models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
 			With(models.ReplyRel.User, models.ReplyRel.Attachments))
 	if err != nil {
@@ -164,7 +164,7 @@ func (TicketController) Show(c *http.Ctx) error {
 	// may not change it. They see their side: the conversation, no notes
 	// for the team and no history.
 	if gate.Denies(c, "update", ticket) {
-		err := strata.Load(c, ticket, models.TicketRel.Customer,
+		err := strata.Load(c, ticket, models.TicketRel.Customer.With(models.CustomerRel.User),
 			models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
 				With(models.ReplyRel.User, models.ReplyRel.Attachments))
 		if err != nil {
@@ -174,7 +174,7 @@ func (TicketController) Show(c *http.Ctx) error {
 	}
 
 	err := strata.Load(c, ticket,
-		models.TicketRel.Customer, models.TicketRel.Agent, models.TicketRel.Tags,
+		models.TicketRel.Customer.With(models.CustomerRel.User), models.TicketRel.Agent, models.TicketRel.Tags,
 		models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
 			With(models.ReplyRel.User, models.ReplyRel.Attachments),
 		models.TicketRel.History.Constrain(func(q *strata.Q[*models.TicketEvent]) { q.OrderBy(models.TicketEventColID) }).

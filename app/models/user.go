@@ -8,6 +8,7 @@ import (
 
 	"github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/filesystem"
 	"github.com/samehelhawary/golara-framework/mail"
 	"github.com/samehelhawary/golara-framework/notify"
 	"github.com/samehelhawary/golara-framework/support/chrono"
@@ -29,6 +30,7 @@ type User struct {
 	Password        string     `db:"password" fillable:"" hidden:""`
 	Remember        *string    `db:"remember_token" hidden:""`
 	LastLoginAt     *time.Time `db:"last_login_at"`
+	AvatarPath      *string    `db:"avatar_path"` // on the public disk
 	// Role is not fillable: nobody gives themselves a role through a form.
 	Role enums.Role `db:"role"`
 }
@@ -97,3 +99,21 @@ var (
 	_ auth.MustVerifyEmail = (*User)(nil)
 	_ mail.Recipient       = (*User)(nil)
 )
+
+// AvatarURL is the address of the user's photo, or "" when there is none
+// (the initials show instead). Photos are on the public disk, which the
+// application serves at /storage.
+func (u *User) AvatarURL() string {
+	if u == nil || u.AvatarPath == nil {
+		return ""
+	}
+	disk, err := filesystem.Drive("public")
+	if err != nil {
+		return ""
+	}
+	url, err := disk.URL(*u.AvatarPath)
+	if err != nil {
+		return ""
+	}
+	return url
+}

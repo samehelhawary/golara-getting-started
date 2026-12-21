@@ -87,6 +87,8 @@ func Web(r *routing.Router) {
 		r.Get("/profile", controllers.ProfileController{}.Edit).As("profile.edit")
 		r.Patch("/profile", controllers.ProfileController{}.Update).As("profile.update")
 		r.Delete("/profile", controllers.ProfileController{}.Destroy).As("profile.destroy")
+		r.Post("/profile/avatar", controllers.ProfileController{}.UpdateAvatar).As("profile.avatar.update")
+		r.Delete("/profile/avatar", controllers.ProfileController{}.DestroyAvatar).As("profile.avatar.destroy")
 	}, routing.Middleware("auth"))
 
 	Auth(r)

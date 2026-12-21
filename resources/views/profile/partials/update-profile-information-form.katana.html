@@ -1,10 +1,8 @@
 @props(name string, email string, verified bool)
-<section>
-    <header>
-        <h2 class="text-lg font-medium text-gray-900">Profile Information</h2>
-        <p class="mt-1 text-sm text-gray-600">Update your account's profile information and email address.</p>
-    </header>
-    <form method="POST" action="{{ route("profile.update") }}" class="mt-6 space-y-6">
+<section class="py-8">
+    <h2 class="text-xl font-bold">Your name and email</h2>
+    <p class="mt-1 text-soft">A new address needs to be confirmed again.</p>
+    <form method="POST" action="{{ route("profile.update") }}" class="mt-5 space-y-5">
         @csrf
         @method("PATCH")
         <div>
@@ -18,12 +16,12 @@
             <x-input-error field="email" class="mt-2" />
             @if(!verified)
             <div>
-                <p class="text-sm mt-2 text-gray-800">
-                    Your email address is unverified.
-                    <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">Click here to re-send the verification email.</button>
+                <p class="mt-2 text-sm text-soon">
+                    Your address isn't confirmed yet.
+                    <button form="send-verification" class="font-semibold text-pine underline underline-offset-4">Send the mail again</button>
                 </p>
                 @if(session("status") == "verification-link-sent")
-                <p class="mt-2 font-medium text-sm text-green-600">A new verification link has been sent to your email address.</p>
+                <p class="mt-2 text-sm font-semibold text-go">A new link is on its way to your inbox.</p>
                 @endif
             </div>
             @endif
@@ -31,7 +29,7 @@
         <div class="flex items-center gap-4">
             <x-primary-button>Save</x-primary-button>
             @if(session("status") == "profile-updated")
-            <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2000)" class="text-sm text-gray-600">Saved.</p>
+            <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2000)" class="text-sm font-semibold text-go">Saved.</p>
             @endif
         </div>
     </form>

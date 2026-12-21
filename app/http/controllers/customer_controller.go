@@ -15,6 +15,7 @@ type CustomerController struct{}
 func (CustomerController) Show(c *http.Ctx) error {
 	customer, err := strata.Query[*models.Customer](c).
 		With(
+			models.CustomerRel.User, // for the photo
 			models.CustomerRel.Tickets.Constrain(func(q *strata.Q[*models.Ticket]) { q.Latest() }),
 			models.CustomerRel.Comments.Constrain(func(q *strata.Q[*models.Comment]) { q.OrderBy(models.CommentColID) }).
 				With(models.CommentRel.User),

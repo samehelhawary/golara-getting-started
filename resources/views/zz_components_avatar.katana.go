@@ -14,11 +14,19 @@ import (
 type ComponentsAvatarData struct {
 	katana.Component
 	Name string
+	Src  string
+}
+
+// NewComponentsAvatarData returns ComponentsAvatarData holding the @props defaults.
+func NewComponentsAvatarData() ComponentsAvatarData {
+	return ComponentsAvatarData{
+		Src: "",
+	}
 }
 
 // ComponentsAvatarDataFromMap builds ComponentsAvatarData from a map keyed by prop name.
 func ComponentsAvatarDataFromMap(m map[string]any) (ComponentsAvatarData, error) {
-	var d ComponentsAvatarData
+	d := NewComponentsAvatarData()
 	var given uint64
 	for k, v := range m {
 		if v == nil {
@@ -32,6 +40,13 @@ func ComponentsAvatarDataFromMap(m map[string]any) (ComponentsAvatarData, error)
 			}
 			d.Name = x
 			given |= 1 << 0
+		case "src":
+			x, ok := v.(string)
+			if !ok {
+				return d, fmt.Errorf("%w: prop src of view components.avatar is %T, want string", view.ErrDataType, v)
+			}
+			d.Src = x
+			given |= 1 << 1
 		case "attributes":
 			x, ok := v.(katana.Attributes)
 			if !ok {
@@ -62,6 +77,9 @@ func takeComponentsAvatarProps(d *ComponentsAvatarData, given uint64) error {
 	if v, ok := katana.TakeProp(&d.Attributes, &d.Name, given&(1<<0) != 0, "name"); !ok {
 		return fmt.Errorf("%w: attribute name of component components.avatar is %T, want string", view.ErrDataType, v)
 	}
+	if v, ok := katana.TakeProp(&d.Attributes, &d.Src, given&(1<<1) != 0, "src"); !ok {
+		return fmt.Errorf("%w: attribute src of component components.avatar is %T, want string", view.ErrDataType, v)
+	}
 	return nil
 }
 
@@ -70,25 +88,42 @@ func ComponentsAvatar(w *katana.Writer, d ComponentsAvatarData) error {
 	d = view.Compose(w, "components.avatar", d)
 	name := d.Name
 	_ = name
-	/*line components/avatar.katana.html:2*/ if /*line components/avatar.katana.html:2:4*/ name == "" {
-		/*line components/avatar.katana.html:3*/ w.Raw("<span class=\"avatar border border-dashed border-[#9db0a7] text-soft\" title=\"Nobody yet\">")
-		/*line components/avatar.katana.html:3:88*/ {
+	src := d.Src
+	_ = src
+	attributes := d.Attributes
+	_ = attributes
+	/*line components/avatar.katana.html:2*/ if /*line components/avatar.katana.html:2:4*/ src != "" {
+		/*line components/avatar.katana.html:3*/ w.Raw("<img src=\"")
+		/*line components/avatar.katana.html:3:10*/ katana.Escape(w /*line components/avatar.katana.html:3:12*/, src)
+		/*line components/avatar.katana.html:3:19*/ w.Raw("\" alt=\"\" title=\"")
+		/*line components/avatar.katana.html:3:35*/ katana.Escape(w /*line components/avatar.katana.html:3:37*/, name)
+		/*line components/avatar.katana.html:3:45*/ w.Raw("\" ")
+		/*line components/avatar.katana.html:3:47*/ katana.Escape(w /*line components/avatar.katana.html:3:49*/, attributes.Merge("class", "avatar object-cover"))
+		/*line components/avatar.katana.html:3:101*/ w.Raw(">\n")
+		/*line components/avatar.katana.html:4:1*/
+	} else if /*line components/avatar.katana.html:4:8*/ name == "" {
+		/*line components/avatar.katana.html:5*/ w.Raw("<span ")
+		/*line components/avatar.katana.html:5:6*/ katana.Escape(w /*line components/avatar.katana.html:5:8*/, attributes.Merge("class", "avatar border border-dashed border-[#9db0a7] text-soft"))
+		/*line components/avatar.katana.html:5:95*/ w.Raw(" title=\"Nobody yet\">")
+		/*line components/avatar.katana.html:5:115*/ {
 			__c1 := ComponentsIconData{}
 			__c1.Name = "nobody"
-			/*line components/avatar.katana.html:3:88*/ if err := ComponentsIcon(w, __c1); err != nil {
+			/*line components/avatar.katana.html:5:115*/ if err := ComponentsIcon(w, __c1); err != nil {
 				return err
 			}
 		}
-		/*line components/avatar.katana.html:3:112*/ w.Raw("</span>\n")
-		/*line components/avatar.katana.html:4:1*/
+		/*line components/avatar.katana.html:5:139*/ w.Raw("</span>\n")
+		/*line components/avatar.katana.html:6:1*/
 	} else {
-		/*line components/avatar.katana.html:5*/ w.Raw("<span class=\"avatar\" style=\"")
-		/*line components/avatar.katana.html:5:28*/ katana.Escape(w /*line components/avatar.katana.html:5:30*/, avatarStyle(name))
-		/*line components/avatar.katana.html:5:51*/ w.Raw("\" title=\"")
-		/*line components/avatar.katana.html:5:60*/ katana.Escape(w /*line components/avatar.katana.html:5:62*/, name)
-		/*line components/avatar.katana.html:5:70*/ w.Raw("\">")
-		/*line components/avatar.katana.html:5:72*/ katana.Escape(w /*line components/avatar.katana.html:5:74*/, initials(name))
-		/*line components/avatar.katana.html:5:92*/ w.Raw("</span>\n")
+		/*line components/avatar.katana.html:7*/ w.Raw("<span ")
+		/*line components/avatar.katana.html:7:6*/ katana.Escape(w /*line components/avatar.katana.html:7:8*/, attributes.Merge("class", "avatar"))
+		/*line components/avatar.katana.html:7:47*/ w.Raw(" style=\"")
+		/*line components/avatar.katana.html:7:55*/ katana.Escape(w /*line components/avatar.katana.html:7:57*/, avatarStyle(name))
+		/*line components/avatar.katana.html:7:78*/ w.Raw("\" title=\"")
+		/*line components/avatar.katana.html:7:87*/ katana.Escape(w /*line components/avatar.katana.html:7:89*/, name)
+		/*line components/avatar.katana.html:7:97*/ w.Raw("\">")
+		/*line components/avatar.katana.html:7:99*/ katana.Escape(w /*line components/avatar.katana.html:7:101*/, initials(name))
+		/*line components/avatar.katana.html:7:119*/ w.Raw("</span>\n")
 	}
 	return w.Err()
 }
@@ -97,6 +132,7 @@ func init() {
 	view.Register(view.Typed(view.Binding[ComponentsAvatarData]{
 		Name:    "components.avatar",
 		Func:    ComponentsAvatar,
+		New:     NewComponentsAvatarData,
 		FromMap: ComponentsAvatarDataFromMap,
 	}))
 }

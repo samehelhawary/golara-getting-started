@@ -32,6 +32,10 @@ func userName(w *katana.Writer) string {
 	return ""
 }
 
+// userPhoto is the address of the signed-in user's photo; "" shows the
+// initials.
+func userPhoto(w *katana.Writer) string { return currentUser(w).AvatarURL() }
+
 // isStaff reports whether the signed-in user works on the desk.
 func isStaff(w *katana.Writer) bool {
 	u := currentUser(w)

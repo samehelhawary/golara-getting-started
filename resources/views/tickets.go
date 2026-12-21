@@ -138,6 +138,17 @@ func author(t *models.Ticket, r *models.Reply) string {
 	return ""
 }
 
+// authorPhoto is the photo of who wrote a reply, when they have one.
+func authorPhoto(t *models.Ticket, r *models.Reply) string {
+	if r.User != nil {
+		return r.User.AvatarURL()
+	}
+	if t.Customer != nil {
+		return t.Customer.User.AvatarURL()
+	}
+	return ""
+}
+
 // tagList is the names of a ticket's tags, for its form: "refund, wheels".
 func tagList(t *models.Ticket) string {
 	names := make([]string, len(t.Tags))

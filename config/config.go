@@ -20,6 +20,16 @@ func Configure(r *config.Repository) error {
 		return err
 	}
 
+	// config/filesystems.php: the application serves the public disk
+	// (avatars) at /storage, so the private disk's signed links move to
+	// /private: two disks can't share an address.
+	if err := r.Set("filesystems.disks.public.serve", true); err != nil {
+		return err
+	}
+	if err := r.Set("filesystems.disks.local.url", env.String("APP_URL", "http://localhost")+"/private"); err != nil {
+		return err
+	}
+
 	// config/auth.php: the "web" session guard signs in models.User
 	// (registered in AppServiceProvider) through the "users" provider;
 	// password reset tokens live in password_reset_tokens for 60

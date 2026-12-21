@@ -191,13 +191,14 @@ func TicketsIndex(w *katana.Writer, d TicketsIndexData) error {
 				}
 				/*line tickets/index.katana.html:64:65*/ w.Raw("</span>\n        <span class=\"ticket-agent\">")
 				/*line tickets/index.katana.html:65:35*/ {
-					__c10 := ComponentsAvatarData{}
+					__c10 := NewComponentsAvatarData()
 					__c10.Name = /*line tickets/index.katana.html:65:52*/ ticket.AgentName()
+					__c10.Src = /*line tickets/index.katana.html:65:78*/ ticket.Agent.AvatarURL()
 					/*line tickets/index.katana.html:65:35*/ if err := ComponentsAvatar(w, __c10); err != nil {
 						return err
 					}
 				}
-				/*line tickets/index.katana.html:65:74*/ w.Raw("</span>\n    </a>\n")
+				/*line tickets/index.katana.html:65:106*/ w.Raw("</span>\n    </a>\n")
 			}
 			/*line tickets/index.katana.html:68*/ w.Raw("</section>\n")
 		}

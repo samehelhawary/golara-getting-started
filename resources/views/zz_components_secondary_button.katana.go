@@ -54,10 +54,10 @@ func ComponentsSecondaryButton(w *katana.Writer, d ComponentsSecondaryButtonData
 	slot := d.Slot
 	_ = slot
 	/*line components/secondary-button.katana.html:1*/ w.Raw("<button ")
-	/*line components/secondary-button.katana.html:1:8*/ katana.Escape(w /*line components/secondary-button.katana.html:1:10*/, attributes.Merge("type", "button", "class", "inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150"))
-	/*line components/secondary-button.katana.html:1:357*/ w.Raw(">")
-	/*line components/secondary-button.katana.html:1:358*/ katana.Escape(w /*line components/secondary-button.katana.html:1:360*/, slot)
-	/*line components/secondary-button.katana.html:1:368*/ w.Raw("</button>\n")
+	/*line components/secondary-button.katana.html:1:8*/ katana.Escape(w /*line components/secondary-button.katana.html:1:10*/, attributes.Merge("type", "button", "class", "button hover:border-go"))
+	/*line components/secondary-button.katana.html:1:83*/ w.Raw(">")
+	/*line components/secondary-button.katana.html:1:84*/ katana.Escape(w /*line components/secondary-button.katana.html:1:86*/, slot)
+	/*line components/secondary-button.katana.html:1:94*/ w.Raw("</button>\n")
 	return w.Err()
 }
 

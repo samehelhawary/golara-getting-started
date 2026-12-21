@@ -3,6 +3,7 @@ package providers
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"time"
@@ -11,6 +12,7 @@ import (
 	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/cache/ratelimit"
 	"github.com/samehelhawary/golara-framework/contrib/aws/s3"
+	"github.com/samehelhawary/golara-framework/contrib/vips"
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/events"
@@ -33,6 +35,14 @@ func (AppServiceProvider) Register(ctx context.Context, app *foundation.App) err
 	foundation.AuthModel[*models.User](app, "User")
 	// Disks with the "s3" driver: the s3 disk of config/filesystems.
 	s3.Register(app.Storage())
+	// Pictures with libvips when the app is built with "-tags vips", as in
+	// golara dock: several times faster for photos. Elsewhere (go test on
+	// your computer, without cgo) they stay with the pure Go driver.
+	if err := vips.Register(app.Images(), vips.Options{}); err == nil {
+		app.Images().SetDefaultDriver(vips.Name)
+	} else if !errors.Is(err, vips.ErrNotBuilt) {
+		return err
+	}
 	return nil
 }
 

@@ -44,8 +44,9 @@ func CustomersShow(w *katana.Writer, d CustomersShowData) error {
 	/*line customers/show.katana.html:5*/ w.StartSection("bar")
 	/*line customers/show.katana.html:6*/ w.Raw("<div class=\"flex min-w-0 items-center gap-3.5\">\n    ")
 	/*line customers/show.katana.html:7:4*/ {
-		__c3 := ComponentsAvatarData{}
+		__c3 := NewComponentsAvatarData()
 		__c3.Name = /*line customers/show.katana.html:7:21*/ customer.Name
+		__c3.Src = /*line customers/show.katana.html:7:42*/ customer.User.AvatarURL()
 		/*line customers/show.katana.html:7:4*/ if err := ComponentsAvatar(w, __c3); err != nil {
 			return err
 		}

@@ -15,11 +15,19 @@ type ProfileEditData struct {
 	Name     string
 	Email    string
 	Verified bool
+	Photo    string
+}
+
+// NewProfileEditData returns ProfileEditData holding the @props defaults.
+func NewProfileEditData() ProfileEditData {
+	return ProfileEditData{
+		Photo: "",
+	}
 }
 
 // ProfileEditDataFromMap builds ProfileEditData from a map keyed by prop name.
 func ProfileEditDataFromMap(m map[string]any) (ProfileEditData, error) {
-	var d ProfileEditData
+	d := NewProfileEditData()
 	for k, v := range m {
 		if v == nil {
 			continue
@@ -43,6 +51,12 @@ func ProfileEditDataFromMap(m map[string]any) (ProfileEditData, error) {
 				return d, fmt.Errorf("%w: prop verified of view profile.edit is %T, want bool", view.ErrDataType, v)
 			}
 			d.Verified = x
+		case "photo":
+			x, ok := v.(string)
+			if !ok {
+				return d, fmt.Errorf("%w: prop photo of view profile.edit is %T, want string", view.ErrDataType, v)
+			}
+			d.Photo = x
 		}
 	}
 	return d, nil
@@ -57,27 +71,29 @@ func ProfileEdit(w *katana.Writer, d ProfileEditData) error {
 	_ = email
 	verified := d.Verified
 	_ = verified
+	photo := d.Photo
+	_ = photo
 	/*line profile/edit.katana.html:3*/ w.StartSection("content")
-	/*line profile/edit.katana.html:4*/ w.Raw("<div class=\"py-12\">\n    <div class=\"max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6\">\n        <div class=\"p-4 sm:p-8 bg-white shadow sm:rounded-lg\">\n            <div class=\"max-w-xl\">\n                ")
-	/*line profile/edit.katana.html:8:16*/ if err := ProfilePartialsUpdateProfileInformationForm(w, ProfilePartialsUpdateProfileInformationFormData{Name: name, Email: email, Verified: verified}); err != nil {
+	/*line profile/edit.katana.html:4*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">Your profile</h1>\n<p class=\"mt-2 text-soft\">How others see you, and how you sign in.</p>\n<div class=\"mt-6 divide-y divide-line\">\n    ")
+	/*line profile/edit.katana.html:7:4*/ if err := ProfilePartialsUpdateAvatarForm(w, ProfilePartialsUpdateAvatarFormData{Name: name, Photo: photo}); err != nil {
 		return err
 	}
-	/*line profile/edit.katana.html:9*/ w.Raw("            </div>\n        </div>\n        <div class=\"p-4 sm:p-8 bg-white shadow sm:rounded-lg\">\n            <div class=\"max-w-xl\">\n                ")
-	/*line profile/edit.katana.html:13:16*/ if err := ProfilePartialsUpdatePasswordForm(w, ProfilePartialsUpdatePasswordFormData{}); err != nil {
+	/*line profile/edit.katana.html:8*/ w.Raw("    ")
+	/*line profile/edit.katana.html:8:4*/ if err := ProfilePartialsUpdateProfileInformationForm(w, ProfilePartialsUpdateProfileInformationFormData{Name: name, Email: email, Verified: verified}); err != nil {
 		return err
 	}
-	/*line profile/edit.katana.html:14*/ w.Raw("            </div>\n        </div>\n        <div class=\"p-4 sm:p-8 bg-white shadow sm:rounded-lg\">\n            <div class=\"max-w-xl\">\n                ")
-	/*line profile/edit.katana.html:18:16*/ if err := ProfilePartialsDeleteUserForm(w, ProfilePartialsDeleteUserFormData{}); err != nil {
+	/*line profile/edit.katana.html:9*/ w.Raw("    ")
+	/*line profile/edit.katana.html:9:4*/ if err := ProfilePartialsUpdatePasswordForm(w, ProfilePartialsUpdatePasswordFormData{}); err != nil {
 		return err
 	}
-	/*line profile/edit.katana.html:19*/ w.Raw("            </div>\n        </div>\n    </div>\n</div>\n")
-	/*line profile/edit.katana.html:23*/ w.StopSection(false)
-	/*line profile/edit.katana.html:2*/ {
-		__d1 := NewLayoutsAppData()
-		__d1.Title = "Profile"
-		if err := LayoutsApp(w, __d1); err != nil {
-			return err
-		}
+	/*line profile/edit.katana.html:10*/ w.Raw("    ")
+	/*line profile/edit.katana.html:10:4*/ if err := ProfilePartialsDeleteUserForm(w, ProfilePartialsDeleteUserFormData{}); err != nil {
+		return err
+	}
+	/*line profile/edit.katana.html:11*/ w.Raw("</div>\n")
+	/*line profile/edit.katana.html:12*/ w.StopSection(false)
+	/*line profile/edit.katana.html:2*/ if err := LayoutsSite(w, LayoutsSiteData{Title: "Your profile"}); err != nil {
+		return err
 	}
 	return w.Err()
 }
@@ -86,6 +102,7 @@ func init() {
 	view.Register(view.Typed(view.Binding[ProfileEditData]{
 		Name:    "profile.edit",
 		Func:    ProfileEdit,
+		New:     NewProfileEditData,
 		FromMap: ProfileEditDataFromMap,
 	}))
 }

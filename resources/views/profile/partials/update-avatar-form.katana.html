@@ -1,0 +1,34 @@
+@props(name string, photo string)
+<section class="py-8">
+    <h2 class="text-xl font-bold">Your photo</h2>
+    <p class="mt-1 text-soft">It shows next to everything you write. Any photo works: we cut a square from the middle.</p>
+    <div class="mt-5 flex flex-wrap items-center gap-5">
+        <x-avatar :name="name" :src="photo" class="size-24 text-3xl" />
+        <div class="min-w-0 flex-1">
+            <form method="POST" action="{{ route("profile.avatar.update") }}" enctype="multipart/form-data">
+                @csrf
+                <div>
+                    <label class="inline-flex cursor-pointer items-center gap-2 font-semibold text-pine hover:underline">
+                        <x-icon name="clip" />
+                        Choose a photo
+                        <input type="file" name="avatar" accept="image/*" class="sr-only" data-file-list>
+                    </label>
+                    <span class="mt-1 block text-sm text-soft" data-file-names data-empty="JPG, PNG, GIF or WebP, up to 10 MB">JPG, PNG, GIF or WebP, up to 10 MB</span>
+                    <x-input-error field="avatar" />
+                </div>
+                <div class="mt-4 flex flex-wrap items-center gap-4">
+                    <x-primary-button>Save photo</x-primary-button>
+@if(photo != "")
+                    <button form="remove-avatar" class="font-semibold text-late underline underline-offset-4">Remove photo</button>
+@endif
+                </div>
+            </form>
+@if(photo != "")
+            <form id="remove-avatar" method="POST" action="{{ route("profile.avatar.destroy") }}">
+                @csrf
+                @method("DELETE")
+            </form>
+@endif
+        </div>
+    </div>
+</section>

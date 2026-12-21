@@ -3,8 +3,8 @@ module helpdesk
 go 1.27
 
 require (
-	github.com/samehelhawary/golara-framework v1.7.16
-	github.com/samehelhawary/golara-framework/contrib/social v1.7.16
+	github.com/samehelhawary/golara-framework v1.7.17
+	github.com/samehelhawary/golara-framework/contrib/social v1.7.17
 	golang.org/x/crypto v0.61.0
 )
 
@@ -30,6 +30,7 @@ require (
 	github.com/aws/smithy-go v1.29.0 // indirect
 	github.com/brianvoe/gofakeit/v7 v7.18.12 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+	github.com/davidbyttow/govips/v2 v2.20.0 // indirect
 	github.com/disintegration/imaging v1.6.2 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/go-sql-driver/mysql v1.11.0 // indirect
@@ -43,12 +44,14 @@ require (
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
 	github.com/redis/go-redis/v9 v9.24.1 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
-	github.com/samehelhawary/golara-framework/contrib/aws v1.7.16 // indirect
+	github.com/samehelhawary/golara-framework/contrib/aws v1.7.17 // indirect
+	github.com/samehelhawary/golara-framework/contrib/vips v1.7.17 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
 	github.com/wneessen/go-mail v0.8.2 // indirect
 	github.com/yuin/goldmark v1.8.7 // indirect
 	go.uber.org/atomic v1.12.0 // indirect
 	golang.org/x/image v0.49.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect

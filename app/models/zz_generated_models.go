@@ -1117,6 +1117,7 @@ const (
 	UserColPassword        = "password"
 	UserColRemember        = "remember_token"
 	UserColLastLoginAt     = "last_login_at"
+	UserColAvatarPath      = "avatar_path"
 	UserColRole            = "role"
 )
 
@@ -1131,6 +1132,7 @@ var UserCols = struct {
 	Password        string
 	Remember        string
 	LastLoginAt     string
+	AvatarPath      string
 	Role            string
 }{
 	ID:              UserColID,
@@ -1142,6 +1144,7 @@ var UserCols = struct {
 	Password:        UserColPassword,
 	Remember:        UserColRemember,
 	LastLoginAt:     UserColLastLoginAt,
+	AvatarPath:      UserColAvatarPath,
 	Role:            UserColRole,
 }
 
@@ -1155,7 +1158,7 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{UserColID, UserColCreatedAt, UserColUpdatedAt, UserColName, UserColEmail, UserColEmailVerifiedAt, UserColPassword, UserColRemember, UserColLastLoginAt, UserColRole},
+		Columns:      []string{UserColID, UserColCreatedAt, UserColUpdatedAt, UserColName, UserColEmail, UserColEmailVerifiedAt, UserColPassword, UserColRemember, UserColLastLoginAt, UserColAvatarPath, UserColRole},
 		Track:        true,
 		Fillable:     []string{UserColName, UserColEmail, UserColPassword},
 		Guarded:      []string{"*"},
@@ -1181,6 +1184,8 @@ func init() {
 			case 8:
 				return &m.LastLoginAt
 			case 9:
+				return &m.AvatarPath
+			case 10:
 				return &m.Role
 			}
 			return nil
@@ -1206,6 +1211,8 @@ func init() {
 			case 8:
 				return m.LastLoginAt
 			case 9:
+				return m.AvatarPath
+			case 10:
 				return m.Role
 			}
 			return nil
@@ -1239,6 +1246,11 @@ func init() {
 					return append(b, "null"...), nil
 				}
 				return genapi.AppendJSONTime(b, *m.LastLoginAt, layout), nil
+			case 9:
+				if m.AvatarPath == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONString(b, *m.AvatarPath), nil
 			}
 			return genapi.AppendJSONValue(b, &m.Role, layout)
 		},

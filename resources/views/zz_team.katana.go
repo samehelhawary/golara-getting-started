@@ -50,8 +50,9 @@ func Team(w *katana.Writer, d TeamData) error {
 	/*line team.katana.html:12*/ for _, person := range /*line team.katana.html:12:9*/ team {
 		/*line team.katana.html:13*/ w.Raw("    <li class=\"flex items-center gap-4 py-3.5\">\n        ")
 		/*line team.katana.html:14:8*/ {
-			__c3 := ComponentsAvatarData{}
+			__c3 := NewComponentsAvatarData()
 			__c3.Name = /*line team.katana.html:14:25*/ person.Name
+			__c3.Src = /*line team.katana.html:14:44*/ person.AvatarURL()
 			/*line team.katana.html:14:8*/ if err := ComponentsAvatar(w, __c3); err != nil {
 				return err
 			}

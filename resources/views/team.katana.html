@@ -11,7 +11,7 @@
 <ul class="mt-6 max-w-2xl divide-y divide-line border-y border-line">
 @foreach(team as person)
     <li class="flex items-center gap-4 py-3.5">
-        <x-avatar :name="person.Name" />
+        <x-avatar :name="person.Name" :src="person.AvatarURL()" />
         <div class="min-w-0 flex-1">
             <p class="font-semibold">{{ person.Name }}</p>
             <p class="truncate text-sm text-soft">{{ person.Email }}</p>

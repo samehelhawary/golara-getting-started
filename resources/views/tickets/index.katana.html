@@ -62,7 +62,7 @@
         </span>
         <span class="ticket-status"><x-badge :kind="ticket.Status.Badge()">{{ ticket.Status.Label() }}</x-badge></span>
         <span class="ticket-time"><x-deadline :ticket="ticket" /></span>
-        <span class="ticket-agent"><x-avatar :name="ticket.AgentName()" /></span>
+        <span class="ticket-agent"><x-avatar :name="ticket.AgentName()" :src="ticket.Agent.AvatarURL()" /></span>
     </a>
 @endforeach
 </section>

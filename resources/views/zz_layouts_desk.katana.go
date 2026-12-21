@@ -92,9 +92,20 @@ func LayoutsDesk(w *katana.Writer, d LayoutsDeskData) error {
 		/*line layouts/desk.katana.html:16:137*/ w.Raw("</a>\n")
 	}
 	/*line layouts/desk.katana.html:18*/ if katana.Authenticated(w) {
-		/*line layouts/desk.katana.html:19*/ w.Raw("        <div class=\"mt-auto border-t border-white/15 px-2.5 pt-4 text-sm\">\n            <p class=\"font-bold text-white\">")
-		/*line layouts/desk.katana.html:20:44*/ katana.Escape(w /*line layouts/desk.katana.html:20:46*/, userName(w))
-		/*line layouts/desk.katana.html:20:61*/ w.Raw("</p>\n")
+		/*line layouts/desk.katana.html:19*/ w.Raw("        <div class=\"mt-auto border-t border-white/15 px-2.5 pt-4 text-sm\">\n            <a href=\"")
+		/*line layouts/desk.katana.html:20:21*/ katana.Escape(w /*line layouts/desk.katana.html:20:23*/, katana.Route(w, "profile.edit"))
+		/*line layouts/desk.katana.html:20:48*/ w.Raw("\" class=\"mb-2 flex items-center gap-2.5 font-bold text-white hover:underline\" title=\"Your profile\">")
+		/*line layouts/desk.katana.html:20:147*/ {
+			__c5 := NewComponentsAvatarData()
+			__c5.Name = /*line layouts/desk.katana.html:20:164*/ userName(w)
+			__c5.Src = /*line layouts/desk.katana.html:20:183*/ userPhoto(w)
+			__c5.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("ring-2 ring-white/25")})
+			/*line layouts/desk.katana.html:20:147*/ if err := ComponentsAvatar(w, __c5); err != nil {
+				return err
+			}
+		}
+		/*line layouts/desk.katana.html:20:228*/ katana.Escape(w /*line layouts/desk.katana.html:20:230*/, userName(w))
+		/*line layouts/desk.katana.html:20:245*/ w.Raw("</a>\n")
 		/*line layouts/desk.katana.html:21*/ if /*line layouts/desk.katana.html:21:4*/ lastLogin(w) == "" {
 			/*line layouts/desk.katana.html:22*/ w.Raw("            <p>First sign-in</p>\n")
 			/*line layouts/desk.katana.html:23:1*/
@@ -117,18 +128,29 @@ func LayoutsDesk(w *katana.Writer, d LayoutsDeskData) error {
 		/*line layouts/desk.katana.html:40:40*/ katana.Escape(w /*line layouts/desk.katana.html:40:42*/, katana.Route(w, "logout"))
 		/*line layouts/desk.katana.html:40:61*/ w.Raw("\" class=\"mb-4 flex items-baseline justify-between gap-3 text-sm text-soft md:hidden\">\n                ")
 		/*line layouts/desk.katana.html:41:16*/ katana.CSRFField(w)
-		/*line layouts/desk.katana.html:42*/ w.Raw("                <span><b class=\"font-semibold text-ink\">")
-		/*line layouts/desk.katana.html:42:56*/ katana.Escape(w /*line layouts/desk.katana.html:42:58*/, userName(w))
-		/*line layouts/desk.katana.html:42:73*/ w.Raw("</b><br>")
-		/*line layouts/desk.katana.html:42:81*/ if /*line layouts/desk.katana.html:42:85*/ lastLogin(w) == "" {
-			/*line layouts/desk.katana.html:42:104*/ w.Raw(" First sign-in ")
-			/*line layouts/desk.katana.html:42:120*/
-		} else {
-			/*line layouts/desk.katana.html:42:124*/ w.Raw(" Last signed in ")
-			/*line layouts/desk.katana.html:42:140*/ katana.Escape(w /*line layouts/desk.katana.html:42:142*/, lastLogin(w))
-			/*line layouts/desk.katana.html:42:158*/ w.Raw(" ")
+		/*line layouts/desk.katana.html:42*/ w.Raw("                <a href=\"")
+		/*line layouts/desk.katana.html:42:25*/ katana.Escape(w /*line layouts/desk.katana.html:42:27*/, katana.Route(w, "profile.edit"))
+		/*line layouts/desk.katana.html:42:52*/ w.Raw("\" class=\"flex items-center gap-2.5\" title=\"Your profile\">")
+		/*line layouts/desk.katana.html:42:109*/ {
+			__c6 := NewComponentsAvatarData()
+			__c6.Name = /*line layouts/desk.katana.html:42:126*/ userName(w)
+			__c6.Src = /*line layouts/desk.katana.html:42:145*/ userPhoto(w)
+			/*line layouts/desk.katana.html:42:109*/ if err := ComponentsAvatar(w, __c6); err != nil {
+				return err
+			}
 		}
-		/*line layouts/desk.katana.html:42:165*/ w.Raw("</span>\n                <button class=\"shrink-0 font-semibold text-pine underline underline-offset-4\">Sign out</button>\n            </form>\n")
+		/*line layouts/desk.katana.html:42:161*/ w.Raw("<span><b class=\"font-semibold text-ink\">")
+		/*line layouts/desk.katana.html:42:201*/ katana.Escape(w /*line layouts/desk.katana.html:42:203*/, userName(w))
+		/*line layouts/desk.katana.html:42:218*/ w.Raw("</b><br>")
+		/*line layouts/desk.katana.html:42:226*/ if /*line layouts/desk.katana.html:42:230*/ lastLogin(w) == "" {
+			/*line layouts/desk.katana.html:42:249*/ w.Raw(" First sign-in ")
+			/*line layouts/desk.katana.html:42:265*/
+		} else {
+			/*line layouts/desk.katana.html:42:269*/ w.Raw(" Last signed in ")
+			/*line layouts/desk.katana.html:42:285*/ katana.Escape(w /*line layouts/desk.katana.html:42:287*/, lastLogin(w))
+			/*line layouts/desk.katana.html:42:303*/ w.Raw(" ")
+		}
+		/*line layouts/desk.katana.html:42:310*/ w.Raw("</span></a>\n                <button class=\"shrink-0 font-semibold text-pine underline underline-offset-4\">Sign out</button>\n            </form>\n")
 	}
 	/*line layouts/desk.katana.html:46*/ if value, ok := katana.Session(w /*line layouts/desk.katana.html:46:8*/, "status"); ok {
 		/*line layouts/desk.katana.html:47*/ w.Raw("            <p role=\"status\" class=\"mb-4 rounded-lg bg-mint px-4 py-3 font-semibold text-pine\">")
@@ -153,9 +175,9 @@ func LayoutsDesk(w *katana.Writer, d LayoutsDeskData) error {
 		}
 		/*line layouts/desk.katana.html:58:87*/ w.Raw("\">")
 		/*line layouts/desk.katana.html:58:89*/ {
-			__c5 := ComponentsIconData{}
-			__c5.Name = /*line layouts/desk.katana.html:58:104*/ link.Name
-			/*line layouts/desk.katana.html:58:89*/ if err := ComponentsIcon(w, __c5); err != nil {
+			__c7 := ComponentsIconData{}
+			__c7.Name = /*line layouts/desk.katana.html:58:104*/ link.Name
+			/*line layouts/desk.katana.html:58:89*/ if err := ComponentsIcon(w, __c7); err != nil {
 				return err
 			}
 		}

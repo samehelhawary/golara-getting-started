@@ -8,14 +8,14 @@ services:
       args:
         UID: ${DOCK_UID:-1000}
         GID: ${DOCK_GID:-1000}
-        GOLARA_VERSION: v1.7.16
+        GOLARA_VERSION: v1.7.17
     working_dir: /app
     command: ["golara", "serve", "./cmd/app", "--watch", "--", "serve", "--host=0.0.0.0"]
     ports:
       - "${APP_PORT:-8000}:8000"
       - "${VITE_PORT:-5173}:${VITE_PORT:-5173}"
     environment:
-      GOFLAGS: -buildvcs=false
+      GOFLAGS: -buildvcs=false -tags=vips
       VITE_HOST: 0.0.0.0
       VITE_PORT: ${VITE_PORT:-5173}
     extra_hosts:

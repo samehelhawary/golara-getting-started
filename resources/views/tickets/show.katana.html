@@ -17,7 +17,7 @@
     <div class="flex flex-col gap-4">
 @forelse(ticket.Replies as reply)
         <article class="flex gap-3.5 @if(reply.ByTeam()) flex-row-reverse @endif">
-            <x-avatar :name="author(ticket, reply)" />
+            <x-avatar :name="author(ticket, reply)" :src="authorPhoto(ticket, reply)" />
             <div class="max-w-2xl rounded-xl px-4 py-3 @if(reply.ByTeam()) bg-mint @else bg-mist @endif">
                 <p class="mb-1 text-sm"><strong>{{ author(ticket, reply) }}</strong> <span class="text-soft">{{ reply.CreatedAt.Format("15:04") }}</span></p>
                 <p class="whitespace-pre-line">{{ reply.Body }}</p>

@@ -90,8 +90,9 @@ func TicketsShow(w *katana.Writer, d TicketsShowData) error {
 			}
 			/*line tickets/show.katana.html:19:80*/ w.Raw("\">\n            ")
 			/*line tickets/show.katana.html:20:12*/ {
-				__c9 := ComponentsAvatarData{}
+				__c9 := NewComponentsAvatarData()
 				__c9.Name = /*line tickets/show.katana.html:20:29*/ author(ticket, reply)
+				__c9.Src = /*line tickets/show.katana.html:20:58*/ authorPhoto(ticket, reply)
 				/*line tickets/show.katana.html:20:12*/ if err := ComponentsAvatar(w, __c9); err != nil {
 					return err
 				}

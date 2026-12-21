@@ -21,108 +21,108 @@ func ProfilePartialsUpdatePasswordFormDataFromMap(m map[string]any) (ProfilePart
 // ProfilePartialsUpdatePasswordForm renders the profile.partials.update-password-form view.
 func ProfilePartialsUpdatePasswordForm(w *katana.Writer, d ProfilePartialsUpdatePasswordFormData) error {
 	d = view.Compose(w, "profile.partials.update-password-form", d)
-	/*line profile/partials/update-password-form.katana.html:1*/ w.Raw("<section>\n    <header>\n        <h2 class=\"text-lg font-medium text-gray-900\">Update Password</h2>\n        <p class=\"mt-1 text-sm text-gray-600\">Ensure your account is using a long, random password to stay secure.</p>\n    </header>\n    <form method=\"POST\" action=\"")
-	/*line profile/partials/update-password-form.katana.html:6:32*/ katana.Escape(w /*line profile/partials/update-password-form.katana.html:6:34*/, katana.Route(w, "password.update"))
-	/*line profile/partials/update-password-form.katana.html:6:62*/ w.Raw("\" class=\"mt-6 space-y-6\">\n        ")
-	/*line profile/partials/update-password-form.katana.html:7:8*/ katana.CSRFField(w)
-	/*line profile/partials/update-password-form.katana.html:8*/ w.Raw("        ")
-	/*line profile/partials/update-password-form.katana.html:8:8*/ katana.MethodField(w /*line profile/partials/update-password-form.katana.html:8:15*/, "PUT")
-	/*line profile/partials/update-password-form.katana.html:9*/ w.Raw("        <div>\n            ")
-	/*line profile/partials/update-password-form.katana.html:10:12*/ {
+	/*line profile/partials/update-password-form.katana.html:1*/ w.Raw("<section class=\"py-8\">\n    <h2 class=\"text-xl font-bold\">Your password</h2>\n    <p class=\"mt-1 text-soft\">A long one is safer than a clever one: a few words you remember are fine.</p>\n    <form method=\"POST\" action=\"")
+	/*line profile/partials/update-password-form.katana.html:4:32*/ katana.Escape(w /*line profile/partials/update-password-form.katana.html:4:34*/, katana.Route(w, "password.update"))
+	/*line profile/partials/update-password-form.katana.html:4:62*/ w.Raw("\" class=\"mt-5 space-y-5\">\n        ")
+	/*line profile/partials/update-password-form.katana.html:5:8*/ katana.CSRFField(w)
+	/*line profile/partials/update-password-form.katana.html:6*/ w.Raw("        ")
+	/*line profile/partials/update-password-form.katana.html:6:8*/ katana.MethodField(w /*line profile/partials/update-password-form.katana.html:6:15*/, "PUT")
+	/*line profile/partials/update-password-form.katana.html:7*/ w.Raw("        <div>\n            ")
+	/*line profile/partials/update-password-form.katana.html:8:12*/ {
 		__c1 := NewComponentsInputLabelData()
-		__c1.Value = "Current Password"
+		__c1.Value = "Current password"
 		__c1.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("update_password_current_password")})
-		/*line profile/partials/update-password-form.katana.html:10:12*/ if err := ComponentsInputLabel(w, __c1); err != nil {
+		/*line profile/partials/update-password-form.katana.html:8:12*/ if err := ComponentsInputLabel(w, __c1); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-password-form.katana.html:11*/ w.Raw("            ")
-	/*line profile/partials/update-password-form.katana.html:11:12*/ {
+	/*line profile/partials/update-password-form.katana.html:9*/ w.Raw("            ")
+	/*line profile/partials/update-password-form.katana.html:9:12*/ {
 		__c2 := ComponentsTextInputData{}
 		__c2.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("update_password_current_password")}, katana.Attr{Key: "name", Value: katana.HTML("current_password")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "class", Value: katana.HTML("mt-1 block w-full")}, katana.Attr{Key: "autocomplete", Value: katana.HTML("current-password")})
-		/*line profile/partials/update-password-form.katana.html:11:12*/ if err := ComponentsTextInput(w, __c2); err != nil {
+		/*line profile/partials/update-password-form.katana.html:9:12*/ if err := ComponentsTextInput(w, __c2); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-password-form.katana.html:12*/ w.Raw("            ")
-	/*line profile/partials/update-password-form.katana.html:12:12*/ {
+	/*line profile/partials/update-password-form.katana.html:10*/ w.Raw("            ")
+	/*line profile/partials/update-password-form.katana.html:10:12*/ {
 		__c3 := NewComponentsInputErrorData()
 		__c3.Field = "current_password"
 		__c3.Bag = "updatePassword"
 		__c3.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line profile/partials/update-password-form.katana.html:12:12*/ if err := ComponentsInputError(w, __c3); err != nil {
+		/*line profile/partials/update-password-form.katana.html:10:12*/ if err := ComponentsInputError(w, __c3); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-password-form.katana.html:13*/ w.Raw("        </div>\n        <div>\n            ")
-	/*line profile/partials/update-password-form.katana.html:15:12*/ {
+	/*line profile/partials/update-password-form.katana.html:11*/ w.Raw("        </div>\n        <div>\n            ")
+	/*line profile/partials/update-password-form.katana.html:13:12*/ {
 		__c4 := NewComponentsInputLabelData()
-		__c4.Value = "New Password"
+		__c4.Value = "New password"
 		__c4.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("update_password_password")})
-		/*line profile/partials/update-password-form.katana.html:15:12*/ if err := ComponentsInputLabel(w, __c4); err != nil {
+		/*line profile/partials/update-password-form.katana.html:13:12*/ if err := ComponentsInputLabel(w, __c4); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-password-form.katana.html:16*/ w.Raw("            ")
-	/*line profile/partials/update-password-form.katana.html:16:12*/ {
+	/*line profile/partials/update-password-form.katana.html:14*/ w.Raw("            ")
+	/*line profile/partials/update-password-form.katana.html:14:12*/ {
 		__c5 := ComponentsTextInputData{}
 		__c5.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("update_password_password")}, katana.Attr{Key: "name", Value: katana.HTML("password")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "class", Value: katana.HTML("mt-1 block w-full")}, katana.Attr{Key: "autocomplete", Value: katana.HTML("new-password")})
-		/*line profile/partials/update-password-form.katana.html:16:12*/ if err := ComponentsTextInput(w, __c5); err != nil {
+		/*line profile/partials/update-password-form.katana.html:14:12*/ if err := ComponentsTextInput(w, __c5); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-password-form.katana.html:17*/ w.Raw("            ")
-	/*line profile/partials/update-password-form.katana.html:17:12*/ {
+	/*line profile/partials/update-password-form.katana.html:15*/ w.Raw("            ")
+	/*line profile/partials/update-password-form.katana.html:15:12*/ {
 		__c6 := NewComponentsInputErrorData()
 		__c6.Field = "password"
 		__c6.Bag = "updatePassword"
 		__c6.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line profile/partials/update-password-form.katana.html:17:12*/ if err := ComponentsInputError(w, __c6); err != nil {
+		/*line profile/partials/update-password-form.katana.html:15:12*/ if err := ComponentsInputError(w, __c6); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-password-form.katana.html:18*/ w.Raw("        </div>\n        <div>\n            ")
-	/*line profile/partials/update-password-form.katana.html:20:12*/ {
+	/*line profile/partials/update-password-form.katana.html:16*/ w.Raw("        </div>\n        <div>\n            ")
+	/*line profile/partials/update-password-form.katana.html:18:12*/ {
 		__c7 := NewComponentsInputLabelData()
-		__c7.Value = "Confirm Password"
+		__c7.Value = "The new password again"
 		__c7.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("update_password_password_confirmation")})
-		/*line profile/partials/update-password-form.katana.html:20:12*/ if err := ComponentsInputLabel(w, __c7); err != nil {
+		/*line profile/partials/update-password-form.katana.html:18:12*/ if err := ComponentsInputLabel(w, __c7); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-password-form.katana.html:21*/ w.Raw("            ")
-	/*line profile/partials/update-password-form.katana.html:21:12*/ {
+	/*line profile/partials/update-password-form.katana.html:19*/ w.Raw("            ")
+	/*line profile/partials/update-password-form.katana.html:19:12*/ {
 		__c8 := ComponentsTextInputData{}
 		__c8.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("update_password_password_confirmation")}, katana.Attr{Key: "name", Value: katana.HTML("password_confirmation")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "class", Value: katana.HTML("mt-1 block w-full")}, katana.Attr{Key: "autocomplete", Value: katana.HTML("new-password")})
-		/*line profile/partials/update-password-form.katana.html:21:12*/ if err := ComponentsTextInput(w, __c8); err != nil {
+		/*line profile/partials/update-password-form.katana.html:19:12*/ if err := ComponentsTextInput(w, __c8); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-password-form.katana.html:22*/ w.Raw("            ")
-	/*line profile/partials/update-password-form.katana.html:22:12*/ {
+	/*line profile/partials/update-password-form.katana.html:20*/ w.Raw("            ")
+	/*line profile/partials/update-password-form.katana.html:20:12*/ {
 		__c9 := NewComponentsInputErrorData()
 		__c9.Field = "password_confirmation"
 		__c9.Bag = "updatePassword"
 		__c9.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line profile/partials/update-password-form.katana.html:22:12*/ if err := ComponentsInputError(w, __c9); err != nil {
+		/*line profile/partials/update-password-form.katana.html:20:12*/ if err := ComponentsInputError(w, __c9); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-password-form.katana.html:23*/ w.Raw("        </div>\n        <div class=\"flex items-center gap-4\">\n            ")
-	/*line profile/partials/update-password-form.katana.html:25:12*/ {
+	/*line profile/partials/update-password-form.katana.html:21*/ w.Raw("        </div>\n        <div class=\"flex items-center gap-4\">\n            ")
+	/*line profile/partials/update-password-form.katana.html:23:12*/ {
 		__c10 := ComponentsPrimaryButtonData{}
 		__m11 := w.Mark()
-		/*line profile/partials/update-password-form.katana.html:25:30*/ w.Raw("Save")
-		/*line profile/partials/update-password-form.katana.html:25:34*/ __c10.Slot = w.TakeSlot(__m11, katana.Attributes{})
-		/*line profile/partials/update-password-form.katana.html:25:12*/ if err := ComponentsPrimaryButton(w, __c10); err != nil {
+		/*line profile/partials/update-password-form.katana.html:23:30*/ w.Raw("Save")
+		/*line profile/partials/update-password-form.katana.html:23:34*/ __c10.Slot = w.TakeSlot(__m11, katana.Attributes{})
+		/*line profile/partials/update-password-form.katana.html:23:12*/ if err := ComponentsPrimaryButton(w, __c10); err != nil {
 			return err
 		}
 	}
-	/*line profile/partials/update-password-form.katana.html:26*/ w.Raw("            ")
-	/*line profile/partials/update-password-form.katana.html:26:12*/ if /*line profile/partials/update-password-form.katana.html:26:16*/ katana.SessionGet(w, "status") == "password-updated" {
-		/*line profile/partials/update-password-form.katana.html:27*/ w.Raw("            <p x-data=\"{ show: true }\" x-show=\"show\" x-transition x-init=\"setTimeout(() => show = false, 2000)\" class=\"text-sm text-gray-600\">Saved.</p>\n            ")
+	/*line profile/partials/update-password-form.katana.html:24*/ w.Raw("            ")
+	/*line profile/partials/update-password-form.katana.html:24:12*/ if /*line profile/partials/update-password-form.katana.html:24:16*/ katana.SessionGet(w, "status") == "password-updated" {
+		/*line profile/partials/update-password-form.katana.html:25*/ w.Raw("            <p x-data=\"{ show: true }\" x-show=\"show\" x-transition x-init=\"setTimeout(() => show = false, 2000)\" class=\"text-sm font-semibold text-go\">Saved.</p>\n            ")
 	}
-	/*line profile/partials/update-password-form.katana.html:29*/ w.Raw("        </div>\n    </form>\n</section>\n")
+	/*line profile/partials/update-password-form.katana.html:27*/ w.Raw("        </div>\n    </form>\n</section>\n")
 	return w.Err()
 }
 

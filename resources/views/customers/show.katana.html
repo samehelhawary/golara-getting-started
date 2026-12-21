@@ -4,7 +4,7 @@
 
 @section("bar")
 <div class="flex min-w-0 items-center gap-3.5">
-    <x-avatar :name="customer.Name" />
+    <x-avatar :name="customer.Name" :src="customer.User.AvatarURL()" />
     <div class="min-w-0">
         <h1 class="truncate text-2xl font-bold tracking-tight">{{ customer.Name }}</h1>
         <p class="truncate text-sm text-soft">{{ customer.Email }}@if(customer.Phone != nil) &middot; {{ customer.Phone.String() }}@endif</p>
