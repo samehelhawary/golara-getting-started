@@ -76,10 +76,12 @@ git switch main                  # back to the newest episode
 | <http://localhost:8065> | Teamchat, a stand-in for the team's chat tool: urgent tickets, and agents' own rooms |
 | <http://localhost:8082> | The pretend company sign-in (from episode 36): pick a colleague, no password |
 | <http://localhost:9001/rustfs/console/> | The files on S3 (from episode 39): user `golara`, password `password` |
+| `ws://localhost:8080` | The WebSocket server (from episode 54): the agents' pages hear about new tickets; `GET /up` answers 200 |
 
 `database/samples/customers.csv` holds 10,000 made-up customers to try the import with (from episode 46): sign in as Margaret Hamilton, the admin (`margaret.hamilton@northlight.test`, password `password`, as for every seeded colleague), and open Team, then Import customers.
 
 Is a port already in use on your computer? Set another one in `.env`, such as
 `APP_PORT=8001` (or `FORWARD_MAILPIT_DASHBOARD_PORT`, `FORWARD_LOGIN_PORT`), change the port in `APP_URL` too, and run `golara dock up -d`
 again. The S3 ports (`FORWARD_S3_PORT`, 9000) are the exception: the links to the
-files are made for port 9000, so free that port instead.
+files are made for port 9000, so free that port instead. For the WebSocket server (`FORWARD_WS_PORT`, 8080), set
+`VITE_PUSHER_PORT` to the same port and run `golara dock npm run build`: the pages are built with it.

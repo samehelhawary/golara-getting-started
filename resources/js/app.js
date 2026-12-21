@@ -1,4 +1,6 @@
 import Alpine from 'alpinejs';
+import Echo from 'laravel-echo';
+import Pusher from 'pusher-js';
 
 window.Alpine = Alpine;
 
@@ -57,6 +59,52 @@ window.liveNumbers = (n, url) => ({
             this.state = 'live';
         });
         this.source.onerror = () => { this.state = 'reconnecting'; };
+    },
+});
+
+// The connection to the WebSocket server (episode 54), made the first
+// time a page needs it, so the customers' pages never open one.
+let echo;
+const live = () => {
+    echo ??= new Echo({
+        broadcaster: 'pusher',
+        Pusher,
+        key: import.meta.env.VITE_PUSHER_APP_KEY,
+        wsHost: import.meta.env.VITE_PUSHER_HOST,
+        wsPort: import.meta.env.VITE_PUSHER_PORT,
+        wssPort: import.meta.env.VITE_PUSHER_PORT,
+        forceTLS: false,
+        enabledTransports: ['ws', 'wss'],
+        cluster: '',
+    });
+    return echo;
+};
+
+// The ticket list: when a ticket comes in, anywhere, the page asks for its
+// list again (with its own search and filters, and the agent's session).
+// The list is sorted by deadline, so a new ticket is often on a later page:
+// then it goes under "Just in", at the top. The event itself carries only
+// the number; the rest comes with the agent's session.
+window.liveList = () => ({
+    justIn: false,
+    init() {
+        live().channel('desk').listen('.ticket.opened', (e) => this.arrived(e.ticket_id));
+    },
+    async arrived(id) {
+        const url = new URL(location.href);
+        url.searchParams.set('part', 'list');
+        const list = await fetch(url);
+        if (!list.ok) return;
+        this.$refs.list.innerHTML = await list.text();
+        let row = this.$refs.list.querySelector(`a.ticket[href$="/tickets/${id}"]`);
+        if (!row) {
+            const one = await fetch(`/tickets/${id}/row`);
+            if (!one.ok) return;
+            this.$refs.justIn.insertAdjacentHTML('afterbegin', await one.text());
+            row = this.$refs.justIn.firstElementChild;
+            this.justIn = true;
+        }
+        row?.classList.add('ticket-new');
     },
 });
 

@@ -78,6 +78,7 @@ func Web(r *routing.Router) {
 		r.Post("/{ticket}/restore", controllers.BinController{}.Restore).WithTrashed().As("restore") // the ticket is in the bin
 		r.Patch("/{ticket}/status", controllers.TicketStatus{}.Handle).As("status")
 		r.Get("/{ticket}/pdf", controllers.TicketPDF{}.Handle).As("pdf")     // weasyprint, episode 50
+		r.Get("/{ticket}/row", controllers.TicketRow{}.Handle).As("row")     // one row of the list, episode 54
 		r.Post("/{ticket}/take", controllers.TakeTicket{}.Handle).As("take") // one agent wins, episode 52
 		r.Post("/{ticket}/tags", controllers.TicketTags{}.Handle).As("tags")
 		r.Post("/{ticket}/comments", controllers.CommentController{}.OnTicket).As("comments")

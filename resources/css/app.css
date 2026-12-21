@@ -84,4 +84,12 @@
         .ticket-subject { @apply order-none col-span-1; }
         .ticket-status, .ticket-agent { @apply block; }
     }
+    /* A ticket that just came in, over the WebSocket server: mint, fading
+       out in four seconds. */
+    .ticket-new { animation: ticket-new 4s ease-out; }
+}
+
+@keyframes ticket-new {
+    from { background-color: var(--color-mint); }
+    to { background-color: transparent; }
 }

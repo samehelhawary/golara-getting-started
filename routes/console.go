@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/samehelhawary/golara-framework/console"
+	"github.com/samehelhawary/golara-framework/contrib/wsserver"
 	"github.com/samehelhawary/golara-framework/log"
 	"github.com/samehelhawary/golara-framework/schedule"
 
@@ -34,6 +35,8 @@ func Commands() []console.Command {
 		commands.CloseStaleTickets{},
 		commands.PrintTickets{},
 		commands.WatchTakes{},
+		// The WebSocket server, "golara dock:add websockets" runs it (episode 54).
+		wsserver.Command(),
 	}
 }
 

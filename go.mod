@@ -6,8 +6,10 @@ require (
 	github.com/redis/go-redis/v9 v9.24.1
 	github.com/samehelhawary/golara-framework v1.7.19
 	github.com/samehelhawary/golara-framework/contrib/aws v1.7.19
+	github.com/samehelhawary/golara-framework/contrib/pusher v1.7.19
 	github.com/samehelhawary/golara-framework/contrib/social v1.7.19
 	github.com/samehelhawary/golara-framework/contrib/vips v1.7.19
+	github.com/samehelhawary/golara-framework/contrib/wsserver v1.7.19
 	golang.org/x/crypto v0.61.0
 )
 
@@ -33,6 +35,7 @@ require (
 	github.com/aws/smithy-go v1.29.0 // indirect
 	github.com/brianvoe/gofakeit/v7 v7.18.12 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+	github.com/coder/websocket v1.8.16 // indirect
 	github.com/davidbyttow/govips/v2 v2.20.0 // indirect
 	github.com/disintegration/imaging v1.6.2 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect

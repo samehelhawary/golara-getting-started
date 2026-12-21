@@ -12,6 +12,7 @@ import (
 	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/cache/ratelimit"
 	"github.com/samehelhawary/golara-framework/contrib/aws/s3"
+	"github.com/samehelhawary/golara-framework/contrib/pusher"
 	"github.com/samehelhawary/golara-framework/contrib/vips"
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/strata"
@@ -77,6 +78,10 @@ func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
 
 	// The listeners of app/listeners ("golara gen events" lists them).
 	listeners.RegisterListeners(app.Events())
+
+	// Broadcast events go to the WebSocket server over the Pusher protocol
+	// (BROADCAST_CONNECTION=pusher, episode 54).
+	pusher.Register(app.Broadcast())
 
 	// Every sign-in, with the password or the "remember me" cookie,
 	// keeps the previous one in the session and stores the new one.

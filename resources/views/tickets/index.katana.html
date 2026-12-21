@@ -22,6 +22,7 @@
 </dl>
 <p class="mt-2 flex items-center gap-1.5 text-xs text-soft" x-cloak x-show="state !== ''" aria-live="polite"><span class="size-2 rounded-full" :class="state === 'live' ? 'bg-go' : 'bg-line'"></span><span x-text="state === 'live' ? 'Live' : 'Reconnecting…'"></span></p>
 </div>
+<div x-data="liveList()">
 <form method="GET" action="{{ route("tickets.index") }}" role="search" class="mt-4 flex flex-wrap gap-2.5">
     <label class="min-w-0 flex-[1_1_260px]"><span class="sr-only">Search</span>
         <input type="search" name="q" value="{{ filter.Search }}" placeholder="Subject, customer or number" class="field mt-0 h-11">
@@ -40,6 +41,12 @@
 @endif
     <button class="button">Search</button>
 </form>
+<section x-cloak x-show="justIn" class="mt-4 rounded-xl border border-line px-4 pb-1">
+    <h2 class="flex items-baseline gap-2.5 border-b border-line pt-3 pb-2 text-base font-bold">Just in <span class="text-sm font-normal text-soft">while this page was open</span></h2>
+    <div x-ref="justIn"></div>
+</section>
+<div x-ref="list">
+@fragment("list")
 <p class="mt-3 text-sm text-soft" aria-live="polite">
 @if(page.Total() == 0)
     No tickets
@@ -50,23 +57,13 @@
     &middot; <a href="{{ route("tickets.index") }}" class="font-semibold text-pine underline">Clear</a>
 @endif
 </p>
-@fragment("list")
 @forelse(desk.Groups(page.Items()) as group)
 <section>
     <h2 class="flex items-baseline gap-2.5 border-b border-line pt-5 pb-2 text-base font-bold @if(group.Late) text-late @endif">
         {{ group.Name }} <span class="text-sm font-normal text-soft">{{ len(group.Tickets) }}</span>
     </h2>
 @foreach(group.Tickets as ticket)
-    <a href="{{ route("tickets.show", ticket.ID) }}" class="ticket">
-        <span class="ticket-key"><x-key :number="int(ticket.ID)" /></span>
-        <span class="ticket-subject min-w-0">
-            <span class="block truncate font-semibold">{{ ticket.Subject }}</span>
-            <span class="block truncate text-sm text-soft">{{ ticket.Customer.Name }}</span>
-        </span>
-        <span class="ticket-status"><x-badge :kind="ticket.Status.Badge()">{{ ticket.Status.Label() }}</x-badge></span>
-        <span class="ticket-time"><x-deadline :ticket="ticket" /></span>
-        <span class="ticket-agent"><x-avatar :name="ticket.AgentName()" :src="ticket.Agent.AvatarURL()" /></span>
-    </a>
+    <x-ticket-row :ticket="ticket" />
 @endforeach
 </section>
 @empty
@@ -80,4 +77,6 @@
 @endforelse
 <x-pages :elements="page.Elements()" :current="page.CurrentPage()" :previous="page.PreviousPageURL()" :next="page.NextPageURL()" />
 @endfragment
+</div>
+</div>
 @endsection
