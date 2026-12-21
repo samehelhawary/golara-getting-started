@@ -25,28 +25,78 @@ var ErrRefundDecided = errors.New("this refund was already decided")
 // AskManagers tells every admin that a refund waits for them: in the bell,
 // and by mail. It is the workflow's first step.
 func AskManagers(ctx context.Context, refundID int64) error {
+	_, err := askManagers(ctx, refundID, false)
+	return err
+}
+
+// RemindManagers asks the managers again, while the refund still waits.
+// It says whether it did: false once someone decided.
+func RemindManagers(ctx context.Context, refundID int64) (bool, error) {
+	return askManagers(ctx, refundID, true)
+}
+
+func askManagers(ctx context.Context, refundID int64, reminder bool) (bool, error) {
 	refund, err := findRefund(ctx, refundID, models.RefundRel.Ticket, models.RefundRel.Agent)
-	if err != nil {
-		return err
+	if err != nil || refund.Status != models.RefundWaiting {
+		return false, err
 	}
 	managers, err := strata.Query[*models.User](ctx).Where(models.UserColRole, enums.RoleAdmin).Get(ctx)
 	if err != nil {
-		return err
+		return false, err
 	}
 	link, err := urls(ctx).Route("tickets.show", refund.TicketID)
 	if err != nil {
-		return err
+		return false, err
 	}
 	asked := notifications.RefundAsked{
 		Ticket: refund.TicketID, Subject: refund.Ticket.Subject, Agent: refund.Agent.Name,
-		Amount: refund.Euros(), Reason: refund.Reason, Link: link,
+		Amount: refund.Euros(), Reason: refund.Reason, Link: link, Reminder: reminder,
 	}
 	for _, m := range managers {
 		if err := notify.Send(ctx, m, asked); err != nil {
-			return err
+			return false, err
 		}
 	}
-	return nil
+	return true, nil
+}
+
+// DecideWithin is how long managers have to decide. Then the rule
+// decides: Porter approves a refund up to AutoApproveUpTo cents, and a
+// bigger one expires (episode 58).
+const (
+	DecideWithin    = 3 * 24 * time.Hour
+	AutoApproveUpTo = 5000
+)
+
+// DecideByRule decides a refund nobody decided in time. A manager who
+// clicked at the same moment wins: then their decision is returned.
+func DecideByRule(ctx context.Context, refundID int64) (Decision, error) {
+	refund, err := findRefund(ctx, refundID)
+	if err != nil {
+		return Decision{}, err
+	}
+	status, what := models.RefundExpired, models.RefundExpired
+	if refund.Amount <= AutoApproveUpTo {
+		status, what = models.RefundApproved, "auto-approved"
+	}
+	n, err := strata.Query[*models.Refund](ctx).
+		Where(models.RefundColID, refund.ID).Where(models.RefundColStatus, models.RefundWaiting).
+		Update(ctx, map[string]any{models.RefundColStatus: status, models.RefundColDecidedAt: chrono.Now(ctx)})
+	if err != nil {
+		return Decision{}, err
+	}
+	if n == 0 { // decided just now, by a manager
+		if refund, err = findRefund(ctx, refundID); err != nil {
+			return Decision{}, err
+		}
+		d := Decision{Approved: refund.Status == models.RefundApproved}
+		if refund.DecidedBy != nil {
+			d.By = *refund.DecidedBy
+		}
+		return d, nil
+	}
+	refund.Status = status
+	return Decision{Approved: status == models.RefundApproved}, RefundEvent(ctx, refund, nil, what)
 }
 
 // DecideRefund records a manager's decision and hands it to the waiting
@@ -73,7 +123,13 @@ func DecideRefund(ctx context.Context, refund *models.Refund, manager *models.Us
 	if err := RefundEvent(ctx, refund, &manager.ID, status); err != nil {
 		return err
 	}
-	return workflow.Resume(ctx, *refund.RunID, "manager", Decision{Approved: approve, By: manager.ID})
+	err = workflow.Resume(ctx, *refund.RunID, "manager", Decision{Approved: approve, By: manager.ID})
+	if errors.Is(err, workflow.ErrWaitClosed) {
+		// The three days ran out as the manager clicked: the run's rule
+		// step finds this decision in the refund, and keeps it.
+		return nil
+	}
+	return err
 }
 
 // Decision is what the waiting run receives from the manager.

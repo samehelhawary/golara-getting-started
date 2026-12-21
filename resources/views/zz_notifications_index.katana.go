@@ -122,10 +122,13 @@ func NotificationsIndex(w *katana.Writer, d NotificationsIndexData) error {
 					/*line notifications/index.katana.html:30:66*/ w.Raw(" font-semibold text-soft ")
 				}
 				/*line notifications/index.katana.html:30:97*/ w.Raw("\">")
-				/*line notifications/index.katana.html:30:99*/ katana.Escape(w /*line notifications/index.katana.html:30:101*/, newsText(n, "agent"))
-				/*line notifications/index.katana.html:30:125*/ w.Raw(" asks to refund ")
-				/*line notifications/index.katana.html:30:141*/ katana.Escape(w /*line notifications/index.katana.html:30:143*/, newsText(n, "amount"))
-				/*line notifications/index.katana.html:30:168*/ w.Raw("</span>\n                <span class=\"block truncate text-sm\">Ticket ")
+				/*line notifications/index.katana.html:30:99*/ if /*line notifications/index.katana.html:30:103*/ newsFlag(n, "reminder") {
+					/*line notifications/index.katana.html:30:127*/ w.Raw("Reminder: ")
+				}
+				/*line notifications/index.katana.html:30:143*/ katana.Escape(w /*line notifications/index.katana.html:30:145*/, newsText(n, "agent"))
+				/*line notifications/index.katana.html:30:169*/ w.Raw(" asks to refund ")
+				/*line notifications/index.katana.html:30:185*/ katana.Escape(w /*line notifications/index.katana.html:30:187*/, newsText(n, "amount"))
+				/*line notifications/index.katana.html:30:212*/ w.Raw("</span>\n                <span class=\"block truncate text-sm\">Ticket ")
 				/*line notifications/index.katana.html:31:60*/ katana.Escape(w /*line notifications/index.katana.html:31:62*/, newsTicket(n))
 				/*line notifications/index.katana.html:31:79*/ w.Raw(", ")
 				/*line notifications/index.katana.html:31:81*/ katana.Escape(w /*line notifications/index.katana.html:31:83*/, newsText(n, "subject"))

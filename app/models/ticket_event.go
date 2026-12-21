@@ -37,6 +37,10 @@ func (e *TicketEvent) Line() string {
 			return "asked to refund " + from
 		case RefundPaid:
 			return "paid the refund of " + from
+		case "auto-approved":
+			return "approved the refund of " + from + ": nobody decided in 3 days"
+		case RefundExpired:
+			return "let the refund of " + from + " expire: nobody decided in 3 days"
 		case RefundWithdrawn:
 			return "withdrew the refund of " + from
 		default: // approved, declined

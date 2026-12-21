@@ -14,6 +14,7 @@ const (
 	RefundPaid      = "paid"      // the bank took it
 	RefundDeclined  = "declined"  // by a manager
 	RefundWithdrawn = "withdrawn" // by the agent, before a manager decided
+	RefundExpired   = "expired"   // nobody decided in time, and it was too big to approve by rule (episode 58)
 )
 
 // Refund is money back for a customer: an agent asks, a manager decides,
