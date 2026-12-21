@@ -1,0 +1,102 @@
+# Every push and every pull request runs all the checks (episode 75):
+# the generated code is up to date, the Go code is formatted and vetted,
+# the pages build, the tests pass, and the migrations and seeders work on
+# PostgreSQL with Redis. A red check keeps a mistake out of main.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The same PostgreSQL and Redis as golara dock (compose.yaml).
+    services:
+      pgsql:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: helpdesk
+          POSTGRES_USER: golara
+          POSTGRES_PASSWORD: password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U golara -d helpdesk"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      GOWORK: "off"
+      # Built as in golara dock: pictures with libvips (episode 40).
+      GOFLAGS: -tags=vips
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install libvips
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libvips-dev
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Install the golara command of go.mod's version
+        run: go install "github.com/samehelhawary/golara-framework/cmd/golara@$(go list -m -f '{{.Version}}' github.com/samehelhawary/golara-framework)"
+
+      - name: The generated code is up to date
+        run: |
+          golara gen views resources/views
+          golara gen rules ./app/http/requests
+          golara gen events ./app/listeners
+          golara gen policies ./app/policies
+          golara gen schemas ./app/webhooks
+          golara gen models ./app/models
+          git diff --exit-code || { echo "::error::Run the generators and commit what they write."; exit 1; }
+
+      - name: Formatted
+        run: |
+          test -z "$(gofmt -l .)" || { gofmt -l .; echo "::error::Run gofmt -w on these files."; exit 1; }
+
+      - name: Vet
+        run: go vet ./...
+
+      # The pages use the built assets (public/build, not in git): without
+      # them, every page is a 500, "Vite manifest not found".
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Build the pages
+        run: |
+          cp .env.example .env
+          npm ci
+          npm run build
+
+      - name: Tests
+        run: go test ./...
+
+      - name: Migrate and seed on PostgreSQL, roll back, migrate again
+        env:
+          DB_HOST: localhost
+          REDIS_HOST: localhost
+          FILESYSTEM_DISK: local
+        run: |
+          go build -o bin/app ./cmd/app
+          bin/app key:generate
+          bin/app migrate --seed --force
+          bin/app migrate:reset --force
+          bin/app migrate --force
+
