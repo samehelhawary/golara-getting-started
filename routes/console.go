@@ -35,6 +35,7 @@ func Commands() []console.Command {
 		}).Describe("Display an inspiring quote"),
 		commands.CloseStaleTickets{},
 		commands.ReportDays{},
+		commands.ReencryptSecrets{},
 		commands.LookUpCustomers{},
 		commands.PrintTickets{},
 		commands.WatchTakes{},

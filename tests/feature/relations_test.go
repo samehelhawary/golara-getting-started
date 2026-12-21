@@ -27,7 +27,7 @@ func TestTheListRunsAFewQueriesForFiftyTickets(t *testing.T) {
 	// customers. (No ticket has an agent yet, so the agents need no query.)
 	// Since episode 42, one more: the unread news on the bell.
 	app.ExpectsDatabaseQueryCount(5)
-	app.Get("/tickets").AssertOk().AssertSee("customer0", "customer19").AssertDontSee("customer20")
+	app.Get("/tickets").AssertOk().AssertSee("Customer0", "Customer19").AssertDontSee("Customer20")
 }
 
 func TestATicketShowsItsConversation(t *testing.T) {

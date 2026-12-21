@@ -1,10 +1,10 @@
 package models
 
 import (
-	"fmt"
 	"time"
 
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/support/number"
 )
 
 // The steps of a refund (episode 57).
@@ -39,8 +39,10 @@ type Refund struct {
 	Decider *User   `rel:"belongsTo,foreignKey=decided_by"`
 }
 
-// Euros is the amount as people read it: "45.00 €".
-func (r *Refund) Euros() string { return fmt.Sprintf("%d.%02d €", r.Amount/100, r.Amount%100) }
+// Euros is the amount as people read it: "€45.00".
+func (r *Refund) Euros() string {
+	return number.Currency(float64(r.Amount)/100, number.In("EUR")) // "€12.50" (episode 71)
+}
 
 // Open says the refund isn't finished: still waiting, or approved and not
 // paid yet.

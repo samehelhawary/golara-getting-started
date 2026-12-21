@@ -92,6 +92,12 @@ git switch main                  # back to the newest episode
 
 From episode 64, managers set the deadline rules and the holidays at <http://localhost:8000/manager/rules>. They live in the tables `desk_rules` and `holidays`, and the cache keeps them until a manager saves (`desk.Policy`), so the app and the worker see a change at once. New tickets get the new rules; tickets that have a deadline keep it. The "Right now" box reloads only its numbers every 15 seconds (a partial reload), so the forms keep what is typed.
 
+### Secrets and a new key (from episode 71)
+
+An agent's chat room address is a secret: it is stored encrypted with `APP_KEY` (`strata.Encrypted`), and the database holds only the payload. After checking out this episode on a database that has addresses, run `golara dock app migrate`: the migration encrypts the ones saved before.
+
+To change the key: put the old key in `APP_PREVIOUS_KEYS`, run `golara dock app key:generate --force`, restart with `golara dock restart app worker`, then run `golara dock app secrets:reencrypt`. When it is done, remove `APP_PREVIOUS_KEYS`. A new key signs everybody out.
+
 ### Saved replies (from episode 70)
 
 Managers write their shop's saved replies at <http://localhost:8000/manager/replies>: Katana templates kept in the table `saved_replies` and rendered at run time with `katana/dynamic` (`app/desk/saved_replies.go`). A reply gets only plain data (`customer`, `ticket`, `agent`, `shop`) and Katana's own functions, with small limits and a 100 ms timeout. Saving checks it on a sample ticket, and the editor shows a preview as you type. On a ticket, the agents choose one under "Saved replies"; a reply that fails for that ticket shows its mistake instead, and the page still works. Remember that an `@` straight after a word is text, as in an e-mail address: start a directive on its own line.

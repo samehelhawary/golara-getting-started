@@ -63,7 +63,7 @@ func TestNobodyDecidesABigRefund(t *testing.T) {
 	if r := refundNow(t, app, refund.ID); r.Status != models.RefundExpired {
 		t.Errorf("after three days: %+v", r)
 	}
-	app.Get(ticketPath(ticket)).AssertSee("Nobody decided").AssertSee("let the refund of 120.00 € expire: nobody decided in 3 days")
+	app.Get(ticketPath(ticket)).AssertSee("Nobody decided").AssertSee("let the refund of €120.00 expire: nobody decided in 3 days")
 }
 
 func TestTheManagersAreRemindedUntilSomeoneDecides(t *testing.T) {

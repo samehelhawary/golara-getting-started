@@ -38,8 +38,8 @@ func (ProfileController) Edit(c *http.Ctx) error {
 		return err
 	}
 	chat := ""
-	if u.ChatWebhookURL != nil {
-		chat = *u.ChatWebhookURL
+	if url := u.ChatWebhookURL.Get(); url != nil {
+		chat = *url
 	}
 	// A customer's tokens for their own programs (episode 60).
 	var tokens []*apitokens.Token
@@ -113,9 +113,9 @@ func (ProfileController) UpdateChat(c *http.Ctx) error {
 		return err
 	}
 	status := "News about your tickets goes to your chat room too."
-	u.ChatWebhookURL = &req.ChatWebhookURL
+	u.ChatWebhookURL = strata.NewEncrypted(&req.ChatWebhookURL)
 	if req.ChatWebhookURL == "" {
-		u.ChatWebhookURL, status = nil, "No more chat messages: your news stays in the bell and your mail."
+		u.ChatWebhookURL, status = strata.NewEncrypted[*string](nil), "No more chat messages: your news stays in the bell and your mail."
 	}
 	if err := strata.Save(c, u); err != nil {
 		return err

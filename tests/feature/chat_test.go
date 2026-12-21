@@ -87,7 +87,7 @@ func TestAnAgentsOwnRoom(t *testing.T) {
 	// Empty stops the messages.
 	app.ActingAs(agent).Put("/profile/chat", map[string]any{"chat_webhook_url": ""}).AssertSessionHasNoErrors()
 	again, _, err := strata.Query[*models.User](app.Context()).Find(app.Context(), agent.ID)
-	if err != nil || again.ChatWebhookURL != nil {
-		t.Errorf("chat room = %v, %v", again.ChatWebhookURL, err)
+	if err != nil || again.ChatWebhookURL.Get() != nil {
+		t.Errorf("chat room = %v, %v", again.ChatWebhookURL.Get(), err)
 	}
 }

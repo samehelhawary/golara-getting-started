@@ -1978,7 +1978,7 @@ func init() {
 		Track:        true,
 		Fillable:     []string{UserColName, UserColEmail, UserColPassword},
 		Guarded:      []string{"*"},
-		Hidden:       []string{UserColPassword, UserColRemember},
+		Hidden:       []string{UserColPassword, UserColRemember, UserColChatWebhookURL},
 		Ptr: func(m *User, i int) any {
 			switch i {
 			case 0:
@@ -2076,10 +2076,7 @@ func init() {
 				}
 				return genapi.AppendJSONString(b, *m.AvatarPath), nil
 			case 10:
-				if m.ChatWebhookURL == nil {
-					return append(b, "null"...), nil
-				}
-				return genapi.AppendJSONString(b, *m.ChatWebhookURL), nil
+				return genapi.AppendJSONValue(b, &m.ChatWebhookURL, layout)
 			case 11:
 				return genapi.AppendJSONValue(b, &m.Role, layout)
 			}

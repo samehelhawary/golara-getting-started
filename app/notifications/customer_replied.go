@@ -40,7 +40,7 @@ func (CustomerReplied) ViaConnections() map[string]string {
 // Via returns the notification's delivery channels: the bell and mail,
 // and the agent's own chat room when they have one (episode 43).
 func (CustomerReplied) Via(ctx context.Context, notifiable any) []string {
-	if agent, ok := notifiable.(*models.User); ok && agent.ChatWebhookURL != nil {
+	if agent, ok := notifiable.(*models.User); ok && agent.ChatWebhookURL.Get() != nil {
 		return []string{notify.Database, notify.Mail, chat.Name}
 	}
 	return []string{notify.Database, notify.Mail}

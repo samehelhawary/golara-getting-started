@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/samehelhawary/golara-framework/mail"
+	"github.com/samehelhawary/golara-framework/support/str"
 )
 
 // The registration names the type for the queue worker, which decodes a
@@ -29,12 +30,8 @@ const DigestShows = 10
 // Envelope returns the message envelope.
 func (d DailyDigest) Envelope() mail.Envelope {
 	subject := "Nothing due today"
-	switch n := len(d.Due) + d.More; n {
-	case 0:
-	case 1:
-		subject = "1 ticket due today"
-	default:
-		subject = fmt.Sprintf("%d tickets due today", n)
+	if n := len(d.Due) + d.More; n > 0 {
+		subject = fmt.Sprintf("%d %s due today", n, str.Plural("ticket", n))
 	}
 	if d.Late > 0 {
 		subject += fmt.Sprintf(", %d late", d.Late)
