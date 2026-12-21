@@ -10,6 +10,7 @@ import (
 
 func TestTicketAddresses(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 
 	app.Get("/tickets").AssertOk().AssertSee(ticketURL(t, app, "Front wheel arrived bent"))

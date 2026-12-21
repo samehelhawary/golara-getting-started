@@ -6,9 +6,13 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/events"
 	"github.com/samehelhawary/golara-framework/foundation"
+	"github.com/samehelhawary/golara-framework/http"
+	"github.com/samehelhawary/golara-framework/support/chrono"
 
 	"helpdesk/app/models"
 )
@@ -37,6 +41,21 @@ func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
 	if err := strata.UseDatabaseDefaults[*models.Ticket](models.TicketColStatus, models.TicketColPriority); err != nil {
 		return err
 	}
+
+	// Every sign-in, with the password or the "remember me" cookie,
+	// keeps the previous one in the session and stores the new one.
+	events.Listen(app.Events(), func(ctx context.Context, e auth.Login) error {
+		user, ok := e.User.(*models.User)
+		if !ok {
+			return nil
+		}
+		if c := http.FromContext(ctx); c != nil && user.LastLoginAt != nil {
+			c.Session().Put("last_login", user.LastLoginAt.Format(time.RFC3339))
+		}
+		now := chrono.Now(ctx)
+		user.LastLoginAt = &now
+		return strata.Save(ctx, user)
+	})
 
 	// Write slow queries to the log, once for the whole app. With the
 	// request's context, the line has the request ID too.

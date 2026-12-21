@@ -11,6 +11,7 @@ import (
 // One ticket, from new to solved, through the resource pages.
 func TestATicketFromNewToSolved(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 
 	app.Post("/tickets", map[string]any{
@@ -45,6 +46,7 @@ func TestATicketFromNewToSolved(t *testing.T) {
 
 func TestAnEditNeedsASubject(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 	ticket := ticketURL(t, app, "Front wheel arrived bent")
 	app.Put(ticket, map[string]any{"subject": "", "priority": "urgent"}).

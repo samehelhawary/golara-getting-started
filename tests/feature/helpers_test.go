@@ -8,7 +8,20 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
+	"helpdesk/database/factories"
 )
+
+// signIn signs the test in as a new user: since episode 31 the desk is only
+// for signed-in people. Every later request of the test carries the user.
+func signIn(t *testing.T, app *gtest.App) *models.User {
+	t.Helper()
+	user, err := factories.UserFactory.CreateOne(app.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	app.ActingAs(user)
+	return user
+}
 
 // ticketURL is the address of the seeded ticket with this subject. Tests
 // look tickets up instead of using their numbers: SQLite, which the tests

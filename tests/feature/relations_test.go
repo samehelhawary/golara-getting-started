@@ -13,6 +13,7 @@ import (
 
 func TestTheListRunsAFewQueriesForFiftyTickets(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	for i := range 50 {
 		_, err := desk.OpenTicket(app.Context(), desk.NewTicket{
 			Email: fmt.Sprintf("customer%d@example.com", i), Subject: fmt.Sprintf("Question %d", i),
@@ -31,6 +32,7 @@ func TestTheListRunsAFewQueriesForFiftyTickets(t *testing.T) {
 
 func TestATicketShowsItsConversation(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 
 	app.Get(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().

@@ -830,6 +830,7 @@ const (
 	UserColEmailVerifiedAt = "email_verified_at"
 	UserColPassword        = "password"
 	UserColRemember        = "remember_token"
+	UserColLastLoginAt     = "last_login_at"
 )
 
 // UserCols holds the column names of User.
@@ -842,6 +843,7 @@ var UserCols = struct {
 	EmailVerifiedAt string
 	Password        string
 	Remember        string
+	LastLoginAt     string
 }{
 	ID:              UserColID,
 	CreatedAt:       UserColCreatedAt,
@@ -851,6 +853,7 @@ var UserCols = struct {
 	EmailVerifiedAt: UserColEmailVerifiedAt,
 	Password:        UserColPassword,
 	Remember:        UserColRemember,
+	LastLoginAt:     UserColLastLoginAt,
 }
 
 func init() {
@@ -863,7 +866,7 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{UserColID, UserColCreatedAt, UserColUpdatedAt, UserColName, UserColEmail, UserColEmailVerifiedAt, UserColPassword, UserColRemember},
+		Columns:      []string{UserColID, UserColCreatedAt, UserColUpdatedAt, UserColName, UserColEmail, UserColEmailVerifiedAt, UserColPassword, UserColRemember, UserColLastLoginAt},
 		Track:        true,
 		Fillable:     []string{UserColName, UserColEmail, UserColPassword},
 		Guarded:      []string{"*"},
@@ -886,6 +889,8 @@ func init() {
 				return (*strataNullString)(&m.Password)
 			case 7:
 				return &m.Remember
+			case 8:
+				return &m.LastLoginAt
 			}
 			return nil
 		},
@@ -907,6 +912,8 @@ func init() {
 				return m.Password
 			case 7:
 				return m.Remember
+			case 8:
+				return m.LastLoginAt
 			}
 			return nil
 		},
@@ -929,11 +936,16 @@ func init() {
 				return genapi.AppendJSONTime(b, *m.EmailVerifiedAt, layout), nil
 			case 6:
 				return genapi.AppendJSONString(b, m.Password), nil
+			case 7:
+				if m.Remember == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONString(b, *m.Remember), nil
 			}
-			if m.Remember == nil {
+			if m.LastLoginAt == nil {
 				return append(b, "null"...), nil
 			}
-			return genapi.AppendJSONString(b, *m.Remember), nil
+			return genapi.AppendJSONTime(b, *m.LastLoginAt, layout), nil
 		},
 		Model: func(m *User) *strata.Model { return &m.Model },
 		New:   func() *User { return new(User) },

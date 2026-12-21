@@ -10,6 +10,7 @@ import (
 
 func TestEachRequestHasANumber(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 
 	res := app.Get("/tickets").AssertOk().AssertHeader("X-Frame-Options", "SAMEORIGIN")
 	id := res.Header().Get("X-Request-Id")

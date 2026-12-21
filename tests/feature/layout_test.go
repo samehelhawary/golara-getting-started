@@ -17,6 +17,7 @@ import (
 
 func TestTheDeskLayout(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 
 	// Which parts the list has depends on the time of day ("Later today"

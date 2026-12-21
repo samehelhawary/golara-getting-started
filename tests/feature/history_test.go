@@ -41,6 +41,7 @@ func TestOnlyRealChangesMakeHistory(t *testing.T) {
 // A ticket without history says so, instead of an empty list.
 func TestNoHistoryYet(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 	app.Get(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().AssertSee("No changes yet.")
 }

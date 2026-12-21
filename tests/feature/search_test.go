@@ -14,6 +14,7 @@ import (
 // tickets the status allows.
 func TestTheSearch(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 
 	app.Get("/tickets?q=WHEEL").AssertOk().
@@ -32,6 +33,7 @@ func TestTheSearch(t *testing.T) {
 // Pages stay in the address, and their links keep the filters.
 func TestPagesKeepTheFilters(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder", "TicketSeeder")
 
 	res := app.Get("/tickets?late=1&page=2").AssertOk()
@@ -44,6 +46,7 @@ func TestPagesKeepTheFilters(t *testing.T) {
 // starts after the last ticket.
 func TestProgramsReadWithACursor(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder", "TicketSeeder")
 
 	first := app.GetJSON("/tickets").AssertOk().AssertJSONCount(50, "data")
@@ -64,6 +67,7 @@ func TestProgramsReadWithACursor(t *testing.T) {
 // The bin pages without counting.
 func TestTheBinHasSimplePages(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 	app.Delete(ticketURL(t, app, "Front wheel arrived bent"), nil)
 	app.Get("/tickets/bin").AssertOk().AssertSee("Front wheel arrived bent").AssertDontSee("Go to page")

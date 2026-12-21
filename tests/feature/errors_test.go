@@ -23,6 +23,7 @@ func TestFriendlyErrorPages(t *testing.T) {
 				})
 			})
 		}))
+	signIn(t, app)
 
 	app.Get("/no-such-page").AssertNotFound().AssertSee("Nothing hangs here")
 	app.Get("/tickets/7").AssertNotFound().AssertSee("Nothing hangs here")

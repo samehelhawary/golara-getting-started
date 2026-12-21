@@ -1,6 +1,9 @@
 package views
 
 import (
+	"fmt"
+	"time"
+
 	gauth "github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/katana"
 
@@ -35,6 +38,22 @@ func userEmail(w *katana.Writer) string {
 		return u.Email
 	}
 	return ""
+}
+
+// lastLogin is when the signed-in user signed in before this session,
+// such as "Sun 20 Dec, 16:02"; empty the first time. The Login listener of
+// the AppServiceProvider keeps it in the session.
+func lastLogin(w *katana.Writer) string {
+	c := ctxOf(w)
+	if c == nil {
+		return ""
+	}
+	v, _ := c.Session().Get("last_login")
+	at, err := time.Parse(time.RFC3339, fmt.Sprint(v))
+	if err != nil {
+		return ""
+	}
+	return at.Format("Mon 2 Jan, 15:04")
 }
 
 // hasError reports whether field has a validation error in the error

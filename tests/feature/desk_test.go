@@ -15,6 +15,7 @@ import (
 
 func TestTheNumbersOfTheDesk(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	ctx := app.Context()
 	now := chrono.Now(ctx) // the app's clock, in the app's time zone
 

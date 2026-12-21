@@ -10,17 +10,39 @@
 </head>
 <body class="bg-white font-sans text-ink antialiased">
 <div class="md:grid md:min-h-screen md:grid-cols-[232px_1fr]">
-    <aside class="hidden flex-col gap-1 bg-pine px-3.5 py-5 text-mint md:flex">
+    <aside class="hidden flex-col gap-1 bg-pine px-3.5 py-5 text-mint md:sticky md:top-0 md:flex md:h-screen">
         <x-logo :shop="false" class="px-2.5 pb-5 text-white" />
 @foreach(deskLinks as link)
         <a href="{{ route(link.Route) }}" class="nav @if(link.Name == active) nav-on @endif"><x-icon :name="link.Name" />{{ link.Label }}</a>
 @endforeach
+@auth
+        <div class="mt-auto border-t border-white/15 px-2.5 pt-4 text-sm">
+            <p class="font-bold text-white">{{ userName(w) }}</p>
+@if(lastLogin(w) == "")
+            <p>First sign-in</p>
+@else
+            <p>Last signed in</p>
+            <p class="font-semibold text-white">{{ lastLogin(w) }}</p>
+@endif
+            <form method="POST" action="{{ route("logout") }}">
+                @csrf
+                <button class="mt-2 font-semibold underline underline-offset-4 hover:text-white">Sign out</button>
+            </form>
+        </div>
+@endauth
     </aside>
     <main class="min-w-0 pb-24 md:pb-10">
         <div class="flex flex-wrap items-center justify-between gap-4 px-5 pt-5 pb-4 md:px-8 md:pt-6">
             @yield("bar")
         </div>
         <div class="px-5 md:px-8">
+@auth
+            <form method="POST" action="{{ route("logout") }}" class="mb-4 flex items-baseline justify-between gap-3 text-sm text-soft md:hidden">
+                @csrf
+                <span><b class="font-semibold text-ink">{{ userName(w) }}</b><br>@if(lastLogin(w) == "") First sign-in @else Last signed in {{ lastLogin(w) }} @endif</span>
+                <button class="shrink-0 font-semibold text-pine underline underline-offset-4">Sign out</button>
+            </form>
+@endauth
 @session("status")
             <p role="status" class="mb-4 rounded-lg bg-mint px-4 py-3 font-semibold text-pine">{{ value }}</p>
 @endsession

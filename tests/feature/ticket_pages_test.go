@@ -17,6 +17,7 @@ import (
 
 func TestTheTicketPages(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 
 	app.Get("/tickets").AssertOk().AssertSeeInOrder("Brakes don't hold", "min late", "Front wheel arrived bent", "min left")

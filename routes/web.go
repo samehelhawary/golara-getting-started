@@ -35,24 +35,30 @@ func Web(r *routing.Router) {
 	// Every route with {ticket} receives the ticket, or answers 404.
 	routebind.Model[*models.Ticket](r, "ticket")
 
-	// The seven ticket pages: index, create, store, show, edit, update and
-	// destroy (to the bin).
-	r.Resource("tickets", controllers.TicketController{}).Middleware("area:desk")
+	// Customers open tickets without an account: the form, the draft and
+	// sending it.
+	r.Resource("tickets", controllers.TicketController{}).Only("create", "store")
+	r.Post("/tickets/draft", controllers.TicketController{}.SaveDraft).As("tickets.draft")
+
+	// The other five ticket pages are the desk: index, show, edit, update and
+	// destroy (to the bin). Only signed-in people get in; "auth" sends
+	// everyone else to the login page.
+	r.Resource("tickets", controllers.TicketController{}).Except("create", "store").
+		Middleware("auth", "area:desk")
 
 	r.Group(func(r *routing.Router) {
-		r.Post("/draft", controllers.TicketController{}.SaveDraft).As("draft")
 		r.Get("/export", controllers.ExportTickets{}.Handle).As("export")
 		r.Get("/bin", controllers.BinController{}.Index).As("bin")
 		r.Post("/{ticket}/restore", controllers.BinController{}.Restore).WithTrashed().As("restore") // the ticket is in the bin
 		r.Patch("/{ticket}/status", controllers.TicketStatus{}.Handle).As("status")
 		r.Post("/{ticket}/tags", controllers.TicketTags{}.Handle).As("tags")
 		r.Post("/{ticket}/comments", controllers.CommentController{}.OnTicket).As("comments")
-	}, routing.Prefix("tickets"), routing.As("tickets."), routing.Middleware("area:desk"))
+	}, routing.Prefix("tickets"), routing.As("tickets."), routing.Middleware("auth", "area:desk"))
 
 	r.Group(func(r *routing.Router) {
 		r.Get("/{customer}", controllers.CustomerController{}.Show).WhereNumber("customer").As("show")
 		r.Post("/{customer}/comments", controllers.CommentController{}.OnCustomer).WhereNumber("customer").As("comments")
-	}, routing.Prefix("customers"), routing.As("customers."), routing.Middleware("area:desk"))
+	}, routing.Prefix("customers"), routing.As("customers."), routing.Middleware("auth", "area:desk"))
 
 	r.Get("/dashboard", func(c *http.Ctx) error {
 		return http.RenderView(c, 200, views.Dashboard, views.DashboardData{})

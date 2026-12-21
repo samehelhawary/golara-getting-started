@@ -23,6 +23,7 @@ func TestANewCustomerHasNoPhone(t *testing.T) {
 
 func TestTheCustomerPageShowsTheCleanNumber(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 	page := app.Get(ticketURL(t, app, "Front wheel arrived bent")).Body()
 	customer := string(regexp.MustCompile(`/customers/\d+`).Find(page))

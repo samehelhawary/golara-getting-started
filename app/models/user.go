@@ -26,6 +26,7 @@ type User struct {
 	EmailVerifiedAt *time.Time `db:"email_verified_at"`
 	Password        string     `db:"password" fillable:"" hidden:""`
 	Remember        *string    `db:"remember_token" hidden:""`
+	LastLoginAt     *time.Time `db:"last_login_at"`
 }
 
 // AuthIdentifierName is the column that identifies a user.

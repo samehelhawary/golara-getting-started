@@ -14,6 +14,7 @@ import (
 
 func TestTheBin(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 	ticket := ticketURL(t, app, "Front wheel arrived bent")
 
@@ -64,6 +65,7 @@ func TestOldTicketsLeaveTheBin(t *testing.T) {
 
 func TestTheScopes(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 	app.Seed("StorySeeder")
 	ctx := app.Context()
 	open, err := strata.Query[*models.Ticket](ctx).Scope(models.Open).Count(ctx)

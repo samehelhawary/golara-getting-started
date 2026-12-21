@@ -11,7 +11,8 @@ import (
 )
 
 func TestTheExportIsComplete(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase()) // for the signed-in user
+	signIn(t, app)
 
 	res := app.Get("/tickets/export?rows=5000").
 		AssertOk().
@@ -31,6 +32,7 @@ func TestTheExportIsComplete(t *testing.T) {
 
 func TestATicketAsPageAndAsJSON(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	signIn(t, app)
 
 	app.Seed("StorySeeder")
 	app.Get(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().AssertSee("Front wheel arrived bent")
