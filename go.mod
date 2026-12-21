@@ -4,12 +4,13 @@ go 1.27
 
 require (
 	github.com/redis/go-redis/v9 v9.24.1
-	github.com/samehelhawary/golara-framework v1.7.21
-	github.com/samehelhawary/golara-framework/contrib/aws v1.7.21
-	github.com/samehelhawary/golara-framework/contrib/pusher v1.7.21
-	github.com/samehelhawary/golara-framework/contrib/social v1.7.21
-	github.com/samehelhawary/golara-framework/contrib/vips v1.7.21
-	github.com/samehelhawary/golara-framework/contrib/wsserver v1.7.21
+	github.com/samehelhawary/golara-framework v1.7.22
+	github.com/samehelhawary/golara-framework/contrib/apitokens v1.7.22
+	github.com/samehelhawary/golara-framework/contrib/aws v1.7.22
+	github.com/samehelhawary/golara-framework/contrib/pusher v1.7.22
+	github.com/samehelhawary/golara-framework/contrib/social v1.7.22
+	github.com/samehelhawary/golara-framework/contrib/vips v1.7.22
+	github.com/samehelhawary/golara-framework/contrib/wsserver v1.7.22
 	golang.org/x/crypto v0.61.0
 )
 

@@ -1,6 +1,7 @@
 package bootstrap
 
 import (
+	"github.com/samehelhawary/golara-framework/contrib/apitokens"
 	"github.com/samehelhawary/golara-framework/contrib/social"
 	"github.com/samehelhawary/golara-framework/foundation"
 
@@ -12,6 +13,7 @@ import (
 func Providers() []foundation.Provider {
 	return []foundation.Provider{
 		providers.AppServiceProvider{},
-		social.Provider{}, // sign in with another service: contrib/social
+		social.Provider{},    // sign in with another service: contrib/social
+		apitokens.Provider{}, // tokens for the API: contrib/apitokens (episode 59)
 	}
 }
