@@ -49,108 +49,107 @@ func AuthResetPassword(w *katana.Writer, d AuthResetPasswordData) error {
 	email := d.Email
 	_ = email
 	/*line auth/reset-password.katana.html:3*/ w.StartSection("content")
-	/*line auth/reset-password.katana.html:4*/ w.Raw("<form method=\"POST\" action=\"")
-	/*line auth/reset-password.katana.html:4:28*/ katana.Escape(w /*line auth/reset-password.katana.html:4:30*/, katana.Route(w, "password.store"))
-	/*line auth/reset-password.katana.html:4:57*/ w.Raw("\">\n    ")
-	/*line auth/reset-password.katana.html:5:4*/ katana.CSRFField(w)
-	/*line auth/reset-password.katana.html:6*/ w.Raw("    <input type=\"hidden\" name=\"token\" value=\"")
-	/*line auth/reset-password.katana.html:6:45*/ katana.Escape(w /*line auth/reset-password.katana.html:6:47*/, token)
-	/*line auth/reset-password.katana.html:6:56*/ w.Raw("\">\n    <div>\n        ")
-	/*line auth/reset-password.katana.html:8:8*/ {
+	/*line auth/reset-password.katana.html:4*/ w.Raw("<h1 class=\"text-2xl font-bold tracking-tight\">Choose a new password</h1>\n<p class=\"mt-2 text-soft\">At least eight characters. A few words you can remember work well.</p>\n<form method=\"POST\" action=\"")
+	/*line auth/reset-password.katana.html:6:28*/ katana.Escape(w /*line auth/reset-password.katana.html:6:30*/, katana.Route(w, "password.store"))
+	/*line auth/reset-password.katana.html:6:57*/ w.Raw("\" class=\"mt-6 space-y-5\">\n    ")
+	/*line auth/reset-password.katana.html:7:4*/ katana.CSRFField(w)
+	/*line auth/reset-password.katana.html:8*/ w.Raw("    <input type=\"hidden\" name=\"token\" value=\"")
+	/*line auth/reset-password.katana.html:8:45*/ katana.Escape(w /*line auth/reset-password.katana.html:8:47*/, token)
+	/*line auth/reset-password.katana.html:8:56*/ w.Raw("\">\n    <div>\n        ")
+	/*line auth/reset-password.katana.html:10:8*/ {
 		__c2 := NewComponentsInputLabelData()
 		__c2.Value = "Email"
 		__c2.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("email")})
-		/*line auth/reset-password.katana.html:8:8*/ if err := ComponentsInputLabel(w, __c2); err != nil {
+		/*line auth/reset-password.katana.html:10:8*/ if err := ComponentsInputLabel(w, __c2); err != nil {
 			return err
 		}
 	}
-	/*line auth/reset-password.katana.html:9*/ w.Raw("        ")
-	/*line auth/reset-password.katana.html:9:8*/ {
+	/*line auth/reset-password.katana.html:11*/ w.Raw("        ")
+	/*line auth/reset-password.katana.html:11:8*/ {
 		__m4 := w.Mark()
-		/*line auth/reset-password.katana.html:9:92*/ katana.Escape(w /*line auth/reset-password.katana.html:9:94*/, katana.Old(w, "email", email))
+		/*line auth/reset-password.katana.html:11:66*/ katana.Escape(w /*line auth/reset-password.katana.html:11:68*/, katana.Old(w, "email", email))
 		__v4 := w.TakeHTML(__m4)
 		__c3 := ComponentsTextInputData{}
-		__c3.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("email")}, katana.Attr{Key: "class", Value: katana.HTML("block mt-1 w-full")}, katana.Attr{Key: "type", Value: katana.HTML("email")}, katana.Attr{Key: "name", Value: katana.HTML("email")}, katana.Attr{Key: "value", Value: __v4}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autofocus", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("username")})
-		/*line auth/reset-password.katana.html:9:8*/ if err := ComponentsTextInput(w, __c3); err != nil {
+		__c3.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("email")}, katana.Attr{Key: "type", Value: katana.HTML("email")}, katana.Attr{Key: "name", Value: katana.HTML("email")}, katana.Attr{Key: "value", Value: __v4}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("username")})
+		/*line auth/reset-password.katana.html:11:8*/ if err := ComponentsTextInput(w, __c3); err != nil {
 			return err
 		}
 	}
-	/*line auth/reset-password.katana.html:10*/ w.Raw("        ")
-	/*line auth/reset-password.katana.html:10:8*/ {
+	/*line auth/reset-password.katana.html:12*/ w.Raw("        ")
+	/*line auth/reset-password.katana.html:12:8*/ {
 		__c5 := NewComponentsInputErrorData()
 		__c5.Field = "email"
-		__c5.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line auth/reset-password.katana.html:10:8*/ if err := ComponentsInputError(w, __c5); err != nil {
+		/*line auth/reset-password.katana.html:12:8*/ if err := ComponentsInputError(w, __c5); err != nil {
 			return err
 		}
 	}
-	/*line auth/reset-password.katana.html:11*/ w.Raw("    </div>\n    <div class=\"mt-4\">\n        ")
-	/*line auth/reset-password.katana.html:13:8*/ {
-		__c6 := NewComponentsInputLabelData()
-		__c6.Value = "Password"
-		__c6.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("password")})
-		/*line auth/reset-password.katana.html:13:8*/ if err := ComponentsInputLabel(w, __c6); err != nil {
-			return err
-		}
-	}
-	/*line auth/reset-password.katana.html:14*/ w.Raw("        ")
-	/*line auth/reset-password.katana.html:14:8*/ {
-		__c7 := ComponentsTextInputData{}
-		__c7.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("password")}, katana.Attr{Key: "class", Value: katana.HTML("block mt-1 w-full")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "name", Value: katana.HTML("password")}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("new-password")})
-		/*line auth/reset-password.katana.html:14:8*/ if err := ComponentsTextInput(w, __c7); err != nil {
-			return err
-		}
-	}
-	/*line auth/reset-password.katana.html:15*/ w.Raw("        ")
+	/*line auth/reset-password.katana.html:13*/ w.Raw("    </div>\n    <div>\n        ")
 	/*line auth/reset-password.katana.html:15:8*/ {
+		__c6 := NewComponentsInputLabelData()
+		__c6.Value = "New password"
+		__c6.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("password")})
+		/*line auth/reset-password.katana.html:15:8*/ if err := ComponentsInputLabel(w, __c6); err != nil {
+			return err
+		}
+	}
+	/*line auth/reset-password.katana.html:16*/ w.Raw("        ")
+	/*line auth/reset-password.katana.html:16:8*/ {
+		__c7 := ComponentsTextInputData{}
+		__c7.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("password")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "name", Value: katana.HTML("password")}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autofocus", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("new-password")})
+		/*line auth/reset-password.katana.html:16:8*/ if err := ComponentsTextInput(w, __c7); err != nil {
+			return err
+		}
+	}
+	/*line auth/reset-password.katana.html:17*/ w.Raw("        ")
+	/*line auth/reset-password.katana.html:17:8*/ {
 		__c8 := NewComponentsInputErrorData()
 		__c8.Field = "password"
-		__c8.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line auth/reset-password.katana.html:15:8*/ if err := ComponentsInputError(w, __c8); err != nil {
+		/*line auth/reset-password.katana.html:17:8*/ if err := ComponentsInputError(w, __c8); err != nil {
 			return err
 		}
 	}
-	/*line auth/reset-password.katana.html:16*/ w.Raw("    </div>\n    <div class=\"mt-4\">\n        ")
-	/*line auth/reset-password.katana.html:18:8*/ {
-		__c9 := NewComponentsInputLabelData()
-		__c9.Value = "Confirm Password"
-		__c9.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("password_confirmation")})
-		/*line auth/reset-password.katana.html:18:8*/ if err := ComponentsInputLabel(w, __c9); err != nil {
-			return err
-		}
-	}
-	/*line auth/reset-password.katana.html:19*/ w.Raw("        ")
-	/*line auth/reset-password.katana.html:19:8*/ {
-		__c10 := ComponentsTextInputData{}
-		__c10.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("password_confirmation")}, katana.Attr{Key: "class", Value: katana.HTML("block mt-1 w-full")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "name", Value: katana.HTML("password_confirmation")}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("new-password")})
-		/*line auth/reset-password.katana.html:19:8*/ if err := ComponentsTextInput(w, __c10); err != nil {
-			return err
-		}
-	}
-	/*line auth/reset-password.katana.html:20*/ w.Raw("        ")
+	/*line auth/reset-password.katana.html:18*/ w.Raw("    </div>\n    <div>\n        ")
 	/*line auth/reset-password.katana.html:20:8*/ {
+		__c9 := NewComponentsInputLabelData()
+		__c9.Value = "New password again"
+		__c9.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("password_confirmation")})
+		/*line auth/reset-password.katana.html:20:8*/ if err := ComponentsInputLabel(w, __c9); err != nil {
+			return err
+		}
+	}
+	/*line auth/reset-password.katana.html:21*/ w.Raw("        ")
+	/*line auth/reset-password.katana.html:21:8*/ {
+		__c10 := ComponentsTextInputData{}
+		__c10.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("password_confirmation")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "name", Value: katana.HTML("password_confirmation")}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("new-password")})
+		/*line auth/reset-password.katana.html:21:8*/ if err := ComponentsTextInput(w, __c10); err != nil {
+			return err
+		}
+	}
+	/*line auth/reset-password.katana.html:22*/ w.Raw("        ")
+	/*line auth/reset-password.katana.html:22:8*/ {
 		__c11 := NewComponentsInputErrorData()
 		__c11.Field = "password_confirmation"
-		__c11.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line auth/reset-password.katana.html:20:8*/ if err := ComponentsInputError(w, __c11); err != nil {
+		/*line auth/reset-password.katana.html:22:8*/ if err := ComponentsInputError(w, __c11); err != nil {
 			return err
 		}
 	}
-	/*line auth/reset-password.katana.html:21*/ w.Raw("    </div>\n    <div class=\"flex items-center justify-end mt-4\">\n        ")
-	/*line auth/reset-password.katana.html:23:8*/ {
+	/*line auth/reset-password.katana.html:23*/ w.Raw("    </div>\n    ")
+	/*line auth/reset-password.katana.html:24:4*/ {
 		__c12 := ComponentsPrimaryButtonData{}
 		__m13 := w.Mark()
-		/*line auth/reset-password.katana.html:23:26*/ w.Raw("Reset Password")
-		/*line auth/reset-password.katana.html:23:40*/ __c12.Slot = w.TakeSlot(__m13, katana.Attributes{})
-		/*line auth/reset-password.katana.html:23:8*/ if err := ComponentsPrimaryButton(w, __c12); err != nil {
+		/*line auth/reset-password.katana.html:24:22*/ w.Raw("Save my new password")
+		/*line auth/reset-password.katana.html:24:42*/ __c12.Slot = w.TakeSlot(__m13, katana.Attributes{})
+		/*line auth/reset-password.katana.html:24:4*/ if err := ComponentsPrimaryButton(w, __c12); err != nil {
 			return err
 		}
 	}
-	/*line auth/reset-password.katana.html:24*/ w.Raw("    </div>\n</form>\n")
-	/*line auth/reset-password.katana.html:26*/ w.StopSection(false)
+	/*line auth/reset-password.katana.html:25*/ w.Raw("</form>\n<p class=\"mt-6 border-t border-line pt-5 text-soft\">Link not working? A link works once, for an hour. <a class=\"font-semibold text-pine underline underline-offset-4\" href=\"")
+	/*line auth/reset-password.katana.html:26:172*/ katana.Escape(w /*line auth/reset-password.katana.html:26:174*/, katana.Route(w, "password.request"))
+	/*line auth/reset-password.katana.html:26:203*/ w.Raw("\">Ask for a new one</a></p>\n")
+	/*line auth/reset-password.katana.html:27*/ w.StopSection(false)
 	/*line auth/reset-password.katana.html:2*/ {
 		__d1 := NewLayoutsGuestData()
-		__d1.Title = "Reset Password"
+		__d1.Title = "Choose a new password"
 		if err := LayoutsGuest(w, __d1); err != nil {
 			return err
 		}

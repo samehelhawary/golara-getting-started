@@ -47,7 +47,7 @@ func Web(r *routing.Router) {
 		Middleware("auth", "verified", "area:desk")
 
 	r.Group(func(r *routing.Router) {
-		r.Get("/export", controllers.ExportTickets{}.Handle).As("export")
+		r.Get("/export", controllers.ExportTickets{}.Handle).Middleware("password.confirm").As("export") // every ticket at once: the password again first
 		r.Get("/bin", controllers.BinController{}.Index).As("bin")
 		r.Post("/{ticket}/restore", controllers.BinController{}.Restore).WithTrashed().As("restore") // the ticket is in the bin
 		r.Patch("/{ticket}/status", controllers.TicketStatus{}.Handle).As("status")

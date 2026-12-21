@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"encoding/csv"
 	"testing"
+	"time"
 
+	"github.com/samehelhawary/golara-framework/http/middleware"
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/bootstrap"
@@ -13,6 +15,9 @@ import (
 func TestTheExportIsComplete(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase()) // for the signed-in user
 	signIn(t, app)
+	app.Get("/tickets/export").AssertRedirect("/confirm-password")
+	// As if the password was typed a moment ago.
+	app.WithSession(map[string]any{middleware.PasswordConfirmedKey: time.Now().Unix()})
 
 	res := app.Get("/tickets/export?rows=5000").
 		AssertOk().

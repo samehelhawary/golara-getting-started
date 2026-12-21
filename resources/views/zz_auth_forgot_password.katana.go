@@ -22,62 +22,63 @@ func AuthForgotPasswordDataFromMap(m map[string]any) (AuthForgotPasswordData, er
 func AuthForgotPassword(w *katana.Writer, d AuthForgotPasswordData) error {
 	d = view.Compose(w, "auth.forgot-password", d)
 	/*line auth/forgot-password.katana.html:2*/ w.StartSection("content")
-	/*line auth/forgot-password.katana.html:3*/ w.Raw("<div class=\"mb-4 text-sm text-gray-600\">Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.</div>\n")
-	/*line auth/forgot-password.katana.html:4*/ {
+	/*line auth/forgot-password.katana.html:3*/ w.Raw("<h1 class=\"text-2xl font-bold tracking-tight\">Forgot your password?</h1>\n<p class=\"mt-2 text-soft\">Type your address, and we send you a link to choose a new one.</p>\n")
+	/*line auth/forgot-password.katana.html:5*/ {
 		__c2 := ComponentsAuthSessionStatusData{}
-		__c2.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mb-4")})
-		/*line auth/forgot-password.katana.html:4*/ if err := ComponentsAuthSessionStatus(w, __c2); err != nil {
+		__c2.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-4")})
+		/*line auth/forgot-password.katana.html:5*/ if err := ComponentsAuthSessionStatus(w, __c2); err != nil {
 			return err
 		}
 	}
-	/*line auth/forgot-password.katana.html:5*/ w.Raw("<form method=\"POST\" action=\"")
-	/*line auth/forgot-password.katana.html:5:28*/ katana.Escape(w /*line auth/forgot-password.katana.html:5:30*/, katana.Route(w, "password.email"))
-	/*line auth/forgot-password.katana.html:5:57*/ w.Raw("\">\n    ")
-	/*line auth/forgot-password.katana.html:6:4*/ katana.CSRFField(w)
-	/*line auth/forgot-password.katana.html:7*/ w.Raw("    <div>\n        ")
-	/*line auth/forgot-password.katana.html:8:8*/ {
+	/*line auth/forgot-password.katana.html:6*/ w.Raw("<form method=\"POST\" action=\"")
+	/*line auth/forgot-password.katana.html:6:28*/ katana.Escape(w /*line auth/forgot-password.katana.html:6:30*/, katana.Route(w, "password.email"))
+	/*line auth/forgot-password.katana.html:6:57*/ w.Raw("\" class=\"mt-6 space-y-5\">\n    ")
+	/*line auth/forgot-password.katana.html:7:4*/ katana.CSRFField(w)
+	/*line auth/forgot-password.katana.html:8*/ w.Raw("    <div>\n        ")
+	/*line auth/forgot-password.katana.html:9:8*/ {
 		__c3 := NewComponentsInputLabelData()
 		__c3.Value = "Email"
 		__c3.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("email")})
-		/*line auth/forgot-password.katana.html:8:8*/ if err := ComponentsInputLabel(w, __c3); err != nil {
-			return err
-		}
-	}
-	/*line auth/forgot-password.katana.html:9*/ w.Raw("        ")
-	/*line auth/forgot-password.katana.html:9:8*/ {
-		__m5 := w.Mark()
-		/*line auth/forgot-password.katana.html:9:92*/ katana.Escape(w /*line auth/forgot-password.katana.html:9:94*/, katana.Old(w, "email", ""))
-		__v5 := w.TakeHTML(__m5)
-		__c4 := ComponentsTextInputData{}
-		__c4.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("email")}, katana.Attr{Key: "class", Value: katana.HTML("block mt-1 w-full")}, katana.Attr{Key: "type", Value: katana.HTML("email")}, katana.Attr{Key: "name", Value: katana.HTML("email")}, katana.Attr{Key: "value", Value: __v5}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autofocus", Value: true})
-		/*line auth/forgot-password.katana.html:9:8*/ if err := ComponentsTextInput(w, __c4); err != nil {
+		/*line auth/forgot-password.katana.html:9:8*/ if err := ComponentsInputLabel(w, __c3); err != nil {
 			return err
 		}
 	}
 	/*line auth/forgot-password.katana.html:10*/ w.Raw("        ")
 	/*line auth/forgot-password.katana.html:10:8*/ {
+		__m5 := w.Mark()
+		/*line auth/forgot-password.katana.html:10:66*/ katana.Escape(w /*line auth/forgot-password.katana.html:10:68*/, katana.Old(w, "email", ""))
+		__v5 := w.TakeHTML(__m5)
+		__c4 := ComponentsTextInputData{}
+		__c4.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("email")}, katana.Attr{Key: "type", Value: katana.HTML("email")}, katana.Attr{Key: "name", Value: katana.HTML("email")}, katana.Attr{Key: "value", Value: __v5}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autofocus", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("username")})
+		/*line auth/forgot-password.katana.html:10:8*/ if err := ComponentsTextInput(w, __c4); err != nil {
+			return err
+		}
+	}
+	/*line auth/forgot-password.katana.html:11*/ w.Raw("        ")
+	/*line auth/forgot-password.katana.html:11:8*/ {
 		__c6 := NewComponentsInputErrorData()
 		__c6.Field = "email"
-		__c6.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line auth/forgot-password.katana.html:10:8*/ if err := ComponentsInputError(w, __c6); err != nil {
+		/*line auth/forgot-password.katana.html:11:8*/ if err := ComponentsInputError(w, __c6); err != nil {
 			return err
 		}
 	}
-	/*line auth/forgot-password.katana.html:11*/ w.Raw("    </div>\n    <div class=\"flex items-center justify-end mt-4\">\n        ")
-	/*line auth/forgot-password.katana.html:13:8*/ {
+	/*line auth/forgot-password.katana.html:12*/ w.Raw("    </div>\n    ")
+	/*line auth/forgot-password.katana.html:13:4*/ {
 		__c7 := ComponentsPrimaryButtonData{}
 		__m8 := w.Mark()
-		/*line auth/forgot-password.katana.html:13:26*/ w.Raw("Email Password Reset Link")
-		/*line auth/forgot-password.katana.html:13:51*/ __c7.Slot = w.TakeSlot(__m8, katana.Attributes{})
-		/*line auth/forgot-password.katana.html:13:8*/ if err := ComponentsPrimaryButton(w, __c7); err != nil {
+		/*line auth/forgot-password.katana.html:13:22*/ w.Raw("Send me a link")
+		/*line auth/forgot-password.katana.html:13:36*/ __c7.Slot = w.TakeSlot(__m8, katana.Attributes{})
+		/*line auth/forgot-password.katana.html:13:4*/ if err := ComponentsPrimaryButton(w, __c7); err != nil {
 			return err
 		}
 	}
-	/*line auth/forgot-password.katana.html:14*/ w.Raw("    </div>\n</form>\n")
+	/*line auth/forgot-password.katana.html:14*/ w.Raw("</form>\n<p class=\"mt-6 border-t border-line pt-5 text-soft\">Remembered it? <a class=\"font-semibold text-pine underline underline-offset-4\" href=\"")
+	/*line auth/forgot-password.katana.html:15:137*/ katana.Escape(w /*line auth/forgot-password.katana.html:15:139*/, katana.Route(w, "login"))
+	/*line auth/forgot-password.katana.html:15:157*/ w.Raw("\">Sign in</a></p>\n")
 	/*line auth/forgot-password.katana.html:16*/ w.StopSection(false)
 	/*line auth/forgot-password.katana.html:1*/ {
 		__d1 := NewLayoutsGuestData()
-		__d1.Title = "Forgot Password"
+		__d1.Title = "Forgot your password?"
 		if err := LayoutsGuest(w, __d1); err != nil {
 			return err
 		}

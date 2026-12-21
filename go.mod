@@ -2,7 +2,10 @@ module helpdesk
 
 go 1.27
 
-require github.com/samehelhawary/golara-framework v1.7.11
+require (
+	github.com/samehelhawary/golara-framework v1.7.11
+	golang.org/x/crypto v0.61.0
+)
 
 require (
 	filippo.io/edwards25519 v1.2.0 // indirect
@@ -25,7 +28,6 @@ require (
 	github.com/wneessen/go-mail v0.8.2 // indirect
 	github.com/yuin/goldmark v1.8.7 // indirect
 	go.uber.org/atomic v1.12.0 // indirect
-	golang.org/x/crypto v0.61.0 // indirect
 	golang.org/x/image v0.49.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect

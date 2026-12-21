@@ -22,51 +22,50 @@ func AuthConfirmPasswordDataFromMap(m map[string]any) (AuthConfirmPasswordData, 
 func AuthConfirmPassword(w *katana.Writer, d AuthConfirmPasswordData) error {
 	d = view.Compose(w, "auth.confirm-password", d)
 	/*line auth/confirm-password.katana.html:2*/ w.StartSection("content")
-	/*line auth/confirm-password.katana.html:3*/ w.Raw("<div class=\"mb-4 text-sm text-gray-600\">This is a secure area of the application. Please confirm your password before continuing.</div>\n<form method=\"POST\" action=\"")
-	/*line auth/confirm-password.katana.html:4:28*/ katana.Escape(w /*line auth/confirm-password.katana.html:4:30*/, katana.Route(w, "password.confirm"))
-	/*line auth/confirm-password.katana.html:4:59*/ w.Raw("\">\n    ")
-	/*line auth/confirm-password.katana.html:5:4*/ katana.CSRFField(w)
-	/*line auth/confirm-password.katana.html:6*/ w.Raw("    <div>\n        ")
-	/*line auth/confirm-password.katana.html:7:8*/ {
+	/*line auth/confirm-password.katana.html:3*/ w.Raw("<h1 class=\"text-2xl font-bold tracking-tight\">Your password, please</h1>\n<p class=\"mt-2 text-soft\">This is a careful step. Type your password once more to go on.</p>\n<form method=\"POST\" action=\"")
+	/*line auth/confirm-password.katana.html:5:28*/ katana.Escape(w /*line auth/confirm-password.katana.html:5:30*/, katana.Route(w, "password.confirm"))
+	/*line auth/confirm-password.katana.html:5:59*/ w.Raw("\" class=\"mt-6 space-y-5\">\n    ")
+	/*line auth/confirm-password.katana.html:6:4*/ katana.CSRFField(w)
+	/*line auth/confirm-password.katana.html:7*/ w.Raw("    <div>\n        ")
+	/*line auth/confirm-password.katana.html:8:8*/ {
 		__c2 := NewComponentsInputLabelData()
 		__c2.Value = "Password"
 		__c2.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("password")})
-		/*line auth/confirm-password.katana.html:7:8*/ if err := ComponentsInputLabel(w, __c2); err != nil {
-			return err
-		}
-	}
-	/*line auth/confirm-password.katana.html:8*/ w.Raw("        ")
-	/*line auth/confirm-password.katana.html:8:8*/ {
-		__c3 := ComponentsTextInputData{}
-		__c3.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("password")}, katana.Attr{Key: "class", Value: katana.HTML("block mt-1 w-full")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "name", Value: katana.HTML("password")}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("current-password")})
-		/*line auth/confirm-password.katana.html:8:8*/ if err := ComponentsTextInput(w, __c3); err != nil {
+		/*line auth/confirm-password.katana.html:8:8*/ if err := ComponentsInputLabel(w, __c2); err != nil {
 			return err
 		}
 	}
 	/*line auth/confirm-password.katana.html:9*/ w.Raw("        ")
 	/*line auth/confirm-password.katana.html:9:8*/ {
+		__c3 := ComponentsTextInputData{}
+		__c3.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("password")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "name", Value: katana.HTML("password")}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autofocus", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("current-password")})
+		/*line auth/confirm-password.katana.html:9:8*/ if err := ComponentsTextInput(w, __c3); err != nil {
+			return err
+		}
+	}
+	/*line auth/confirm-password.katana.html:10*/ w.Raw("        ")
+	/*line auth/confirm-password.katana.html:10:8*/ {
 		__c4 := NewComponentsInputErrorData()
 		__c4.Field = "password"
-		__c4.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line auth/confirm-password.katana.html:9:8*/ if err := ComponentsInputError(w, __c4); err != nil {
+		/*line auth/confirm-password.katana.html:10:8*/ if err := ComponentsInputError(w, __c4); err != nil {
 			return err
 		}
 	}
-	/*line auth/confirm-password.katana.html:10*/ w.Raw("    </div>\n    <div class=\"flex justify-end mt-4\">\n        ")
-	/*line auth/confirm-password.katana.html:12:8*/ {
+	/*line auth/confirm-password.katana.html:11*/ w.Raw("    </div>\n    ")
+	/*line auth/confirm-password.katana.html:12:4*/ {
 		__c5 := ComponentsPrimaryButtonData{}
 		__m6 := w.Mark()
-		/*line auth/confirm-password.katana.html:12:26*/ w.Raw("Confirm")
-		/*line auth/confirm-password.katana.html:12:33*/ __c5.Slot = w.TakeSlot(__m6, katana.Attributes{})
-		/*line auth/confirm-password.katana.html:12:8*/ if err := ComponentsPrimaryButton(w, __c5); err != nil {
+		/*line auth/confirm-password.katana.html:12:22*/ w.Raw("Go on")
+		/*line auth/confirm-password.katana.html:12:27*/ __c5.Slot = w.TakeSlot(__m6, katana.Attributes{})
+		/*line auth/confirm-password.katana.html:12:4*/ if err := ComponentsPrimaryButton(w, __c5); err != nil {
 			return err
 		}
 	}
-	/*line auth/confirm-password.katana.html:13*/ w.Raw("    </div>\n</form>\n")
-	/*line auth/confirm-password.katana.html:15*/ w.StopSection(false)
+	/*line auth/confirm-password.katana.html:13*/ w.Raw("</form>\n")
+	/*line auth/confirm-password.katana.html:14*/ w.StopSection(false)
 	/*line auth/confirm-password.katana.html:1*/ {
 		__d1 := NewLayoutsGuestData()
-		__d1.Title = "Confirm Password"
+		__d1.Title = "Your password, please"
 		if err := LayoutsGuest(w, __d1); err != nil {
 			return err
 		}
