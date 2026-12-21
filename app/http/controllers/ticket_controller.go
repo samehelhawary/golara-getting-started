@@ -190,6 +190,8 @@ func (TicketController) Show(c *http.Ctx) error {
 			With(models.TicketEventRel.User),
 		models.TicketRel.Comments.Constrain(func(q *strata.Q[*models.Comment]) { q.OrderBy(models.CommentColID) }).
 			With(models.CommentRel.User),
+		models.TicketRel.Refunds.Constrain(func(q *strata.Q[*models.Refund]) { q.OrderBy(models.RefundColID) }).
+			With(models.RefundRel.Agent, models.RefundRel.Decider),
 	)
 	if err != nil {
 		return err

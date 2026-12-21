@@ -113,6 +113,47 @@
             <input id="tags" name="tags" value="{{ tagList(ticket) }}" class="field h-10" placeholder="refund, wheels">
             <button class="button mt-2 h-9 px-3.5 text-sm">Save tags</button>
         </form>
+        <section class="mt-8 border-t border-line pt-5" id="refunds">
+            <h2 class="text-soft">Refunds</h2>
+@foreach(ticket.Refunds as refund)
+            <div class="mt-3 rounded-lg border border-line p-3.5" data-refund="{{ refund.ID }}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <b class="text-lg">{{ refund.Euros() }}</b>
+                    <x-badge :kind="refundKind(refund)">{{ refundLabel(refund) }}</x-badge>
+                </div>
+                <p class="mt-1.5 text-sm">“{{ refund.Reason }}”</p>
+                <p class="mt-1 text-sm text-soft">{{ refundLine(refund) }}@if(refund.Payment != nil) · {{ *refund.Payment }}@endif</p>
+@if(refund.Status == models.RefundWaiting)
+                <div class="mt-3 flex flex-wrap gap-2">
+@if(canDecide(w))
+                    <form method="POST" action="{{ route("refunds.approve", refund.ID) }}">@csrf<button class="button button-go h-9 px-3.5 text-sm">Approve</button></form>
+                    <form method="POST" action="{{ route("refunds.decline", refund.ID) }}">@csrf<button class="button h-9 px-3.5 text-sm text-late">Decline</button></form>
+@endif
+@if(askedIt(w, refund))
+                    <form method="POST" action="{{ route("refunds.withdraw", refund.ID) }}">@csrf<button class="button h-9 px-3.5 text-sm">Withdraw</button></form>
+@endif
+                </div>
+@endif
+            </div>
+@endforeach
+@if(!refundOpen(ticket))
+            <details class="mt-3" @error("amount") open @enderror @error("reason") open @enderror>
+                <summary class="button h-9 cursor-pointer list-none px-3.5 text-sm">Ask for a refund</summary>
+                <form method="POST" action="{{ route("tickets.refunds", ticket.ID) }}" class="mt-3 grid gap-3">
+                    @csrf
+                    <label class="text-soft">Amount in euros
+                        <input name="amount" value="{{ old("amount") }}" inputmode="decimal" class="field h-10 @error("amount") field-bad @enderror" placeholder="45.00">
+                    </label>
+                    <x-input-error field="amount" />
+                    <label class="text-soft">Why
+                        <textarea name="reason" rows="3" class="field @error("reason") field-bad @enderror" placeholder="The pads were faulty, so she bought new ones">{{ old("reason") }}</textarea>
+                    </label>
+                    <x-input-error field="reason" />
+                    <button class="button button-go h-9 justify-self-start px-3.5 text-sm">Ask a manager</button>
+                </form>
+            </details>
+@endif
+        </section>
 @can("delete", ticket)
         <form method="POST" action="{{ route("tickets.destroy", ticket.ID) }}" class="mt-8 border-t border-line pt-5">
             @csrf

@@ -31,6 +31,15 @@ func (e *TicketEvent) Line() string {
 		return "took the ticket out of the bin"
 	case "pdf":
 		return "printed the ticket as a PDF"
+	case "refund": // from is the amount, to what happened (episode 57)
+		switch to {
+		case "asked":
+			return "asked to refund " + from
+		case RefundPaid:
+			return "paid the refund of " + from
+		default: // approved, declined, withdrawn
+			return to + " the refund of " + from
+		}
 	case "agent":
 		if to == "" {
 			return "took " + from + " off the ticket"
