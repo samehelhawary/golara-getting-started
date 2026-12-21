@@ -32,6 +32,7 @@ func Commands() []console.Command {
 			return nil
 		}).Describe("Display an inspiring quote"),
 		commands.CloseStaleTickets{},
+		commands.PrintTickets{},
 	}
 }
 

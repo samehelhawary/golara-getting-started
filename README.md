@@ -58,6 +58,8 @@ git switch main                  # back to the newest episode
 | `golara dock app db:seed --class=StaleSeeder` | Add 120 tickets from a month ago that wait for their customer (episode 49) |
 | `golara dock app tickets:close-stale` | Close the tickets that waited more than 14 days; it asks first (`--force` doesn't) |
 | `golara dock app tinker` | Look inside the running app: `config("app.name")`, `sql("select ...")`, `find("tickets", 1)` |
+| `golara dock build app` then `golara dock up -d` | Rebuild the image after its Dockerfile changes, such as weasyprint in episode 50 |
+| `golara dock app tickets:pdf 1003 1086 --limit=4` | Print tickets as PDFs into `storage/app/private/pdfs`, four weasyprints at a time |
 | `golara dock stop` | Stop, and keep the data |
 | `golara dock down` | Remove the containers, and keep the data (`down -v` deletes it) |
 | `golara dock app migrate` | Run a console command (`golara dock app list` shows them all) |

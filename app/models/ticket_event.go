@@ -29,6 +29,8 @@ func (e *TicketEvent) Line() string {
 		return "moved the ticket to the bin"
 	case "restored":
 		return "took the ticket out of the bin"
+	case "pdf":
+		return "printed the ticket as a PDF"
 	case "agent":
 		if to == "" {
 			return "took " + from + " off the ticket"

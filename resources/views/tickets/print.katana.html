@@ -1,0 +1,54 @@
+@use("helpdesk/app/models")
+@props(ticket *models.Ticket)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ticket {{ ticket.ID }}: {{ ticket.Subject }}</title>
+<style>
+    /* Printed by weasyprint 57 (episode 50): A4, Porter's colours, the
+       page number at the bottom. It has no CSS grid (that came in 61), so
+       the details are a table. The page's margin boxes don't inherit the
+       body's font: they get their own. */
+    @page { size: A4; margin: 18mm 16mm 20mm;
+        @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "DejaVu Sans", sans-serif; color: #5b6b67; }
+        @bottom-left { content: "Northlight Bikes · Porter"; font: 8pt "DejaVu Sans", sans-serif; color: #5b6b67; } }
+    body { font-family: "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #17211f; }
+    header { border-bottom: 2pt solid #0d3b33; padding-bottom: 8pt; margin-bottom: 12pt; }
+    .brand { color: #0d3b33; font-weight: bold; font-size: 11pt; }
+    h1 { font-size: 17pt; margin: 4pt 0 0; }
+    table.details { width: 100%; border-collapse: collapse; margin: 0 0 14pt; }
+    .details th { color: #5b6b67; font-weight: normal; text-align: left; padding: 2pt 10pt 2pt 0; white-space: nowrap; }
+    .details td { font-weight: bold; padding: 2pt 14pt 2pt 0; }
+    .late { color: #b42318; }
+    .message { border: 0.75pt solid #d8dfdc; border-radius: 4pt; padding: 8pt 10pt; margin-bottom: 8pt; page-break-inside: avoid; }
+    .message.team { background: #eef3f1; border-color: #c9d9d3; }
+    .who { font-weight: bold; } .when { color: #5b6b67; float: right; font-size: 8.5pt; }
+    .body { white-space: pre-wrap; margin-top: 4pt; }
+    .files { margin-top: 4pt; color: #5b6b67; font-size: 8.5pt; }
+</style>
+</head>
+<body>
+<header>
+    <div class="brand">Porter · Northlight Bikes</div>
+    <h1>Ticket {{ ticket.ID }}: {{ ticket.Subject }}</h1>
+</header>
+<table class="details">
+    <tr><th>Customer</th><td>{{ ticket.Customer.Name }}<br>{{ ticket.Customer.Email }}</td><th>Status</th><td>{{ ticket.Status.Label() }}</td></tr>
+    <tr><th>Opened</th><td>{{ ticket.CreatedAt.Format("Mon 2 Jan 2006, 15:04") }}</td><th>Priority</th><td>{{ ticket.Priority.Label() }}</td></tr>
+    <tr><th>Answer by</th><td @if(ticket.Late()) class="late" @endif>{{ ticket.DueAt.Format("Mon 2 Jan 2006, 15:04") }}</td><th>Agent</th><td>@if(ticket.Agent != nil){{ ticket.Agent.Name }}@else Nobody yet @endif</td></tr>
+</table>
+@forelse(ticket.Replies as reply)
+<div class="message @if(reply.User != nil) team @endif">
+    <span class="when">{{ reply.CreatedAt.Format("Mon 2 Jan, 15:04") }}</span>
+    <span class="who">@if(reply.User != nil){{ reply.User.Name }}, Northlight Bikes @else {{ ticket.Customer.Name }} @endif</span>
+    <div class="body">{{ reply.Body }}</div>
+@if(len(reply.Attachments) > 0)
+    <div class="files">Attached: @foreach(reply.Attachments as file){{ file.Name }}@if(!loop.Last), @endif @endforeach</div>
+@endif
+</div>
+@empty
+<p class="files">No messages on this ticket.</p>
+@endforelse
+</body>
+</html>

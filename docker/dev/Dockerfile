@@ -13,13 +13,15 @@ ARG GOLARA_VERSION=latest
 # refuses a newer server, which "golara schema:dump" needs.
 # libvips makes pictures several times faster than pure Go (episode 40):
 # the app is built with "-tags vips" (GOFLAGS in compose.yaml).
+# weasyprint turns a ticket's HTML into a PDF (episode 50): +457 MB, against
+# +610 MB for Chromium; wkhtmltopdf is smaller but no longer maintained.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl libvips-dev \
  && install -d /usr/share/postgresql-common/pgdg \
  && curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc \
  && echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt bookworm-pgdg main" > /etc/apt/sources.list.d/pgdg.list \
  && apt-get update \
- && apt-get install -y --no-install-recommends postgresql-client-17 default-mysql-client redis-tools \
+ && apt-get install -y --no-install-recommends postgresql-client-17 default-mysql-client redis-tools weasyprint \
  && rm -rf /var/lib/apt/lists/*
 
 # Node.js and npm, for the assets of the auth stacks ("golara dock npm").

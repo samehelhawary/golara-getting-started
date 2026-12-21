@@ -9,13 +9,16 @@ import (
 	"helpdesk/app/models"
 
 	"github.com/samehelhawary/golara-framework/katana"
+	"github.com/samehelhawary/golara-framework/support/number"
 	"github.com/samehelhawary/golara-framework/view"
 )
 
 // TeamData is the data of the team view (its @props).
 type TeamData struct {
-	Team  []*models.User
-	Today desk.Opened
+	Team    []*models.User
+	Today   desk.Opened
+	Numbers desk.Numbers
+	Loads   map[int64]desk.Load
 }
 
 // TeamDataFromMap builds TeamData from a map keyed by prop name.
@@ -38,6 +41,18 @@ func TeamDataFromMap(m map[string]any) (TeamData, error) {
 				return d, fmt.Errorf("%w: prop today of view team is %T, want desk.Opened", view.ErrDataType, v)
 			}
 			d.Today = x
+		case "numbers":
+			x, ok := v.(desk.Numbers)
+			if !ok {
+				return d, fmt.Errorf("%w: prop numbers of view team is %T, want desk.Numbers", view.ErrDataType, v)
+			}
+			d.Numbers = x
+		case "loads":
+			x, ok := v.(map[int64]desk.Load)
+			if !ok {
+				return d, fmt.Errorf("%w: prop loads of view team is %T, want map[int64]desk.Load", view.ErrDataType, v)
+			}
+			d.Loads = x
 		}
 	}
 	return d, nil
@@ -50,61 +65,85 @@ func Team(w *katana.Writer, d TeamData) error {
 	_ = team
 	today := d.Today
 	_ = today
-	/*line team.katana.html:5*/ w.Raw("\n")
-	/*line team.katana.html:6*/ w.StartSection("bar")
-	/*line team.katana.html:7*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">Team</h1>\n")
-	/*line team.katana.html:8*/ w.StopSection(false)
-	/*line team.katana.html:9*/ w.Raw("\n")
-	/*line team.katana.html:10*/ w.StartSection("content")
-	/*line team.katana.html:11*/ w.Raw("<dl class=\"mb-6 grid grid-cols-2 gap-2.5 md:max-w-sm md:gap-4\">\n    <div class=\"number\"><dt>New today</dt><dd>")
-	/*line team.katana.html:12:46*/ katana.Escape(w /*line team.katana.html:12:48*/, today.Total)
-	/*line team.katana.html:12:63*/ w.Raw("</dd></div>\n    <div class=\"number ")
-	/*line team.katana.html:13:23*/ if /*line team.katana.html:13:27*/ today.Urgent > 0 {
-		/*line team.katana.html:13:44*/ w.Raw(" number-late ")
+	numbers := d.Numbers
+	_ = numbers
+	loads := d.Loads
+	_ = loads
+	/*line team.katana.html:6*/ w.Raw("\n")
+	/*line team.katana.html:7*/ w.StartSection("bar")
+	/*line team.katana.html:8*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">Team</h1>\n")
+	/*line team.katana.html:9*/ w.StopSection(false)
+	/*line team.katana.html:10*/ w.Raw("\n")
+	/*line team.katana.html:11*/ w.StartSection("content")
+	/*line team.katana.html:12*/ w.Raw("<dl class=\"mb-6 grid grid-cols-2 gap-2.5 md:max-w-2xl md:grid-cols-4 md:gap-4\">\n    <div class=\"number\"><dt>New today</dt><dd>")
+	/*line team.katana.html:13:46*/ katana.Escape(w /*line team.katana.html:13:48*/, today.Total)
+	/*line team.katana.html:13:63*/ w.Raw("</dd></div>\n    <div class=\"number ")
+	/*line team.katana.html:14:23*/ if /*line team.katana.html:14:27*/ today.Urgent > 0 {
+		/*line team.katana.html:14:44*/ w.Raw(" number-late ")
 	}
-	/*line team.katana.html:13:63*/ w.Raw("\"><dt>Urgent</dt><dd>")
-	/*line team.katana.html:13:84*/ katana.Escape(w /*line team.katana.html:13:86*/, today.Urgent)
-	/*line team.katana.html:13:102*/ w.Raw("</dd></div>\n</dl>\n<p class=\"text-soft\">Everybody who works on the desk. Customers make their own accounts.</p>\n<ul class=\"mt-6 max-w-2xl divide-y divide-line border-y border-line\">\n")
-	/*line team.katana.html:17*/ for _, person := range /*line team.katana.html:17:9*/ team {
-		/*line team.katana.html:18*/ w.Raw("    <li class=\"flex items-center gap-4 py-3.5\">\n        ")
-		/*line team.katana.html:19:8*/ {
+	/*line team.katana.html:14:63*/ w.Raw("\"><dt>Urgent today</dt><dd>")
+	/*line team.katana.html:14:90*/ katana.Escape(w /*line team.katana.html:14:92*/, today.Urgent)
+	/*line team.katana.html:14:108*/ w.Raw("</dd></div>\n    <div class=\"number\"><dt>Open</dt><dd>")
+	/*line team.katana.html:15:41*/ katana.Escape(w /*line team.katana.html:15:43*/, number.Format(numbers.Open))
+	/*line team.katana.html:15:74*/ w.Raw("</dd></div>\n    <div class=\"number ")
+	/*line team.katana.html:16:23*/ if /*line team.katana.html:16:27*/ numbers.Late > 0 {
+		/*line team.katana.html:16:44*/ w.Raw(" number-late ")
+	}
+	/*line team.katana.html:16:63*/ w.Raw("\"><dt>Late</dt><dd>")
+	/*line team.katana.html:16:82*/ katana.Escape(w /*line team.katana.html:16:84*/, number.Format(numbers.Late))
+	/*line team.katana.html:16:115*/ w.Raw("</dd></div>\n</dl>\n<p class=\"text-soft\">Everybody who works on the desk. Customers make their own accounts.</p>\n<ul class=\"mt-6 max-w-2xl divide-y divide-line border-y border-line\">\n")
+	/*line team.katana.html:20*/ for _, person := range /*line team.katana.html:20:9*/ team {
+		/*line team.katana.html:21*/ w.Raw("    <li class=\"flex items-center gap-4 py-3.5\">\n        ")
+		/*line team.katana.html:22:8*/ {
 			__c3 := NewComponentsAvatarData()
-			__c3.Name = /*line team.katana.html:19:25*/ person.Name
-			__c3.Src = /*line team.katana.html:19:44*/ person.AvatarURL()
-			/*line team.katana.html:19:8*/ if err := ComponentsAvatar(w, __c3); err != nil {
+			__c3.Name = /*line team.katana.html:22:25*/ person.Name
+			__c3.Src = /*line team.katana.html:22:44*/ person.AvatarURL()
+			/*line team.katana.html:22:8*/ if err := ComponentsAvatar(w, __c3); err != nil {
 				return err
 			}
 		}
-		/*line team.katana.html:20*/ w.Raw("        <div class=\"min-w-0 flex-1\">\n            <p class=\"font-semibold\">")
-		/*line team.katana.html:21:37*/ katana.Escape(w /*line team.katana.html:21:39*/, person.Name)
-		/*line team.katana.html:21:54*/ w.Raw("</p>\n            <p class=\"truncate text-sm text-soft\">")
-		/*line team.katana.html:22:50*/ katana.Escape(w /*line team.katana.html:22:52*/, person.Email)
-		/*line team.katana.html:22:68*/ w.Raw("</p>\n        </div>\n        ")
-		/*line team.katana.html:24:8*/ {
+		/*line team.katana.html:23*/ w.Raw("        <div class=\"min-w-0 flex-1\">\n            <p class=\"font-semibold\">")
+		/*line team.katana.html:24:37*/ katana.Escape(w /*line team.katana.html:24:39*/, person.Name)
+		/*line team.katana.html:24:54*/ w.Raw("</p>\n            <p class=\"truncate text-sm text-soft\">")
+		/*line team.katana.html:25:50*/ katana.Escape(w /*line team.katana.html:25:52*/, person.Email)
+		/*line team.katana.html:25:68*/ w.Raw("</p>\n        </div>\n")
+		/*line team.katana.html:27*/ if /*line team.katana.html:27:4*/ loads[person.ID].Open > 0 {
+			/*line team.katana.html:28*/ w.Raw("        <p class=\"shrink-0 text-right text-sm text-soft\">\n            ")
+			/*line team.katana.html:29:12*/ katana.Escape(w /*line team.katana.html:29:14*/, loads[person.ID].Open)
+			/*line team.katana.html:29:39*/ w.Raw(" open\n            ")
+			/*line team.katana.html:30:12*/ if /*line team.katana.html:30:16*/ loads[person.ID].Late > 0 {
+				/*line team.katana.html:30:42*/ w.Raw("<span class=\"block font-semibold text-late\">")
+				/*line team.katana.html:30:86*/ katana.Escape(w /*line team.katana.html:30:88*/, loads[person.ID].Late)
+				/*line team.katana.html:30:113*/ w.Raw(" late</span>")
+			}
+			/*line team.katana.html:31*/ w.Raw("        </p>\n")
+		}
+		/*line team.katana.html:33*/ w.Raw("        ")
+		/*line team.katana.html:33:8*/ {
 			__c4 := NewComponentsBadgeData()
-			__c4.Kind = /*line team.katana.html:24:24*/ roleBadge(person.Role)
+			__c4.Kind = /*line team.katana.html:33:24*/ roleBadge(person.Role)
 			__m5 := w.Mark()
-			/*line team.katana.html:24:48*/ katana.Escape(w /*line team.katana.html:24:50*/, person.Role.Label())
-			/*line team.katana.html:24:73*/ __c4.Slot = w.TakeSlot(__m5, katana.Attributes{})
-			/*line team.katana.html:24:8*/ if err := ComponentsBadge(w, __c4); err != nil {
+			/*line team.katana.html:33:48*/ katana.Escape(w /*line team.katana.html:33:50*/, person.Role.Label())
+			/*line team.katana.html:33:73*/ __c4.Slot = w.TakeSlot(__m5, katana.Attributes{})
+			/*line team.katana.html:33:8*/ if err := ComponentsBadge(w, __c4); err != nil {
 				return err
 			}
 		}
-		/*line team.katana.html:25*/ w.Raw("    </li>\n")
+		/*line team.katana.html:34*/ w.Raw("    </li>\n")
 	}
-	/*line team.katana.html:27*/ w.Raw("</ul>\n\n<h2 class=\"mt-10 text-xl font-bold\">Customers</h2>\n<p class=\"mt-1 max-w-2xl text-soft\">Customers come in through their tickets. Moving from another system? Bring them all at once.</p>\n<a href=\"")
-	/*line team.katana.html:31:9*/ katana.Escape(w /*line team.katana.html:31:11*/, katana.Route(w, "customers.import"))
-	/*line team.katana.html:31:40*/ w.Raw("\" class=\"button mt-4 hover:border-go\">")
-	/*line team.katana.html:31:78*/ {
+	/*line team.katana.html:36*/ w.Raw("</ul>\n\n<h2 class=\"mt-10 text-xl font-bold\">Customers</h2>\n<p class=\"mt-1 max-w-2xl text-soft\">Customers come in through their tickets. Moving from another system? Bring them all at once.</p>\n<a href=\"")
+	/*line team.katana.html:40:9*/ katana.Escape(w /*line team.katana.html:40:11*/, katana.Route(w, "customers.import"))
+	/*line team.katana.html:40:40*/ w.Raw("\" class=\"button mt-4 hover:border-go\">")
+	/*line team.katana.html:40:78*/ {
 		__c6 := ComponentsIconData{}
 		__c6.Name = "file"
-		/*line team.katana.html:31:78*/ if err := ComponentsIcon(w, __c6); err != nil {
+		/*line team.katana.html:40:78*/ if err := ComponentsIcon(w, __c6); err != nil {
 			return err
 		}
 	}
-	/*line team.katana.html:31:100*/ w.Raw(" Import customers</a>\n")
-	/*line team.katana.html:32*/ w.StopSection(false)
-	/*line team.katana.html:4*/ {
+	/*line team.katana.html:40:100*/ w.Raw(" Import customers</a>\n")
+	/*line team.katana.html:41*/ w.StopSection(false)
+	/*line team.katana.html:5*/ {
 		__d2 := NewLayoutsDeskData()
 		__d2.Title = "Team"
 		__d2.Active = "team"

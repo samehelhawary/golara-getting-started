@@ -1,6 +1,7 @@
+@use("github.com/samehelhawary/golara-framework/support/number")
 @use("helpdesk/app/desk")
 @use("helpdesk/app/models")
-@props(team []*models.User, today desk.Opened)
+@props(team []*models.User, today desk.Opened, numbers desk.Numbers, loads map[int64]desk.Load)
 @extends("layouts.desk", {title: "Team", active: "team"})
 
 @section("bar")
@@ -8,9 +9,11 @@
 @endsection
 
 @section("content")
-<dl class="mb-6 grid grid-cols-2 gap-2.5 md:max-w-sm md:gap-4">
+<dl class="mb-6 grid grid-cols-2 gap-2.5 md:max-w-2xl md:grid-cols-4 md:gap-4">
     <div class="number"><dt>New today</dt><dd>{{ today.Total }}</dd></div>
-    <div class="number @if(today.Urgent > 0) number-late @endif"><dt>Urgent</dt><dd>{{ today.Urgent }}</dd></div>
+    <div class="number @if(today.Urgent > 0) number-late @endif"><dt>Urgent today</dt><dd>{{ today.Urgent }}</dd></div>
+    <div class="number"><dt>Open</dt><dd>{{ number.Format(numbers.Open) }}</dd></div>
+    <div class="number @if(numbers.Late > 0) number-late @endif"><dt>Late</dt><dd>{{ number.Format(numbers.Late) }}</dd></div>
 </dl>
 <p class="text-soft">Everybody who works on the desk. Customers make their own accounts.</p>
 <ul class="mt-6 max-w-2xl divide-y divide-line border-y border-line">
@@ -21,6 +24,12 @@
             <p class="font-semibold">{{ person.Name }}</p>
             <p class="truncate text-sm text-soft">{{ person.Email }}</p>
         </div>
+@if(loads[person.ID].Open > 0)
+        <p class="shrink-0 text-right text-sm text-soft">
+            {{ loads[person.ID].Open }} open
+            @if(loads[person.ID].Late > 0)<span class="block font-semibold text-late">{{ loads[person.ID].Late }} late</span>@endif
+        </p>
+@endif
         <x-badge :kind="roleBadge(person.Role)">{{ person.Role.Label() }}</x-badge>
     </li>
 @endforeach

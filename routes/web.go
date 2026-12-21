@@ -71,6 +71,7 @@ func Web(r *routing.Router) {
 		r.Get("/bin", controllers.BinController{}.Index).As("bin")
 		r.Post("/{ticket}/restore", controllers.BinController{}.Restore).WithTrashed().As("restore") // the ticket is in the bin
 		r.Patch("/{ticket}/status", controllers.TicketStatus{}.Handle).As("status")
+		r.Get("/{ticket}/pdf", controllers.TicketPDF{}.Handle).As("pdf") // weasyprint, episode 50
 		r.Post("/{ticket}/tags", controllers.TicketTags{}.Handle).As("tags")
 		r.Post("/{ticket}/comments", controllers.CommentController{}.OnTicket).As("comments")
 	}, routing.Prefix("tickets"), routing.As("tickets."), routing.Middleware("auth", "verified", "role:agent,admin", "area:desk"))

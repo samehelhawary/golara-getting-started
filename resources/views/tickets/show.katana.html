@@ -9,7 +9,10 @@
     <x-key :number="int(ticket.ID)" :big="true" />
     <h1 class="text-2xl font-bold tracking-tight">{{ ticket.Subject }}</h1>
 </div>
-<a href="{{ route("tickets.edit", ticket.ID) }}" class="button h-9 px-3.5 text-sm">Edit</a>
+<div class="flex items-center gap-2">
+    <a href="{{ route("tickets.pdf", ticket.ID) }}" class="button h-9 px-3.5 text-sm" target="_blank"><x-icon name="file" /> PDF</a>
+    <a href="{{ route("tickets.edit", ticket.ID) }}" class="button h-9 px-3.5 text-sm">Edit</a>
+</div>
 @endsection
 
 @section("content")
