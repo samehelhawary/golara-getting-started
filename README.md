@@ -92,6 +92,10 @@ git switch main                  # back to the newest episode
 
 From episode 64, managers set the deadline rules and the holidays at <http://localhost:8000/manager/rules>. They live in the tables `desk_rules` and `holidays`, and the cache keeps them until a manager saves (`desk.Policy`), so the app and the worker see a change at once. New tickets get the new rules; tickets that have a deadline keep it. The "Right now" box reloads only its numbers every 15 seconds (a partial reload), so the forms keep what is typed.
 
+### The life of a ticket, tested (from episode 73)
+
+`tests/feature/ticket_life_test.go` sends a ticket, takes it, answers it from both sides and solves it, through the pages and the login form, in about 0.2 seconds. It runs in parallel with the other parallel tests (`t.Parallel()`): each test application has its own in-memory database, and from Golara v1.7.27 the events of its requests reach its own application, so `FakeEvents` sees them. `TestTheMigrationsGoBothWays` builds a fresh schema and rolls every migration back.
+
 ### Our own cache driver (from episode 72)
 
 `app/cachestore` is a cache driver, `counting`, registered in `AppServiceProvider`: it wraps another store, Redis by default (`CACHE_COUNTED_STORE`), and counts the reads that find a value and those that don't. `CACHE_STORE=counted` makes it the default store; the managers' dashboard shows its counts, and the tests run on it with an array store inside. To go back to plain Redis, set `CACHE_STORE=redis`: the code doesn't change.
