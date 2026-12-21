@@ -18,6 +18,8 @@ func refundBadge(r *models.Refund) (kind, label string) {
 		return "ok", "Paid"
 	case models.RefundDeclined:
 		return "late", "Declined"
+	case models.RefundExpired:
+		return "late", "Nobody decided"
 	default:
 		return "", "Withdrawn"
 	}
@@ -32,7 +34,12 @@ func refundLine(r *models.Refund) string {
 	line := "Asked by " + nameOf(r.Agent)
 	switch r.Status {
 	case models.RefundApproved, models.RefundPaid:
+		if r.DecidedBy == nil {
+			return line + " · approved by Porter: nobody decided in 3 days"
+		}
 		line += " · approved by " + nameOf(r.Decider)
+	case models.RefundExpired:
+		line += " · nobody decided in 3 days"
 	case models.RefundDeclined:
 		line += " · declined by " + nameOf(r.Decider)
 	}

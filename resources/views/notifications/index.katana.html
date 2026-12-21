@@ -27,7 +27,7 @@
                 <span class="flex items-center gap-1.5 @if(n.Unread()) font-bold @else font-semibold text-soft @endif">@if(newsLate(n))<x-icon name="late" class="text-late" />@else<x-icon name="clock" class="text-soon" />@endif {{ newsText(n, "headline") }}</span>
                 <span class="block truncate text-sm">{{ newsText(n, "subject") }}</span>
 @elseif(n.Type == "refund-asked")
-                <span class="block @if(n.Unread()) font-bold @else font-semibold text-soft @endif">{{ newsText(n, "agent") }} asks to refund {{ newsText(n, "amount") }}</span>
+                <span class="block @if(n.Unread()) font-bold @else font-semibold text-soft @endif">@if(newsFlag(n, "reminder"))Reminder: @endif{{ newsText(n, "agent") }} asks to refund {{ newsText(n, "amount") }}</span>
                 <span class="block truncate text-sm">Ticket {{ newsTicket(n) }}, {{ newsText(n, "subject") }}</span>
                 <span class="mt-1 block text-sm text-soft">“{{ newsText(n, "reason") }}”</span>
 @else

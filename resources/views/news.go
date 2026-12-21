@@ -33,6 +33,12 @@ func newsText(n *notify.DatabaseNotification, key string) string {
 	return s
 }
 
+// newsFlag reads a yes or no of the news, such as a refund's "reminder".
+func newsFlag(n *notify.DatabaseNotification, key string) bool {
+	v, _ := n.Data.V[key].(bool)
+	return v
+}
+
 // newsLate says whether a deadline warning is about a late ticket.
 func newsLate(n *notify.DatabaseNotification) bool {
 	late, _ := n.Data.V["late"].(bool)

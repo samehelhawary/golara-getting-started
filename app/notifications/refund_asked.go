@@ -20,6 +20,8 @@ type RefundAsked struct {
 	Amount  string `json:"amount"` // "45.00 €"
 	Reason  string `json:"reason"`
 	Link    string `json:"link"` // the ticket's page, where they decide
+	// Reminder: nobody decided yet, a day or two later (episode 58).
+	Reminder bool `json:"reminder"`
 }
 
 // ShouldQueue: notify.Send queues it, one job per channel.
@@ -42,8 +44,12 @@ func (n RefundAsked) ToMail(ctx context.Context, notifiable any) (notify.MailCon
 	if m, ok := notifiable.(*models.User); ok {
 		greeting = "Hello " + m.Name + ","
 	}
+	subject := fmt.Sprintf("A refund of %s waits for you", n.Amount)
+	if n.Reminder {
+		subject = "Reminder: " + subject
+	}
 	return notify.NewMail().
-		WithSubject(fmt.Sprintf("A refund of %s waits for you", n.Amount)).
+		WithSubject(subject).
 		WithGreeting(greeting).
 		Line(fmt.Sprintf("%s asks to refund %s on ticket %d, %q:", n.Agent, n.Amount, n.Ticket, n.Subject)).
 		Line("“"+n.Reason+"”").
@@ -53,7 +59,7 @@ func (n RefundAsked) ToMail(ctx context.Context, notifiable any) (notify.MailCon
 
 // ToArray returns what the bell shows.
 func (n RefundAsked) ToArray(ctx context.Context, notifiable any) (map[string]any, error) {
-	return map[string]any{"ticket": n.Ticket, "subject": n.Subject, "agent": n.Agent, "amount": n.Amount, "reason": n.Reason, "link": n.Link}, nil
+	return map[string]any{"ticket": n.Ticket, "subject": n.Subject, "agent": n.Agent, "amount": n.Amount, "reason": n.Reason, "link": n.Link, "reminder": n.Reminder}, nil
 }
 
 // DatabaseType is the name in the row's type column.

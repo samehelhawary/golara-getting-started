@@ -16,8 +16,10 @@ import (
 	"helpdesk/bootstrap"
 )
 
-// In tests the queue is "sync" and the workflow store is in memory: the
-// whole run happens inside the requests, step by step, as on the worker.
+// In tests the workflow store is in memory, and the workflows' jobs wait
+// in the database queue (.env.testing): work runs them, as the worker
+// would. The waits' three-day timers stay queued; the tests of
+// refund_wait_test.go move the clock instead.
 func refundApp(t *testing.T) (*gtest.App, *notify.NotificationFake, *models.Ticket) {
 	t.Helper()
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
@@ -28,6 +30,14 @@ func refundApp(t *testing.T) (*gtest.App, *notify.NotificationFake, *models.Tick
 	desk.BankTakes = 0 // no waiting for the pretend bank
 	t.Cleanup(func() { desk.BankTakes = old })
 	return app, sent, newcomer(t, app)
+}
+
+// work runs the jobs that are due, like the worker, until none is left.
+func work(t *testing.T, app *gtest.App) {
+	t.Helper()
+	if out, code := app.RunCommand("queue:work", "database", "--stop-when-empty"); code != 0 {
+		t.Fatalf("queue:work: %d %s", code, out)
+	}
 }
 
 func lastRefund(t *testing.T, app *gtest.App) *models.Refund {
@@ -46,6 +56,7 @@ func TestARefundWaitsForAManagerThenIsPaid(t *testing.T) {
 
 	app.Post(url+"/refunds", map[string]any{"amount": "45.50", "reason": "The pads were faulty."}).
 		AssertSessionHasNoErrors().AssertRedirect(url)
+	work(t, app)
 	refund := lastRefund(t, app)
 	if refund.Amount != 4550 || refund.Status != models.RefundWaiting || refund.RunID == nil {
 		t.Fatalf("asked: %+v", refund)
@@ -57,12 +68,13 @@ func TestARefundWaitsForAManagerThenIsPaid(t *testing.T) {
 	}
 	notify.AssertSentTimes[notifications.RefundAsked](t, sent, int(managers))
 	if info, _ := workflow.Find(app.Context(), *refund.RunID); info.Status != workflow.StatusWaiting {
-		t.Fatalf("the run is %s, not waiting", info.Status)
+		t.Fatalf("the run is %s, not waiting: %s %+v", info.Status, info.Error, info.Steps)
 	}
 
 	manager := signInAdmin(t, app)
 	app.Get(url).AssertOk().AssertSee("Waiting for a manager").AssertSee("Approve")
 	app.Post(fmt.Sprintf("/refunds/%d/approve", refund.ID), nil).AssertRedirect(url)
+	work(t, app)
 
 	refund = lastRefund(t, app)
 	if refund.Status != models.RefundPaid || refund.Payment == nil || *refund.DecidedBy != manager.ID {
