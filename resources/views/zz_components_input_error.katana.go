@@ -94,10 +94,18 @@ func ComponentsInputError(w *katana.Writer, d ComponentsInputErrorData) error {
 	_ = attributes
 	/*line components/input-error.katana.html:2*/ if message, ok := katana.ErrorMessage(w /*line components/input-error.katana.html:2:6*/, field /*line components/input-error.katana.html:2:13*/, bag); ok {
 		/*line components/input-error.katana.html:3*/ w.Raw("<p ")
-		/*line components/input-error.katana.html:3:3*/ katana.Escape(w /*line components/input-error.katana.html:3:5*/, attributes.Merge("class", "text-sm text-red-600 space-y-1"))
-		/*line components/input-error.katana.html:3:68*/ w.Raw(">")
-		/*line components/input-error.katana.html:3:69*/ katana.Escape(w /*line components/input-error.katana.html:3:71*/, message)
-		/*line components/input-error.katana.html:3:82*/ w.Raw("</p>\n")
+		/*line components/input-error.katana.html:3:3*/ katana.Escape(w /*line components/input-error.katana.html:3:5*/, attributes.Merge("class", "err"))
+		/*line components/input-error.katana.html:3:41*/ w.Raw(">")
+		/*line components/input-error.katana.html:3:42*/ {
+			__c1 := ComponentsIconData{}
+			__c1.Name = "late"
+			/*line components/input-error.katana.html:3:42*/ if err := ComponentsIcon(w, __c1); err != nil {
+				return err
+			}
+		}
+		/*line components/input-error.katana.html:3:64*/ w.Raw(" ")
+		/*line components/input-error.katana.html:3:65*/ katana.Escape(w /*line components/input-error.katana.html:3:67*/, message)
+		/*line components/input-error.katana.html:3:78*/ w.Raw("</p>\n")
 	}
 	return w.Err()
 }

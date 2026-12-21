@@ -13,6 +13,11 @@ type Customer struct {
 	Name  string       `db:"name" fillable:""`
 	Email string       `db:"email" fillable:""`
 	Phone *casts.Phone `db:"phone" fillable:""` // nil: no number (NULL)
+	// UserID is the customer's account; nil until they confirm their
+	// address.
+	UserID *int64 `db:"user_id"`
+
+	User *User `rel:"belongsTo"`
 
 	Tickets  []*Ticket  `rel:"hasMany"`
 	Comments []*Comment `rel:"morphMany,name=commentable"`

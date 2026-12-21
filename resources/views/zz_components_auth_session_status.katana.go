@@ -52,11 +52,11 @@ func ComponentsAuthSessionStatus(w *katana.Writer, d ComponentsAuthSessionStatus
 	attributes := d.Attributes
 	_ = attributes
 	/*line components/auth-session-status.katana.html:1*/ if value, ok := katana.Session(w /*line components/auth-session-status.katana.html:1:8*/, "status"); ok {
-		/*line components/auth-session-status.katana.html:2*/ w.Raw("<div ")
-		/*line components/auth-session-status.katana.html:2:5*/ katana.Escape(w /*line components/auth-session-status.katana.html:2:7*/, attributes.Merge("class", "font-medium text-sm text-green-600"))
-		/*line components/auth-session-status.katana.html:2:74*/ w.Raw(">")
-		/*line components/auth-session-status.katana.html:2:75*/ katana.Escape(w /*line components/auth-session-status.katana.html:2:77*/, value)
-		/*line components/auth-session-status.katana.html:2:86*/ w.Raw("</div>\n")
+		/*line components/auth-session-status.katana.html:2*/ w.Raw("<p role=\"status\" ")
+		/*line components/auth-session-status.katana.html:2:17*/ katana.Escape(w /*line components/auth-session-status.katana.html:2:19*/, attributes.Merge("class", "rounded-lg bg-mint px-4 py-3 font-semibold text-pine"))
+		/*line components/auth-session-status.katana.html:2:104*/ w.Raw(">")
+		/*line components/auth-session-status.katana.html:2:105*/ katana.Escape(w /*line components/auth-session-status.katana.html:2:107*/, value)
+		/*line components/auth-session-status.katana.html:2:116*/ w.Raw("</p>\n")
 	}
 	return w.Err()
 }

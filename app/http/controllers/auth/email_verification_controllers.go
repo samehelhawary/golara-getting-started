@@ -27,12 +27,16 @@ func (EmailVerificationPromptController) Show(c *http.Ctx) error {
 // VerifyEmailController verifies email addresses from the signed link.
 type VerifyEmailController struct{}
 
-// Verify marks the authenticated user's email address as verified.
+// Verify marks the authenticated user's email address as verified, from
+// the signed link in the mail.
 func (VerifyEmailController) Verify(c *http.Ctx) error {
 	if err := gauth.VerifyEmail(c, app(c).Auth()); err != nil {
 		return err
 	}
-	return routing.Redirect(c).Intended(dashboard(c) + "?verified=1").Send()
+	// The address is confirmed: the LinkCustomer listener made the user a
+	// customer. On to the help desk.
+	return routing.Redirect(c).Route("tickets.create").
+		With("status", "Thanks, your address is confirmed. You can send us a ticket any time.").Send()
 }
 
 // EmailVerificationNotificationController resends the verification

@@ -144,9 +144,15 @@ func (m Comment) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
 
 // CustomerRel holds the relations of Customer.
 var CustomerRel = struct {
+	User     *strata.Relation[*Customer, *User]
 	Tickets  *strata.Relation[*Customer, *Ticket]
 	Comments *strata.Relation[*Customer, *Comment]
 }{
+	User: &strata.Relation[*Customer, *User]{
+		Name: "user",
+		Kind: strata.BelongsTo,
+		One:  func(m *Customer) **User { return &m.User },
+	},
 	Tickets: &strata.Relation[*Customer, *Ticket]{
 		Name: "tickets",
 		Kind: strata.HasMany,
@@ -168,6 +174,7 @@ const (
 	CustomerColName      = "name"
 	CustomerColEmail     = "email"
 	CustomerColPhone     = "phone"
+	CustomerColUserID    = "user_id"
 )
 
 // CustomerCols holds the column names of Customer.
@@ -178,6 +185,7 @@ var CustomerCols = struct {
 	Name      string
 	Email     string
 	Phone     string
+	UserID    string
 }{
 	ID:        CustomerColID,
 	CreatedAt: CustomerColCreatedAt,
@@ -185,6 +193,7 @@ var CustomerCols = struct {
 	Name:      CustomerColName,
 	Email:     CustomerColEmail,
 	Phone:     CustomerColPhone,
+	UserID:    CustomerColUserID,
 }
 
 func init() {
@@ -197,11 +206,11 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{CustomerColID, CustomerColCreatedAt, CustomerColUpdatedAt, CustomerColName, CustomerColEmail, CustomerColPhone},
+		Columns:      []string{CustomerColID, CustomerColCreatedAt, CustomerColUpdatedAt, CustomerColName, CustomerColEmail, CustomerColPhone, CustomerColUserID},
 		Track:        true,
 		Fillable:     []string{CustomerColName, CustomerColEmail, CustomerColPhone},
 		Guarded:      []string{"*"},
-		Relations:    []strata.Relationship[*Customer]{CustomerRel.Tickets, CustomerRel.Comments},
+		Relations:    []strata.Relationship[*Customer]{CustomerRel.User, CustomerRel.Tickets, CustomerRel.Comments},
 		Ptr: func(m *Customer, i int) any {
 			switch i {
 			case 0:
@@ -216,6 +225,8 @@ func init() {
 				return (*strataNullString)(&m.Email)
 			case 5:
 				return &m.Phone
+			case 6:
+				return &m.UserID
 			}
 			return nil
 		},
@@ -233,6 +244,8 @@ func init() {
 				return m.Email
 			case 5:
 				return m.Phone
+			case 6:
+				return m.UserID
 			}
 			return nil
 		},
@@ -255,8 +268,13 @@ func init() {
 				return genapi.AppendJSONString(b, m.Name), nil
 			case 4:
 				return genapi.AppendJSONString(b, m.Email), nil
+			case 5:
+				return genapi.AppendJSONValue(b, m.Phone, layout)
 			}
-			return genapi.AppendJSONValue(b, m.Phone, layout)
+			if m.UserID == nil {
+				return append(b, "null"...), nil
+			}
+			return strconv.AppendInt(b, *m.UserID, 10), nil
 		},
 		Model: func(m *Customer) *strata.Model { return &m.Model },
 		New:   func() *Customer { return new(Customer) },

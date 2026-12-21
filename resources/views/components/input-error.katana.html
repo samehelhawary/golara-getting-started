@@ -1,4 +1,4 @@
 @props(field string, bag string = "default")
 @error(field, bag)
-<p {{ attributes.Merge("class", "text-sm text-red-600 space-y-1") }}>{{ message }}</p>
+<p {{ attributes.Merge("class", "err") }}><x-icon name="late" /> {{ message }}</p>
 @enderror

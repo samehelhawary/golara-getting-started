@@ -32,7 +32,7 @@ func TestEmailCanBeVerified(t *testing.T) {
 	if !fresh.HasVerifiedEmail() {
 		t.Error("the email address was not verified")
 	}
-	response.AssertRedirect("/dashboard?verified=1")
+	response.AssertRedirect("/tickets/create")
 }
 
 func TestEmailIsNotVerifiedWithInvalidHash(t *testing.T) {

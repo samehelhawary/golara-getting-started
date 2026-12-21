@@ -22,138 +22,133 @@ func AuthRegisterDataFromMap(m map[string]any) (AuthRegisterData, error) {
 func AuthRegister(w *katana.Writer, d AuthRegisterData) error {
 	d = view.Compose(w, "auth.register", d)
 	/*line auth/register.katana.html:2*/ w.StartSection("content")
-	/*line auth/register.katana.html:3*/ w.Raw("<form method=\"POST\" action=\"")
-	/*line auth/register.katana.html:3:28*/ katana.Escape(w /*line auth/register.katana.html:3:30*/, katana.Route(w, "register"))
-	/*line auth/register.katana.html:3:51*/ w.Raw("\">\n    ")
-	/*line auth/register.katana.html:4:4*/ katana.CSRFField(w)
-	/*line auth/register.katana.html:5*/ w.Raw("    <div>\n        ")
-	/*line auth/register.katana.html:6:8*/ {
+	/*line auth/register.katana.html:3*/ w.Raw("<h1 class=\"text-2xl font-bold tracking-tight\">Make an account</h1>\n<p class=\"mt-2 text-soft\">Follow your tickets, and send new ones without typing your address.</p>\n<form method=\"POST\" action=\"")
+	/*line auth/register.katana.html:5:28*/ katana.Escape(w /*line auth/register.katana.html:5:30*/, katana.Route(w, "register"))
+	/*line auth/register.katana.html:5:51*/ w.Raw("\" class=\"mt-6 space-y-5\">\n    ")
+	/*line auth/register.katana.html:6:4*/ katana.CSRFField(w)
+	/*line auth/register.katana.html:7*/ w.Raw("    <div>\n        ")
+	/*line auth/register.katana.html:8:8*/ {
 		__c2 := NewComponentsInputLabelData()
 		__c2.Value = "Name"
 		__c2.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("name")})
-		/*line auth/register.katana.html:6:8*/ if err := ComponentsInputLabel(w, __c2); err != nil {
+		/*line auth/register.katana.html:8:8*/ if err := ComponentsInputLabel(w, __c2); err != nil {
 			return err
 		}
 	}
-	/*line auth/register.katana.html:7*/ w.Raw("        ")
-	/*line auth/register.katana.html:7:8*/ {
+	/*line auth/register.katana.html:9*/ w.Raw("        ")
+	/*line auth/register.katana.html:9:8*/ {
 		__m4 := w.Mark()
-		/*line auth/register.katana.html:7:89*/ katana.Escape(w /*line auth/register.katana.html:7:91*/, katana.Old(w, "name", ""))
+		/*line auth/register.katana.html:9:63*/ katana.Escape(w /*line auth/register.katana.html:9:65*/, katana.Old(w, "name", ""))
 		__v4 := w.TakeHTML(__m4)
 		__c3 := ComponentsTextInputData{}
-		__c3.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("name")}, katana.Attr{Key: "class", Value: katana.HTML("block mt-1 w-full")}, katana.Attr{Key: "type", Value: katana.HTML("text")}, katana.Attr{Key: "name", Value: katana.HTML("name")}, katana.Attr{Key: "value", Value: __v4}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autofocus", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("name")})
-		/*line auth/register.katana.html:7:8*/ if err := ComponentsTextInput(w, __c3); err != nil {
+		__c3.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("name")}, katana.Attr{Key: "type", Value: katana.HTML("text")}, katana.Attr{Key: "name", Value: katana.HTML("name")}, katana.Attr{Key: "value", Value: __v4}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autofocus", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("name")})
+		/*line auth/register.katana.html:9:8*/ if err := ComponentsTextInput(w, __c3); err != nil {
 			return err
 		}
 	}
-	/*line auth/register.katana.html:8*/ w.Raw("        ")
-	/*line auth/register.katana.html:8:8*/ {
+	/*line auth/register.katana.html:10*/ w.Raw("        ")
+	/*line auth/register.katana.html:10:8*/ {
 		__c5 := NewComponentsInputErrorData()
 		__c5.Field = "name"
-		__c5.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line auth/register.katana.html:8:8*/ if err := ComponentsInputError(w, __c5); err != nil {
+		/*line auth/register.katana.html:10:8*/ if err := ComponentsInputError(w, __c5); err != nil {
 			return err
 		}
 	}
-	/*line auth/register.katana.html:9*/ w.Raw("    </div>\n    <div class=\"mt-4\">\n        ")
-	/*line auth/register.katana.html:11:8*/ {
+	/*line auth/register.katana.html:11*/ w.Raw("    </div>\n    <div>\n        ")
+	/*line auth/register.katana.html:13:8*/ {
 		__c6 := NewComponentsInputLabelData()
 		__c6.Value = "Email"
 		__c6.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("email")})
-		/*line auth/register.katana.html:11:8*/ if err := ComponentsInputLabel(w, __c6); err != nil {
+		/*line auth/register.katana.html:13:8*/ if err := ComponentsInputLabel(w, __c6); err != nil {
 			return err
 		}
 	}
-	/*line auth/register.katana.html:12*/ w.Raw("        ")
-	/*line auth/register.katana.html:12:8*/ {
+	/*line auth/register.katana.html:14*/ w.Raw("        ")
+	/*line auth/register.katana.html:14:8*/ {
 		__m8 := w.Mark()
-		/*line auth/register.katana.html:12:92*/ katana.Escape(w /*line auth/register.katana.html:12:94*/, katana.Old(w, "email", ""))
+		/*line auth/register.katana.html:14:66*/ katana.Escape(w /*line auth/register.katana.html:14:68*/, katana.Old(w, "email", ""))
 		__v8 := w.TakeHTML(__m8)
 		__c7 := ComponentsTextInputData{}
-		__c7.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("email")}, katana.Attr{Key: "class", Value: katana.HTML("block mt-1 w-full")}, katana.Attr{Key: "type", Value: katana.HTML("email")}, katana.Attr{Key: "name", Value: katana.HTML("email")}, katana.Attr{Key: "value", Value: __v8}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("username")})
-		/*line auth/register.katana.html:12:8*/ if err := ComponentsTextInput(w, __c7); err != nil {
+		__c7.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("email")}, katana.Attr{Key: "type", Value: katana.HTML("email")}, katana.Attr{Key: "name", Value: katana.HTML("email")}, katana.Attr{Key: "value", Value: __v8}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("username")})
+		/*line auth/register.katana.html:14:8*/ if err := ComponentsTextInput(w, __c7); err != nil {
 			return err
 		}
 	}
-	/*line auth/register.katana.html:13*/ w.Raw("        ")
-	/*line auth/register.katana.html:13:8*/ {
+	/*line auth/register.katana.html:15*/ w.Raw("        ")
+	/*line auth/register.katana.html:15:8*/ {
 		__c9 := NewComponentsInputErrorData()
 		__c9.Field = "email"
-		__c9.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line auth/register.katana.html:13:8*/ if err := ComponentsInputError(w, __c9); err != nil {
+		/*line auth/register.katana.html:15:8*/ if err := ComponentsInputError(w, __c9); err != nil {
 			return err
 		}
 	}
-	/*line auth/register.katana.html:14*/ w.Raw("    </div>\n    <div class=\"mt-4\">\n        ")
-	/*line auth/register.katana.html:16:8*/ {
+	/*line auth/register.katana.html:16*/ w.Raw("    </div>\n    <div>\n        ")
+	/*line auth/register.katana.html:18:8*/ {
 		__c10 := NewComponentsInputLabelData()
 		__c10.Value = "Password"
 		__c10.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("password")})
-		/*line auth/register.katana.html:16:8*/ if err := ComponentsInputLabel(w, __c10); err != nil {
+		/*line auth/register.katana.html:18:8*/ if err := ComponentsInputLabel(w, __c10); err != nil {
 			return err
 		}
 	}
-	/*line auth/register.katana.html:17*/ w.Raw("        ")
-	/*line auth/register.katana.html:17:8*/ {
+	/*line auth/register.katana.html:19*/ w.Raw("        ")
+	/*line auth/register.katana.html:19:8*/ {
 		__c11 := ComponentsTextInputData{}
-		__c11.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("password")}, katana.Attr{Key: "class", Value: katana.HTML("block mt-1 w-full")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "name", Value: katana.HTML("password")}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("new-password")})
-		/*line auth/register.katana.html:17:8*/ if err := ComponentsTextInput(w, __c11); err != nil {
+		__c11.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("password")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "name", Value: katana.HTML("password")}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("new-password")})
+		/*line auth/register.katana.html:19:8*/ if err := ComponentsTextInput(w, __c11); err != nil {
 			return err
 		}
 	}
-	/*line auth/register.katana.html:18*/ w.Raw("        ")
-	/*line auth/register.katana.html:18:8*/ {
+	/*line auth/register.katana.html:20*/ w.Raw("        ")
+	/*line auth/register.katana.html:20:8*/ {
 		__c12 := NewComponentsInputErrorData()
 		__c12.Field = "password"
-		__c12.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line auth/register.katana.html:18:8*/ if err := ComponentsInputError(w, __c12); err != nil {
+		/*line auth/register.katana.html:20:8*/ if err := ComponentsInputError(w, __c12); err != nil {
 			return err
 		}
 	}
-	/*line auth/register.katana.html:19*/ w.Raw("    </div>\n    <div class=\"mt-4\">\n        ")
-	/*line auth/register.katana.html:21:8*/ {
-		__c13 := NewComponentsInputLabelData()
-		__c13.Value = "Confirm Password"
-		__c13.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("password_confirmation")})
-		/*line auth/register.katana.html:21:8*/ if err := ComponentsInputLabel(w, __c13); err != nil {
-			return err
-		}
-	}
-	/*line auth/register.katana.html:22*/ w.Raw("        ")
-	/*line auth/register.katana.html:22:8*/ {
-		__c14 := ComponentsTextInputData{}
-		__c14.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("password_confirmation")}, katana.Attr{Key: "class", Value: katana.HTML("block mt-1 w-full")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "name", Value: katana.HTML("password_confirmation")}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("new-password")})
-		/*line auth/register.katana.html:22:8*/ if err := ComponentsTextInput(w, __c14); err != nil {
-			return err
-		}
-	}
-	/*line auth/register.katana.html:23*/ w.Raw("        ")
+	/*line auth/register.katana.html:21*/ w.Raw("    </div>\n    <div>\n        ")
 	/*line auth/register.katana.html:23:8*/ {
+		__c13 := NewComponentsInputLabelData()
+		__c13.Value = "Password again"
+		__c13.Attributes = katana.NewAttributes(katana.Attr{Key: "for", Value: katana.HTML("password_confirmation")})
+		/*line auth/register.katana.html:23:8*/ if err := ComponentsInputLabel(w, __c13); err != nil {
+			return err
+		}
+	}
+	/*line auth/register.katana.html:24*/ w.Raw("        ")
+	/*line auth/register.katana.html:24:8*/ {
+		__c14 := ComponentsTextInputData{}
+		__c14.Attributes = katana.NewAttributes(katana.Attr{Key: "id", Value: katana.HTML("password_confirmation")}, katana.Attr{Key: "type", Value: katana.HTML("password")}, katana.Attr{Key: "name", Value: katana.HTML("password_confirmation")}, katana.Attr{Key: "required", Value: true}, katana.Attr{Key: "autocomplete", Value: katana.HTML("new-password")})
+		/*line auth/register.katana.html:24:8*/ if err := ComponentsTextInput(w, __c14); err != nil {
+			return err
+		}
+	}
+	/*line auth/register.katana.html:25*/ w.Raw("        ")
+	/*line auth/register.katana.html:25:8*/ {
 		__c15 := NewComponentsInputErrorData()
 		__c15.Field = "password_confirmation"
-		__c15.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("mt-2")})
-		/*line auth/register.katana.html:23:8*/ if err := ComponentsInputError(w, __c15); err != nil {
+		/*line auth/register.katana.html:25:8*/ if err := ComponentsInputError(w, __c15); err != nil {
 			return err
 		}
 	}
-	/*line auth/register.katana.html:24*/ w.Raw("    </div>\n    <div class=\"flex items-center justify-end mt-4\">\n        <a class=\"underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500\" href=\"")
-	/*line auth/register.katana.html:26:162*/ katana.Escape(w /*line auth/register.katana.html:26:164*/, katana.Route(w, "login"))
-	/*line auth/register.katana.html:26:182*/ w.Raw("\">Already registered?</a>\n        ")
-	/*line auth/register.katana.html:27:8*/ {
+	/*line auth/register.katana.html:26*/ w.Raw("    </div>\n    ")
+	/*line auth/register.katana.html:27:4*/ {
 		__c16 := ComponentsPrimaryButtonData{}
-		__c16.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("ms-4")})
 		__m17 := w.Mark()
-		/*line auth/register.katana.html:27:39*/ w.Raw("Register")
-		/*line auth/register.katana.html:27:47*/ __c16.Slot = w.TakeSlot(__m17, katana.Attributes{})
-		/*line auth/register.katana.html:27:8*/ if err := ComponentsPrimaryButton(w, __c16); err != nil {
+		/*line auth/register.katana.html:27:22*/ w.Raw("Make my account")
+		/*line auth/register.katana.html:27:37*/ __c16.Slot = w.TakeSlot(__m17, katana.Attributes{})
+		/*line auth/register.katana.html:27:4*/ if err := ComponentsPrimaryButton(w, __c16); err != nil {
 			return err
 		}
 	}
-	/*line auth/register.katana.html:28*/ w.Raw("    </div>\n</form>\n")
+	/*line auth/register.katana.html:28*/ w.Raw("</form>\n<p class=\"mt-6 border-t border-line pt-5 text-soft\">Have an account? <a class=\"font-semibold text-pine underline underline-offset-4\" href=\"")
+	/*line auth/register.katana.html:29:139*/ katana.Escape(w /*line auth/register.katana.html:29:141*/, katana.Route(w, "login"))
+	/*line auth/register.katana.html:29:159*/ w.Raw("\">Sign in</a></p>\n")
 	/*line auth/register.katana.html:30*/ w.StopSection(false)
 	/*line auth/register.katana.html:1*/ {
 		__d1 := NewLayoutsGuestData()
-		__d1.Title = "Register"
+		__d1.Title = "Make an account"
 		if err := LayoutsGuest(w, __d1); err != nil {
 			return err
 		}

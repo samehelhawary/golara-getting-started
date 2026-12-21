@@ -55,21 +55,25 @@ func LayoutsGuest(w *katana.Writer, d LayoutsGuestData) error {
 		/*line layouts/guest.katana.html:8:34*/ w.Raw(" - ")
 	}
 	/*line layouts/guest.katana.html:8:43*/ katana.Escape(w /*line layouts/guest.katana.html:8:45*/, katana.Config(w, "app.name"))
-	/*line layouts/guest.katana.html:8:67*/ w.Raw("</title>\n")
-	/*line layouts/guest.katana.html:9*/ if err := vite.Render(w, []string{ /*line layouts/guest.katana.html:9:7*/ "resources/css/app.css" /*line layouts/guest.katana.html:9:31*/, "resources/js/app.js"}); err != nil {
+	/*line layouts/guest.katana.html:8:67*/ w.Raw("</title>\n<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%2724%27 width=%2726%27 height=%274.5%27 rx=%272.2%27 fill=%27%230d3b33%27/%3E%3Cpath d=%27M6 21.5a10 10 0 0 1 20 0z%27 fill=%27%23f0c35a%27/%3E%3Crect x=%2714.2%27 y=%275%27 width=%273.6%27 height=%277.5%27 rx=%271.8%27 fill=%27%230d3b33%27/%3E%3C/svg%3E\">\n")
+	/*line layouts/guest.katana.html:10*/ if err := vite.Render(w, []string{ /*line layouts/guest.katana.html:10:7*/ "resources/css/app.css"}); err != nil {
 		return err
 	}
-	/*line layouts/guest.katana.html:10*/ w.Raw("</head>\n<body class=\"font-sans text-gray-900 antialiased\">\n<div class=\"min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100\">\n    <div>\n        <a href=\"/\">")
-	/*line layouts/guest.katana.html:14:20*/ {
-		__c1 := ComponentsApplicationLogoData{}
-		__c1.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("w-20 h-20 text-gray-500")})
-		/*line layouts/guest.katana.html:14:20*/ if err := ComponentsApplicationLogo(w, __c1); err != nil {
+	/*line layouts/guest.katana.html:11*/ w.Raw("</head>\n<body class=\"bg-mist font-sans text-ink antialiased\">\n<header class=\"flex h-16 items-center justify-between border-b border-line bg-white px-5 md:h-[72px] md:px-12\">\n    ")
+	/*line layouts/guest.katana.html:14:4*/ {
+		__c1 := NewComponentsLogoData()
+		__c1.Attributes = katana.NewAttributes(katana.Attr{Key: "class", Value: katana.HTML("text-pine")})
+		/*line layouts/guest.katana.html:14:4*/ if err := ComponentsLogo(w, __c1); err != nil {
 			return err
 		}
 	}
-	/*line layouts/guest.katana.html:14:74*/ w.Raw("</a>\n    </div>\n    <div class=\"w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg\">\n")
-	/*line layouts/guest.katana.html:17*/ w.Yield("content")
-	/*line layouts/guest.katana.html:18*/ w.Raw("    </div>\n</div>\n</body>\n</html>\n")
+	/*line layouts/guest.katana.html:15*/ w.Raw("    <nav class=\"flex items-center gap-6 font-semibold\">\n        <a href=\"")
+	/*line layouts/guest.katana.html:16:17*/ katana.Escape(w /*line layouts/guest.katana.html:16:19*/, katana.Route(w, "home"))
+	/*line layouts/guest.katana.html:16:36*/ w.Raw("\" class=\"hidden sm:inline\">Help centre</a>\n        <a href=\"")
+	/*line layouts/guest.katana.html:17:17*/ katana.Escape(w /*line layouts/guest.katana.html:17:19*/, katana.Route(w, "tickets.create"))
+	/*line layouts/guest.katana.html:17:46*/ w.Raw("\">Send a ticket</a>\n    </nav>\n</header>\n<main class=\"mx-auto max-w-md px-5 py-8 md:py-14\">\n    <div class=\"rounded-2xl border border-line bg-white px-6 py-7 md:px-8\">\n")
+	/*line layouts/guest.katana.html:22*/ w.Yield("content")
+	/*line layouts/guest.katana.html:23*/ w.Raw("    </div>\n</main>\n</body>\n</html>\n")
 	return w.Err()
 }
 

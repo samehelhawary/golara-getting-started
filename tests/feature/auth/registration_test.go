@@ -19,5 +19,5 @@ func TestNewUsersCanRegister(t *testing.T) {
 	})
 
 	app.AssertAuthenticated()
-	response.AssertRedirect("/dashboard")
+	response.AssertRedirect("/verify-email") // first the address
 }

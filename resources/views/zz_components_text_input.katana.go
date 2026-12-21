@@ -52,8 +52,8 @@ func ComponentsTextInput(w *katana.Writer, d ComponentsTextInputData) error {
 	attributes := d.Attributes
 	_ = attributes
 	/*line components/text-input.katana.html:1*/ w.Raw("<input ")
-	/*line components/text-input.katana.html:1:7*/ katana.Escape(w /*line components/text-input.katana.html:1:9*/, attributes.Merge("class", "border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"))
-	/*line components/text-input.katana.html:1:124*/ w.Raw(">\n")
+	/*line components/text-input.katana.html:1:7*/ katana.Escape(w /*line components/text-input.katana.html:1:9*/, attributes.Merge("class", "field"))
+	/*line components/text-input.katana.html:1:47*/ w.Raw(">\n")
 	return w.Err()
 }
 

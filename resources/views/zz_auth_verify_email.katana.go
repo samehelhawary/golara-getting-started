@@ -22,33 +22,35 @@ func AuthVerifyEmailDataFromMap(m map[string]any) (AuthVerifyEmailData, error) {
 func AuthVerifyEmail(w *katana.Writer, d AuthVerifyEmailData) error {
 	d = view.Compose(w, "auth.verify-email", d)
 	/*line auth/verify-email.katana.html:2*/ w.StartSection("content")
-	/*line auth/verify-email.katana.html:3*/ w.Raw("<div class=\"mb-4 text-sm text-gray-600\">Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn't receive the email, we will gladly send you another.</div>\n")
-	/*line auth/verify-email.katana.html:4*/ if /*line auth/verify-email.katana.html:4:4*/ katana.SessionGet(w, "status") == "verification-link-sent" {
-		/*line auth/verify-email.katana.html:5*/ w.Raw("<div class=\"mb-4 font-medium text-sm text-green-600\">A new verification link has been sent to the email address you provided during registration.</div>\n")
+	/*line auth/verify-email.katana.html:3*/ w.Raw("<h1 class=\"text-2xl font-bold tracking-tight\">Check your mail</h1>\n<p class=\"mt-3\">We sent a link to <b>")
+	/*line auth/verify-email.katana.html:4:37*/ katana.Escape(w /*line auth/verify-email.katana.html:4:39*/, userEmail(w))
+	/*line auth/verify-email.katana.html:4:55*/ w.Raw("</b>. Open it to confirm that the address is yours.</p>\n<p class=\"mt-2 text-soft\">Nothing there? Look in the spam folder, or ask for a new link.</p>\n")
+	/*line auth/verify-email.katana.html:6*/ if /*line auth/verify-email.katana.html:6:4*/ katana.SessionGet(w, "status") == "verification-link-sent" {
+		/*line auth/verify-email.katana.html:7*/ w.Raw("<p role=\"status\" class=\"mt-4 rounded-lg bg-mint px-4 py-3 font-semibold text-pine\">We sent you a new link.</p>\n")
 	}
-	/*line auth/verify-email.katana.html:7*/ w.Raw("<div class=\"mt-4 flex items-center justify-between\">\n    <form method=\"POST\" action=\"")
-	/*line auth/verify-email.katana.html:8:32*/ katana.Escape(w /*line auth/verify-email.katana.html:8:34*/, katana.Route(w, "verification.send"))
-	/*line auth/verify-email.katana.html:8:64*/ w.Raw("\">\n        ")
-	/*line auth/verify-email.katana.html:9:8*/ katana.CSRFField(w)
-	/*line auth/verify-email.katana.html:10*/ w.Raw("        ")
-	/*line auth/verify-email.katana.html:10:8*/ {
+	/*line auth/verify-email.katana.html:9*/ w.Raw("<div class=\"mt-6 flex flex-wrap items-center justify-between gap-3\">\n    <form method=\"POST\" action=\"")
+	/*line auth/verify-email.katana.html:10:32*/ katana.Escape(w /*line auth/verify-email.katana.html:10:34*/, katana.Route(w, "verification.send"))
+	/*line auth/verify-email.katana.html:10:64*/ w.Raw("\">\n        ")
+	/*line auth/verify-email.katana.html:11:8*/ katana.CSRFField(w)
+	/*line auth/verify-email.katana.html:12*/ w.Raw("        ")
+	/*line auth/verify-email.katana.html:12:8*/ {
 		__c2 := ComponentsPrimaryButtonData{}
 		__m3 := w.Mark()
-		/*line auth/verify-email.katana.html:10:26*/ w.Raw("Resend Verification Email")
-		/*line auth/verify-email.katana.html:10:51*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
-		/*line auth/verify-email.katana.html:10:8*/ if err := ComponentsPrimaryButton(w, __c2); err != nil {
+		/*line auth/verify-email.katana.html:12:26*/ w.Raw("Send a new link")
+		/*line auth/verify-email.katana.html:12:41*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
+		/*line auth/verify-email.katana.html:12:8*/ if err := ComponentsPrimaryButton(w, __c2); err != nil {
 			return err
 		}
 	}
-	/*line auth/verify-email.katana.html:11*/ w.Raw("    </form>\n    <form method=\"POST\" action=\"")
-	/*line auth/verify-email.katana.html:12:32*/ katana.Escape(w /*line auth/verify-email.katana.html:12:34*/, katana.Route(w, "logout"))
-	/*line auth/verify-email.katana.html:12:53*/ w.Raw("\">\n        ")
-	/*line auth/verify-email.katana.html:13:8*/ katana.CSRFField(w)
-	/*line auth/verify-email.katana.html:14*/ w.Raw("        <button type=\"submit\" class=\"underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500\">Log Out</button>\n    </form>\n</div>\n")
-	/*line auth/verify-email.katana.html:17*/ w.StopSection(false)
+	/*line auth/verify-email.katana.html:13*/ w.Raw("    </form>\n    <form method=\"POST\" action=\"")
+	/*line auth/verify-email.katana.html:14:32*/ katana.Escape(w /*line auth/verify-email.katana.html:14:34*/, katana.Route(w, "logout"))
+	/*line auth/verify-email.katana.html:14:53*/ w.Raw("\">\n        ")
+	/*line auth/verify-email.katana.html:15:8*/ katana.CSRFField(w)
+	/*line auth/verify-email.katana.html:16*/ w.Raw("        <button type=\"submit\" class=\"font-semibold text-pine underline underline-offset-4\">Sign out</button>\n    </form>\n</div>\n")
+	/*line auth/verify-email.katana.html:19*/ w.StopSection(false)
 	/*line auth/verify-email.katana.html:1*/ {
 		__d1 := NewLayoutsGuestData()
-		__d1.Title = "Verify Email"
+		__d1.Title = "Check your mail"
 		if err := LayoutsGuest(w, __d1); err != nil {
 			return err
 		}

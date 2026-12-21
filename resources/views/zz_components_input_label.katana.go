@@ -82,15 +82,15 @@ func ComponentsInputLabel(w *katana.Writer, d ComponentsInputLabelData) error {
 	slot := d.Slot
 	_ = slot
 	/*line components/input-label.katana.html:2*/ w.Raw("<label ")
-	/*line components/input-label.katana.html:2:7*/ katana.Escape(w /*line components/input-label.katana.html:2:9*/, attributes.Merge("class", "block font-medium text-sm text-gray-700"))
-	/*line components/input-label.katana.html:2:81*/ w.Raw(">")
-	/*line components/input-label.katana.html:2:82*/ if /*line components/input-label.katana.html:2:86*/ value != "" {
-		/*line components/input-label.katana.html:2:98*/ katana.Escape(w /*line components/input-label.katana.html:2:100*/, value)
-		/*line components/input-label.katana.html:2:110*/
+	/*line components/input-label.katana.html:2:7*/ katana.Escape(w /*line components/input-label.katana.html:2:9*/, attributes.Merge("class", "block font-semibold"))
+	/*line components/input-label.katana.html:2:61*/ w.Raw(">")
+	/*line components/input-label.katana.html:2:62*/ if /*line components/input-label.katana.html:2:66*/ value != "" {
+		/*line components/input-label.katana.html:2:78*/ katana.Escape(w /*line components/input-label.katana.html:2:80*/, value)
+		/*line components/input-label.katana.html:2:90*/
 	} else {
-		/*line components/input-label.katana.html:2:114*/ katana.Escape(w /*line components/input-label.katana.html:2:116*/, slot)
+		/*line components/input-label.katana.html:2:94*/ katana.Escape(w /*line components/input-label.katana.html:2:96*/, slot)
 	}
-	/*line components/input-label.katana.html:2:130*/ w.Raw("</label>\n")
+	/*line components/input-label.katana.html:2:110*/ w.Raw("</label>\n")
 	return w.Err()
 }
 

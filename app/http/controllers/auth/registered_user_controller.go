@@ -53,5 +53,6 @@ func (RegisteredUserController) Store(c *http.Ctx) error {
 	if err := guard.Login(u, false); err != nil {
 		return err
 	}
-	return routing.Redirect(c).To(dashboard(c)).Send()
+	// First the address: the page says to open the link in the mail.
+	return routing.Redirect(c).Route("verification.notice").Send()
 }

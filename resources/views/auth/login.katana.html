@@ -1,30 +1,30 @@
 @props(canResetPassword bool = true)
-@extends("layouts.guest", {title: "Log in"})
+@extends("layouts.guest", {title: "Sign in"})
 @section("content")
-<x-auth-session-status class="mb-4" />
-<form method="POST" action="{{ route("login") }}">
+<h1 class="text-2xl font-bold tracking-tight">Sign in</h1>
+<x-auth-session-status class="mt-4" />
+<form method="POST" action="{{ route("login") }}" class="mt-6 space-y-5">
     @csrf
     <div>
         <x-input-label for="email" value="Email" />
-        <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" value="{{ old("email", "") }}" required autofocus autocomplete="username" />
-        <x-input-error field="email" class="mt-2" />
+        <x-text-input id="email" type="email" name="email" value="{{ old("email", "") }}" required autofocus autocomplete="username" />
+        <x-input-error field="email" />
     </div>
-    <div class="mt-4">
+    <div>
         <x-input-label for="password" value="Password" />
-        <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="current-password" />
-        <x-input-error field="password" class="mt-2" />
+        <x-text-input id="password" type="password" name="password" required autocomplete="current-password" />
+        <x-input-error field="password" />
     </div>
-    <div class="block mt-4">
-        <label for="remember_me" class="inline-flex items-center">
-            <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-            <span class="ms-2 text-sm text-gray-600">Remember me</span>
-        </label>
-    </div>
-    <div class="flex items-center justify-end mt-4">
+    <label for="remember_me" class="flex items-center gap-2.5">
+        <input id="remember_me" type="checkbox" class="size-5 rounded border-[#b9c8c1] text-go focus:ring-go/30" name="remember">
+        Remember me
+    </label>
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <x-primary-button>Sign in</x-primary-button>
         @if(canResetPassword)
-        <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route("password.request") }}">Forgot your password?</a>
+        <a class="font-semibold text-pine underline underline-offset-4" href="{{ route("password.request") }}">Forgot your password?</a>
         @endif
-        <x-primary-button class="ms-3">Log in</x-primary-button>
     </div>
 </form>
+<p class="mt-6 border-t border-line pt-5 text-soft">New here? <a class="font-semibold text-pine underline underline-offset-4" href="{{ route("register") }}">Make an account</a></p>
 @endsection

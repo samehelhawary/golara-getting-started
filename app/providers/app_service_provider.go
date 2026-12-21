@@ -14,6 +14,7 @@ import (
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/support/chrono"
 
+	"helpdesk/app/listeners"
 	"helpdesk/app/models"
 )
 
@@ -41,6 +42,9 @@ func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
 	if err := strata.UseDatabaseDefaults[*models.Ticket](models.TicketColStatus, models.TicketColPriority); err != nil {
 		return err
 	}
+
+	// The listeners of app/listeners ("golara gen events" lists them).
+	listeners.RegisterListeners(app.Events())
 
 	// Every sign-in, with the password or the "remember me" cookie,
 	// keeps the previous one in the session and stores the new one.
