@@ -55,6 +55,9 @@ git switch main                  # back to the newest episode
 | `golara dock logs -f worker` | Follow the queue worker: mail, chat messages and avatars (from episode 44) |
 | `golara dock logs -f scheduler` | Follow the scheduler: deadline warnings every minute, the morning mail on weekdays at 07:30 (from episode 48) |
 | `golara dock app schedule:test --name=morning-digest` | Send the morning mail now |
+| `golara dock app db:seed --class=StaleSeeder` | Add 120 tickets from a month ago that wait for their customer (episode 49) |
+| `golara dock app tickets:close-stale` | Close the tickets that waited more than 14 days; it asks first (`--force` doesn't) |
+| `golara dock app tinker` | Look inside the running app: `config("app.name")`, `sql("select ...")`, `find("tickets", 1)` |
 | `golara dock stop` | Stop, and keep the data |
 | `golara dock down` | Remove the containers, and keep the data (`down -v` deletes it) |
 | `golara dock app migrate` | Run a console command (`golara dock app list` shows them all) |

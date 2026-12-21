@@ -18,12 +18,13 @@ import (
 )
 
 // The tasks are in the schedule: the warnings every minute, the morning
-// mail at half past seven on weekdays.
+// mail at half past seven on weekdays, and old tickets closed at six.
 func TestTheSchedule(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App)
 	app.Command("schedule:list").
 		ExpectsOutputToContain("*  * * * *   deadline-warnings").
 		ExpectsOutputToContain("30 7 * * 1-5 morning-digest").
+		ExpectsOutputToContain("0  6 * * *   tickets:close-stale --force").
 		AssertExitCode(0)
 }
 

@@ -9,6 +9,7 @@ import (
 	"github.com/samehelhawary/golara-framework/log"
 	"github.com/samehelhawary/golara-framework/schedule"
 
+	"helpdesk/app/console/commands"
 	"helpdesk/app/desk"
 )
 
@@ -30,6 +31,7 @@ func Commands() []console.Command {
 			io.Comment(quotes[rand.IntN(len(quotes))]) //nolint:gosec // a quote, not a secret
 			return nil
 		}).Describe("Display an inspiring quote"),
+		commands.CloseStaleTickets{},
 	}
 }
 
@@ -38,6 +40,10 @@ func Commands() []console.Command {
 func Schedule(s *schedule.Schedule) {
 	// Tickets that have been in the bin for 30 days are deleted for good.
 	s.Command("model:prune").Daily()
+
+	// Tickets that waited two weeks for their customer are closed, with no
+	// one to answer the question: --force.
+	s.Command("tickets:close-stale", "--force").DailyAt("06:00").OnOneServer()
 
 	// Agents hear about their tickets half an hour before the deadline,
 	// and again when one turns late.
