@@ -5,15 +5,35 @@ import (
 	"context"
 	"time"
 
+	"github.com/samehelhawary/golara-framework/cache"
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/query"
+
+	"helpdesk/app/models"
 )
 
 // Numbers are the counts at the top of the ticket list.
 type Numbers struct {
-	Open        int64 // not solved yet
-	Late        int64 // not solved, and past their deadline
-	SolvedToday int64
+	Open        int64 `json:"open"` // not solved yet
+	Late        int64 `json:"late"` // not solved, and past their deadline
+	SolvedToday int64 `json:"solved_today"`
+}
+
+// NumbersFor is how long the desk's numbers are remembered. A new or
+// changed ticket forgets them at once (models.TicketObserver); the minute
+// is for tickets that turn late on their own.
+const NumbersFor = time.Minute
+
+// CachedNumbers returns the desk's numbers from the cache, counting them
+// when they aren't there (episode 51).
+func CachedNumbers(ctx context.Context, now time.Time) (Numbers, error) {
+	counts, err := models.TicketCounts(ctx)
+	if err != nil {
+		return Numbers{}, err
+	}
+	return cache.Remember(ctx, counts, "desk:numbers", NumbersFor, func(ctx context.Context) (Numbers, error) {
+		return CountNumbers(ctx, now)
+	})
 }
 
 // CountNumbers counts all three in one query: each sum counts the rows

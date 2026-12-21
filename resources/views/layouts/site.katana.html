@@ -31,7 +31,7 @@
     @yield("content")
 </main>
 @if(requestID(w) != "")
-<p class="mx-auto max-w-2xl px-5 pb-6 text-xs text-soft">Request {{ requestID(w) }}</p>
+<p class="mx-auto max-w-2xl px-5 pb-6 text-xs text-soft">Request {{ requestID(w) }}@if(madeIn(w) != "") · made in {{ madeIn(w) }}@endif</p>
 @endif
 </body>
 </html>

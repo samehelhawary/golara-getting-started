@@ -107,7 +107,11 @@ func LayoutsSite(w *katana.Writer, d LayoutsSiteData) error {
 	/*line layouts/site.katana.html:33*/ if /*line layouts/site.katana.html:33:4*/ requestID(w) != "" {
 		/*line layouts/site.katana.html:34*/ w.Raw("<p class=\"mx-auto max-w-2xl px-5 pb-6 text-xs text-soft\">Request ")
 		/*line layouts/site.katana.html:34:65*/ katana.Escape(w /*line layouts/site.katana.html:34:67*/, requestID(w))
-		/*line layouts/site.katana.html:34:83*/ w.Raw("</p>\n")
+		/*line layouts/site.katana.html:34:83*/ if /*line layouts/site.katana.html:34:87*/ madeIn(w) != "" {
+			/*line layouts/site.katana.html:34:103*/ w.Raw(" · made in ")
+			/*line layouts/site.katana.html:34:115*/ katana.Escape(w /*line layouts/site.katana.html:34:117*/, madeIn(w))
+		}
+		/*line layouts/site.katana.html:34:136*/ w.Raw("</p>\n")
 	}
 	/*line layouts/site.katana.html:36*/ w.Raw("</body>\n</html>\n")
 	return w.Err()

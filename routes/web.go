@@ -12,6 +12,7 @@ import (
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/vite"
 
+	"helpdesk/app/help"
 	"helpdesk/app/http/controllers"
 	"helpdesk/app/models"
 	"helpdesk/resources/views"
@@ -21,7 +22,11 @@ import (
 // They run with the "web" middleware group (sessions, cookies, CSRF).
 func Web(r *routing.Router) {
 	r.Get("/", func(c *http.Ctx) error {
-		return http.RenderView(c, 200, views.Welcome, views.WelcomeData{})
+		articles, err := help.List(c)
+		if err != nil {
+			return err
+		}
+		return http.RenderView(c, 200, views.Welcome, views.WelcomeData{Articles: articles})
 	}).As("home")
 
 	r.Get("/about", func(c *http.Ctx) error {

@@ -37,7 +37,7 @@ func (DashboardController) Show(c *http.Ctx) error {
 			// Today's new tickets, which listeners.CountTicket counts.
 			func(ctx context.Context) (desk.Opened, error) { return desk.OpenedOn(ctx, now.Format("2006-01-02")) },
 			// Open and late on the whole desk.
-			func(ctx context.Context) (desk.Numbers, error) { return desk.CountNumbers(ctx, now) },
+			func(ctx context.Context) (desk.Numbers, error) { return desk.CachedNumbers(ctx, now) },
 			// Each agent's open and late tickets.
 			func(ctx context.Context) (map[int64]desk.Load, error) { return desk.Workload(ctx, now) },
 		)

@@ -27,7 +27,7 @@ type TicketController struct{ Controller }
 // filter and the page all live in the address, so a page can be shared.
 func (TicketController) Index(c *http.Ctx) error {
 	now := chrono.Now(c)
-	numbers, err := desk.CountNumbers(c, now)
+	numbers, err := desk.CachedNumbers(c, now)
 	if err != nil {
 		return err
 	}

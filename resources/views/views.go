@@ -13,11 +13,16 @@
 package views
 
 import (
+	"fmt"
+	"time"
+
 	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/http/middleware"
 	"github.com/samehelhawary/golara-framework/katana"
 	"github.com/samehelhawary/golara-framework/routing"
+
+	appmiddleware "helpdesk/app/http/middleware"
 )
 
 // ctxOf returns the request a view renders for; nil outside a request.
@@ -54,6 +59,23 @@ func requestID(w *katana.Writer) string {
 		return middleware.RequestIDFrom(c)
 	}
 	return ""
+}
+
+// madeIn is how long the page took to make so far, for the bottom of the
+// page: "3.1 ms" (episode 51); "" outside a request.
+func madeIn(w *katana.Writer) string {
+	c := ctxOf(w)
+	if c == nil {
+		return ""
+	}
+	d, ok := appmiddleware.Took(c)
+	if !ok {
+		return ""
+	}
+	if d < 10*time.Millisecond {
+		return fmt.Sprintf("%.1f ms", float64(d.Microseconds())/1000)
+	}
+	return fmt.Sprintf("%d ms", d.Milliseconds())
 }
 
 // version is the framework version.

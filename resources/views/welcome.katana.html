@@ -1,3 +1,5 @@
+@use("helpdesk/app/help")
+@props(articles []help.Article)
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,7 +35,7 @@
 <main class="mx-auto grid max-w-[1080px] gap-14 px-5 pt-9 pb-16 md:grid-cols-[1.6fr_1fr] md:px-8">
     <section>
         <h2 class="mb-3.5 text-xl font-bold tracking-tight">What people ask most</h2>
-@foreach(helpArticles as article)
+@foreach(articles as article)
         <a href="{{ route("help.show", article.Slug) }}" class="block border-t border-line py-4.5">
             <h3 class="font-bold">{{ article.Title }}</h3>
             <p class="mt-1 text-soft">{{ article.Summary }}</p>
@@ -46,5 +48,8 @@
         <a href="{{ route("tickets.create") }}" class="button button-go h-12.5 px-6 text-base">Send a ticket</a>
     </section>
 </main>
+@if(requestID(w) != "")
+<p class="mx-auto max-w-[1080px] px-5 pb-6 text-xs text-soft md:px-8">Request {{ requestID(w) }}@if(madeIn(w) != "") · made in {{ madeIn(w) }}@endif</p>
+@endif
 </body>
 </html>

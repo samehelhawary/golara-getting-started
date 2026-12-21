@@ -168,7 +168,11 @@ func LayoutsDesk(w *katana.Writer, d LayoutsDeskData) error {
 	/*line layouts/desk.katana.html:51*/ if /*line layouts/desk.katana.html:51:4*/ requestID(w) != "" {
 		/*line layouts/desk.katana.html:52*/ w.Raw("<p class=\"mt-8 px-5 pb-6 text-xs text-soft md:px-8\">Request ")
 		/*line layouts/desk.katana.html:52:60*/ katana.Escape(w /*line layouts/desk.katana.html:52:62*/, requestID(w))
-		/*line layouts/desk.katana.html:52:78*/ w.Raw("</p>\n")
+		/*line layouts/desk.katana.html:52:78*/ if /*line layouts/desk.katana.html:52:82*/ madeIn(w) != "" {
+			/*line layouts/desk.katana.html:52:98*/ w.Raw(" · made in ")
+			/*line layouts/desk.katana.html:52:110*/ katana.Escape(w /*line layouts/desk.katana.html:52:112*/, madeIn(w))
+		}
+		/*line layouts/desk.katana.html:52:131*/ w.Raw("</p>\n")
 	}
 	/*line layouts/desk.katana.html:54*/ w.Raw("    </main>\n</div>\n<nav class=\"fixed inset-x-0 bottom-0 flex h-16 items-center justify-around bg-pine text-sm font-semibold text-mint md:hidden\">\n")
 	/*line layouts/desk.katana.html:57*/ for _, link := range /*line layouts/desk.katana.html:57:9*/ deskMenu(w) {

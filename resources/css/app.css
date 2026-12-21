@@ -56,6 +56,19 @@
     .fuse i { @apply block h-full rounded-full bg-go; }
     .fuse.soon i { @apply bg-[#d18b00]; }
     .fuse.late { @apply bg-late; }
+    /* A help article: Markdown rendered to HTML (episode 51). */
+    .article { @apply text-lg leading-relaxed proportional-nums; }
+    .article h2 { @apply mt-9 mb-2 text-xl font-bold tracking-tight; }
+    .article p, .article ul, .article ol { @apply mt-3; }
+    .article ul { @apply list-disc ps-6; }
+    .article ol { @apply list-decimal ps-6; }
+    .article li { @apply mt-1 ps-1; }
+    .article li::marker { font-variant-numeric: normal; } /* browsers give markers tabular figures: "1 ." */
+    .article a { @apply font-semibold text-go underline underline-offset-4; }
+    .article table { @apply mt-4 w-full border-collapse text-base; }
+    .article th { @apply border-b-2 border-pine py-2 pe-3 text-left; }
+    .article td { @apply border-b border-line py-2 pe-3; }
+
     .late { @apply text-late; }
     .soon { @apply text-soon; }
 

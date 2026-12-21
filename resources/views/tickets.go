@@ -107,16 +107,6 @@ func avatarStyle(name string) string {
 	return "background:" + c[0] + ";color:" + c[1]
 }
 
-// helpArticle is one answer of the help centre.
-type helpArticle struct{ Slug, Title, Summary string }
-
-// helpArticles are the answers people look for most.
-var helpArticles = []helpArticle{
-	{"damaged-parcel", "My parcel is damaged", "Take a photo before you unpack the rest. We replace or refund it."},
-	{"returns", "Returning a bike or a part", "You have 30 days. Parts must not have been ridden."},
-	{"frame-size", "Finding the right frame size", "Measure your inside leg, then use the table."},
-}
-
 // priority is one choice of the form for a new ticket.
 type priority struct{ Value, Name, Time string }
 

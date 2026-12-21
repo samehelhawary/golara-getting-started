@@ -39,6 +39,9 @@ func App() *foundation.Builder {
 			// A number for each request: in the X-Request-Id header and on
 			// every log line. First, so all the others log with it.
 			m.Prepend(middleware.RequestID(middleware.RequestIDOptions{}))
+			// When the request came in, for "made in 3.1 ms" at the bottom
+			// of the pages (episode 51). Prepended last, so it runs first.
+			m.Prepend(appmiddleware.Started)
 			// Headers that make browsers stricter with our pages.
 			m.Append(middleware.SecurityHeaders(middleware.DefaultSecurityHeaders()))
 			// Three photos of up to 5 MB each, and the form: more than the
