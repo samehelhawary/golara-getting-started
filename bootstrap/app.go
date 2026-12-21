@@ -4,11 +4,13 @@
 package bootstrap
 
 import (
+	"github.com/samehelhawary/golara-framework/contrib/apitokens"
 	"os"
 	"path/filepath"
 
 	"github.com/samehelhawary/golara-framework/errors"
 	"github.com/samehelhawary/golara-framework/foundation"
+	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/http/middleware"
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/schedule"
@@ -59,8 +61,14 @@ func App() *foundation.Builder {
 			errors.Map(h, func(err *example.NotFoundError) error {
 				return errors.HTTP(404, "Not Found").Wrap(err)
 			})
+			// The API answers in JSON, whatever the request's Accept header
+			// says: 401 with a message, not the sign-in page (episode 59).
+			http.ShouldRenderJSONWhen(h, func(c *http.Ctx, err error) bool {
+				return c.Is("api/*") || c.ExpectsJSON()
+			})
 		}).
 		WithCommands(routes.Commands()...).
+		WithCommands(apitokens.Commands()...). // make:tokens-table, tokens:prune
 		// Who may listen to the private channels, and /broadcasting/auth.
 		WithBroadcasting(routes.Channels).
 		WithSchedule(func(s *schedule.Schedule) {

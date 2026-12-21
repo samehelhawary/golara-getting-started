@@ -79,6 +79,25 @@ git switch main                  # back to the newest episode
 | <http://localhost:9001/rustfs/console/> | The files on S3 (from episode 39): user `golara`, password `password` |
 | `ws://localhost:8080` | The WebSocket server (from episode 54): the agents' pages hear about new tickets; `GET /up` answers 200 |
 
+### The customers' API (from episode 59)
+
+A customer's own program reads and writes their tickets with a token. Ask for one with the customer's email and password:
+
+```sh
+curl -X POST localhost:8000/api/tokens -H "Content-Type: application/json" \
+  -d '{"email":"ada.lovelace@example.com","password":"a long bike ride","device_name":"my shop"}'
+# {"token":"1|..."}: shown this once; only its hash is kept
+curl localhost:8000/api/tickets -H "Authorization: Bearer 1|..."
+```
+
+| Route | What it does |
+|---|---|
+| `POST /api/tokens` | A token for `email`, `password` and `device_name`; five tries a minute |
+| `GET /api/tickets` | The customer's tickets, newest first, 20 a page (`?page=2`) |
+| `POST /api/tickets` | Open a ticket: `subject`, `message`, `priority` |
+| `GET /api/tickets/{id}` | One ticket with its conversation |
+| `POST /api/tickets/{id}/replies` | Answer on it: `message` |
+
 `database/samples/customers.csv` holds 10,000 made-up customers to try the import with (from episode 46): sign in as Margaret Hamilton, the admin (`margaret.hamilton@northlight.test`, password `password`, as for every seeded colleague), and open Team, then Import customers.
 
 Is a port already in use on your computer? Set another one in `.env`, such as
