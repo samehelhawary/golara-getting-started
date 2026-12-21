@@ -97,6 +97,9 @@ curl localhost:8000/api/tickets -H "Authorization: Bearer 1|..."
 | `POST /api/tickets` | Open a ticket: `subject`, `message`, `priority` |
 | `GET /api/tickets/{id}` | One ticket with its conversation |
 | `POST /api/tickets/{id}/replies` | Answer on it: `message` |
+| `DELETE /api/tokens/current` | The program revokes its own token (from episode 60) |
+
+From episode 60, customers also make tokens on their profile page (<http://localhost:8000/profile#tokens>): a name, **Read** or **Read and write**, and when it stops working. A read-only token gets 403 when it writes. The token is shown once, and starts with `porter_`. Expired tokens leave the table a day later (`tokens:prune-expired`, daily).
 
 `database/samples/customers.csv` holds 10,000 made-up customers to try the import with (from episode 46): sign in as Margaret Hamilton, the admin (`margaret.hamilton@northlight.test`, password `password`, as for every seeded colleague), and open Team, then Import customers.
 

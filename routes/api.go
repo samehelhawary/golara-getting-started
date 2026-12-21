@@ -22,10 +22,15 @@ func API(r *routing.Router) {
 	// The customer's tickets, for a request with a token: Authorization:
 	// Bearer <token>. {id}, not {ticket}: the web routes bind {ticket} to
 	// any ticket, and the API looks only among the customer's own.
+	// What a token may do (episode 60): reading needs tickets:read, and
+	// writing tickets:write. A token without it gets 403.
 	r.Group(func(r *routing.Router) {
-		r.Get("/tickets", api.TicketController{}.Index).As("index")
-		r.Post("/tickets", api.TicketController{}.Store).As("store")
-		r.Get("/tickets/{id}", api.TicketController{}.Show).WhereNumber("id").As("show")
-		r.Post("/tickets/{id}/replies", api.TicketController{}.Reply).WhereNumber("id").As("replies")
+		r.Get("/tickets", api.TicketController{}.Index).Middleware("abilities:tickets:read").As("index")
+		r.Post("/tickets", api.TicketController{}.Store).Middleware("abilities:tickets:write").As("store")
+		r.Get("/tickets/{id}", api.TicketController{}.Show).WhereNumber("id").Middleware("abilities:tickets:read").As("show")
+		r.Post("/tickets/{id}/replies", api.TicketController{}.Reply).WhereNumber("id").Middleware("abilities:tickets:write").As("replies")
 	}, routing.As("api.tickets."), routing.Middleware("auth:tokens"))
+
+	// A program that is done revokes its own token.
+	r.Delete("/tokens/current", api.TokenController{}.Destroy).Middleware("auth:tokens").As("api.tokens.destroy")
 }

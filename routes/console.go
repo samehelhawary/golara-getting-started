@@ -46,6 +46,9 @@ func Schedule(s *schedule.Schedule) {
 	// Tickets that have been in the bin for 30 days are deleted for good.
 	s.Command("model:prune").Daily()
 
+	// API tokens that expired a day ago leave the table (episode 60).
+	s.Command("tokens:prune-expired", "--hours=24").Daily()
+
 	// Tickets that waited two weeks for their customer are closed, with no
 	// one to answer the question: --force.
 	s.Command("tickets:close-stale", "--force").DailyAt("06:00").OnOneServer()
