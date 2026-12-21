@@ -7,6 +7,7 @@ import (
 	"github.com/samehelhawary/golara-framework/contrib/apitokens"
 	"os"
 	"path/filepath"
+	"slices"
 
 	"github.com/samehelhawary/golara-framework/errors"
 	"github.com/samehelhawary/golara-framework/foundation"
@@ -57,6 +58,13 @@ func App() *foundation.Builder {
 			m.WebAppend(appmiddleware.LeaveBridge)
 			// The language of each page: English or Arabic (episode 67).
 			m.WebAppend(lang.SetLocale)
+			// The shop of each request (episode 69). It must run before
+			// route model binding, which looks tickets up with the shop's
+			// scope: "shop" goes before "bindings" in the priority list.
+			m.Alias("shop", func([]string) http.Middleware { return appmiddleware.SetShop })
+			m.Priority(slices.Insert(routing.DefaultPriority(), slices.Index(routing.DefaultPriority(), routing.MiddlewareBindings), "shop")...)
+			m.WebAppend("shop")
+			m.APIAppend("shop")
 
 			// Tell the browser about the CSS and fonts of a page in a
 			// header, so it can fetch them before it reads the HTML.

@@ -8,12 +8,10 @@ import (
 
 	"github.com/samehelhawary/golara-framework/http/middleware"
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 func TestTheExportIsComplete(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase()) // for the signed-in user
+	app := newApp(t, gtest.RefreshDatabase()) // for the signed-in user
 	signIn(t, app)
 	app.Get("/tickets/export").AssertRedirect("/confirm-password")
 	// As if the password was typed a moment ago.
@@ -36,7 +34,7 @@ func TestTheExportIsComplete(t *testing.T) {
 }
 
 func TestATicketAsPageAndAsJSON(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 
 	app.Seed("StorySeeder")

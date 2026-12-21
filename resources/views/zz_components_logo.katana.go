@@ -87,7 +87,9 @@ func ComponentsLogo(w *katana.Writer, d ComponentsLogoData) error {
 	/*line components/logo.katana.html:4:4*/ katana.Escape(w /*line components/logo.katana.html:4:6*/, katana.Config(w, "app.name"))
 	/*line components/logo.katana.html:4:28*/ w.Raw("\n")
 	/*line components/logo.katana.html:5*/ if /*line components/logo.katana.html:5:4*/ shop {
-		/*line components/logo.katana.html:6*/ w.Raw("    <small class=\"hidden border-s ps-3 text-base font-medium tracking-normal opacity-80 sm:inline\">Northlight Bikes</small>\n")
+		/*line components/logo.katana.html:6*/ w.Raw("    <small class=\"hidden border-s ps-3 text-base font-medium tracking-normal opacity-80 sm:inline\">")
+		/*line components/logo.katana.html:6:99*/ katana.Escape(w /*line components/logo.katana.html:6:101*/, shopName(w))
+		/*line components/logo.katana.html:6:116*/ w.Raw("</small>\n")
 	}
 	/*line components/logo.katana.html:8*/ w.Raw("</a>\n")
 	return w.Err()

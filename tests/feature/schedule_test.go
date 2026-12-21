@@ -14,13 +14,12 @@ import (
 	appmail "helpdesk/app/mail"
 	"helpdesk/app/models"
 	"helpdesk/app/notifications"
-	"helpdesk/bootstrap"
 )
 
 // The tasks are in the schedule: the warnings every minute, the morning
 // mail at half past seven on weekdays, and old tickets closed at six.
 func TestTheSchedule(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := newApp(t)
 	app.Command("schedule:list").
 		ExpectsOutputToContain("*  * * * *   deadline-warnings").
 		ExpectsOutputToContain("30 7 * * 1-5 morning-digest").
@@ -32,7 +31,7 @@ func TestTheSchedule(t *testing.T) {
 // again when it turns late: each warning once. A new deadline earns new
 // warnings.
 func TestAgentsHearAboutDeadlines(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	sent := gtest.FakeNotifications(app)
 	app.Seed("StorySeeder")
 	ctx := app.Context()
@@ -81,7 +80,7 @@ func TestAgentsHearAboutDeadlines(t *testing.T) {
 
 // The morning mail lists an agent's tickets due today, late ones marked.
 func TestTheMorningDigest(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	mails := gtest.FakeMail(app)
 	app.Seed("StorySeeder")
 	now := app.FreezeTime()

@@ -10,11 +10,10 @@ import (
 
 	"helpdesk/app/desk"
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 func TestTheNumbersOfTheDesk(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	ctx := app.Context()
 	now := chrono.Now(ctx) // the app's clock, in the app's time zone
@@ -40,7 +39,7 @@ func TestTheNumbersOfTheDesk(t *testing.T) {
 }
 
 func TestATicketAndItsCustomerAreSavedTogether(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 
 	ctx := app.Context()
 	conn, err := app.DB().Connection()
@@ -70,7 +69,7 @@ func TestATicketAndItsCustomerAreSavedTogether(t *testing.T) {
 }
 
 func TestANewTicketGetsTheDefaults(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	ctx := app.Context()
 
 	saved, err := desk.OpenTicket(ctx, desk.NewTicket{Email: "ada@example.com", Subject: "Bent wheel", Due: time.Now()})

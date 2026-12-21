@@ -19,5 +19,5 @@ func (StatusController) Show(c *http.Ctx) error {
 	if err != nil {
 		return err
 	}
-	return bridge.Render(c, "Status", bridge.Props{"status": s})
+	return bridge.Render(c, "Status", bridge.Props{"status": s, "shop": desk.ShopName(c)})
 }

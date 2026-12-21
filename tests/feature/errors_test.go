@@ -9,12 +9,10 @@ import (
 	"github.com/samehelhawary/golara-framework/routing"
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 func TestFriendlyErrorPages(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(),
+	app := newApp(t, gtest.RefreshDatabase(),
 		gtest.Config("app.debug", false), // as in production
 		gtest.Builder(func(b *foundation.Builder) {
 			b.WithRouting(func(r *routing.Router) {

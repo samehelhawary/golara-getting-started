@@ -4,12 +4,10 @@ import (
 	"testing"
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 func TestEachRequestHasANumber(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 
 	res := app.Get("/tickets").AssertOk().AssertHeader("X-Frame-Options", "SAMEORIGIN")

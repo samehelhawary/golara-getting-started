@@ -12,6 +12,7 @@ import (
 
 	"helpdesk/app/console/commands"
 	"helpdesk/app/desk"
+	"helpdesk/app/tenant"
 )
 
 // quotes are what inspire prints.
@@ -33,6 +34,7 @@ func Commands() []console.Command {
 			return nil
 		}).Describe("Display an inspiring quote"),
 		commands.CloseStaleTickets{},
+		commands.ReportDays{},
 		commands.LookUpCustomers{},
 		commands.PrintTickets{},
 		commands.WatchTakes{},
@@ -53,21 +55,29 @@ func Schedule(s *schedule.Schedule) {
 	// Tickets that waited two weeks for their customer are closed, with no
 	// one to answer the question: --force.
 	s.Command("tickets:close-stale", "--force").DailyAt("06:00").OnOneServer()
+	// Yesterday's numbers into the reporting database (episode 69).
+	s.Command("reports:days").DailyAt("00:15").OnOneServer()
 
 	// Agents hear about their tickets half an hour before the deadline,
 	// and again when one turns late.
+	// Each shop in turn (episode 69): outside a request there is no shop,
+	// and the tickets' scope finds nothing without one.
 	s.Call(func(ctx context.Context) error {
-		n, err := desk.WarnDeadlines(ctx)
-		if n > 0 {
-			log.Info(ctx, "deadline warnings sent", "count", n)
-		}
-		return err
+		return tenant.Each(ctx, func(ctx context.Context, shop string) error {
+			n, err := desk.WarnDeadlines(ctx)
+			if n > 0 {
+				log.Info(ctx, "deadline warnings sent", "count", n, "shop", shop)
+			}
+			return err
+		})
 	}).Name("deadline-warnings").EveryMinute().WithoutOverlapping(5 * time.Minute).OnOneServer()
 
 	// Each agent's morning mail, before the shop opens at 8.
 	s.Call(func(ctx context.Context) error {
-		n, err := desk.SendDigests(ctx)
-		log.Info(ctx, "digests queued", "count", n)
-		return err
+		return tenant.Each(ctx, func(ctx context.Context, shop string) error {
+			n, err := desk.SendDigests(ctx)
+			log.Info(ctx, "digests queued", "count", n, "shop", shop)
+			return err
+		})
 	}).Name("morning-digest").Weekdays().DailyAt("07:30").OnOneServer()
 }

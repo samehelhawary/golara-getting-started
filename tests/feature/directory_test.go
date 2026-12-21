@@ -10,7 +10,6 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 // withDirectory gives the test a directory to call; FakeHTTP answers for it.
@@ -38,7 +37,7 @@ func customerByEmail(t *testing.T, app *gtest.App, email string) *models.Custome
 
 // A new customer's company and time zone come from the directory.
 func TestTheDirectoryFillsInANewCustomer(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withDirectory)
+	app := newApp(t, gtest.RefreshDatabase(), withDirectory)
 	app.Seed("StorySeeder")
 	directory := gtest.FakeHTTP(app, client.FakeMap{
 		"directory.test/v1/people/lena.berg@example.com": client.ResponseOf(person("lena.berg@example.com", "Lena Berg", "Fjord Fietsen", "Europe/Berlin")),
@@ -62,7 +61,7 @@ func TestTheDirectoryFillsInANewCustomer(t *testing.T) {
 // The directory is down: the ticket still arrives, and its page works;
 // the lookup is tried again later.
 func TestTheTicketArrivesWhileTheDirectoryIsDown(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withDirectory)
+	app := newApp(t, gtest.RefreshDatabase(), withDirectory)
 	app.Seed("StorySeeder")
 	sleeps := gtest.FakeSleep(app)
 	gtest.FakeHTTP(app, client.FakeMap{"directory.test/*": context.DeadlineExceeded})
@@ -82,7 +81,7 @@ func TestTheTicketArrivesWhileTheDirectoryIsDown(t *testing.T) {
 // The command asks about many customers at once. An address the directory
 // doesn't know is looked up too, and a busy answer is tried again.
 func TestTheCommandLooksUpEveryCustomer(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withDirectory)
+	app := newApp(t, gtest.RefreshDatabase(), withDirectory)
 	app.Seed("StorySeeder")
 	gtest.FakeSleep(app)
 	gtest.FakeHTTP(app, client.FakeMap{

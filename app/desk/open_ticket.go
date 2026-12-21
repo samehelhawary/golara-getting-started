@@ -55,7 +55,7 @@ func OpenTicket(ctx context.Context, t NewTicket) (*models.Ticket, error) {
 		}
 		// The mail, the chat room and the count listen. They hear it
 		// after the commit (TicketOpened.ShouldDispatchAfterCommit).
-		if err := gevents.Dispatch(ctx, events.TicketOpened{TicketID: ticket.ID}); err != nil {
+		if err := gevents.Dispatch(ctx, events.TicketOpened{TicketID: ticket.ID, ShopID: ticket.ShopID}); err != nil {
 			return err
 		}
 		if t.Message == "" {

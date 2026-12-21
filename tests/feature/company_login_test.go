@@ -8,7 +8,6 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 // signInWith runs the sign-in with a faked account: the redirect to the
@@ -22,7 +21,7 @@ func signInWith(t *testing.T, app *gtest.App, account *social.User) *gtest.Respo
 
 // Grace signs in with the company account: the same user, now linked.
 func TestTheCompanyAccountSignsInAnAgent(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	ctx := app.Context()
 	grace, err := strata.Query[*models.User](ctx).Where(models.UserColName, "Grace Hopper").FirstOrFail(ctx)
@@ -39,7 +38,7 @@ func TestTheCompanyAccountSignsInAnAgent(t *testing.T) {
 
 // A new colleague joins the desk at their first sign-in.
 func TestANewColleagueBecomesAnAgent(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 
 	signInWith(t, app, &social.User{Provider: "oidc", ID: "annie.easley", Name: "Annie Easley",
 		Email: "annie.easley@northlight.test", EmailVerified: true}).AssertRedirect("/dashboard")
@@ -51,7 +50,7 @@ func TestANewColleagueBecomesAnAgent(t *testing.T) {
 // The company sign-in can't take over a customer account whose address it
 // did not verify.
 func TestAnUnverifiedAddressIsRefused(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	user := customerAccount(t, app, "ada.lovelace@example.com")
 
 	signInWith(t, app, &social.User{Provider: "oidc", ID: "x", Email: user.Email}).AssertRedirect("/login")

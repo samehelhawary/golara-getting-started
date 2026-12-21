@@ -4,13 +4,11 @@ import (
 	"testing"
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 // One ticket, from new to solved, through the resource pages.
 func TestATicketFromNewToSolved(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 
@@ -45,7 +43,7 @@ func TestATicketFromNewToSolved(t *testing.T) {
 }
 
 func TestAnEditNeedsASubject(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 	ticket := ticketURL(t, app, "Front wheel arrived bent")

@@ -11,13 +11,12 @@ import (
 	"golang.org/x/crypto/bcrypt"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
 // A reset link works once.
 func TestAResetLinkWorksOnce(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	sent := gtest.FakeNotifications(app)
 	user, err := factories.UserFactory.CreateOne(app.Context())
 	if err != nil {
@@ -50,7 +49,7 @@ func TestAResetLinkWorksOnce(t *testing.T) {
 // A password hashed with fewer rounds than the app uses now is hashed
 // again when its owner signs in.
 func TestPasswordsAreRehashedAtTheLogin(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), gtest.Config("hashing.bcrypt.rounds", 5))
+	app := newApp(t, gtest.RefreshDatabase(), gtest.Config("hashing.bcrypt.rounds", 5))
 	ctx := app.Context()
 	old, err := bcrypt.GenerateFromPassword([]byte("three green bikes"), 4)
 	if err != nil {

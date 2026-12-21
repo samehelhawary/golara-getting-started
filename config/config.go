@@ -9,12 +9,30 @@
 package config
 
 import (
+	"errors"
+	"io/fs"
+	"os"
+	"path/filepath"
+
 	"github.com/samehelhawary/golara-framework/config"
 	"github.com/samehelhawary/golara-framework/config/env"
 )
 
 // Configure sets application-specific configuration values.
 func Configure(r *config.Repository) error {
+	// The reporting database (episode 69): the managers' reports, apart
+	// from the desk's own tables. A SQLite file, made the first time.
+	reporting := env.String("REPORTING_DB_DATABASE", "database/reporting.sqlite")
+	if err := sqliteFile(reporting); err != nil {
+		return err
+	}
+	if err := r.Set("database.connections.reporting", map[string]any{
+		"driver":   "sqlite",
+		"database": reporting,
+	}); err != nil {
+		return err
+	}
+
 	// Where customers can write when they cannot send a ticket.
 	if err := r.Set("support.address", env.String("SUPPORT_ADDRESS", "help@example.com")); err != nil {
 		return err
@@ -76,4 +94,19 @@ func Configure(r *config.Repository) error {
 		},
 		"password_timeout": 10800,
 	})
+}
+
+// sqliteFile makes an empty SQLite database file if there is none yet:
+// migrate creates the default connection's file only.
+func sqliteFile(path string) error {
+	if path == ":memory:" {
+		return nil
+	}
+	if _, err := os.Stat(path); err == nil || !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(path, nil, 0o644) //nolint:gosec // a database file, as migrate makes it
 }

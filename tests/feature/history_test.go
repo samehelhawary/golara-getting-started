@@ -7,11 +7,10 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 func TestTheHistoryTellsWhoChangedTheStatus(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	ctx := app.Context()
 	grace, err := strata.Query[*models.User](ctx).Where(models.UserColName, "Grace Hopper").FirstOrFail(ctx)
@@ -26,7 +25,7 @@ func TestTheHistoryTellsWhoChangedTheStatus(t *testing.T) {
 }
 
 func TestOnlyRealChangesMakeHistory(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder", "TicketSeeder") // the seeder mutes model events
 	app.AssertDatabaseCount("ticket_events", 0)
 
@@ -40,7 +39,7 @@ func TestOnlyRealChangesMakeHistory(t *testing.T) {
 
 // A ticket without history says so, instead of an empty list.
 func TestNoHistoryYet(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 	app.Get(ticketURL(t, app, "Front wheel arrived bent")).AssertOk().AssertSee("No changes yet.")

@@ -8,6 +8,7 @@ import (
 
 	"helpdesk/app/enums"
 	"helpdesk/app/models"
+	"helpdesk/app/tenant"
 )
 
 // subjects are what the busy week is about; none is a subject of the
@@ -26,6 +27,7 @@ var TicketFactory = factory.New(func(f *factory.F) *models.Ticket {
 	now := chrono.Now(f.Context())
 	created := now.Add(-time.Duration(f.IntRange(10, 60*24*3)) * time.Minute)
 	t := &models.Ticket{
+		ShopID:   shopOf(f),
 		Subject:  f.RandomString(subjects),
 		Priority: pick(f, enums.PriorityLow, enums.PriorityNormal, enums.PriorityNormal, enums.PriorityNormal, enums.PriorityHigh, enums.PriorityUrgent),
 		Status:   pick(f, enums.StatusNew, enums.StatusOpen, enums.StatusOpen, enums.StatusWaiting),
@@ -44,3 +46,12 @@ var TicketFactory = factory.New(func(f *factory.F) *models.Ticket {
 
 // pick is one of the values, at random; repeat a value to make it likelier.
 func pick[T any](f *factory.F, values ...T) T { return values[f.IntN(len(values))] }
+
+// shopOf is the shop of the factory's context (episode 69), Northlight
+// without one: seeders and tests make Northlight's rows unless they say.
+func shopOf(f *factory.F) int64 {
+	if id, ok := tenant.ShopID(f.Context()); ok {
+		return id
+	}
+	return tenant.Northlight
+}

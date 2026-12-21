@@ -5,12 +5,10 @@ import (
 
 	"github.com/samehelhawary/golara-framework/database/schema"
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 func TestTheTicketTables(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase()) // runs every migration
+	app := newApp(t, gtest.RefreshDatabase()) // runs every migration
 	ctx := app.Context()
 	conn, err := app.DB().Connection()
 	if err != nil {

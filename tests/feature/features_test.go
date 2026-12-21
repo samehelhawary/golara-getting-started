@@ -10,14 +10,13 @@ import (
 
 	"helpdesk/app/desk"
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
 // With the flag, an agent sees suggested replies for the ticket; without
 // it, nothing changes.
 func TestSuggestedRepliesBehindTheFlag(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	ticket, agent := bentWheel(t, app)
 	app.ActingAs(agent)
@@ -32,7 +31,7 @@ func TestSuggestedRepliesBehindTheFlag(t *testing.T) {
 
 // The first check decides, and the database keeps it. Customers never get it.
 func TestTheFirstCheckDecides(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	ctx := app.Context()
 	agent, err := factories.UserFactory.CreateOne(ctx, "agent")
 	if err != nil {
@@ -57,7 +56,7 @@ func TestTheFirstCheckDecides(t *testing.T) {
 // A manager turns it on for one agent, then for the whole desk team,
 // without a deploy.
 func TestManagersTurnItOn(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	ctx := app.Context()
 	agents, err := factories.UserFactory.Count(3).Create(ctx, "agent")
 	if err != nil {

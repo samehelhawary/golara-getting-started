@@ -8,17 +8,17 @@ import { minutes } from '@/Pages/Manager/Dashboard';
 const time = (iso) => iso.slice(11, 16);
 const day = (iso, opts) => new Date(iso).toLocaleDateString('en-GB', { timeZone: 'UTC', ...opts });
 
-function Logo() {
+function Logo({ shop }) {
     return (
         <a href="/" className="flex items-center gap-3 text-xl font-bold tracking-tight whitespace-nowrap text-pine">
             <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true"><rect x="3" y="24" width="26" height="4.5" rx="2.2" fill="currentColor" /><path d="M6 21.5a10 10 0 0 1 20 0z" fill="#f0c35a" /><rect x="14.2" y="5" width="3.6" height="7.5" rx="1.8" fill="currentColor" /></svg>
             Porter
-            <small className="hidden border-s ps-3 text-base font-medium tracking-normal opacity-80 sm:inline">Northlight Bikes</small>
+            <small className="hidden border-s ps-3 text-base font-medium tracking-normal opacity-80 sm:inline">{shop}</small>
         </a>
     );
 }
 
-export default function Status({ status }) {
+export default function Status({ status, shop }) {
     // A partial reload each minute: open or closed, and the numbers.
     useEffect(() => {
         const timer = setInterval(() => router.reload({ only: ['status'] }), 60000);
@@ -32,7 +32,7 @@ export default function Status({ status }) {
             <Head title="How we're doing" />
             {/* The site's header, as on the Katana pages: plain links, full page loads. */}
             <header className="flex h-16 items-center justify-between border-b border-line px-5 md:h-[72px] md:px-12">
-                <Logo />
+                <Logo shop={shop} />
                 <nav className="flex items-center gap-6 font-semibold">
                     <a href="/" className="hidden sm:inline">Help centre</a>
                     <a href="/status" className="hidden md:inline" aria-current="page">Status</a>
@@ -41,7 +41,7 @@ export default function Status({ status }) {
             </header>
             <main className="mx-auto max-w-2xl px-5 py-8 md:py-10">
                 <h1 className="text-3xl font-bold tracking-tight">How we're doing</h1>
-                <p className="mt-1 text-soft">The Northlight Bikes support team, right now. This page updates itself every minute you have it open.</p>
+                <p className="mt-1 text-soft">The {shop} support team, right now. This page updates itself every minute you have it open.</p>
 
                 <section className="mt-6 flex items-center gap-4 rounded-xl bg-pine px-5 py-5 text-white">
                     <span className={`size-3.5 shrink-0 rounded-full ring-4 ${status.open_now ? 'bg-[#5fd3a6] ring-[#5fd3a6]/25' : 'bg-brass ring-brass/25'}`} aria-hidden="true" />

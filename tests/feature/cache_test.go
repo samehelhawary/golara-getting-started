@@ -11,13 +11,12 @@ import (
 	"helpdesk/app/enums"
 	"helpdesk/app/help"
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 // The help centre reads its articles from resources/help: the list on the
 // home page, and each article in full.
 func TestTheHelpCentre(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := newApp(t)
 
 	app.Get("/").AssertOk().AssertSeeInOrder("Finding the right frame size", "My parcel is damaged", "Returning a bike or a part")
 	app.Get("/help/returns").AssertOk().
@@ -32,7 +31,7 @@ func TestTheHelpCentre(t *testing.T) {
 // An article is read and rendered once, then comes from the cache until
 // the help tag is flushed.
 func TestArticlesAreRemembered(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := newApp(t)
 	ctx := app.Context()
 	app.Get("/help/returns").AssertOk()
 
@@ -59,7 +58,7 @@ func TestArticlesAreRemembered(t *testing.T) {
 // The desk's numbers come from the cache, and a new ticket forgets them:
 // the next page counts again.
 func TestTheNumbersStayRight(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	app.Seed("StorySeeder")
 	signIn(t, app)
@@ -69,7 +68,7 @@ func TestTheNumbersStayRight(t *testing.T) {
 	}
 	app.Get("/tickets").AssertOk().AssertSeeHTML("<dt>Open</dt><dd x-text=\"n.open\">" + itoa(before.Open) + "</dd>")
 	counts, _ := models.TicketCounts(app.Context())
-	if _, found, _ := cache.Get[desk.Numbers](app.Context(), counts, "desk:numbers"); !found {
+	if _, found, _ := cache.Get[desk.Numbers](app.Context(), counts, "desk:numbers:1"); !found { // Northlight's (episode 69)
 		t.Fatal("the numbers were not cached")
 	}
 

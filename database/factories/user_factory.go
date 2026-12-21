@@ -38,6 +38,7 @@ var UserFactory = factory.New(func(f *factory.F) *models.User {
 		Password:        password,
 		Remember:        &token,
 		Role:            enums.RoleCustomer,
+		ShopID:          shopOf(f),
 	}
 }).Define("unverified", func(m *models.User) {
 	// The model's email address is not verified.

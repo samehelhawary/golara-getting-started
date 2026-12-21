@@ -7,8 +7,6 @@ import (
 
 	"github.com/samehelhawary/golara-framework/http/client"
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 // A bad day: the chat tool is down for every attempt of an urgent ticket's
@@ -17,7 +15,7 @@ import (
 // sends it once the chat tool is back. The jobs go through the database
 // queue and a real worker, and the clock moves between the attempts.
 func TestTheRoomHearsAfterABadDay(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withRoom,
+	app := newApp(t, gtest.RefreshDatabase(), withRoom,
 		gtest.Config("queue.default", "database"),
 		gtest.Config("queue.failed.driver", "database-uuids"))
 	gtest.FakeMail(app)
@@ -51,7 +49,7 @@ func TestTheRoomHearsAfterABadDay(t *testing.T) {
 // Two avatars of one person never run at once: while one holds the lock,
 // the other is put back for five seconds, then runs.
 func TestOneAvatarAtATime(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(),
+	app := newApp(t, gtest.RefreshDatabase(),
 		gtest.Config("queue.default", "database"))
 	gtest.FakeStorage(app, "local")
 	gtest.FakeStorage(app, "public")

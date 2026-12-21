@@ -2,6 +2,7 @@ package desk
 
 import (
 	"context"
+	"strconv"
 
 	"github.com/samehelhawary/golara-framework/cache"
 	"github.com/samehelhawary/golara-framework/database/strata"
@@ -12,6 +13,7 @@ import (
 
 	"helpdesk/app/enums"
 	"helpdesk/app/models"
+	"helpdesk/app/tenant"
 )
 
 // FindOpened loads a new ticket and its customer for the listeners of
@@ -45,7 +47,12 @@ func DueText(ticket *models.Ticket) string {
 }
 
 // openedKey is the cache key of a day's count of new tickets.
-func openedKey(day string, p enums.Priority) string { return "tickets:opened:" + day + ":" + string(p) }
+//
+// Each shop counts apart (episode 69): the key starts with the shop.
+func openedKey(ctx context.Context, day string, p enums.Priority) string {
+	shop, _ := tenant.ShopID(ctx)
+	return "tickets:opened:" + strconv.FormatInt(shop, 10) + ":" + day + ":" + string(p)
+}
 
 // CountOpened adds a new ticket to today's count of its priority.
 func CountOpened(ctx context.Context, ticket *models.Ticket) error {
@@ -53,7 +60,7 @@ func CountOpened(ctx context.Context, ticket *models.Ticket) error {
 	if err != nil {
 		return err
 	}
-	_, err = repo.Increment(ctx, openedKey(chrono.Now(ctx).Format("2006-01-02"), ticket.Priority), 1)
+	_, err = repo.Increment(ctx, openedKey(ctx, chrono.Now(ctx).Format("2006-01-02"), ticket.Priority), 1)
 	return err
 }
 
@@ -71,7 +78,7 @@ func OpenedOn(ctx context.Context, day string) (Opened, error) {
 		return o, err
 	}
 	for _, p := range enums.Priorities {
-		n, _, err := cache.Get[int](ctx, repo, openedKey(day, p))
+		n, _, err := cache.Get[int](ctx, repo, openedKey(ctx, day, p))
 		if err != nil {
 			return o, err
 		}

@@ -22,7 +22,7 @@
 </dl>
 <p class="mt-2 flex items-center gap-1.5 text-xs text-soft" x-cloak x-show="state !== ''" aria-live="polite"><span class="size-2 rounded-full" :class="state === 'live' ? 'bg-go' : 'bg-line'"></span><span x-text="state === 'live' ? 'Live' : 'Reconnecting…'"></span></p>
 </div>
-<div x-data="liveList()">
+<div x-data="liveList({{ ticketsShop(w) }})">
 <form method="GET" action="{{ route("tickets.index") }}" role="search" class="mt-4 flex flex-wrap gap-2.5">
     <label class="min-w-0 flex-[1_1_260px]"><span class="sr-only">Search</span>
         <input type="search" name="q" value="{{ filter.Search }}" placeholder="Subject, customer or number" class="field mt-0 h-11">

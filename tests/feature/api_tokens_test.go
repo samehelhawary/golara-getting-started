@@ -10,12 +10,11 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/desk"
-	"helpdesk/bootstrap"
 )
 
 // A customer makes a token on their profile; it is shown once.
 func TestACustomerMakesATokenForAProgram(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	ada := customerAccount(t, app, "ada.lovelace@example.com")
 	app.ActingAs(ada)
@@ -43,7 +42,7 @@ func TestACustomerMakesATokenForAProgram(t *testing.T) {
 
 // A read-only token may look, but not write.
 func TestAReadOnlyTokenMayLookButNotWrite(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	ada := customerAccount(t, app, "ada.lovelace@example.com")
 	nt, err := apitokens.CreateToken(app.Context(), ada, "My shop", desk.Abilities(false), apitokens.CreateOptions{})
@@ -63,7 +62,7 @@ func TestAReadOnlyTokenMayLookButNotWrite(t *testing.T) {
 
 // A token stops working when it expires, and when it is revoked.
 func TestATokenStopsWorking(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	ada := customerAccount(t, app, "ada.lovelace@example.com")
 	ctx := app.Context()
@@ -82,7 +81,7 @@ func TestATokenStopsWorking(t *testing.T) {
 
 // Nobody revokes someone else's token, even knowing its number.
 func TestNobodyRevokesSomeoneElsesToken(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	ada := customerAccount(t, app, "ada.lovelace@example.com")
 	mary := customerAccount(t, app, "mary.jackson@example.com")

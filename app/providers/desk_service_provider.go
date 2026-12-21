@@ -6,7 +6,9 @@ import (
 	"github.com/samehelhawary/golara-framework/foundation"
 
 	"helpdesk/app/desk"
+	"helpdesk/app/models"
 	"helpdesk/app/pdf"
+	"helpdesk/app/tenant"
 )
 
 // DeskServiceProvider registers the help desk's own services (episode 66):
@@ -22,8 +24,12 @@ func (DeskServiceProvider) Register(ctx context.Context, app *foundation.App) er
 	return pdf.RegisterDI(app.Container())
 }
 
-// Boot defines the desk's feature flags (episode 68).
+// Boot defines the desk's feature flags (episode 68) and scopes the
+// tickets to the shop (episode 69).
 func (DeskServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
 	desk.DefineFeatures(app.Features())
+	// Every ticket query sees only the request's shop (episode 69).
+	tenant.Scope[*models.Ticket]()
+	tenant.Scope[*models.DayReport]() // in the reporting database: the scope works there too
 	return nil
 }

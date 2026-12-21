@@ -80,7 +80,9 @@ func MailTicketReceived(w *katana.Writer, d MailTicketReceivedData) error {
 		__m2 := w.Mark()
 		/*line mail/ticket-received.katana.html:3*/ w.Raw("# Thanks, ")
 		/*line mail/ticket-received.katana.html:3:10*/ katana.Escape(w /*line mail/ticket-received.katana.html:3:12*/, name)
-		/*line mail/ticket-received.katana.html:3:20*/ w.Raw("\n\nWe got your ticket and a person from Northlight Bikes will answer it.\n\n")
+		/*line mail/ticket-received.katana.html:3:20*/ w.Raw("\n\nWe got your ticket and a person from ")
+		/*line mail/ticket-received.katana.html:5:37*/ katana.Escape(w /*line mail/ticket-received.katana.html:5:39*/, shopName(w))
+		/*line mail/ticket-received.katana.html:5:54*/ w.Raw(" will answer it.\n\n")
 		/*line mail/ticket-received.katana.html:7*/ {
 			var __c3 katana.Component
 			__m4 := w.Mark()
@@ -107,7 +109,9 @@ func MailTicketReceived(w *katana.Writer, d MailTicketReceivedData) error {
 				return err
 			}
 		}
-		/*line mail/ticket-received.katana.html:17*/ w.Raw("\nPorter, the Northlight Bikes help desk\n")
+		/*line mail/ticket-received.katana.html:17*/ w.Raw("\nPorter, the ")
+		/*line mail/ticket-received.katana.html:18:12*/ katana.Escape(w /*line mail/ticket-received.katana.html:18:14*/, shopName(w))
+		/*line mail/ticket-received.katana.html:18:29*/ w.Raw(" help desk\n")
 		/*line mail/ticket-received.katana.html:19*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
 		/*line mail/ticket-received.katana.html:2*/ if err := view.Component(w, "mail::message", __c1.Attributes, __c1.Slot, __c1.Slots); err != nil {
 			return err

@@ -8,13 +8,12 @@ import (
 	"github.com/samehelhawary/golara-framework/vite"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
 func newProfileApp(t *testing.T) (*gtest.App, *models.User) {
 	t.Helper()
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	vite.Fake(t) // the pages' @vite tags need no built assets in tests
 	u, err := factories.UserFactory.CreateOne(app.Context())
 	if err != nil {

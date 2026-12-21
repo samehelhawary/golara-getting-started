@@ -11,6 +11,7 @@ import (
 	"helpdesk/app/deadline"
 	"helpdesk/app/enums"
 	"helpdesk/app/events"
+	"helpdesk/app/tenant"
 )
 
 // Ticket is a question of a customer, from new to solved.
@@ -19,6 +20,7 @@ import (
 type Ticket struct {
 	strata.IDModel                    // id (the ticket number), created_at, updated_at
 	strata.SoftDeletes                // deleted_at: a deleted ticket goes to the bin
+	ShopID             int64          `db:"shop_id"` // the shop it was sent to (episode 69)
 	CustomerID         int64          `db:"customer_id"`
 	AgentID            *int64         `db:"agent_id"` // nil: nobody has it yet
 	Subject            string         `db:"subject" fillable:""`
@@ -38,6 +40,20 @@ type Ticket struct {
 	Tags        []*Tag         `rel:"belongsToMany"`
 	Comments    []*Comment     `rel:"morphMany,name=commentable"`
 	History     []*TicketEvent `rel:"hasMany"`
+}
+
+// Creating is a hook: a new ticket belongs to the shop of the context
+// (episode 69), and there is no ticket without a shop.
+func (t *Ticket) Creating(ctx context.Context) error {
+	if t.ShopID != 0 {
+		return nil
+	}
+	id, ok := tenant.ShopID(ctx)
+	if !ok {
+		return tenant.ErrNoShop
+	}
+	t.ShopID = id
+	return nil
 }
 
 // The deadline warnings an agent gets about a ticket.

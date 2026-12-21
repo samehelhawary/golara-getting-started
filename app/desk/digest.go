@@ -11,6 +11,7 @@ import (
 	"helpdesk/app/enums"
 	appmail "helpdesk/app/mail"
 	"helpdesk/app/models"
+	"helpdesk/app/tenant"
 )
 
 // SendDigests queues every agent's morning mail: their open tickets due
@@ -28,7 +29,8 @@ func SendDigests(ctx context.Context) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	agents, err := strata.Query[*models.User](ctx).Where(models.UserColRole, enums.RoleAgent).OrderBy(models.UserColName).Get(ctx)
+	shop, _ := tenant.ShopID(ctx) // the agents of the context's shop (episode 69)
+	agents, err := strata.Query[*models.User](ctx).Where(models.UserColRole, enums.RoleAgent).Where(models.UserColShopID, shop).OrderBy(models.UserColName).Get(ctx)
 	if err != nil {
 		return 0, err
 	}

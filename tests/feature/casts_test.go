@@ -5,12 +5,10 @@ import (
 	"testing"
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 func TestANewCustomerHasNoPhone(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Post("/tickets", map[string]any{
 		"email": "new@example.com", "subject": "Where is my order?", "priority": "low",
 		"message": "I ordered a bell two weeks ago.",
@@ -22,7 +20,7 @@ func TestANewCustomerHasNoPhone(t *testing.T) {
 }
 
 func TestTheCustomerPageShowsTheCleanNumber(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 	page := app.Get(ticketURL(t, app, "Front wheel arrived bent")).Body()
@@ -31,7 +29,7 @@ func TestTheCustomerPageShowsTheCleanNumber(t *testing.T) {
 }
 
 func TestAPriorityMustBeOneOfTheFour(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Post("/tickets", map[string]any{
 		"email": "new@example.com", "subject": "Where is my order?", "priority": "someday",
 		"message": "I ordered a bell two weeks ago.",

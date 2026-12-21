@@ -13,7 +13,6 @@ import (
 	"helpdesk/app/enums"
 	"helpdesk/app/models"
 	"helpdesk/app/notifications"
-	"helpdesk/bootstrap"
 )
 
 // In tests the workflow store is in memory, and the workflows' jobs wait
@@ -22,7 +21,7 @@ import (
 // refund_wait_test.go move the clock instead.
 func refundApp(t *testing.T) (*gtest.App, *notify.NotificationFake, *models.Ticket) {
 	t.Helper()
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	sent := gtest.FakeNotifications(app)
 	app.Seed("StorySeeder")
 	recordBroadcasts(app)
