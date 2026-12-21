@@ -1615,6 +1615,7 @@ const (
 	TicketColStatus         = "status"
 	TicketColDueAt          = "due_at"
 	TicketColSolvedAt       = "solved_at"
+	TicketColRemindedAt     = "reminded_at"
 	TicketColDeadlineNotice = "deadline_notice"
 )
 
@@ -1632,6 +1633,7 @@ var TicketCols = struct {
 	Status         string
 	DueAt          string
 	SolvedAt       string
+	RemindedAt     string
 	DeadlineNotice string
 }{
 	ID:             TicketColID,
@@ -1646,6 +1648,7 @@ var TicketCols = struct {
 	Status:         TicketColStatus,
 	DueAt:          TicketColDueAt,
 	SolvedAt:       TicketColSolvedAt,
+	RemindedAt:     TicketColRemindedAt,
 	DeadlineNotice: TicketColDeadlineNotice,
 }
 
@@ -1659,7 +1662,7 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{TicketColID, TicketColCreatedAt, TicketColUpdatedAt, TicketColDeletedAt, TicketColShopID, TicketColCustomerID, TicketColAgentID, TicketColSubject, TicketColPriority, TicketColStatus, TicketColDueAt, TicketColSolvedAt, TicketColDeadlineNotice},
+		Columns:      []string{TicketColID, TicketColCreatedAt, TicketColUpdatedAt, TicketColDeletedAt, TicketColShopID, TicketColCustomerID, TicketColAgentID, TicketColSubject, TicketColPriority, TicketColStatus, TicketColDueAt, TicketColSolvedAt, TicketColRemindedAt, TicketColDeadlineNotice},
 		Track:        true,
 		SoftDelete:   TicketColDeletedAt,
 		Fillable:     []string{TicketColSubject, TicketColPriority},
@@ -1692,6 +1695,8 @@ func init() {
 			case 11:
 				return &m.SolvedAt
 			case 12:
+				return &m.RemindedAt
+			case 13:
 				return &m.DeadlineNotice
 			}
 			return nil
@@ -1723,6 +1728,8 @@ func init() {
 			case 11:
 				return m.SolvedAt
 			case 12:
+				return m.RemindedAt
+			case 13:
 				return m.DeadlineNotice
 			}
 			return nil
@@ -1762,6 +1769,11 @@ func init() {
 					return append(b, "null"...), nil
 				}
 				return genapi.AppendJSONTime(b, *m.SolvedAt, layout), nil
+			case 12:
+				if m.RemindedAt == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONTime(b, *m.RemindedAt, layout), nil
 			}
 			if m.DeadlineNotice == nil {
 				return append(b, "null"...), nil

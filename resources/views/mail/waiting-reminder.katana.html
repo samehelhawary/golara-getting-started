@@ -1,0 +1,19 @@
+@props(number int64, subject string, name string, closes string, link string)
+<x-mail::message>
+# Hello {{ name }}
+
+We answered your ticket a week ago, and we are waiting for your answer to go on.
+
+<x-mail::panel>
+**Ticket {{ number }}:** {{ subject }}<br>
+**Without an answer, it closes on:** {{ closes }}
+</x-mail::panel>
+
+If everything is sorted, there is nothing to do. If not, tell us with this link, without signing in.
+
+<x-mail::button :url="link">
+Answer your ticket
+</x-mail::button>
+
+Porter, the {{ shopName(w) }} help desk
+</x-mail::message>

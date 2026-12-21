@@ -36,6 +36,7 @@ func Commands() []console.Command {
 		commands.CloseStaleTickets{},
 		commands.ReportDays{},
 		commands.ReencryptSecrets{},
+		commands.RemindWaiting{},
 		commands.LookUpCustomers{},
 		commands.PrintTickets{},
 		commands.WatchTakes{},
@@ -55,6 +56,8 @@ func Schedule(s *schedule.Schedule) {
 
 	// Tickets that waited two weeks for their customer are closed, with no
 	// one to answer the question: --force.
+	// A week without an answer: the customer gets a reminder (episode 74).
+	s.Command("tickets:remind").DailyAt("09:00").OnOneServer()
 	s.Command("tickets:close-stale", "--force").DailyAt("06:00").OnOneServer()
 	// Yesterday's numbers into the reporting database (episode 69).
 	s.Command("reports:days").DailyAt("00:15").OnOneServer()
