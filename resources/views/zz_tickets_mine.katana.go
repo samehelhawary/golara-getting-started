@@ -15,11 +15,19 @@ import (
 // TicketsMineData is the data of the tickets.mine view (its @props).
 type TicketsMineData struct {
 	Ticket *models.Ticket
+	Guest  bool
+}
+
+// NewTicketsMineData returns TicketsMineData holding the @props defaults.
+func NewTicketsMineData() TicketsMineData {
+	return TicketsMineData{
+		Guest: false,
+	}
 }
 
 // TicketsMineDataFromMap builds TicketsMineData from a map keyed by prop name.
 func TicketsMineDataFromMap(m map[string]any) (TicketsMineData, error) {
-	var d TicketsMineData
+	d := NewTicketsMineData()
 	for k, v := range m {
 		if v == nil {
 			continue
@@ -31,6 +39,12 @@ func TicketsMineDataFromMap(m map[string]any) (TicketsMineData, error) {
 				return d, fmt.Errorf("%w: prop ticket of view tickets.mine is %T, want *models.Ticket", view.ErrDataType, v)
 			}
 			d.Ticket = x
+		case "guest":
+			x, ok := v.(bool)
+			if !ok {
+				return d, fmt.Errorf("%w: prop guest of view tickets.mine is %T, want bool", view.ErrDataType, v)
+			}
+			d.Guest = x
 		}
 	}
 	return d, nil
@@ -41,103 +55,113 @@ func TicketsMine(w *katana.Writer, d TicketsMineData) error {
 	d = view.Compose(w, "tickets.mine", d)
 	ticket := d.Ticket
 	_ = ticket
+	guest := d.Guest
+	_ = guest
 	/*line tickets/mine.katana.html:5*/ w.Raw("\n")
 	/*line tickets/mine.katana.html:6*/ w.StartSection("content")
-	/*line tickets/mine.katana.html:7*/ w.Raw("<a href=\"")
-	/*line tickets/mine.katana.html:7:9*/ katana.Escape(w /*line tickets/mine.katana.html:7:11*/, katana.Route(w, "dashboard"))
-	/*line tickets/mine.katana.html:7:33*/ w.Raw("\" class=\"inline-flex items-center gap-1.5 font-semibold text-pine\">")
-	/*line tickets/mine.katana.html:7:100*/ {
-		__c2 := ComponentsIconData{}
-		__c2.Name = "back"
-		/*line tickets/mine.katana.html:7:100*/ if err := ComponentsIcon(w, __c2); err != nil {
-			return err
-		}
-	}
-	/*line tickets/mine.katana.html:7:122*/ w.Raw("Your tickets</a>\n<div class=\"mt-4 flex flex-wrap items-center gap-3\">\n    ")
-	/*line tickets/mine.katana.html:9:4*/ {
-		__c3 := NewComponentsKeyData()
-		__c3.Number = /*line tickets/mine.katana.html:9:20*/ int(ticket.ID)
-		__c3.Big = /*line tickets/mine.katana.html:9:42*/ true
-		/*line tickets/mine.katana.html:9:4*/ if err := ComponentsKey(w, __c3); err != nil {
-			return err
-		}
-	}
-	/*line tickets/mine.katana.html:10*/ w.Raw("    <h1 class=\"text-2xl font-bold tracking-tight\">")
-	/*line tickets/mine.katana.html:10:50*/ katana.Escape(w /*line tickets/mine.katana.html:10:52*/, ticket.Subject)
-	/*line tickets/mine.katana.html:10:70*/ w.Raw("</h1>\n</div>\n<p class=\"mt-2 text-soft\">\n")
-	/*line tickets/mine.katana.html:13*/ if /*line tickets/mine.katana.html:13:4*/ ticket.Status == enums.StatusSolved {
-		/*line tickets/mine.katana.html:14*/ w.Raw("    Solved. Write to us if it isn't.\n")
-		/*line tickets/mine.katana.html:15:1*/
+	/*line tickets/mine.katana.html:7*/ if /*line tickets/mine.katana.html:7:4*/ guest {
+		/*line tickets/mine.katana.html:8*/ w.Raw("<p class=\"inline-flex items-center gap-1.5 rounded-lg bg-brass/30 px-3 py-1.5 text-sm text-soon\">Anyone with this link can read your ticket. Keep it to yourself.</p>\n")
+		/*line tickets/mine.katana.html:9:1*/
 	} else {
-		/*line tickets/mine.katana.html:16*/ w.Raw("    We answer by ")
-		/*line tickets/mine.katana.html:16:17*/ katana.Escape(w /*line tickets/mine.katana.html:16:19*/, ticket.DueAt.Format("Mon 2 Jan, 15:04"))
-		/*line tickets/mine.katana.html:16:62*/ w.Raw(".\n")
-	}
-	/*line tickets/mine.katana.html:18*/ w.Raw("</p>\n<div class=\"mt-8 flex flex-col gap-4\">\n")
-	/*line tickets/mine.katana.html:20*/ {
-		__empty1 := true
-		for _, reply := range /*line tickets/mine.katana.html:20:9*/ ticket.Replies {
-			__empty1 = false
-			/*line tickets/mine.katana.html:21*/ w.Raw("    <article class=\"flex gap-3.5 ")
-			/*line tickets/mine.katana.html:21:33*/ if /*line tickets/mine.katana.html:21:37*/ !reply.ByTeam() {
-				/*line tickets/mine.katana.html:21:53*/ w.Raw(" flex-row-reverse ")
+		/*line tickets/mine.katana.html:10*/ w.Raw("<a href=\"")
+		/*line tickets/mine.katana.html:10:9*/ katana.Escape(w /*line tickets/mine.katana.html:10:11*/, katana.Route(w, "dashboard"))
+		/*line tickets/mine.katana.html:10:33*/ w.Raw("\" class=\"inline-flex items-center gap-1.5 font-semibold text-pine\">")
+		/*line tickets/mine.katana.html:10:100*/ {
+			__c2 := ComponentsIconData{}
+			__c2.Name = "back"
+			/*line tickets/mine.katana.html:10:100*/ if err := ComponentsIcon(w, __c2); err != nil {
+				return err
 			}
-			/*line tickets/mine.katana.html:21:77*/ w.Raw("\">\n        ")
-			/*line tickets/mine.katana.html:22:8*/ {
-				__c4 := ComponentsAvatarData{}
-				__c4.Name = /*line tickets/mine.katana.html:22:25*/ author(ticket, reply)
-				/*line tickets/mine.katana.html:22:8*/ if err := ComponentsAvatar(w, __c4); err != nil {
-					return err
-				}
-			}
-			/*line tickets/mine.katana.html:23*/ w.Raw("        <div class=\"max-w-xl rounded-xl px-4 py-3 ")
-			/*line tickets/mine.katana.html:23:50*/ if /*line tickets/mine.katana.html:23:54*/ reply.ByTeam() {
-				/*line tickets/mine.katana.html:23:69*/ w.Raw(" bg-mint ")
-				/*line tickets/mine.katana.html:23:79*/
-			} else {
-				/*line tickets/mine.katana.html:23:83*/ w.Raw(" bg-mist ")
-			}
-			/*line tickets/mine.katana.html:23:98*/ w.Raw("\">\n            <p class=\"mb-1 text-sm\"><strong>")
-			/*line tickets/mine.katana.html:24:44*/ katana.Escape(w /*line tickets/mine.katana.html:24:46*/, author(ticket, reply))
-			/*line tickets/mine.katana.html:24:71*/ w.Raw("</strong> <span class=\"text-soft\">")
-			/*line tickets/mine.katana.html:24:105*/ katana.Escape(w /*line tickets/mine.katana.html:24:107*/, reply.CreatedAt.Format("Mon 15:04"))
-			/*line tickets/mine.katana.html:24:146*/ w.Raw("</span></p>\n            <p class=\"whitespace-pre-line\">")
-			/*line tickets/mine.katana.html:25:43*/ katana.Escape(w /*line tickets/mine.katana.html:25:45*/, reply.Body)
-			/*line tickets/mine.katana.html:25:59*/ w.Raw("</p>\n            ")
-			/*line tickets/mine.katana.html:26:12*/ {
-				__c5 := NewComponentsAttachmentsData()
-				__c5.Files = /*line tickets/mine.katana.html:26:35*/ reply.Attachments
-				/*line tickets/mine.katana.html:26:12*/ if err := ComponentsAttachments(w, __c5); err != nil {
-					return err
-				}
-			}
-			/*line tickets/mine.katana.html:27*/ w.Raw("        </div>\n    </article>\n")
 		}
-		/*line tickets/mine.katana.html:29*/ if __empty1 {
-			/*line tickets/mine.katana.html:30*/ w.Raw("    ")
-			/*line tickets/mine.katana.html:30:4*/ {
+		/*line tickets/mine.katana.html:10:122*/ w.Raw("Your tickets</a>\n")
+	}
+	/*line tickets/mine.katana.html:12*/ w.Raw("<div class=\"mt-4 flex flex-wrap items-center gap-3\">\n    ")
+	/*line tickets/mine.katana.html:13:4*/ {
+		__c3 := NewComponentsKeyData()
+		__c3.Number = /*line tickets/mine.katana.html:13:20*/ int(ticket.ID)
+		__c3.Big = /*line tickets/mine.katana.html:13:42*/ true
+		/*line tickets/mine.katana.html:13:4*/ if err := ComponentsKey(w, __c3); err != nil {
+			return err
+		}
+	}
+	/*line tickets/mine.katana.html:14*/ w.Raw("    <h1 class=\"text-2xl font-bold tracking-tight\">")
+	/*line tickets/mine.katana.html:14:50*/ katana.Escape(w /*line tickets/mine.katana.html:14:52*/, ticket.Subject)
+	/*line tickets/mine.katana.html:14:70*/ w.Raw("</h1>\n</div>\n<p class=\"mt-2 text-soft\">\n")
+	/*line tickets/mine.katana.html:17*/ if /*line tickets/mine.katana.html:17:4*/ ticket.Status == enums.StatusSolved {
+		/*line tickets/mine.katana.html:18*/ w.Raw("    Solved. Write to us if it isn't.\n")
+		/*line tickets/mine.katana.html:19:1*/
+	} else {
+		/*line tickets/mine.katana.html:20*/ w.Raw("    We answer by ")
+		/*line tickets/mine.katana.html:20:17*/ katana.Escape(w /*line tickets/mine.katana.html:20:19*/, ticket.DueAt.Format("Mon 2 Jan, 15:04"))
+		/*line tickets/mine.katana.html:20:62*/ w.Raw(".\n")
+	}
+	/*line tickets/mine.katana.html:22*/ w.Raw("</p>\n<div class=\"mt-8 flex flex-col gap-4\">\n")
+	/*line tickets/mine.katana.html:24*/ {
+		__empty1 := true
+		for _, reply := range /*line tickets/mine.katana.html:24:9*/ ticket.Replies {
+			__empty1 = false
+			/*line tickets/mine.katana.html:25*/ w.Raw("    <article class=\"flex gap-3.5 ")
+			/*line tickets/mine.katana.html:25:33*/ if /*line tickets/mine.katana.html:25:37*/ !reply.ByTeam() {
+				/*line tickets/mine.katana.html:25:53*/ w.Raw(" flex-row-reverse ")
+			}
+			/*line tickets/mine.katana.html:25:77*/ w.Raw("\">\n        ")
+			/*line tickets/mine.katana.html:26:8*/ {
+				__c4 := ComponentsAvatarData{}
+				__c4.Name = /*line tickets/mine.katana.html:26:25*/ author(ticket, reply)
+				/*line tickets/mine.katana.html:26:8*/ if err := ComponentsAvatar(w, __c4); err != nil {
+					return err
+				}
+			}
+			/*line tickets/mine.katana.html:27*/ w.Raw("        <div class=\"max-w-xl rounded-xl px-4 py-3 ")
+			/*line tickets/mine.katana.html:27:50*/ if /*line tickets/mine.katana.html:27:54*/ reply.ByTeam() {
+				/*line tickets/mine.katana.html:27:69*/ w.Raw(" bg-mint ")
+				/*line tickets/mine.katana.html:27:79*/
+			} else {
+				/*line tickets/mine.katana.html:27:83*/ w.Raw(" bg-mist ")
+			}
+			/*line tickets/mine.katana.html:27:98*/ w.Raw("\">\n            <p class=\"mb-1 text-sm\"><strong>")
+			/*line tickets/mine.katana.html:28:44*/ katana.Escape(w /*line tickets/mine.katana.html:28:46*/, author(ticket, reply))
+			/*line tickets/mine.katana.html:28:71*/ w.Raw("</strong> <span class=\"text-soft\">")
+			/*line tickets/mine.katana.html:28:105*/ katana.Escape(w /*line tickets/mine.katana.html:28:107*/, reply.CreatedAt.Format("Mon 15:04"))
+			/*line tickets/mine.katana.html:28:146*/ w.Raw("</span></p>\n            <p class=\"whitespace-pre-line\">")
+			/*line tickets/mine.katana.html:29:43*/ katana.Escape(w /*line tickets/mine.katana.html:29:45*/, reply.Body)
+			/*line tickets/mine.katana.html:29:59*/ w.Raw("</p>\n            ")
+			/*line tickets/mine.katana.html:30:12*/ {
+				__c5 := NewComponentsAttachmentsData()
+				__c5.Files = /*line tickets/mine.katana.html:30:35*/ reply.Attachments
+				/*line tickets/mine.katana.html:30:12*/ if err := ComponentsAttachments(w, __c5); err != nil {
+					return err
+				}
+			}
+			/*line tickets/mine.katana.html:31*/ w.Raw("        </div>\n    </article>\n")
+		}
+		/*line tickets/mine.katana.html:33*/ if __empty1 {
+			/*line tickets/mine.katana.html:34*/ w.Raw("    ")
+			/*line tickets/mine.katana.html:34:4*/ {
 				__c6 := ComponentsEmptyData{}
 				__c6.Title = "We got your ticket"
 				__m7 := w.Mark()
-				/*line tickets/mine.katana.html:30:40*/ w.Raw("Our answer appears here.")
-				/*line tickets/mine.katana.html:30:64*/ __c6.Slot = w.TakeSlot(__m7, katana.Attributes{})
-				/*line tickets/mine.katana.html:30:4*/ if err := ComponentsEmpty(w, __c6); err != nil {
+				/*line tickets/mine.katana.html:34:40*/ w.Raw("Our answer appears here.")
+				/*line tickets/mine.katana.html:34:64*/ __c6.Slot = w.TakeSlot(__m7, katana.Attributes{})
+				/*line tickets/mine.katana.html:34:4*/ if err := ComponentsEmpty(w, __c6); err != nil {
 					return err
 				}
 			}
 		}
 	}
-	/*line tickets/mine.katana.html:32*/ w.Raw("    ")
-	/*line tickets/mine.katana.html:32:4*/ {
-		__c8 := NewComponentsReplyFormData()
-		__c8.Action = /*line tickets/mine.katana.html:32:27*/ katana.Route(w, "tickets.replies.store", ticket.ID)
-		__c8.Placeholder = "Add something, or answer our question"
-		/*line tickets/mine.katana.html:32:4*/ if err := ComponentsReplyForm(w, __c8); err != nil {
-			return err
+	/*line tickets/mine.katana.html:36*/ if /*line tickets/mine.katana.html:36:4*/ !guest {
+		/*line tickets/mine.katana.html:37*/ w.Raw("    ")
+		/*line tickets/mine.katana.html:37:4*/ {
+			__c8 := NewComponentsReplyFormData()
+			__c8.Action = /*line tickets/mine.katana.html:37:27*/ katana.Route(w, "tickets.replies.store", ticket.ID)
+			__c8.Placeholder = "Add something, or answer our question"
+			/*line tickets/mine.katana.html:37:4*/ if err := ComponentsReplyForm(w, __c8); err != nil {
+				return err
+			}
 		}
 	}
-	/*line tickets/mine.katana.html:33*/ w.Raw("</div>\n")
-	/*line tickets/mine.katana.html:34*/ w.StopSection(false)
+	/*line tickets/mine.katana.html:39*/ w.Raw("</div>\n")
+	/*line tickets/mine.katana.html:40*/ w.StopSection(false)
 	/*line tickets/mine.katana.html:4*/ if err := LayoutsSite(w, LayoutsSiteData{Title: ticket.Subject}); err != nil {
 		return err
 	}
@@ -148,6 +172,7 @@ func init() {
 	view.Register(view.Typed(view.Binding[TicketsMineData]{
 		Name:    "tickets.mine",
 		Func:    TicketsMine,
+		New:     NewTicketsMineData,
 		FromMap: TicketsMineDataFromMap,
 	}))
 }

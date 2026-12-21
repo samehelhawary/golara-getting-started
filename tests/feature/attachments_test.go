@@ -54,7 +54,7 @@ func attachments(t *testing.T, app *gtest.App) []*models.Attachment {
 // A photo of the problem, next to the ticket, and the message with it.
 func TestAPhotoGoesWithTheNewTicket(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
-	disk := gtest.FakeStorage(app, "local")
+	disk := gtest.FakeStorage(app, "")
 
 	app.Post("/tickets", newTicket(photo(t, "brake pads.png"), receipt())).
 		AssertSessionHasNoErrors().AssertRedirect("/tickets/create")
@@ -85,7 +85,7 @@ func TestAPhotoGoesWithTheNewTicket(t *testing.T) {
 // The content decides, not the name; and there are limits.
 func TestOnlyPhotosAndPDFsAreAccepted(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
-	disk := gtest.FakeStorage(app, "local")
+	disk := gtest.FakeStorage(app, "")
 
 	program := gtest.FakeFile("photo.jpg", append([]byte("MZ\x90\x00\x03\x00\x00\x00"), make([]byte, 200)...))
 	app.Post("/tickets", newTicket(program)).
@@ -105,7 +105,7 @@ func TestOnlyPhotosAndPDFsAreAccepted(t *testing.T) {
 // The customer and the team see a ticket's files; other customers don't.
 func TestFilesAreForTheTicketsPeople(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
-	gtest.FakeStorage(app, "local")
+	gtest.FakeStorage(app, "")
 	app.Seed("StorySeeder")
 	ada := customerAccount(t, app, "ada.lovelace@example.com")
 	mary := customerAccount(t, app, "mary.jackson@example.com")
@@ -125,7 +125,7 @@ func TestFilesAreForTheTicketsPeople(t *testing.T) {
 // The team may delete a file; the row and the file go.
 func TestTheTeamDeletesAFile(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
-	disk := gtest.FakeStorage(app, "local")
+	disk := gtest.FakeStorage(app, "")
 	app.Post("/tickets", newTicket(receipt()))
 	saved := attachments(t, app)[0]
 	file := fmt.Sprintf("/attachments/%d", saved.ID)
@@ -143,7 +143,7 @@ func TestTheTeamDeletesAFile(t *testing.T) {
 // any check runs, with the "too big" page.
 func TestThreeBigFilesFitInOneRequest(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
-	gtest.FakeStorage(app, "local")
+	gtest.FakeStorage(app, "")
 	pdf := func(name string, kb int) *gtest.File {
 		return gtest.FakeFile(name, append([]byte("%PDF-1.4\n"), make([]byte, kb*1024)...))
 	}

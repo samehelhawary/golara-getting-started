@@ -1,10 +1,14 @@
 @use("helpdesk/app/enums")
 @use("helpdesk/app/models")
-@props(ticket *models.Ticket)
+@props(ticket *models.Ticket, guest bool = false)
 @extends("layouts.site", {title: ticket.Subject})
 
 @section("content")
+@if(guest)
+<p class="inline-flex items-center gap-1.5 rounded-lg bg-brass/30 px-3 py-1.5 text-sm text-soon">Anyone with this link can read your ticket. Keep it to yourself.</p>
+@else
 <a href="{{ route("dashboard") }}" class="inline-flex items-center gap-1.5 font-semibold text-pine"><x-icon name="back" />Your tickets</a>
+@endif
 <div class="mt-4 flex flex-wrap items-center gap-3">
     <x-key :number="int(ticket.ID)" :big="true" />
     <h1 class="text-2xl font-bold tracking-tight">{{ ticket.Subject }}</h1>
@@ -29,6 +33,8 @@
 @empty
     <x-empty title="We got your ticket">Our answer appears here.</x-empty>
 @endforelse
+@if(!guest)
     <x-reply-form :action='route("tickets.replies.store", ticket.ID)' placeholder="Add something, or answer our question" />
+@endif
 </div>
 @endsection

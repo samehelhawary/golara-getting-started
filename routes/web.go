@@ -40,6 +40,10 @@ func Web(r *routing.Router) {
 	r.Resource("tickets", controllers.TicketController{}).Only("create", "store").
 		MiddlewareFor("store", "throttle:tickets")
 	r.Post("/tickets/draft", controllers.TicketController{}.SaveDraft).As("tickets.draft")
+	// A customer without an account follows their ticket with the link they
+	// got after sending it. "signed" answers 403 to a changed or old link.
+	r.Get("/tickets/{ticket}/follow", controllers.TicketController{}.Follow).
+		Middleware("signed").As("tickets.follow")
 
 	// The other five ticket pages are the desk: index, show, edit, update and
 	// destroy (to the bin). Only signed-in people get in; "auth" sends

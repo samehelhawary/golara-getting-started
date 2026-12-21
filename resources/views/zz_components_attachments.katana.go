@@ -101,21 +101,21 @@ func ComponentsAttachments(w *katana.Writer, d ComponentsAttachmentsData) error 
 			/*line components/attachments.katana.html:6*/ w.Raw("    <li class=\"group relative\">\n")
 			/*line components/attachments.katana.html:7*/ if /*line components/attachments.katana.html:7:4*/ file.IsImage() {
 				/*line components/attachments.katana.html:8*/ w.Raw("        <a href=\"")
-				/*line components/attachments.katana.html:8:17*/ katana.Escape(w /*line components/attachments.katana.html:8:19*/, katana.Route(w, "attachments.show", file.ID))
-				/*line components/attachments.katana.html:8:57*/ w.Raw("\" target=\"_blank\" class=\"block overflow-hidden rounded-lg border border-line bg-white\" title=\"")
-				/*line components/attachments.katana.html:8:151*/ katana.Escape(w /*line components/attachments.katana.html:8:153*/, file.Name)
-				/*line components/attachments.katana.html:8:166*/ w.Raw(", ")
-				/*line components/attachments.katana.html:8:168*/ katana.Escape(w /*line components/attachments.katana.html:8:170*/, file.HumanSize())
-				/*line components/attachments.katana.html:8:190*/ w.Raw("\">\n            <img src=\"")
-				/*line components/attachments.katana.html:9:22*/ katana.Escape(w /*line components/attachments.katana.html:9:24*/, katana.Route(w, "attachments.show", file.ID))
-				/*line components/attachments.katana.html:9:62*/ w.Raw("\" alt=\"")
-				/*line components/attachments.katana.html:9:69*/ katana.Escape(w /*line components/attachments.katana.html:9:71*/, file.Name)
-				/*line components/attachments.katana.html:9:84*/ w.Raw("\" loading=\"lazy\" class=\"h-28 w-36 object-cover\">\n        </a>\n")
+				/*line components/attachments.katana.html:8:17*/ katana.Escape(w /*line components/attachments.katana.html:8:19*/, file.Href(katana.Route(w, "attachments.show", file.ID)))
+				/*line components/attachments.katana.html:8:68*/ w.Raw("\" target=\"_blank\" class=\"block overflow-hidden rounded-lg border border-line bg-white\" title=\"")
+				/*line components/attachments.katana.html:8:162*/ katana.Escape(w /*line components/attachments.katana.html:8:164*/, file.Name)
+				/*line components/attachments.katana.html:8:177*/ w.Raw(", ")
+				/*line components/attachments.katana.html:8:179*/ katana.Escape(w /*line components/attachments.katana.html:8:181*/, file.HumanSize())
+				/*line components/attachments.katana.html:8:201*/ w.Raw("\">\n            <img src=\"")
+				/*line components/attachments.katana.html:9:22*/ katana.Escape(w /*line components/attachments.katana.html:9:24*/, file.Href(katana.Route(w, "attachments.show", file.ID)))
+				/*line components/attachments.katana.html:9:73*/ w.Raw("\" alt=\"")
+				/*line components/attachments.katana.html:9:80*/ katana.Escape(w /*line components/attachments.katana.html:9:82*/, file.Name)
+				/*line components/attachments.katana.html:9:95*/ w.Raw("\" loading=\"lazy\" class=\"h-28 w-36 object-cover\">\n        </a>\n")
 				/*line components/attachments.katana.html:11:1*/
 			} else {
 				/*line components/attachments.katana.html:12*/ w.Raw("        <a href=\"")
-				/*line components/attachments.katana.html:12:17*/ katana.Escape(w /*line components/attachments.katana.html:12:19*/, katana.Route(w, "attachments.show", file.ID))
-				/*line components/attachments.katana.html:12:57*/ w.Raw("\" class=\"flex h-12 items-center gap-2 rounded-lg border border-line bg-white px-3 text-sm hover:border-pine\">\n            ")
+				/*line components/attachments.katana.html:12:17*/ katana.Escape(w /*line components/attachments.katana.html:12:19*/, file.Href(katana.Route(w, "attachments.show", file.ID)))
+				/*line components/attachments.katana.html:12:68*/ w.Raw("\" class=\"flex h-12 items-center gap-2 rounded-lg border border-line bg-white px-3 text-sm hover:border-pine\">\n            ")
 				/*line components/attachments.katana.html:13:12*/ {
 					__c2 := ComponentsIconData{}
 					__c2.Name = "file"

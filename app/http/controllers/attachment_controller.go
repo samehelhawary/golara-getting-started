@@ -4,7 +4,6 @@ import (
 	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
-	"github.com/samehelhawary/golara-framework/filesystem"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
 
@@ -24,9 +23,18 @@ func (AttachmentController) Show(c *http.Ctx) error {
 	if err != nil {
 		return err
 	}
-	disk, err := filesystem.Drive(desk.AttachmentDisk)
+	disk, err := desk.DiskOf(a)
 	if err != nil {
 		return err
+	}
+	// On S3 the browser fetches the file from S3, with a link that works
+	// for five minutes: the file doesn't pass through our server.
+	if desk.OnS3(disk) {
+		link, err := desk.FileLink(c, a)
+		if err != nil {
+			return err
+		}
+		return routing.Redirect(c).Away(link).Send()
 	}
 	if a.IsImage() {
 		return disk.Serve(c, a.Path, a.Name, nil)
@@ -44,7 +52,7 @@ func (AttachmentController) Destroy(c *http.Ctx) error {
 	if err := strata.Delete(c, a); err != nil {
 		return err
 	}
-	disk, err := filesystem.Drive(desk.AttachmentDisk)
+	disk, err := desk.DiskOf(a)
 	if err != nil {
 		return err
 	}

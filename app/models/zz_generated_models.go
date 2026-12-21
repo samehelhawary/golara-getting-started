@@ -35,6 +35,7 @@ const (
 	AttachmentColUpdatedAt = "updated_at"
 	AttachmentColTicketID  = "ticket_id"
 	AttachmentColReplyID   = "reply_id"
+	AttachmentColDisk      = "disk"
 	AttachmentColName      = "name"
 	AttachmentColPath      = "path"
 	AttachmentColMimeType  = "mime_type"
@@ -48,6 +49,7 @@ var AttachmentCols = struct {
 	UpdatedAt string
 	TicketID  string
 	ReplyID   string
+	Disk      string
 	Name      string
 	Path      string
 	MimeType  string
@@ -58,6 +60,7 @@ var AttachmentCols = struct {
 	UpdatedAt: AttachmentColUpdatedAt,
 	TicketID:  AttachmentColTicketID,
 	ReplyID:   AttachmentColReplyID,
+	Disk:      AttachmentColDisk,
 	Name:      AttachmentColName,
 	Path:      AttachmentColPath,
 	MimeType:  AttachmentColMimeType,
@@ -74,7 +77,7 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{AttachmentColID, AttachmentColCreatedAt, AttachmentColUpdatedAt, AttachmentColTicketID, AttachmentColReplyID, AttachmentColName, AttachmentColPath, AttachmentColMimeType, AttachmentColSize},
+		Columns:      []string{AttachmentColID, AttachmentColCreatedAt, AttachmentColUpdatedAt, AttachmentColTicketID, AttachmentColReplyID, AttachmentColDisk, AttachmentColName, AttachmentColPath, AttachmentColMimeType, AttachmentColSize},
 		Track:        true,
 		Guarded:      []string{"*"},
 		Relations:    []strata.Relationship[*Attachment]{AttachmentRel.Ticket, AttachmentRel.Reply},
@@ -91,12 +94,14 @@ func init() {
 			case 4:
 				return &m.ReplyID
 			case 5:
-				return (*strataNullString)(&m.Name)
+				return (*strataNullString)(&m.Disk)
 			case 6:
-				return (*strataNullString)(&m.Path)
+				return (*strataNullString)(&m.Name)
 			case 7:
-				return (*strataNullString)(&m.MimeType)
+				return (*strataNullString)(&m.Path)
 			case 8:
+				return (*strataNullString)(&m.MimeType)
+			case 9:
 				return (*strataNullInt64)(&m.Size)
 			}
 			return nil
@@ -114,12 +119,14 @@ func init() {
 			case 4:
 				return m.ReplyID
 			case 5:
-				return m.Name
+				return m.Disk
 			case 6:
-				return m.Path
+				return m.Name
 			case 7:
-				return m.MimeType
+				return m.Path
 			case 8:
+				return m.MimeType
+			case 9:
 				return m.Size
 			}
 			return nil
@@ -140,10 +147,12 @@ func init() {
 				}
 				return strconv.AppendInt(b, *m.ReplyID, 10), nil
 			case 5:
-				return genapi.AppendJSONString(b, m.Name), nil
+				return genapi.AppendJSONString(b, m.Disk), nil
 			case 6:
-				return genapi.AppendJSONString(b, m.Path), nil
+				return genapi.AppendJSONString(b, m.Name), nil
 			case 7:
+				return genapi.AppendJSONString(b, m.Path), nil
+			case 8:
 				return genapi.AppendJSONString(b, m.MimeType), nil
 			}
 			return strconv.AppendInt(b, m.Size, 10), nil

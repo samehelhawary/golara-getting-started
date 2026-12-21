@@ -5,11 +5,11 @@
 @foreach(files as file)
     <li class="group relative">
 @if(file.IsImage())
-        <a href="{{ route("attachments.show", file.ID) }}" target="_blank" class="block overflow-hidden rounded-lg border border-line bg-white" title="{{ file.Name }}, {{ file.HumanSize() }}">
-            <img src="{{ route("attachments.show", file.ID) }}" alt="{{ file.Name }}" loading="lazy" class="h-28 w-36 object-cover">
+        <a href="{{ file.Href(route("attachments.show", file.ID)) }}" target="_blank" class="block overflow-hidden rounded-lg border border-line bg-white" title="{{ file.Name }}, {{ file.HumanSize() }}">
+            <img src="{{ file.Href(route("attachments.show", file.ID)) }}" alt="{{ file.Name }}" loading="lazy" class="h-28 w-36 object-cover">
         </a>
 @else
-        <a href="{{ route("attachments.show", file.ID) }}" class="flex h-12 items-center gap-2 rounded-lg border border-line bg-white px-3 text-sm hover:border-pine">
+        <a href="{{ file.Href(route("attachments.show", file.ID)) }}" class="flex h-12 items-center gap-2 rounded-lg border border-line bg-white px-3 text-sm hover:border-pine">
             <x-icon name="file" class="text-pine" />
             <span class="max-w-44 truncate font-semibold">{{ file.Name }}</span>
             <span class="text-soft">{{ file.HumanSize() }}</span>

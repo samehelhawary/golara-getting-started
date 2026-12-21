@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
@@ -118,10 +119,41 @@ func (TicketController) Store(c *http.Ctx) error {
 
 	c.Session().Forget("draft")
 	c.SetCookie(http.NewCookie("priority", string(ticket.Priority), 60*24*365))
+	// Without an account, a signed link is how the customer finds the
+	// ticket again. Changing anything in it, even the number, breaks it.
+	if !auth.Check(c) {
+		link, err := routing.URLFor(c).TemporarySignedRouteFor("tickets.follow", desk.FollowLinkLife, ticket.ID)
+		if err != nil {
+			return err
+		}
+		c.Session().Flash("ticket_link", link)
+	}
 	// Send the browser on, so a reload doesn't send the ticket again.
 	return routing.Redirect(c).Route("tickets.create").
 		With("status", fmt.Sprintf("We got your ticket %d, %q. We answer by %s.", ticket.ID, ticket.Subject, ticket.DueAt.Format("Mon 2 Jan 15:04"))).
 		Send()
+}
+
+// Follow shows a ticket to whoever has its signed link, without signing
+// in: GET /tickets/1048/follow?expires=...&signature=... The "signed"
+// middleware checked the link. The files get links of their own, which
+// work for five minutes.
+func (TicketController) Follow(c *http.Ctx) error {
+	ticket, _ := routebind.Get[*models.Ticket](c, "ticket")
+	err := strata.Load(c, ticket, models.TicketRel.Customer,
+		models.TicketRel.Replies.Constrain(func(q *strata.Q[*models.Reply]) { q.OrderBy(models.ReplyColID) }).
+			With(models.ReplyRel.User, models.ReplyRel.Attachments))
+	if err != nil {
+		return err
+	}
+	for _, reply := range ticket.Replies {
+		for _, a := range reply.Attachments {
+			if a.Link, err = desk.FileLink(c, a); err != nil {
+				return err
+			}
+		}
+	}
+	return http.RenderView(c, 200, views.TicketsMine, views.TicketsMineData{Ticket: ticket, Guest: true})
 }
 
 // Show shows one ticket: GET /tickets/1048. Route model binding found the

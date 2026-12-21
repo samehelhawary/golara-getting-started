@@ -10,6 +10,7 @@ import (
 	"github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/cache/ratelimit"
+	"github.com/samehelhawary/golara-framework/contrib/aws/s3"
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/events"
@@ -30,6 +31,8 @@ type AppServiceProvider struct{}
 func (AppServiceProvider) Register(ctx context.Context, app *foundation.App) error {
 	// The "users" provider of config/auth signs in models.User.
 	foundation.AuthModel[*models.User](app, "User")
+	// Disks with the "s3" driver: the s3 disk of config/filesystems.
+	s3.Register(app.Storage())
 	return nil
 }
 
