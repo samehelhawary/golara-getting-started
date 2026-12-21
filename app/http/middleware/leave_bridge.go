@@ -9,11 +9,10 @@ import (
 
 // LeaveBridge loads the Katana pages in full when a Bridge visit arrives
 // at one, such as the sign-in page after the session ran out. The Bridge
-// pages are under /manager.
+// pages are under /manager, and the status page (episode 65).
 func LeaveBridge(next http.Handler) http.Handler {
 	return func(c *http.Ctx) error {
-		path := c.Path() // without the leading slash
-		if c.Method() != "GET" || !bridge.IsBridge(c) || path == "manager" || strings.HasPrefix(path, "manager/") {
+		if c.Method() != "GET" || !bridge.IsBridge(c) || isBridgePage(c.Path()) {
 			return next(c)
 		}
 		// Keep the flashed messages for the request that follows.
@@ -22,4 +21,10 @@ func LeaveBridge(next http.Handler) http.Handler {
 		}
 		return bridge.Location(c, c.FullURL())
 	}
+}
+
+// isBridgePage reports whether the path, without its leading slash, is one
+// of the React pages.
+func isBridgePage(path string) bool {
+	return path == "manager" || strings.HasPrefix(path, "manager/") || path == "status"
 }

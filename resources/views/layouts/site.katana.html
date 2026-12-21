@@ -13,6 +13,7 @@
     <x-logo class="text-pine" />
     <nav class="flex items-center gap-6 font-semibold">
         <a href="{{ route("home") }}" class="hidden sm:inline">Help centre</a>
+        <a href="{{ route("status") }}" class="hidden md:inline">Status</a>
 @auth
         <a href="{{ route("tickets.create") }}" class="hidden sm:inline">Send a ticket</a>
         <a href="{{ route("dashboard") }}">@if(isStaff(w)) Desk @else Your tickets @endif</a>

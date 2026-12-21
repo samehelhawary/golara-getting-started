@@ -121,27 +121,10 @@ func priorities(w *katana.Writer) []priority {
 	}
 	day := p.Closes - p.Opens
 	return []priority{
-		{"low", "Low", promise(p.Low, day)},
-		{"normal", "Normal", promise(p.Normal, day)},
-		{"high", "High", promise(p.High, day)},
-		{"urgent", "Urgent", promise(p.Urgent, day)},
-	}
-}
-
-// promise says working hours the way a customer reads them: "2 hours",
-// "1 working day", "3 working days", or "12 working hours".
-func promise(hours, day int) string {
-	switch {
-	case hours == 1:
-		return "1 hour"
-	case hours < day || day <= 0:
-		return fmt.Sprintf("%d hours", hours)
-	case hours == day:
-		return "1 working day"
-	case hours%day == 0:
-		return fmt.Sprintf("%d working days", hours/day)
-	default:
-		return fmt.Sprintf("%d working hours", hours)
+		{"low", "Low", desk.Promise(p.Low, day)},
+		{"normal", "Normal", desk.Promise(p.Normal, day)},
+		{"high", "High", desk.Promise(p.High, day)},
+		{"urgent", "Urgent", desk.Promise(p.Urgent, day)},
 	}
 }
 
