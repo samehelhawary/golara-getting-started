@@ -1,40 +1,40 @@
 @props(subject string, message string, priority string, draft bool)
-@extends("layouts.site", {title: "Send a ticket"})
+@extends("layouts.site", {title: __("Send a ticket")})
 
 @section("content")
 @session("ticket_link")
 <div class="mb-8 rounded-xl border border-line bg-white p-5">
-    <p class="font-semibold">Keep this link to follow your ticket</p>
-    <p class="mt-1 text-soft">It works for 30 days, without an account. Anyone who has it can read the ticket.</p>
-    <a href="{{ value }}" class="mt-3 inline-flex items-center gap-1.5 font-semibold text-pine underline underline-offset-4">Open your ticket</a>
+    <p class="font-semibold">{{ __("Keep this link to follow your ticket") }}</p>
+    <p class="mt-1 text-soft">{{ __("It works for 30 days, without an account. Anyone who has it can read the ticket.") }}</p>
+    <a href="{{ value }}" class="mt-3 inline-flex items-center gap-1.5 font-semibold text-pine underline underline-offset-4">{{ __("Open your ticket") }}</a>
 </div>
 @endsession
-<h1 class="text-3xl font-bold tracking-tight">Send a ticket</h1>
+<h1 class="text-3xl font-bold tracking-tight">{{ __("Send a ticket") }}</h1>
 @if(draft)
-<p class="mt-2 text-soft">We kept your draft.</p>
+<p class="mt-2 text-soft">{{ __("We kept your draft.") }}</p>
 @endif
 <form method="POST" action="{{ route("tickets.store") }}" enctype="multipart/form-data" class="mt-8 space-y-6">
     @csrf
-    <label class="block font-semibold">Your email
+    <label class="block font-semibold">{{ __("Your email") }}
         <input name="email" type="email" value="{{ old("email") }}" autocomplete="email" class="field @error("email") field-bad @enderror">
         @error("email")
         <p class="err"><x-icon name="late" /> {{ message }}</p>
         @enderror
     </label>
-    <label class="block font-semibold">What is it about?
+    <label class="block font-semibold">{{ __("What is it about?") }}
         <input name="subject" value="{{ old("subject", subject) }}" class="field @error("subject") field-bad @enderror">
         @error("subject")
         <p class="err"><x-icon name="late" /> {{ message }}</p>
         @enderror
     </label>
-    <label class="block font-semibold">What happened?
-        <textarea name="message" rows="4" class="field @error("message") field-bad @enderror" placeholder="The more we know, the faster we can help">{{ old("message", message) }}</textarea>
+    <label class="block font-semibold">{{ __("What happened?") }}
+        <textarea name="message" rows="4" class="field @error("message") field-bad @enderror" placeholder="{{ __("The more we know, the faster we can help") }}">{{ old("message", message) }}</textarea>
         @error("message")
         <p class="err"><x-icon name="late" /> {{ message }}</p>
         @enderror
     </label>
     <fieldset>
-        <legend class="mb-2 font-semibold">How urgent is it?</legend>
+        <legend class="mb-2 font-semibold">{{ __("How urgent is it?") }}</legend>
         <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
 @foreach(priorities(w) as p)
             <label class="choice">
@@ -50,8 +50,8 @@
     </fieldset>
     <x-file-field />
     <div class="flex flex-wrap gap-2.5">
-        <button class="button button-go">Send ticket</button>
-        <button formaction="{{ route("tickets.draft") }}" class="button">Save draft</button>
+        <button class="button button-go">{{ __("Send ticket") }}</button>
+        <button formaction="{{ route("tickets.draft") }}" class="button">{{ __("Save draft") }}</button>
     </div>
 </form>
 @endsection

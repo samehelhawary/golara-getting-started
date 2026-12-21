@@ -1,25 +1,28 @@
 @use("helpdesk/app/enums")
 @use("helpdesk/app/models")
 @props(tickets []*models.Ticket)
-@extends("layouts.site", {title: "Your tickets"})
+@extends("layouts.site", {title: __("Your tickets")})
 
 @section("content")
 <div class="flex flex-wrap items-center justify-between gap-4">
-    <h1 class="text-3xl font-bold tracking-tight">Your tickets</h1>
-    <a href="{{ route("tickets.create") }}" class="button button-go"><x-icon name="plus" />New ticket</a>
+    <div>
+        <h1 class="text-3xl font-bold tracking-tight">{{ __("Your tickets") }}</h1>
+        <p class="mt-1 text-soft">{{ trans_choice("tickets.open", openTickets(tickets), map[string]any{"count": num(w, openTickets(tickets))}) }}</p>
+    </div>
+    <a href="{{ route("tickets.create") }}" class="button button-go"><x-icon name="plus" />{{ __("New ticket") }}</a>
 </div>
 @if(len(tickets) == 0)
-<x-empty title="No tickets yet">When something isn't right with your bike, send us a ticket.</x-empty>
+<x-empty :title='__("No tickets yet")'>{{ __("When something isn't right with your bike, send us a ticket.") }}</x-empty>
 @else
 <ul class="mt-6 divide-y divide-line border-y border-line">
 @foreach(tickets as ticket)
     <li class="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 py-3.5 sm:flex sm:gap-x-4">
         <x-key :number="int(ticket.ID)" />
-        <a href="{{ route("tickets.show", ticket.ID) }}" class="min-w-0 flex-1 font-semibold hover:underline">{{ ticket.Subject }}</a>
+        <a href="{{ route("tickets.show", ticket.ID) }}" class="min-w-0 flex-1 font-semibold hover:underline"><bdi>{{ ticket.Subject }}</bdi></a>
 @if(ticket.Status == enums.StatusSolved)
-        <x-badge kind="ok" class="col-start-2 justify-self-start">Solved</x-badge>
+        <x-badge kind="ok" class="col-start-2 justify-self-start">{{ __("Solved") }}</x-badge>
 @else
-        <span class="col-start-2 text-sm text-soft">We answer by {{ ticket.DueAt.Format("Mon 2 Jan, 15:04") }}</span>
+        <span class="col-start-2 text-sm text-soft">{{ __("tickets.answer_by", map[string]any{"day": day(w, ticket.DueAt)}) }}</span>
 @endif
     </li>
 @endforeach

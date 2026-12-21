@@ -1,0 +1,7 @@
+{
+    "open": "{0} No open tickets|{1} One open ticket|[2,*] :count open tickets",
+    "answer_by": "We answer by :day",
+    "hours": "{1} 1 hour|[2,*] :n hours",
+    "working_days": "{1} 1 working day|[2,*] :n working days",
+    "working_hours": "{1} 1 working hour|[2,*] :n working hours"
+}

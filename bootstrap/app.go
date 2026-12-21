@@ -17,6 +17,7 @@ import (
 
 	"helpdesk/app/example"
 	appmiddleware "helpdesk/app/http/middleware"
+	"helpdesk/app/lang"
 	"helpdesk/config"
 	"helpdesk/routes"
 
@@ -54,6 +55,8 @@ func App() *foundation.Builder {
 			// A Bridge visit that ends at a Katana page loads it in full
 			// (episode 63).
 			m.WebAppend(appmiddleware.LeaveBridge)
+			// The language of each page: English or Arabic (episode 67).
+			m.WebAppend(lang.SetLocale)
 
 			// Tell the browser about the CSS and fonts of a page in a
 			// header, so it can fetch them before it reads the HTML.

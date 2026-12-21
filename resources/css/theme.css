@@ -1,7 +1,7 @@
 /* The colours and the font of Porter. Each colour becomes classes such as
    bg-pine, text-pine and border-pine. */
 @theme {
-    --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Schibsted Grotesk Variable', 'Noto Sans Arabic Variable', ui-sans-serif, system-ui, sans-serif;
     --color-pine: #0d3b33;
     --color-deep: #092b25;
     --color-mint: #d5ebe1;

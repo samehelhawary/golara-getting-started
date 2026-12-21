@@ -24,11 +24,11 @@ func (r *StoreReplyRequest) Rules() validation.Rules {
 	})
 }
 
-// Messages say what to do, in our own words.
+// Messages say what to do, in our own words. The files' messages are in
+// the language files, as the ticket form's (episode 67); this one is the
+// reply form's own.
 func (r *StoreReplyRequest) Messages() map[string]string {
-	return withFileMessages(map[string]string{
-		"message.required": "Write a few words first.",
-	})
+	return map[string]string{"message.required": "Write a few words first."}
 }
 
 var _ validation.RulesProvider = (*StoreReplyRequest)(nil)

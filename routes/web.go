@@ -32,6 +32,9 @@ func Web(r *routing.Router) {
 		return http.RenderView(c, 200, views.Welcome, views.WelcomeData{Articles: articles})
 	}).As("home")
 
+	// The language of the customer pages (episode 67).
+	r.Get("/language/{locale}", controllers.SwitchLanguage{}.Handle).As("language")
+
 	r.Get("/about", func(c *http.Ctx) error {
 		return http.RenderView(c, 200, views.About, views.AboutData{})
 	}).As("about")

@@ -32,22 +32,10 @@ func (r *StoreTicketRequest) Rules() validation.Rules {
 	})
 }
 
-// Messages say what to do, in our own words.
-func (r *StoreTicketRequest) Messages() map[string]string {
-	return withFileMessages(map[string]string{
-		"email.required":    "Tell us where to send the answer.",
-		"email.email":       "This doesn't look like an email address.",
-		"subject.required":  "Tell us in a few words what it is about.",
-		"message.required":  "Tell us what happened.",
-		"message.min":       "Tell us what happened, in at least 10 characters.",
-		"priority.required": "Choose how urgent it is.",
-		"priority.in":       "Choose one of the four.",
-	})
-}
+// Its messages say what to do, in our own words: they are in the language
+// files, lang/{en,ar}/validation.json, under "custom" (episode 67).
 
-// Attributes are the names of the fields in messages.
-func (r *StoreTicketRequest) Attributes() map[string]string {
-	return map[string]string{"subject": "subject", "message": "message"}
-}
+// The names of the fields in messages are in the language files too:
+// "attributes" in lang/ar/validation.json.
 
 var _ validation.RulesProvider = (*StoreTicketRequest)(nil)

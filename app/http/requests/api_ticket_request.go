@@ -29,9 +29,7 @@ func (r *ApiTicketRequest) Rules() validation.Rules {
 	}
 }
 
-// Messages are the form's: the same mistakes read the same.
-func (r *ApiTicketRequest) Messages() map[string]string {
-	return (&StoreTicketRequest{}).Messages()
-}
+// Its messages are the form's, from the language files: the same mistakes
+// read the same (episode 67).
 
 var _ validation.RulesProvider = (*ApiTicketRequest)(nil)

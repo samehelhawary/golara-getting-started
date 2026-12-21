@@ -1,10 +1,10 @@
 package rules
 
 import (
-	"fmt"
-	"strings"
+	"errors"
 	"unicode"
 
+	"github.com/samehelhawary/golara-framework/translation"
 	"github.com/samehelhawary/golara-framework/validation"
 )
 
@@ -14,18 +14,27 @@ type NotShouting struct{}
 // RuleName names the rule in messages: "subject.not_shouting".
 func (NotShouting) RuleName() string { return "not_shouting" }
 
-// Validate passes a text with at least one small letter, or with fewer
-// than six letters (such as "SOS").
+// Validate refuses a text of at least six capitals and no small letters,
+// when capitals are most of its letters. "SOS" passes, and so does a text
+// in Arabic, which has no small letters: it has no capitals either
+// (episode 67).
 func (NotShouting) Validate(v *validation.Value) error {
 	text, _ := v.Value.(string)
-	letters := 0
+	upper, lower, other := 0, 0, 0
 	for _, r := range text {
-		if unicode.IsLetter(r) {
-			letters++
+		switch {
+		case unicode.IsUpper(r):
+			upper++
+		case unicode.IsLower(r):
+			lower++
+		case unicode.IsLetter(r):
+			other++
 		}
 	}
-	if letters < 6 || strings.ToUpper(text) != text {
+	if upper < 6 || lower > 0 || other >= upper {
 		return nil
 	}
-	return fmt.Errorf("Please write the %s without capitals only. We read every ticket.", v.Attribute)
+	// The message is in the language files (episode 67); validation puts
+	// the field's name in place of :attribute.
+	return errors.New(translation.T(v.Context(), "validation.not_shouting"))
 }
