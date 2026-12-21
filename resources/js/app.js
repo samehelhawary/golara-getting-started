@@ -26,6 +26,40 @@ window.importRow = (s, url) => ({
     },
 });
 
+// The desk's three numbers, kept up to date by the server: one
+// server-sent event each time they change (episode 53). EventSource
+// reconnects by itself after a lost connection.
+//
+// Each stream holds one of the six connections a browser opens to a site
+// over HTTP/1.1, as long as it is open: with six tabs streaming, the next
+// page of the help desk doesn't load at all. So only a tab you can see
+// streams: a hidden one closes its stream, and opens a new one (with the
+// numbers of that moment) when it is shown again.
+window.liveNumbers = (n, url) => ({
+    n,
+    state: '',
+    source: null,
+    init() {
+        this.toggle();
+        document.addEventListener('visibilitychange', () => this.toggle());
+    },
+    toggle() {
+        if (document.hidden) {
+            this.source?.close();
+            this.source = null;
+            this.state = '';
+            return;
+        }
+        if (this.source) return;
+        this.source = new EventSource(url);
+        this.source.addEventListener('numbers', (e) => {
+            this.n = JSON.parse(e.data);
+            this.state = 'live';
+        });
+        this.source.onerror = () => { this.state = 'reconnecting'; };
+    },
+});
+
 Alpine.start();
 
 // A file field says which files are chosen: <input data-file-list> and

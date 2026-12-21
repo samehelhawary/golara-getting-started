@@ -74,6 +74,7 @@ func Web(r *routing.Router) {
 	r.Group(func(r *routing.Router) {
 		r.Get("/export", controllers.ExportTickets{}.Handle).Middleware("password.confirm").As("export") // every ticket at once: the password again first
 		r.Get("/bin", controllers.BinController{}.Index).As("bin")
+		r.Get("/numbers", controllers.DeskNumbers{}.Handle).As("numbers")                            // server-sent events, episode 53
 		r.Post("/{ticket}/restore", controllers.BinController{}.Restore).WithTrashed().As("restore") // the ticket is in the bin
 		r.Patch("/{ticket}/status", controllers.TicketStatus{}.Handle).As("status")
 		r.Get("/{ticket}/pdf", controllers.TicketPDF{}.Handle).As("pdf")     // weasyprint, episode 50

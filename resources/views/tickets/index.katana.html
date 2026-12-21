@@ -14,11 +14,14 @@
 @endsection
 
 @section("content")
-<dl class="mb-2 grid grid-cols-3 gap-2.5 md:max-w-xl md:gap-4">
-    <div class="number"><dt>Open</dt><dd>{{ numbers.Open }}</dd></div>
-    <a href="{{ route("tickets.index") }}{{ lateFilter(filter.Late) }}" class="number @if(numbers.Late > 0) number-late @endif @if(filter.Late) ring-2 ring-late @endif" aria-pressed="{{ filter.Late }}"><dt>Late</dt><dd>{{ numbers.Late }}</dd></a>
-    <div class="number"><dt>Solved today</dt><dd>{{ numbers.SolvedToday }}</dd></div>
+<div x-data="liveNumbers(@js(numbers), @js(route("tickets.numbers")))" class="mb-2 md:max-w-xl">
+<dl class="grid grid-cols-3 gap-2.5 md:gap-4">
+    <div class="number"><dt>Open</dt><dd x-text="n.open">{{ numbers.Open }}</dd></div>
+    <a href="{{ route("tickets.index") }}{{ lateFilter(filter.Late) }}" class="number @if(numbers.Late > 0) number-late @endif @if(filter.Late) ring-2 ring-late @endif" :class="{ 'number-late': n.late > 0 }" aria-pressed="{{ filter.Late }}"><dt>Late</dt><dd x-text="n.late">{{ numbers.Late }}</dd></a>
+    <div class="number"><dt>Solved today</dt><dd x-text="n.solved_today">{{ numbers.SolvedToday }}</dd></div>
 </dl>
+<p class="mt-2 flex items-center gap-1.5 text-xs text-soft" x-cloak x-show="state !== ''" aria-live="polite"><span class="size-2 rounded-full" :class="state === 'live' ? 'bg-go' : 'bg-line'"></span><span x-text="state === 'live' ? 'Live' : 'Reconnecting…'"></span></p>
+</div>
 <form method="GET" action="{{ route("tickets.index") }}" role="search" class="mt-4 flex flex-wrap gap-2.5">
     <label class="min-w-0 flex-[1_1_260px]"><span class="sr-only">Search</span>
         <input type="search" name="q" value="{{ filter.Search }}" placeholder="Subject, customer or number" class="field mt-0 h-11">

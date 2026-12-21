@@ -67,7 +67,7 @@ func TestTheNumbersStayRight(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	app.Get("/tickets").AssertOk().AssertSeeHTML("<dt>Open</dt><dd>" + itoa(before.Open) + "</dd>")
+	app.Get("/tickets").AssertOk().AssertSeeHTML("<dt>Open</dt><dd x-text=\"n.open\">" + itoa(before.Open) + "</dd>")
 	counts, _ := models.TicketCounts(app.Context())
 	if _, found, _ := cache.Get[desk.Numbers](app.Context(), counts, "desk:numbers"); !found {
 		t.Fatal("the numbers were not cached")
@@ -77,5 +77,5 @@ func TestTheNumbersStayRight(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	app.Get("/tickets").AssertOk().AssertSeeHTML("<dt>Open</dt><dd>" + itoa(before.Open+1) + "</dd>")
+	app.Get("/tickets").AssertOk().AssertSeeHTML("<dt>Open</dt><dd x-text=\"n.open\">" + itoa(before.Open+1) + "</dd>")
 }

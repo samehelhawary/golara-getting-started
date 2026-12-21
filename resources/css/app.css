@@ -2,6 +2,9 @@
 @import '@fontsource-variable/schibsted-grotesk';
 @plugin '@tailwindcss/forms';
 
+/* Alpine shows these once it has started. */
+[x-cloak] { display: none !important; }
+
 /* The colours and the font of Porter. Each colour becomes classes such as
    bg-pine, text-pine and border-pine. */
 @theme {
