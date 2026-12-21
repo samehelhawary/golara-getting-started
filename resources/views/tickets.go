@@ -20,13 +20,14 @@ type deskLink struct{ Name, Label, Route string }
 // deskLinks is the agents' menu, on the left or, on a phone, at the bottom.
 var deskLinks = []deskLink{
 	{"tickets", "Tickets", "tickets.index"},
+	{"news", "News", "notifications.index"},
 	{"help", "Help centre", "home"},
 }
 
 // deskMenu is the menu of the signed-in user: admins also get the team.
 func deskMenu(w *katana.Writer) []deskLink {
 	if c := ctxOf(w); c != nil && gate.Allows(c, "manage-team") {
-		return append(slices.Clone(deskLinks[:1]), deskLink{"team", "Team", "dashboard"}, deskLinks[1])
+		return append(slices.Clone(deskLinks[:2]), deskLink{"team", "Team", "dashboard"}, deskLinks[2])
 	}
 	return deskLinks
 }

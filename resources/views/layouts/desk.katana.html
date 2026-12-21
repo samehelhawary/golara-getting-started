@@ -13,7 +13,7 @@
     <aside class="hidden flex-col gap-1 bg-pine px-3.5 py-5 text-mint md:sticky md:top-0 md:flex md:h-screen">
         <x-logo :shop="false" class="px-2.5 pb-5 text-white" />
 @foreach(deskMenu(w) as link)
-        <a href="{{ route(link.Route) }}" class="nav @if(link.Name == active) nav-on @endif"><x-icon :name="link.Name" />{{ link.Label }}</a>
+        <a href="{{ route(link.Route) }}" class="nav @if(link.Name == active) nav-on @endif"><x-icon :name="link.Name" />{{ link.Label }}@if(link.Name == "news" && unread(w) > 0)<span class="ms-auto rounded-full bg-brass px-2 py-0.5 text-xs font-bold text-deep tabular-nums">{{ unread(w) }}<span class="sr-only"> unread</span></span>@endif</a>
 @endforeach
 @auth
         <div class="mt-auto border-t border-white/15 px-2.5 pt-4 text-sm">
@@ -55,7 +55,7 @@
 </div>
 <nav class="fixed inset-x-0 bottom-0 flex h-16 items-center justify-around bg-pine text-sm font-semibold text-mint md:hidden">
 @foreach(deskMenu(w) as link)
-    <a href="{{ route(link.Route) }}" class="tab @if(link.Name == active) tab-on @endif"><x-icon :name="link.Name" />{{ link.Label }}</a>
+    <a href="{{ route(link.Route) }}" class="tab relative @if(link.Name == active) tab-on @endif"><x-icon :name="link.Name" />{{ link.Label }}@if(link.Name == "news" && unread(w) > 0)<span class="absolute -top-0.5 start-1/2 ms-1 grid h-5 min-w-5 place-items-center rounded-full bg-brass px-1 text-[11px] font-bold text-deep tabular-nums">{{ unread(w) }}<span class="sr-only"> unread</span></span>@endif</a>
 @endforeach
 </nav>
 </body>

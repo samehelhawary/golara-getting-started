@@ -89,7 +89,12 @@ func LayoutsDesk(w *katana.Writer, d LayoutsDeskData) error {
 			}
 		}
 		/*line layouts/desk.katana.html:16:121*/ katana.Escape(w /*line layouts/desk.katana.html:16:123*/, link.Label)
-		/*line layouts/desk.katana.html:16:137*/ w.Raw("</a>\n")
+		/*line layouts/desk.katana.html:16:137*/ if /*line layouts/desk.katana.html:16:141*/ link.Name == "news" && unread(w) > 0 {
+			/*line layouts/desk.katana.html:16:178*/ w.Raw("<span class=\"ms-auto rounded-full bg-brass px-2 py-0.5 text-xs font-bold text-deep tabular-nums\">")
+			/*line layouts/desk.katana.html:16:275*/ katana.Escape(w /*line layouts/desk.katana.html:16:277*/, unread(w))
+			/*line layouts/desk.katana.html:16:290*/ w.Raw("<span class=\"sr-only\"> unread</span></span>")
+		}
+		/*line layouts/desk.katana.html:16:339*/ w.Raw("</a>\n")
 	}
 	/*line layouts/desk.katana.html:18*/ if katana.Authenticated(w) {
 		/*line layouts/desk.katana.html:19*/ w.Raw("        <div class=\"mt-auto border-t border-white/15 px-2.5 pt-4 text-sm\">\n            <a href=\"")
@@ -169,20 +174,25 @@ func LayoutsDesk(w *katana.Writer, d LayoutsDeskData) error {
 	/*line layouts/desk.katana.html:57*/ for _, link := range /*line layouts/desk.katana.html:57:9*/ deskMenu(w) {
 		/*line layouts/desk.katana.html:58*/ w.Raw("    <a href=\"")
 		/*line layouts/desk.katana.html:58:13*/ katana.Escape(w /*line layouts/desk.katana.html:58:15*/, katana.Route(w, link.Route))
-		/*line layouts/desk.katana.html:58:36*/ w.Raw("\" class=\"tab ")
-		/*line layouts/desk.katana.html:58:49*/ if /*line layouts/desk.katana.html:58:53*/ link.Name == active {
-			/*line layouts/desk.katana.html:58:73*/ w.Raw(" tab-on ")
+		/*line layouts/desk.katana.html:58:36*/ w.Raw("\" class=\"tab relative ")
+		/*line layouts/desk.katana.html:58:58*/ if /*line layouts/desk.katana.html:58:62*/ link.Name == active {
+			/*line layouts/desk.katana.html:58:82*/ w.Raw(" tab-on ")
 		}
-		/*line layouts/desk.katana.html:58:87*/ w.Raw("\">")
-		/*line layouts/desk.katana.html:58:89*/ {
+		/*line layouts/desk.katana.html:58:96*/ w.Raw("\">")
+		/*line layouts/desk.katana.html:58:98*/ {
 			__c7 := ComponentsIconData{}
-			__c7.Name = /*line layouts/desk.katana.html:58:104*/ link.Name
-			/*line layouts/desk.katana.html:58:89*/ if err := ComponentsIcon(w, __c7); err != nil {
+			__c7.Name = /*line layouts/desk.katana.html:58:113*/ link.Name
+			/*line layouts/desk.katana.html:58:98*/ if err := ComponentsIcon(w, __c7); err != nil {
 				return err
 			}
 		}
-		/*line layouts/desk.katana.html:58:117*/ katana.Escape(w /*line layouts/desk.katana.html:58:119*/, link.Label)
-		/*line layouts/desk.katana.html:58:133*/ w.Raw("</a>\n")
+		/*line layouts/desk.katana.html:58:126*/ katana.Escape(w /*line layouts/desk.katana.html:58:128*/, link.Label)
+		/*line layouts/desk.katana.html:58:142*/ if /*line layouts/desk.katana.html:58:146*/ link.Name == "news" && unread(w) > 0 {
+			/*line layouts/desk.katana.html:58:183*/ w.Raw("<span class=\"absolute -top-0.5 start-1/2 ms-1 grid h-5 min-w-5 place-items-center rounded-full bg-brass px-1 text-[11px] font-bold text-deep tabular-nums\">")
+			/*line layouts/desk.katana.html:58:338*/ katana.Escape(w /*line layouts/desk.katana.html:58:340*/, unread(w))
+			/*line layouts/desk.katana.html:58:353*/ w.Raw("<span class=\"sr-only\"> unread</span></span>")
+		}
+		/*line layouts/desk.katana.html:58:402*/ w.Raw("</a>\n")
 	}
 	/*line layouts/desk.katana.html:60*/ w.Raw("</nav>\n</body>\n</html>\n")
 	return w.Err()

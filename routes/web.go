@@ -80,6 +80,14 @@ func Web(r *routing.Router) {
 		r.Post("/{customer}/comments", controllers.CommentController{}.OnCustomer).WhereNumber("customer").As("comments")
 	}, routing.Prefix("customers"), routing.As("customers."), routing.Middleware("auth", "verified", "role:agent,admin", "area:desk"))
 
+	// The bell: news for the team about their tickets. Opening one marks
+	// it read.
+	r.Group(func(r *routing.Router) {
+		r.Get("/", controllers.NotificationController{}.Index).As("index")
+		r.Get("/{id}", controllers.NotificationController{}.Open).WhereUUID("id").As("open")
+		r.Post("/read", controllers.NotificationController{}.ReadAll).As("read")
+	}, routing.Prefix("notifications"), routing.As("notifications."), routing.Middleware("auth", "verified", "role:agent,admin", "area:desk"))
+
 	// Everyone's home after signing in: a page for each role.
 	r.Get("/dashboard", controllers.DashboardController{}.Show).Middleware("auth", "verified").As("dashboard")
 

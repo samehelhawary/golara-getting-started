@@ -1,0 +1,36 @@
+@use("github.com/samehelhawary/golara-framework/notify")
+@props(news []*notify.DatabaseNotification)
+@extends("layouts.desk", {title: "News", active: "news"})
+
+@section("bar")
+<h1 class="text-3xl font-bold tracking-tight">News</h1>
+@if(unread(w) > 0)
+<form method="POST" action="{{ route("notifications.read") }}">
+    @csrf
+    <button class="font-semibold text-pine underline underline-offset-4">Mark all as read</button>
+</form>
+@endif
+@endsection
+
+@section("content")
+<p class="text-soft">When a customer answers one of your tickets, you hear it here and by mail.</p>
+@if(len(news) == 0)
+<p class="mt-6 max-w-2xl rounded-lg bg-mist px-4 py-6 text-center text-soft">No news yet.</p>
+@else
+<ul class="mt-6 max-w-2xl divide-y divide-line border-y border-line">
+@foreach(news as n)
+    <li>
+        <a href="{{ route("notifications.open", n.ID) }}" class="flex items-start gap-3.5 py-3.5 hover:bg-mist">
+            <span class="mt-2 size-2.5 shrink-0 rounded-full @if(n.Unread()) bg-brass ring-2 ring-brass/30 @else bg-line @endif" @if(n.Unread()) title="Not read yet" @endif></span>
+            <span class="min-w-0 flex-1">
+                <span class="block @if(n.Unread()) font-bold @else font-semibold text-soft @endif">{{ newsText(n, "customer") }} answered ticket {{ newsTicket(n) }}</span>
+                <span class="block truncate text-sm">{{ newsText(n, "subject") }}</span>
+                <span class="mt-1 block text-sm text-soft">“{{ newsText(n, "excerpt") }}”</span>
+            </span>
+            <span class="shrink-0 text-sm whitespace-nowrap text-soft">{{ ago(w, n.CreatedAt) }}</span>
+        </a>
+    </li>
+@endforeach
+</ul>
+@endif
+@endsection

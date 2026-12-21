@@ -3,6 +3,7 @@ package controllers
 import (
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
+	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/validation"
@@ -36,6 +37,14 @@ func (ReplyController) Store(c *http.Ctx) error {
 	}
 	if _, err := desk.Attach(c, ticket, reply, c.FormFiles("files")); err != nil {
 		return err
+	}
+	// The customer answered: their agent hears it, in the bell and by mail.
+	// The reply is saved already, so if that fails the customer still sees
+	// success (or they would send it again); the error goes to the log.
+	if !user.IsStaff() && ticket.AgentID != nil {
+		if err := desk.TellAgent(c, ticket, reply); err != nil {
+			foundation.FromContext(c).Report(c, err)
+		}
 	}
 	return routing.Redirect(c).Route("tickets.show", ticket.ID).With("status", "Your reply is on the ticket.").Send()
 }
