@@ -74,8 +74,18 @@ func Team(w *katana.Writer, d TeamData) error {
 		}
 		/*line team.katana.html:20*/ w.Raw("    </li>\n")
 	}
-	/*line team.katana.html:22*/ w.Raw("</ul>\n")
-	/*line team.katana.html:23*/ w.StopSection(false)
+	/*line team.katana.html:22*/ w.Raw("</ul>\n\n<h2 class=\"mt-10 text-xl font-bold\">Customers</h2>\n<p class=\"mt-1 max-w-2xl text-soft\">Customers come in through their tickets. Moving from another system? Bring them all at once.</p>\n<a href=\"")
+	/*line team.katana.html:26:9*/ katana.Escape(w /*line team.katana.html:26:11*/, katana.Route(w, "customers.import"))
+	/*line team.katana.html:26:40*/ w.Raw("\" class=\"button mt-4 hover:border-go\">")
+	/*line team.katana.html:26:78*/ {
+		__c6 := ComponentsIconData{}
+		__c6.Name = "file"
+		/*line team.katana.html:26:78*/ if err := ComponentsIcon(w, __c6); err != nil {
+			return err
+		}
+	}
+	/*line team.katana.html:26:100*/ w.Raw(" Import customers</a>\n")
+	/*line team.katana.html:27*/ w.StopSection(false)
 	/*line team.katana.html:3*/ {
 		__d2 := NewLayoutsDeskData()
 		__d2.Title = "Team"

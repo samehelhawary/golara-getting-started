@@ -80,6 +80,15 @@ func Web(r *routing.Router) {
 		r.Post("/{customer}/comments", controllers.CommentController{}.OnCustomer).WhereNumber("customer").As("comments")
 	}, routing.Prefix("customers"), routing.As("customers."), routing.Middleware("auth", "verified", "role:agent,admin", "area:desk"))
 
+	// Admins bring customers in from a CSV file; the worker imports it a
+	// part at a time, and the page shows how far it is.
+	r.Group(func(r *routing.Router) {
+		r.Get("/import", controllers.CustomerImportController{}.Create).As("import")
+		r.Post("/import", controllers.CustomerImportController{}.Store).As("import.store")
+		r.Get("/imports/{batch}", controllers.CustomerImportController{}.Show).As("imports.show")
+		r.Post("/imports/{batch}/stop", controllers.CustomerImportController{}.Stop).As("imports.stop")
+	}, routing.Prefix("customers"), routing.As("customers."), routing.Middleware("auth", "verified", "role:admin", "area:desk"))
+
 	// The bell: news for the team about their tickets. Opening one marks
 	// it read.
 	r.Group(func(r *routing.Router) {

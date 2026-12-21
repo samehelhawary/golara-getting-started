@@ -97,6 +97,8 @@ github.com/samehelhawary/golara-framework v1.7.17 h1:0bkW2zLuCUWEUvlg900z80Rvqz6
 github.com/samehelhawary/golara-framework v1.7.17/go.mod h1:Vr/ygf4IbM0mwLC/N8Wkatln+ak8w1K/O18yqcJ9ONw=
 github.com/samehelhawary/golara-framework v1.7.18 h1:bozLn0b1jhnfo7n+UdoT9sDrSsHCQTsn1NhnQE8FO3E=
 github.com/samehelhawary/golara-framework v1.7.18/go.mod h1:Vr/ygf4IbM0mwLC/N8Wkatln+ak8w1K/O18yqcJ9ONw=
+github.com/samehelhawary/golara-framework v1.7.19 h1:Jgp7/XFVbTTCG6/bYpUlpRkpOurH/as1dbGjCN4z1/E=
+github.com/samehelhawary/golara-framework v1.7.19/go.mod h1:Vr/ygf4IbM0mwLC/N8Wkatln+ak8w1K/O18yqcJ9ONw=
 github.com/samehelhawary/golara-framework/contrib/aws v1.7.15 h1:fRg5eMR1X5rlNFgikZ+WB0NetnPYMGM+KqWGeSZZwj0=
 github.com/samehelhawary/golara-framework/contrib/aws v1.7.15/go.mod h1:2rFl8kMwDTXo5i+Mo7K6XSZJPF7V4CHyuRYTAH0KLt0=
 github.com/samehelhawary/golara-framework/contrib/aws v1.7.16 h1:947JKp6co2z0LRB5VawvM4UVZyPLImiRfK3EPDXJFRE=
@@ -105,6 +107,8 @@ github.com/samehelhawary/golara-framework/contrib/aws v1.7.17 h1:htIH2EnHMnkadoG
 github.com/samehelhawary/golara-framework/contrib/aws v1.7.17/go.mod h1:/310dt7H+VkuhBfrHXR2WiwCjpXRW+CN6PUREWXXXwA=
 github.com/samehelhawary/golara-framework/contrib/aws v1.7.18 h1:mGV2JOWGKnhDzF3cQbIwdaLvh/topcyVwSHiOdneyEM=
 github.com/samehelhawary/golara-framework/contrib/aws v1.7.18/go.mod h1:Psr+Ro+hXzisQz7cBdmL1Lwl8U/rLKv1iC592AxdsQc=
+github.com/samehelhawary/golara-framework/contrib/aws v1.7.19 h1:FoPrPoRAwAjjxbP2NwH3We5Rdni6Xon0yzX51ahzXis=
+github.com/samehelhawary/golara-framework/contrib/aws v1.7.19/go.mod h1:1RThwt4yydKEdFe4FBYCHQGpD5nuSc3IbpUer0C/2Us=
 github.com/samehelhawary/golara-framework/contrib/social v1.7.12 h1:B2r+FU2yHGVi9bDGpEjAHsVxX6J/0WZIzRO/adjtk1E=
 github.com/samehelhawary/golara-framework/contrib/social v1.7.12/go.mod h1:Tkpk4JRExSRrTmHj+BDTTLQV/5vfXKtIXqzoGtv+wuw=
 github.com/samehelhawary/golara-framework/contrib/social v1.7.13 h1:0yyu4KrDoqm52ZzRKsq4BTPoSUG5zbb2I5fKJGN84rw=
@@ -119,10 +123,14 @@ github.com/samehelhawary/golara-framework/contrib/social v1.7.17 h1:hdImhk80jzgn
 github.com/samehelhawary/golara-framework/contrib/social v1.7.17/go.mod h1:HLds39y7zUUbtTgODS1DTPy0vPYz5NZMTNeiZk7FF7A=
 github.com/samehelhawary/golara-framework/contrib/social v1.7.18 h1:xQZR4L1/Ddx4d4zVASFLz9JkSHHuuXJJv+H4CA9hkB4=
 github.com/samehelhawary/golara-framework/contrib/social v1.7.18/go.mod h1:VD1pjN38PD1ekOXzIdpA2qUqrlBlJxjgRfRNjRhInp4=
+github.com/samehelhawary/golara-framework/contrib/social v1.7.19 h1:lwoV/W/69onzFjZmoe2+tnHaVhAnAn8lp0y1M4f+XUU=
+github.com/samehelhawary/golara-framework/contrib/social v1.7.19/go.mod h1:ff9qaf/Gy03tWqNZkhEVMP4QHfuL0dUu96RwuJJ16hE=
 github.com/samehelhawary/golara-framework/contrib/vips v1.7.17 h1:oilDdV8+VWk/5Iw5aKx39wFFn3+icZmtnfB21svdluI=
 github.com/samehelhawary/golara-framework/contrib/vips v1.7.17/go.mod h1:xnRk6xNIhPuA5PYjR12zj9lYNsG08YUM69yGvflOCuk=
 github.com/samehelhawary/golara-framework/contrib/vips v1.7.18 h1:nfm4aYW0H4p7hl3PUdZMkOsgstdEy4bgWM3AuavWtFQ=
 github.com/samehelhawary/golara-framework/contrib/vips v1.7.18/go.mod h1:hUx3nr7xwH3ny5kl1JwxoAJwlK81VxiZ6mArNfhzZS4=
+github.com/samehelhawary/golara-framework/contrib/vips v1.7.19 h1:dC/PYQPGHeoy9Zt8FQNPbU3lrYydepRMStzS3BIsSaA=
+github.com/samehelhawary/golara-framework/contrib/vips v1.7.19/go.mod h1:4fXR82C+cn7e8lxy2mCiGbFnkCZ5ohKzbzSDoNqdjaM=
 github.com/shopspring/decimal v1.6.0 h1:DcTwjCj4tJPLuGZYsR9W0hyX9pQwMIkdo26Ig1T9xX4=
 github.com/shopspring/decimal v1.6.0/go.mod h1:gawqmDU56v4yIKSwfBSFip1HdCCXN8/+DMd9qYNcwME=
 github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=

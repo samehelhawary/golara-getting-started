@@ -20,4 +20,8 @@
     </li>
 @endforeach
 </ul>
+
+<h2 class="mt-10 text-xl font-bold">Customers</h2>
+<p class="mt-1 max-w-2xl text-soft">Customers come in through their tickets. Moving from another system? Bring them all at once.</p>
+<a href="{{ route("customers.import") }}" class="button mt-4 hover:border-go"><x-icon name="file" /> Import customers</a>
 @endsection

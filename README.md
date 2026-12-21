@@ -68,6 +68,8 @@ git switch main                  # back to the newest episode
 | <http://localhost:8082> | The pretend company sign-in (from episode 36): pick a colleague, no password |
 | <http://localhost:9001/rustfs/console/> | The files on S3 (from episode 39): user `golara`, password `password` |
 
+`database/samples/customers.csv` holds 10,000 made-up customers to try the import with (from episode 46): sign in as Margaret Hamilton, the admin (`margaret.hamilton@northlight.test`, password `password`, as for every seeded colleague), and open Team, then Import customers.
+
 Is a port already in use on your computer? Set another one in `.env`, such as
 `APP_PORT=8001` (or `FORWARD_MAILPIT_DASHBOARD_PORT`, `FORWARD_LOGIN_PORT`), change the port in `APP_URL` too, and run `golara dock up -d`
 again. The S3 ports (`FORWARD_S3_PORT`, 9000) are the exception: the links to the
