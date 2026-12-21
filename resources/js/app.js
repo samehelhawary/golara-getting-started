@@ -138,6 +138,36 @@ window.liveConversation = (ticket) => ({
     },
 });
 
+// Who else has this ticket open: a presence channel for the team, and
+// "is typing" sent from browser to browser as a client event, without the
+// app (episode 56).
+window.lookers = (ticket, me, myName) => ({
+    others: [],
+    typing: '',
+    init() {
+        const channel = live().join(`looking.${ticket}`)
+            .here((members) => { this.others = members.filter((m) => m.id !== me); })
+            .joining((m) => { if (m.id !== me && !this.others.some((o) => o.id === m.id)) this.others.push(m); })
+            .leaving((m) => { this.others = this.others.filter((o) => o.id !== m.id); if (this.typing === m.name) this.typing = ''; })
+            .listenForWhisper('typing', (e) => {
+                this.typing = e.name;
+                clearTimeout(this.quiet);
+                this.quiet = setTimeout(() => { this.typing = ''; }, 3000);
+            });
+        // At most one "typing" a second, while this agent types an answer.
+        let last = 0;
+        document.querySelector('textarea[name=message]')?.addEventListener('input', () => {
+            if (Date.now() - last < 1000) return;
+            last = Date.now();
+            channel.whisper('typing', { name: myName });
+        });
+    },
+    names() {
+        const n = this.others.map((m) => m.name.split(' ')[0]);
+        return n.length <= 2 ? n.join(' and ') : `${n.slice(0, -1).join(', ')} and ${n.at(-1)}`;
+    },
+});
+
 Alpine.start();
 
 // A file field says which files are chosen: <input data-file-list> and

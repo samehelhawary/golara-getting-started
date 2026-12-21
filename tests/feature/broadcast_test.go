@@ -135,3 +135,30 @@ func TestTheMessagesAfterOne(t *testing.T) {
 		AssertDontSeeHTML(fmt.Sprintf(`data-reply="%d"`, first.ID))
 	app.Get(page + "?part=messages&after=0").AssertOk().AssertSeeHTML(fmt.Sprintf(`data-reply="%d"`, first.ID))
 }
+
+// Who has a ticket open is for the team only, and each agent is seen with
+// their name and face.
+func TestOnlyTheTeamSeesWhoIsLooking(t *testing.T) {
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	gtest.FakeMail(app)
+	app.Seed("StorySeeder")
+	recordBroadcasts(app)
+	ticket := newcomer(t, app) // Ada's
+	join := map[string]any{"channel_name": fmt.Sprintf("presence-looking.%d", ticket.ID), "socket_id": "1234.5678"}
+
+	app.Post("/broadcasting/auth", join).AssertForbidden()
+	app.ActingAs(customerAccount(t, app, "ada.lovelace@example.com")).Post("/broadcasting/auth", join).AssertForbidden()
+
+	agent := signIn(t, app)
+	// The recorder answers with what the channel rule returned: what the
+	// others on the channel see of this agent.
+	var answer struct {
+		Result struct {
+			Name, Initials string
+		} `json:"result"`
+	}
+	app.Post("/broadcasting/auth", join).AssertOk().DecodeJSON(&answer)
+	if member := answer.Result; member.Name != agent.Name || member.Initials == "" {
+		t.Errorf("the others see %+v of %s", member, agent.Name)
+	}
+}

@@ -9,6 +9,7 @@ import (
 	"github.com/samehelhawary/golara-framework/database/strata"
 
 	"helpdesk/app/models"
+	"helpdesk/resources/views"
 )
 
 // Channels says who may listen to each private channel (episode 55), as
@@ -27,5 +28,14 @@ func Channels(m *broadcast.Manager) {
 			return false, err
 		}
 		return gate.Allows(ctx, "view", ticket), nil
+	}))
+
+	// Who has a ticket open (episode 56): a presence channel, for the team
+	// only. The answer is what the others see of this agent.
+	m.Channel("looking.{ticket}", broadcast.For(func(ctx context.Context, user *models.User, p broadcast.Params) (any, error) {
+		if user == nil || !user.IsStaff() {
+			return false, nil
+		}
+		return views.Member(user), nil
 	}))
 }

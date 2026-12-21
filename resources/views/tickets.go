@@ -107,6 +107,18 @@ func avatarStyle(name string) string {
 	return "background:" + c[0] + ";color:" + c[1]
 }
 
+// Member is what the others on a ticket see of an agent who has it open
+// (episode 56): the face drawn as everywhere else, by the browser.
+func Member(user *models.User) map[string]any {
+	return map[string]any{
+		"id":       user.ID,
+		"name":     user.Name,
+		"initials": initials(user.Name),
+		"style":    avatarStyle(user.Name),
+		"photo":    user.AvatarURL(),
+	}
+}
+
 // priority is one choice of the form for a new ticket.
 type priority struct{ Value, Name, Time string }
 

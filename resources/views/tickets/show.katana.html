@@ -21,6 +21,16 @@
 @if(len(ticket.Replies) == 0)
         <x-empty title="No messages yet" data-empty>The customer's words appear here.</x-empty>
 @endif
+        <div x-data="lookers({{ ticket.ID }}, {{ currentUser(w).ID }}, @js(currentUser(w).Name))" x-cloak x-show="others.length > 0" class="flex items-center gap-2 text-sm text-soft" aria-live="polite">
+            <span class="flex -space-x-1.5">
+                <template x-for="m in others" :key="m.id">
+                    <span class="avatar ring-2 ring-white" :style="m.photo ? '' : m.style" :title="m.name">
+                        <img x-show="m.photo" :src="m.photo" alt="" class="size-8 rounded-full object-cover"><span x-show="!m.photo" x-text="m.initials"></span>
+                    </span>
+                </template>
+            </span>
+            <span x-text="typing ? typing.split(' ')[0] + ' is typing…' : names() + ' also ' + (others.length === 1 ? 'has' : 'have') + ' this ticket open'"></span>
+        </div>
         <div class="flex flex-col gap-4" x-data="liveConversation({{ ticket.ID }})">
 @fragment("messages")
 @foreach(ticket.Replies as reply)
