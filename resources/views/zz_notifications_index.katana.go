@@ -53,7 +53,11 @@ func NotificationsIndex(w *katana.Writer, d NotificationsIndexData) error {
 	/*line notifications/index.katana.html:13*/ w.StopSection(false)
 	/*line notifications/index.katana.html:14*/ w.Raw("\n")
 	/*line notifications/index.katana.html:15*/ w.StartSection("content")
-	/*line notifications/index.katana.html:16*/ w.Raw("<p class=\"text-soft\">When a customer answers one of your tickets, you hear it here and by mail; when one is due soon or late, you hear it here.</p>\n")
+	/*line notifications/index.katana.html:16*/ w.Raw("<p class=\"text-soft\">When a customer answers one of your tickets, you hear it here and by mail; when one is due soon or late, you hear it here.")
+	/*line notifications/index.katana.html:16:143*/ if /*line notifications/index.katana.html:16:147*/ canDecide(w) {
+		/*line notifications/index.katana.html:16:160*/ w.Raw(" Refunds that wait for a manager come here and by mail too.")
+	}
+	/*line notifications/index.katana.html:16:225*/ w.Raw("</p>\n")
 	/*line notifications/index.katana.html:17*/ if /*line notifications/index.katana.html:17:4*/ len(news) == 0 {
 		/*line notifications/index.katana.html:18*/ w.Raw("<p class=\"mt-6 max-w-2xl rounded-lg bg-mist px-4 py-6 text-center text-soft\">No news yet.</p>\n")
 		/*line notifications/index.katana.html:19:1*/
@@ -109,7 +113,7 @@ func NotificationsIndex(w *katana.Writer, d NotificationsIndexData) error {
 				/*line notifications/index.katana.html:28:53*/ katana.Escape(w /*line notifications/index.katana.html:28:55*/, newsText(n, "subject"))
 				/*line notifications/index.katana.html:28:81*/ w.Raw("</span>\n")
 				/*line notifications/index.katana.html:29:1*/
-			} else {
+			} else if /*line notifications/index.katana.html:29:8*/ n.Type == "refund-asked" {
 				/*line notifications/index.katana.html:30*/ w.Raw("                <span class=\"block ")
 				/*line notifications/index.katana.html:30:35*/ if /*line notifications/index.katana.html:30:39*/ n.Unread() {
 					/*line notifications/index.katana.html:30:50*/ w.Raw(" font-bold ")
@@ -118,22 +122,42 @@ func NotificationsIndex(w *katana.Writer, d NotificationsIndexData) error {
 					/*line notifications/index.katana.html:30:66*/ w.Raw(" font-semibold text-soft ")
 				}
 				/*line notifications/index.katana.html:30:97*/ w.Raw("\">")
-				/*line notifications/index.katana.html:30:99*/ katana.Escape(w /*line notifications/index.katana.html:30:101*/, newsText(n, "customer"))
-				/*line notifications/index.katana.html:30:128*/ w.Raw(" answered ticket ")
-				/*line notifications/index.katana.html:30:145*/ katana.Escape(w /*line notifications/index.katana.html:30:147*/, newsTicket(n))
-				/*line notifications/index.katana.html:30:164*/ w.Raw("</span>\n                <span class=\"block truncate text-sm\">")
-				/*line notifications/index.katana.html:31:53*/ katana.Escape(w /*line notifications/index.katana.html:31:55*/, newsText(n, "subject"))
-				/*line notifications/index.katana.html:31:81*/ w.Raw("</span>\n                <span class=\"mt-1 block text-sm text-soft\">“")
-				/*line notifications/index.katana.html:32:62*/ katana.Escape(w /*line notifications/index.katana.html:32:64*/, newsText(n, "excerpt"))
-				/*line notifications/index.katana.html:32:90*/ w.Raw("”</span>\n")
+				/*line notifications/index.katana.html:30:99*/ katana.Escape(w /*line notifications/index.katana.html:30:101*/, newsText(n, "agent"))
+				/*line notifications/index.katana.html:30:125*/ w.Raw(" asks to refund ")
+				/*line notifications/index.katana.html:30:141*/ katana.Escape(w /*line notifications/index.katana.html:30:143*/, newsText(n, "amount"))
+				/*line notifications/index.katana.html:30:168*/ w.Raw("</span>\n                <span class=\"block truncate text-sm\">Ticket ")
+				/*line notifications/index.katana.html:31:60*/ katana.Escape(w /*line notifications/index.katana.html:31:62*/, newsTicket(n))
+				/*line notifications/index.katana.html:31:79*/ w.Raw(", ")
+				/*line notifications/index.katana.html:31:81*/ katana.Escape(w /*line notifications/index.katana.html:31:83*/, newsText(n, "subject"))
+				/*line notifications/index.katana.html:31:109*/ w.Raw("</span>\n                <span class=\"mt-1 block text-sm text-soft\">“")
+				/*line notifications/index.katana.html:32:62*/ katana.Escape(w /*line notifications/index.katana.html:32:64*/, newsText(n, "reason"))
+				/*line notifications/index.katana.html:32:89*/ w.Raw("”</span>\n")
+				/*line notifications/index.katana.html:33:1*/
+			} else {
+				/*line notifications/index.katana.html:34*/ w.Raw("                <span class=\"block ")
+				/*line notifications/index.katana.html:34:35*/ if /*line notifications/index.katana.html:34:39*/ n.Unread() {
+					/*line notifications/index.katana.html:34:50*/ w.Raw(" font-bold ")
+					/*line notifications/index.katana.html:34:62*/
+				} else {
+					/*line notifications/index.katana.html:34:66*/ w.Raw(" font-semibold text-soft ")
+				}
+				/*line notifications/index.katana.html:34:97*/ w.Raw("\">")
+				/*line notifications/index.katana.html:34:99*/ katana.Escape(w /*line notifications/index.katana.html:34:101*/, newsText(n, "customer"))
+				/*line notifications/index.katana.html:34:128*/ w.Raw(" answered ticket ")
+				/*line notifications/index.katana.html:34:145*/ katana.Escape(w /*line notifications/index.katana.html:34:147*/, newsTicket(n))
+				/*line notifications/index.katana.html:34:164*/ w.Raw("</span>\n                <span class=\"block truncate text-sm\">")
+				/*line notifications/index.katana.html:35:53*/ katana.Escape(w /*line notifications/index.katana.html:35:55*/, newsText(n, "subject"))
+				/*line notifications/index.katana.html:35:81*/ w.Raw("</span>\n                <span class=\"mt-1 block text-sm text-soft\">“")
+				/*line notifications/index.katana.html:36:62*/ katana.Escape(w /*line notifications/index.katana.html:36:64*/, newsText(n, "excerpt"))
+				/*line notifications/index.katana.html:36:90*/ w.Raw("”</span>\n")
 			}
-			/*line notifications/index.katana.html:34*/ w.Raw("            </span>\n            <span class=\"shrink-0 text-sm whitespace-nowrap text-soft\">")
-			/*line notifications/index.katana.html:35:71*/ katana.Escape(w /*line notifications/index.katana.html:35:73*/, ago(w, n.CreatedAt))
-			/*line notifications/index.katana.html:35:96*/ w.Raw("</span>\n        </a>\n    </li>\n")
+			/*line notifications/index.katana.html:38*/ w.Raw("            </span>\n            <span class=\"shrink-0 text-sm whitespace-nowrap text-soft\">")
+			/*line notifications/index.katana.html:39:71*/ katana.Escape(w /*line notifications/index.katana.html:39:73*/, ago(w, n.CreatedAt))
+			/*line notifications/index.katana.html:39:96*/ w.Raw("</span>\n        </a>\n    </li>\n")
 		}
-		/*line notifications/index.katana.html:39*/ w.Raw("</ul>\n")
+		/*line notifications/index.katana.html:43*/ w.Raw("</ul>\n")
 	}
-	/*line notifications/index.katana.html:41*/ w.StopSection(false)
+	/*line notifications/index.katana.html:45*/ w.StopSection(false)
 	/*line notifications/index.katana.html:3*/ {
 		__d2 := NewLayoutsDeskData()
 		__d2.Title = "News"

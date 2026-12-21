@@ -64,6 +64,7 @@ func Web(r *routing.Router) {
 	// Replies, from the customer of the ticket or the team, and their files.
 	// A file has no address of its own: its ticket's policy decides.
 	routebind.Model[*models.Attachment](r, "attachment")
+	routebind.Model[*models.Refund](r, "refund")
 	r.Post("/tickets/{ticket}/replies", controllers.ReplyController{}.Store).
 		Middleware("auth", "verified", "can:view,ticket").As("tickets.replies.store")
 	r.Get("/attachments/{attachment}", controllers.AttachmentController{}.Show).
@@ -82,12 +83,20 @@ func Web(r *routing.Router) {
 		r.Post("/{ticket}/take", controllers.TakeTicket{}.Handle).As("take") // one agent wins, episode 52
 		r.Post("/{ticket}/tags", controllers.TicketTags{}.Handle).As("tags")
 		r.Post("/{ticket}/comments", controllers.CommentController{}.OnTicket).As("comments")
+		r.Post("/{ticket}/refunds", controllers.RefundController{}.Store).As("refunds") // a workflow, episode 57
 	}, routing.Prefix("tickets"), routing.As("tickets."), routing.Middleware("auth", "verified", "role:agent,admin", "area:desk"))
 
 	r.Group(func(r *routing.Router) {
 		r.Get("/{customer}", controllers.CustomerController{}.Show).WhereNumber("customer").As("show")
 		r.Post("/{customer}/comments", controllers.CommentController{}.OnCustomer).WhereNumber("customer").As("comments")
 	}, routing.Prefix("customers"), routing.As("customers."), routing.Middleware("auth", "verified", "role:agent,admin", "area:desk"))
+
+	// A refund waits for a manager (episode 57); the agent may withdraw it.
+	r.Group(func(r *routing.Router) {
+		r.Post("/{refund}/approve", controllers.RefundController{}.Approve).Middleware("role:admin").As("approve")
+		r.Post("/{refund}/decline", controllers.RefundController{}.Decline).Middleware("role:admin").As("decline")
+		r.Post("/{refund}/withdraw", controllers.RefundController{}.Withdraw).As("withdraw")
+	}, routing.Prefix("refunds"), routing.As("refunds."), routing.Middleware("auth", "verified", "role:agent,admin", "area:desk"))
 
 	// Admins bring customers in from a CSV file; the worker imports it a
 	// part at a time, and the page shows how far it is.

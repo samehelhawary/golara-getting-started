@@ -442,6 +442,211 @@ func init() {
 // MarshalJSON encodes Customer as the source framework's toJson.
 func (m Customer) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
 
+// RefundRel holds the relations of Refund.
+var RefundRel = struct {
+	Ticket  *strata.Relation[*Refund, *Ticket]
+	Agent   *strata.Relation[*Refund, *User]
+	Decider *strata.Relation[*Refund, *User]
+}{
+	Ticket: &strata.Relation[*Refund, *Ticket]{
+		Name: "ticket",
+		Kind: strata.BelongsTo,
+		One:  func(m *Refund) **Ticket { return &m.Ticket },
+	},
+	Agent: &strata.Relation[*Refund, *User]{
+		Name: "agent",
+		Kind: strata.BelongsTo,
+		One:  func(m *Refund) **User { return &m.Agent },
+	},
+	Decider: &strata.Relation[*Refund, *User]{
+		Name:       "decider",
+		Kind:       strata.BelongsTo,
+		ForeignKey: "decided_by",
+		One:        func(m *Refund) **User { return &m.Decider },
+	},
+}
+
+// Column names of Refund.
+const (
+	RefundColID        = "id"
+	RefundColCreatedAt = "created_at"
+	RefundColUpdatedAt = "updated_at"
+	RefundColTicketID  = "ticket_id"
+	RefundColAgentID   = "agent_id"
+	RefundColAmount    = "amount"
+	RefundColReason    = "reason"
+	RefundColStatus    = "status"
+	RefundColRunID     = "run_id"
+	RefundColDecidedBy = "decided_by"
+	RefundColDecidedAt = "decided_at"
+	RefundColPayment   = "payment"
+	RefundColPaidAt    = "paid_at"
+)
+
+// RefundCols holds the column names of Refund.
+var RefundCols = struct {
+	ID        string
+	CreatedAt string
+	UpdatedAt string
+	TicketID  string
+	AgentID   string
+	Amount    string
+	Reason    string
+	Status    string
+	RunID     string
+	DecidedBy string
+	DecidedAt string
+	Payment   string
+	PaidAt    string
+}{
+	ID:        RefundColID,
+	CreatedAt: RefundColCreatedAt,
+	UpdatedAt: RefundColUpdatedAt,
+	TicketID:  RefundColTicketID,
+	AgentID:   RefundColAgentID,
+	Amount:    RefundColAmount,
+	Reason:    RefundColReason,
+	Status:    RefundColStatus,
+	RunID:     RefundColRunID,
+	DecidedBy: RefundColDecidedBy,
+	DecidedAt: RefundColDecidedAt,
+	Payment:   RefundColPayment,
+	PaidAt:    RefundColPaidAt,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*Refund]{
+		Name:         "Refund",
+		Table:        "refunds",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{RefundColID, RefundColCreatedAt, RefundColUpdatedAt, RefundColTicketID, RefundColAgentID, RefundColAmount, RefundColReason, RefundColStatus, RefundColRunID, RefundColDecidedBy, RefundColDecidedAt, RefundColPayment, RefundColPaidAt},
+		Track:        true,
+		Guarded:      []string{"*"},
+		Relations:    []strata.Relationship[*Refund]{RefundRel.Ticket, RefundRel.Agent, RefundRel.Decider},
+		Ptr: func(m *Refund, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullInt64)(&m.TicketID)
+			case 4:
+				return &m.AgentID
+			case 5:
+				return (*strataNullInt)(&m.Amount)
+			case 6:
+				return (*strataNullString)(&m.Reason)
+			case 7:
+				return (*strataNullString)(&m.Status)
+			case 8:
+				return &m.RunID
+			case 9:
+				return &m.DecidedBy
+			case 10:
+				return &m.DecidedAt
+			case 11:
+				return &m.Payment
+			case 12:
+				return &m.PaidAt
+			}
+			return nil
+		},
+		Value: func(m *Refund, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.TicketID
+			case 4:
+				return m.AgentID
+			case 5:
+				return m.Amount
+			case 6:
+				return m.Reason
+			case 7:
+				return m.Status
+			case 8:
+				return m.RunID
+			case 9:
+				return m.DecidedBy
+			case 10:
+				return m.DecidedAt
+			case 11:
+				return m.Payment
+			case 12:
+				return m.PaidAt
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *Refund, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			case 3:
+				return strconv.AppendInt(b, m.TicketID, 10), nil
+			case 4:
+				if m.AgentID == nil {
+					return append(b, "null"...), nil
+				}
+				return strconv.AppendInt(b, *m.AgentID, 10), nil
+			case 5:
+				return strconv.AppendInt(b, int64(m.Amount), 10), nil
+			case 6:
+				return genapi.AppendJSONString(b, m.Reason), nil
+			case 7:
+				return genapi.AppendJSONString(b, m.Status), nil
+			case 8:
+				if m.RunID == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONString(b, *m.RunID), nil
+			case 9:
+				if m.DecidedBy == nil {
+					return append(b, "null"...), nil
+				}
+				return strconv.AppendInt(b, *m.DecidedBy, 10), nil
+			case 10:
+				if m.DecidedAt == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONTime(b, *m.DecidedAt, layout), nil
+			case 11:
+				if m.Payment == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONString(b, *m.Payment), nil
+			}
+			if m.PaidAt == nil {
+				return append(b, "null"...), nil
+			}
+			return genapi.AppendJSONTime(b, *m.PaidAt, layout), nil
+		},
+		Model: func(m *Refund) *strata.Model { return &m.Model },
+		New:   func() *Refund { return new(Refund) },
+		NewN:  func(n int) *Refund { return &make([]Refund, n)[0] },
+		Copy:  func(dst, src *Refund) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes Refund as the source framework's toJson.
+func (m Refund) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
 // ReplyRel holds the relations of Reply.
 var ReplyRel = struct {
 	Ticket      *strata.Relation[*Reply, *Ticket]
@@ -768,6 +973,7 @@ var TicketRel = struct {
 	Customer    *strata.Relation[*Ticket, *Customer]
 	Agent       *strata.Relation[*Ticket, *User]
 	Replies     *strata.Relation[*Ticket, *Reply]
+	Refunds     *strata.Relation[*Ticket, *Refund]
 	Attachments *strata.Relation[*Ticket, *Attachment]
 	Tags        *strata.Relation[*Ticket, *Tag]
 	Comments    *strata.Relation[*Ticket, *Comment]
@@ -788,6 +994,11 @@ var TicketRel = struct {
 		Name: "replies",
 		Kind: strata.HasMany,
 		Many: func(m *Ticket) *[]*Reply { return &m.Replies },
+	},
+	Refunds: &strata.Relation[*Ticket, *Refund]{
+		Name: "refunds",
+		Kind: strata.HasMany,
+		Many: func(m *Ticket) *[]*Refund { return &m.Refunds },
 	},
 	Attachments: &strata.Relation[*Ticket, *Attachment]{
 		Name: "attachments",
@@ -872,7 +1083,7 @@ func init() {
 		SoftDelete:   TicketColDeletedAt,
 		Fillable:     []string{TicketColSubject, TicketColPriority},
 		Guarded:      []string{"*"},
-		Relations:    []strata.Relationship[*Ticket]{TicketRel.Customer, TicketRel.Agent, TicketRel.Replies, TicketRel.Attachments, TicketRel.Tags, TicketRel.Comments, TicketRel.History},
+		Relations:    []strata.Relationship[*Ticket]{TicketRel.Customer, TicketRel.Agent, TicketRel.Replies, TicketRel.Refunds, TicketRel.Attachments, TicketRel.Tags, TicketRel.Comments, TicketRel.History},
 		Ptr: func(m *Ticket, i int) any {
 			switch i {
 			case 0:
@@ -1287,6 +1498,33 @@ func init() {
 
 // MarshalJSON encodes User as the source framework's toJson.
 func (m User) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
+// strataNullInt scans an int column, storing the zero value for NULL.
+type strataNullInt int
+
+func (n *strataNullInt) Scan(v any) error {
+	switch x := v.(type) {
+	case nil:
+		*n = 0
+		return nil
+	case int64:
+		if int64(int(x)) == x {
+			*n = strataNullInt(x)
+			return nil
+		}
+	case []byte:
+		if i, err := strconv.ParseInt(string(x), 10, 0); err == nil {
+			*n = strataNullInt(i)
+			return nil
+		}
+	}
+	var s sql.Null[int]
+	if err := s.Scan(v); err != nil {
+		return err
+	}
+	*n = strataNullInt(s.V)
+	return nil
+}
 
 // strataNullInt64 scans an int64 column, storing the zero value for NULL.
 type strataNullInt64 int64

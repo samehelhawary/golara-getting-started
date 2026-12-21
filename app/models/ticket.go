@@ -31,6 +31,7 @@ type Ticket struct {
 	Customer    *Customer      `rel:"belongsTo"`
 	Agent       *User          `rel:"belongsTo,foreignKey=agent_id"`
 	Replies     []*Reply       `rel:"hasMany"`
+	Refunds     []*Refund      `rel:"hasMany"`
 	Attachments []*Attachment  `rel:"hasMany"`
 	Tags        []*Tag         `rel:"belongsToMany"`
 	Comments    []*Comment     `rel:"morphMany,name=commentable"`

@@ -62,6 +62,7 @@ git switch main                  # back to the newest episode
 | `golara dock app tickets:pdf 1003 1086 --limit=4` | Print tickets as PDFs into `storage/app/private/pdfs`, four weasyprints at a time |
 | `golara dock app cache:clear --tags=help` | After you change an article in `resources/help`: the help centre remembers them (episode 51) |
 | `golara dock app tickets:watch` | Prints each ticket an agent takes, as it happens, from Redis (episode 52); Ctrl+C stops it |
+| `golara dock app workflow:list`, `workflow:show {id}` | The refunds' workflow runs (episode 57): which wait for a manager, and each step with its result |
 | `golara dock stop` | Stop, and keep the data |
 | `golara dock down` | Remove the containers, and keep the data (`down -v` deletes it) |
 | `golara dock app migrate` | Run a console command (`golara dock app list` shows them all) |
