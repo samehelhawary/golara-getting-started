@@ -3,6 +3,7 @@
 package routes
 
 import (
+	"github.com/samehelhawary/golara-framework/jsonschema"
 	"io/fs"
 	"path/filepath"
 
@@ -15,6 +16,7 @@ import (
 	"helpdesk/app/help"
 	"helpdesk/app/http/controllers"
 	"helpdesk/app/models"
+	"helpdesk/app/webhooks"
 	"helpdesk/resources/views"
 )
 
@@ -35,6 +37,12 @@ func Web(r *routing.Router) {
 
 	// The help centre: one address for each article.
 	r.Get("/help/{article}", controllers.ShowArticle{}.Handle).As("help.show")
+
+	// The JSON Schema of Porter's webhooks, for whoever receives them
+	// (episode 62): generated from app/webhooks by golara gen schemas.
+	r.Get("/webhooks/schema.json", func(c *http.Ctx) error {
+		return c.JSON(200, jsonschema.MustFromStruct[webhooks.TicketEvent]().ToSchema())
+	}).As("webhooks.schema")
 	r.RedirectRoute("/faq", "/help/returns")
 
 	// Every route with {ticket} receives the ticket, or answers 404.

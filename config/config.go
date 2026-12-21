@@ -34,6 +34,14 @@ func Configure(r *config.Repository) error {
 	}); err != nil {
 		return err
 	}
+	// config/services.php: where Porter's webhooks go, and the secret they
+	// are signed with (episode 62). No address: no webhooks.
+	if err := r.Set("services.webhooks", map[string]any{
+		"url":    env.String("WEBHOOK_URL", ""),
+		"secret": env.String("WEBHOOK_SECRET", ""),
+	}); err != nil {
+		return err
+	}
 	// config/filesystems.php: the application serves the public disk
 	// (avatars) at /storage, so the private disk's signed links move to
 	// /private: two disks can't share an address.

@@ -131,6 +131,20 @@ services:
     volumes:
       - ./tools:/app/tools:ro
 
+  # A pretend shop system that receives Porter's webhooks and checks their
+  # signatures, for development only: tools/shop-webhooks.mjs (episode 62).
+  # The app posts to it as shop:8084; its page is at localhost:8084.
+  shop:
+    image: node:24-bookworm-slim
+    working_dir: /app
+    command: ["node", "tools/shop-webhooks.mjs"]
+    environment:
+      WEBHOOK_SECRET: "${WEBHOOK_SECRET:-local-only-webhook-secret}"
+    ports:
+      - "${FORWARD_SHOP_PORT:-8084}:8084"
+    volumes:
+      - ./tools:/app/tools:ro
+
   s3:
     image: rustfs/rustfs:1.0.7
     ports:
