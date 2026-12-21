@@ -2,9 +2,11 @@ package feature
 
 import (
 	"testing"
+	"time"
 
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/factory"
+	"github.com/samehelhawary/golara-framework/support/chrono"
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
@@ -17,13 +19,22 @@ func TestTheBusyWeek(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 	app.Seed("DatabaseSeeder")
 
-	app.AssertDatabaseCount("tickets", 306).
+	// The four weeks before it (episode 63): solved tickets, two replies each.
+	// The busy week's tickets are at most 3 days old; the history's newest
+	// is from 4 days ago, before 21:00. Midnight 3 days ago is between them.
+	ctx := app.Context()
+	before := chrono.Now(ctx).Truncate(24*time.Hour).AddDate(0, 0, -3)
+	history, err := strata.Query[*models.Ticket](ctx).Where(models.TicketColCreatedAt, "<", before).Count(ctx)
+	if err != nil || history < 4*7*8 {
+		t.Fatalf("%d tickets of history, %v", history, err)
+	}
+
+	app.AssertDatabaseCount("tickets", 306+int(history)).
 		AssertDatabaseCount("customers", 125).
-		AssertDatabaseCount("replies", 903).
+		AssertDatabaseCount("replies", 903+2*int(history)).
 		AssertDatabaseCount("tags", len(factories.TagWords))
 
 	// The mistake of this episode: For(...) gave all 300 tickets one customer.
-	ctx := app.Context()
 	tickets, err := strata.Query[*models.Ticket](ctx).With(models.TicketRel.Replies).Get(ctx)
 	if err != nil {
 		t.Fatal(err)

@@ -2,7 +2,6 @@ package views
 
 import (
 	"fmt"
-	"hash/fnv"
 	"slices"
 	"strings"
 	"time"
@@ -24,10 +23,11 @@ var deskLinks = []deskLink{
 	{"help", "Help centre", "home"},
 }
 
-// deskMenu is the menu of the signed-in user: admins also get the team.
+// deskMenu is the menu of the signed-in user: admins also get the team,
+// and the managers' React pages (episode 63).
 func deskMenu(w *katana.Writer) []deskLink {
 	if c := ctxOf(w); c != nil && gate.Allows(c, "manage-team") {
-		return append(slices.Clone(deskLinks[:2]), deskLink{"team", "Team", "dashboard"}, deskLinks[2])
+		return append(slices.Clone(deskLinks[:2]), deskLink{"team", "Team", "dashboard"}, deskLink{"manager", "Managers", "manager.dashboard"}, deskLinks[2])
 	}
 	return deskLinks
 }
@@ -85,26 +85,12 @@ func timeClass(t *models.Ticket) string {
 }
 
 // initials are the first letters of a name: "Ada Lovelace" is "AL".
-func initials(name string) string {
-	var b strings.Builder
-	for _, word := range strings.Fields(name) {
-		b.WriteString(strings.ToUpper(word[:1]))
-	}
-	return b.String()
-}
-
-// avatarColours are pairs of a background and a text colour.
-var avatarColours = [][2]string{
-	{"#cfe3ff", "#123a6b"}, {"#ffdcc7", "#6b2e08"}, {"#e5d9ff", "#40217a"}, {"#ffd9e6", "#751d42"},
-	{"#dcedc2", "#35510a"}, {"#cdeef0", "#0c4b50"}, {"#f5e2b0", "#5c4300"}, {"#ffd6d1", "#741f16"},
-}
+func initials(name string) string { return models.Initials(name) }
 
 // avatarStyle gives each name its own colours, the same every time.
 func avatarStyle(name string) string {
-	h := fnv.New32a()
-	h.Write([]byte(name))
-	c := avatarColours[h.Sum32()%uint32(len(avatarColours))]
-	return "background:" + c[0] + ";color:" + c[1]
+	bg, fg := models.AvatarColours(name)
+	return "background:" + bg + ";color:" + fg
 }
 
 // Member is what the others on a ticket see of an agent who has it open

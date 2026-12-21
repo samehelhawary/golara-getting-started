@@ -1,0 +1,8 @@
+/* The managers' React pages (episode 63). Tailwind reads their classes
+   from the components; the colours and the font are Porter's. */
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+@plugin '@tailwindcss/forms';
+@import './theme.css';
+
+@source '../js/**/*.jsx';

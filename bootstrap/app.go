@@ -51,6 +51,9 @@ func App() *foundation.Builder {
 			m.MaxPostSize(16 << 20)
 			m.Alias("area", appmiddleware.InArea)
 			m.Alias("role", appmiddleware.HasRole)
+			// A Bridge visit that ends at a Katana page loads it in full
+			// (episode 63).
+			m.WebAppend(appmiddleware.LeaveBridge)
 
 			// Tell the browser about the CSS and fonts of a page in a
 			// header, so it can fetch them before it reads the HTML.

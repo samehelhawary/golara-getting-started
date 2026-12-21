@@ -1,28 +1,12 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/schibsted-grotesk';
 @plugin '@tailwindcss/forms';
+/* Porter's colours and font, shared with the managers' React pages. */
+@import './theme.css';
 
 /* Alpine shows these once it has started. */
 [x-cloak] { display: none !important; }
 
-/* The colours and the font of Porter. Each colour becomes classes such as
-   bg-pine, text-pine and border-pine. */
-@theme {
-    --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
-    --color-pine: #0d3b33;
-    --color-deep: #092b25;
-    --color-mint: #d5ebe1;
-    --color-mist: #eff4f1;
-    --color-ink: #12241f;
-    --color-soft: #55685f;
-    --color-line: #d7e1dc;
-    --color-go: #0f7557;
-    --color-brass: #f0c35a;
-    --color-late: #b3261e;
-    --color-late-light: #fbe6e3;
-    --color-soon: #7a4d00;
-    --color-soon-light: #fdf0cf;
-}
 
 /* Tailwind scans the Katana views, and the Go helpers that return classes. */
 @source '../views/**/*.katana.html';

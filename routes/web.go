@@ -23,6 +23,7 @@ import (
 // Web registers the web routes: the source framework's routes/web.php.
 // They run with the "web" middleware group (sessions, cookies, CSRF).
 func Web(r *routing.Router) {
+	Manager(r)
 	r.Get("/", func(c *http.Ctx) error {
 		articles, err := help.List(c)
 		if err != nil {
