@@ -8,6 +8,7 @@ import (
 	"github.com/samehelhawary/golara-framework/validation"
 	"github.com/samehelhawary/golara-framework/validation/rule"
 
+	"helpdesk/app/enums"
 	"helpdesk/app/models"
 	"helpdesk/resources/views"
 )
@@ -38,6 +39,7 @@ func (RegisteredUserController) Store(c *http.Ctx) error {
 		Name:     data["name"].(string),
 		Email:    data["email"].(string),
 		Password: hash,
+		Role:     enums.RoleCustomer, // always: the form can't choose a role
 	}
 	if err := strata.Create(c, u); err != nil {
 		return err

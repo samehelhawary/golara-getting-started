@@ -849,6 +849,7 @@ const (
 	UserColPassword        = "password"
 	UserColRemember        = "remember_token"
 	UserColLastLoginAt     = "last_login_at"
+	UserColRole            = "role"
 )
 
 // UserCols holds the column names of User.
@@ -862,6 +863,7 @@ var UserCols = struct {
 	Password        string
 	Remember        string
 	LastLoginAt     string
+	Role            string
 }{
 	ID:              UserColID,
 	CreatedAt:       UserColCreatedAt,
@@ -872,6 +874,7 @@ var UserCols = struct {
 	Password:        UserColPassword,
 	Remember:        UserColRemember,
 	LastLoginAt:     UserColLastLoginAt,
+	Role:            UserColRole,
 }
 
 func init() {
@@ -884,7 +887,7 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{UserColID, UserColCreatedAt, UserColUpdatedAt, UserColName, UserColEmail, UserColEmailVerifiedAt, UserColPassword, UserColRemember, UserColLastLoginAt},
+		Columns:      []string{UserColID, UserColCreatedAt, UserColUpdatedAt, UserColName, UserColEmail, UserColEmailVerifiedAt, UserColPassword, UserColRemember, UserColLastLoginAt, UserColRole},
 		Track:        true,
 		Fillable:     []string{UserColName, UserColEmail, UserColPassword},
 		Guarded:      []string{"*"},
@@ -909,6 +912,8 @@ func init() {
 				return &m.Remember
 			case 8:
 				return &m.LastLoginAt
+			case 9:
+				return &m.Role
 			}
 			return nil
 		},
@@ -932,6 +937,8 @@ func init() {
 				return m.Remember
 			case 8:
 				return m.LastLoginAt
+			case 9:
+				return m.Role
 			}
 			return nil
 		},
@@ -959,11 +966,13 @@ func init() {
 					return append(b, "null"...), nil
 				}
 				return genapi.AppendJSONString(b, *m.Remember), nil
+			case 8:
+				if m.LastLoginAt == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONTime(b, *m.LastLoginAt, layout), nil
 			}
-			if m.LastLoginAt == nil {
-				return append(b, "null"...), nil
-			}
-			return genapi.AppendJSONTime(b, *m.LastLoginAt, layout), nil
+			return genapi.AppendJSONValue(b, &m.Role, layout)
 		},
 		Model: func(m *User) *strata.Model { return &m.Model },
 		New:   func() *User { return new(User) },

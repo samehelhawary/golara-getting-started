@@ -29,7 +29,7 @@ func TestTheDeskIsForSignedInPeople(t *testing.T) {
 func TestTheLoginRemembersTheLastOne(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 	ctx := app.Context()
-	user, err := factories.UserFactory.CreateOne(ctx)
+	user, err := factories.UserFactory.CreateOne(ctx, "agent")
 	if err != nil {
 		t.Fatal(err)
 	}

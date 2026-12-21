@@ -73,7 +73,7 @@ func LayoutsDesk(w *katana.Writer, d LayoutsDeskData) error {
 			return err
 		}
 	}
-	/*line layouts/desk.katana.html:15*/ for _, link := range /*line layouts/desk.katana.html:15:9*/ deskLinks {
+	/*line layouts/desk.katana.html:15*/ for _, link := range /*line layouts/desk.katana.html:15:9*/ deskMenu(w) {
 		/*line layouts/desk.katana.html:16*/ w.Raw("        <a href=\"")
 		/*line layouts/desk.katana.html:16:17*/ katana.Escape(w /*line layouts/desk.katana.html:16:19*/, katana.Route(w, link.Route))
 		/*line layouts/desk.katana.html:16:40*/ w.Raw("\" class=\"nav ")
@@ -144,7 +144,7 @@ func LayoutsDesk(w *katana.Writer, d LayoutsDeskData) error {
 		/*line layouts/desk.katana.html:52:78*/ w.Raw("</p>\n")
 	}
 	/*line layouts/desk.katana.html:54*/ w.Raw("    </main>\n</div>\n<nav class=\"fixed inset-x-0 bottom-0 flex h-16 items-center justify-around bg-pine text-sm font-semibold text-mint md:hidden\">\n")
-	/*line layouts/desk.katana.html:57*/ for _, link := range /*line layouts/desk.katana.html:57:9*/ deskLinks {
+	/*line layouts/desk.katana.html:57*/ for _, link := range /*line layouts/desk.katana.html:57:9*/ deskMenu(w) {
 		/*line layouts/desk.katana.html:58*/ w.Raw("    <a href=\"")
 		/*line layouts/desk.katana.html:58:13*/ katana.Escape(w /*line layouts/desk.katana.html:58:15*/, katana.Route(w, link.Route))
 		/*line layouts/desk.katana.html:58:36*/ w.Raw("\" class=\"tab ")

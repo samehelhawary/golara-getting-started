@@ -94,10 +94,13 @@ func ComponentsIcon(w *katana.Writer, d ComponentsIconData) error {
 	case /*line components/icon.katana.html:19:10*/ "nobody":
 		/*line components/icon.katana.html:20*/ w.Raw("    <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\"/><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\"/>\n    ")
 		/*line components/icon.katana.html:22:5*/
-	case /*line components/icon.katana.html:22:10*/ "back":
-		/*line components/icon.katana.html:23*/ w.Raw("    <path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>\n    ")
+	case /*line components/icon.katana.html:22:10*/ "team":
+		/*line components/icon.katana.html:23*/ w.Raw("    <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>\n    ")
+		/*line components/icon.katana.html:25:5*/
+	case /*line components/icon.katana.html:25:10*/ "back":
+		/*line components/icon.katana.html:26*/ w.Raw("    <path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>\n    ")
 	}
-	/*line components/icon.katana.html:26*/ w.Raw("</svg>\n")
+	/*line components/icon.katana.html:29*/ w.Raw("</svg>\n")
 	return w.Err()
 }
 

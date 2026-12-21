@@ -13,7 +13,14 @@
     <x-logo class="text-pine" />
     <nav class="flex items-center gap-6 font-semibold">
         <a href="{{ route("home") }}" class="hidden sm:inline">Help centre</a>
+@auth
+        <a href="{{ route("tickets.create") }}" class="hidden sm:inline">Send a ticket</a>
+        <a href="{{ route("dashboard") }}">@if(isStaff(w)) Desk @else Your tickets @endif</a>
+        <form method="POST" action="{{ route("logout") }}">@csrf<button class="font-semibold text-pine underline underline-offset-4">Sign out</button></form>
+@else
         <a href="{{ route("tickets.create") }}">Send a ticket</a>
+        <a href="{{ route("login") }}">Sign in</a>
+@endauth
     </nav>
 </header>
 <main class="mx-auto max-w-2xl px-5 py-8 md:py-10">

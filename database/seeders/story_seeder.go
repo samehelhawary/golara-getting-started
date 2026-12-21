@@ -25,8 +25,10 @@ type StorySeeder struct{}
 // Run seeds the team, the customers and their tickets.
 func (StorySeeder) Run(ctx context.Context) error {
 	agents := map[string]any{}
+	// Margaret runs the team; Grace and Alan work on the desk.
+	roles := map[string]string{"Grace Hopper": "agent", "Alan Turing": "agent", "Margaret Hamilton": "admin"}
 	for _, name := range []string{"Grace Hopper", "Alan Turing", "Margaret Hamilton"} {
-		user, err := factories.UserFactory.CreateOne(ctx, map[string]any{"name": name, "email": emailOf(name, "northlight.test")})
+		user, err := factories.UserFactory.CreateOne(ctx, roles[name], map[string]any{"name": name, "email": emailOf(name, "northlight.test")})
 		if err != nil {
 			return err
 		}

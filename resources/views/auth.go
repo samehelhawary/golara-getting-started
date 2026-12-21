@@ -32,6 +32,12 @@ func userName(w *katana.Writer) string {
 	return ""
 }
 
+// isStaff reports whether the signed-in user works on the desk.
+func isStaff(w *katana.Writer) bool {
+	u := currentUser(w)
+	return u != nil && u.IsStaff()
+}
+
 // userEmail is the signed-in user's email address, for the navigation.
 func userEmail(w *katana.Writer) string {
 	if u := currentUser(w); u != nil {

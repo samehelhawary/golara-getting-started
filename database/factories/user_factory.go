@@ -10,6 +10,7 @@ import (
 	"github.com/samehelhawary/golara-framework/support/chrono"
 	"github.com/samehelhawary/golara-framework/support/str"
 
+	"helpdesk/app/enums"
 	"helpdesk/app/models"
 )
 
@@ -36,10 +37,15 @@ var UserFactory = factory.New(func(f *factory.F) *models.User {
 		EmailVerifiedAt: &now,
 		Password:        password,
 		Remember:        &token,
+		Role:            enums.RoleCustomer,
 	}
 }).Define("unverified", func(m *models.User) {
 	// The model's email address is not verified.
 	m.EmailVerifiedAt = nil
+}).Define("agent", func(m *models.User) {
+	m.Role = enums.RoleAgent
+}).Define("admin", func(m *models.User) {
+	m.Role = enums.RoleAdmin
 })
 
 // safeEmail is a unique address at example.com (the source framework's

@@ -44,7 +44,7 @@ func Web(r *routing.Router) {
 	// destroy (to the bin). Only signed-in people get in; "auth" sends
 	// everyone else to the login page.
 	r.Resource("tickets", controllers.TicketController{}).Except("create", "store").
-		Middleware("auth", "verified", "area:desk")
+		Middleware("auth", "verified", "role:agent,admin", "area:desk")
 
 	r.Group(func(r *routing.Router) {
 		r.Get("/export", controllers.ExportTickets{}.Handle).Middleware("password.confirm").As("export") // every ticket at once: the password again first
@@ -53,16 +53,15 @@ func Web(r *routing.Router) {
 		r.Patch("/{ticket}/status", controllers.TicketStatus{}.Handle).As("status")
 		r.Post("/{ticket}/tags", controllers.TicketTags{}.Handle).As("tags")
 		r.Post("/{ticket}/comments", controllers.CommentController{}.OnTicket).As("comments")
-	}, routing.Prefix("tickets"), routing.As("tickets."), routing.Middleware("auth", "verified", "area:desk"))
+	}, routing.Prefix("tickets"), routing.As("tickets."), routing.Middleware("auth", "verified", "role:agent,admin", "area:desk"))
 
 	r.Group(func(r *routing.Router) {
 		r.Get("/{customer}", controllers.CustomerController{}.Show).WhereNumber("customer").As("show")
 		r.Post("/{customer}/comments", controllers.CommentController{}.OnCustomer).WhereNumber("customer").As("comments")
-	}, routing.Prefix("customers"), routing.As("customers."), routing.Middleware("auth", "verified", "area:desk"))
+	}, routing.Prefix("customers"), routing.As("customers."), routing.Middleware("auth", "verified", "role:agent,admin", "area:desk"))
 
-	r.Get("/dashboard", func(c *http.Ctx) error {
-		return http.RenderView(c, 200, views.Dashboard, views.DashboardData{})
-	}).Middleware("auth", "verified").As("dashboard")
+	// Everyone's home after signing in: a page for each role.
+	r.Get("/dashboard", controllers.DashboardController{}.Show).Middleware("auth", "verified").As("dashboard")
 
 	r.Group(func(r *routing.Router) {
 		r.Get("/profile", controllers.ProfileController{}.Edit).As("profile.edit")

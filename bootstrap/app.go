@@ -42,6 +42,7 @@ func App() *foundation.Builder {
 			// Headers that make browsers stricter with our pages.
 			m.Append(middleware.SecurityHeaders(middleware.DefaultSecurityHeaders()))
 			m.Alias("area", appmiddleware.InArea)
+			m.Alias("role", appmiddleware.HasRole)
 
 			// Tell the browser about the CSS and fonts of a page in a
 			// header, so it can fetch them before it reads the HTML.

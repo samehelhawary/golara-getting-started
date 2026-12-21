@@ -3,9 +3,13 @@ package views
 import (
 	"fmt"
 	"hash/fnv"
+	"slices"
 	"strings"
 	"time"
 
+	"github.com/samehelhawary/golara-framework/katana"
+
+	"helpdesk/app/enums"
 	"helpdesk/app/models"
 )
 
@@ -16,6 +20,22 @@ type deskLink struct{ Name, Label, Route string }
 var deskLinks = []deskLink{
 	{"tickets", "Tickets", "tickets.index"},
 	{"help", "Help centre", "home"},
+}
+
+// deskMenu is the menu of the signed-in user: admins also get the team.
+func deskMenu(w *katana.Writer) []deskLink {
+	if u := currentUser(w); u != nil && u.Role == enums.RoleAdmin {
+		return append(slices.Clone(deskLinks[:1]), deskLink{"team", "Team", "dashboard"}, deskLinks[1])
+	}
+	return deskLinks
+}
+
+// roleBadge is the look of a role on the team page.
+func roleBadge(r enums.Role) string {
+	if r == enums.RoleAdmin {
+		return "soon"
+	}
+	return "ok"
 }
 
 // badgeClass is the look of a badge of this kind.

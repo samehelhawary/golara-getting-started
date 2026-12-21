@@ -11,11 +11,12 @@ import (
 	"helpdesk/database/factories"
 )
 
-// signIn signs the test in as a new user: since episode 31 the desk is only
-// for signed-in people. Every later request of the test carries the user.
+// signIn signs the test in as a new agent: since episode 31 the desk is
+// only for signed-in people, and since episode 34 only for agents and
+// admins. Every later request of the test carries the user.
 func signIn(t *testing.T, app *gtest.App) *models.User {
 	t.Helper()
-	user, err := factories.UserFactory.CreateOne(app.Context())
+	user, err := factories.UserFactory.CreateOne(app.Context(), "agent")
 	if err != nil {
 		t.Fatal(err)
 	}

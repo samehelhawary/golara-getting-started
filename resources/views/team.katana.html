@@ -1,0 +1,23 @@
+@use("helpdesk/app/models")
+@props(team []*models.User)
+@extends("layouts.desk", {title: "Team", active: "team"})
+
+@section("bar")
+<h1 class="text-3xl font-bold tracking-tight">Team</h1>
+@endsection
+
+@section("content")
+<p class="text-soft">Everybody who works on the desk. Customers make their own accounts.</p>
+<ul class="mt-6 max-w-2xl divide-y divide-line border-y border-line">
+@foreach(team as person)
+    <li class="flex items-center gap-4 py-3.5">
+        <x-avatar :name="person.Name" />
+        <div class="min-w-0 flex-1">
+            <p class="font-semibold">{{ person.Name }}</p>
+            <p class="truncate text-sm text-soft">{{ person.Email }}</p>
+        </div>
+        <x-badge :kind="roleBadge(person.Role)">{{ person.Role.Label() }}</x-badge>
+    </li>
+@endforeach
+</ul>
+@endsection

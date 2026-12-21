@@ -11,6 +11,8 @@ import (
 	"github.com/samehelhawary/golara-framework/mail"
 	"github.com/samehelhawary/golara-framework/notify"
 	"github.com/samehelhawary/golara-framework/support/chrono"
+
+	"helpdesk/app/enums"
 )
 
 // User is an application user: the source framework's App\Models\User.
@@ -27,7 +29,13 @@ type User struct {
 	Password        string     `db:"password" fillable:"" hidden:""`
 	Remember        *string    `db:"remember_token" hidden:""`
 	LastLoginAt     *time.Time `db:"last_login_at"`
+	// Role is not fillable: nobody gives themselves a role through a form.
+	Role enums.Role `db:"role"`
 }
+
+// IsStaff reports whether the user works on the desk: an agent or an
+// admin.
+func (u *User) IsStaff() bool { return u.Role == enums.RoleAgent || u.Role == enums.RoleAdmin }
 
 // AuthIdentifierName is the column that identifies a user.
 func (u *User) AuthIdentifierName() string { return "id" }
