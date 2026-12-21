@@ -4,6 +4,10 @@ import (
 	"context"
 
 	"github.com/samehelhawary/golara-framework/mail"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/trace"
 
 	"helpdesk/app/desk"
 	"helpdesk/app/events"
@@ -27,8 +31,17 @@ func (SendTicketReceived) Handle(ctx context.Context, event events.TicketOpened)
 	if err != nil {
 		return err
 	}
+	// Our own span (episode 76): the mail, in the job's trace, so the
+	// trace of a new ticket shows how long the mail server took.
+	ctx, span := otel.Tracer("helpdesk").Start(ctx, "mail TicketReceived",
+		trace.WithAttributes(attribute.Int64("ticket.id", ticket.ID)))
+	defer span.End()
 	_, err = mail.To(ticket.Customer).Send(ctx, appmail.TicketReceived{
 		Number: ticket.ID, Subject: ticket.Subject, Name: ticket.Customer.Name, Due: desk.DueText(ticket), Link: link,
 	})
+	if err != nil {
+		span.RecordError(err)
+		span.SetStatus(codes.Error, "the mail was not sent")
+	}
 	return err
 }

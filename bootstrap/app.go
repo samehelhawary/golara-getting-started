@@ -17,6 +17,7 @@ import (
 	"github.com/samehelhawary/golara-framework/schedule"
 
 	"helpdesk/app/example"
+	"helpdesk/app/http/controllers"
 	appmiddleware "helpdesk/app/http/middleware"
 	"helpdesk/app/lang"
 	"helpdesk/config"
@@ -36,6 +37,9 @@ func App() *foundation.Builder {
 		WithProviders(Providers()...).
 		WithConfig(config.Configure).
 		WithRouting(func(r *routing.Router) {
+			// For the load balancer (episode 76): outside the web group, so
+			// no session, no cookie and no shop; checked every few seconds.
+			r.Get("/health", controllers.Health)
 			r.Group(routes.Web, routing.Middleware("web"))
 			r.Group(routes.API, routing.Prefix("api"), routing.Middleware("api"))
 		}).
@@ -46,6 +50,9 @@ func App() *foundation.Builder {
 			// When the request came in, for "made in 3.1 ms" at the bottom
 			// of the pages (episode 51). Prepended last, so it runs first.
 			m.Prepend(appmiddleware.Started)
+			// During maintenance the servers stay in the load balancer, and
+			// visitors see our 503 page (episode 76).
+			m.PreventRequestsDuringMaintenance("/health")
 			// Headers that make browsers stricter with our pages.
 			m.Append(middleware.SecurityHeaders(middleware.DefaultSecurityHeaders()))
 			// Three photos of up to 5 MB each, and the form: more than the
