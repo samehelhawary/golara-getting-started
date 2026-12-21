@@ -75,7 +75,7 @@ func TestTheTicketArrivesWhileTheDirectoryIsDown(t *testing.T) {
 	}
 	signIn(t, app)
 	app.Get(ticketURL(t, app, "Gears skip on the hill")).AssertOk().
-		AssertSeeText("lena.berg").AssertDontSeeText("Their time")
+		AssertSeeText("Lena Berg").AssertDontSeeText("Their time")
 }
 
 // The command asks about many customers at once. An address the directory

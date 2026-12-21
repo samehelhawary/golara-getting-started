@@ -16,6 +16,8 @@ import (
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/filesystem"
 	"github.com/samehelhawary/golara-framework/foundation"
+	"github.com/samehelhawary/golara-framework/pipeline"
+	"github.com/samehelhawary/golara-framework/support/str"
 
 	"helpdesk/app/casts"
 	"helpdesk/app/models"
@@ -122,16 +124,58 @@ func customerRow(rec []string, name, email, phone int) (CustomerRow, bool) {
 		if i < 0 || i >= len(rec) {
 			return ""
 		}
-		return strings.TrimSpace(rec[i])
+		return rec[i]
 	}
-	row := CustomerRow{Name: field(name), Email: strings.ToLower(field(email))}
-	if a, err := mail.ParseAddress(row.Email); err != nil || a.Address != row.Email || row.Name == "" || len(row.Name) > 255 || len(row.Email) > 255 {
-		return row, false
-	}
-	if p := casts.ParsePhone(field(phone)).Number; p != "" && len(p) <= 30 {
+	row := CustomerRow{Name: field(name), Email: field(email)}
+	if p := field(phone); p != "" {
 		row.Phone = &p
 	}
-	return row, true
+	row, err := rowSteps.ThenReturn(context.Background(), row)
+	return row, err == nil
+}
+
+// errSkip leaves a row out of an import.
+var errSkip = errors.New("desk: the row is left out")
+
+// rowSteps tidy and check an imported row, one step after the other
+// (episode 71). A step returns errSkip to leave the row out.
+var rowSteps = pipeline.New[CustomerRow]().Through(tidyName, tidyEmail, tidyPhone)
+
+// tidyName squeezes the spaces, and gives "ADA LOVELACE" or "ada lovelace"
+// capitals: "Ada Lovelace". A name in mixed case, such as "Ada McLeod",
+// is the customer's own spelling and stays.
+func tidyName(ctx context.Context, row CustomerRow, next pipeline.Next[CustomerRow]) (CustomerRow, error) {
+	name := str.Of(row.Name).Squish()
+	if s := name.String(); s == strings.ToUpper(s) || s == strings.ToLower(s) {
+		name = name.Lower().Title()
+	}
+	row.Name = name.String()
+	if row.Name == "" || str.Length(row.Name) > 255 {
+		return row, errSkip
+	}
+	return next(ctx, row)
+}
+
+// tidyEmail keeps only a plain address, in small letters.
+func tidyEmail(ctx context.Context, row CustomerRow, next pipeline.Next[CustomerRow]) (CustomerRow, error) {
+	row.Email = str.Of(row.Email).Trim().Lower().String()
+	if a, err := mail.ParseAddress(row.Email); err != nil || a.Address != row.Email || len(row.Email) > 255 {
+		return row, errSkip
+	}
+	return next(ctx, row)
+}
+
+// tidyPhone writes the phone number the way the help desk keeps it; a
+// number it can't read is left out, and the row stays.
+func tidyPhone(ctx context.Context, row CustomerRow, next pipeline.Next[CustomerRow]) (CustomerRow, error) {
+	if row.Phone != nil {
+		raw := *row.Phone
+		row.Phone = nil
+		if p := casts.ParsePhone(raw).Number; p != "" && len(p) <= 30 {
+			row.Phone = &p
+		}
+	}
+	return next(ctx, row)
 }
 
 // SaveCustomers adds the rows, or updates the name and phone of

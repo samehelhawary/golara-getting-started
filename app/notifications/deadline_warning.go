@@ -34,7 +34,7 @@ func (DeadlineWarning) ViaConnections() map[string]string {
 
 // Via returns the bell, and the agent's chat room when they have one.
 func (DeadlineWarning) Via(ctx context.Context, notifiable any) []string {
-	if agent, ok := notifiable.(*models.User); ok && agent.ChatWebhookURL != nil {
+	if agent, ok := notifiable.(*models.User); ok && agent.ChatWebhookURL.Get() != nil {
 		return []string{notify.Database, chat.Name}
 	}
 	return []string{notify.Database}

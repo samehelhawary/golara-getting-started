@@ -27,7 +27,7 @@ func TestANewTicketMailsItsConfirmation(t *testing.T) {
 		t.Fatal(err)
 	}
 	mail.AssertSent(t, mails, func(m appmail.TicketReceived, sent *mail.Mail) bool {
-		return m.Number == ticket.ID && m.Subject == "Brake pads worn after a week" && m.Name == "ada.lovelace" &&
+		return m.Number == ticket.ID && m.Subject == "Brake pads worn after a week" && m.Name == "Ada Lovelace" &&
 			strings.Contains(m.Link, fmt.Sprintf("/tickets/%d/follow?", ticket.ID)) && sent.HasTo("ada.lovelace@example.com")
 	})
 }

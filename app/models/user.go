@@ -27,14 +27,14 @@ import (
 //golara:model
 type User struct {
 	strata.IDModel
-	Name            string     `db:"name" fillable:""`
-	Email           string     `db:"email" fillable:""`
-	EmailVerifiedAt *time.Time `db:"email_verified_at"`
-	Password        string     `db:"password" fillable:"" hidden:""`
-	Remember        *string    `db:"remember_token" hidden:""`
-	LastLoginAt     *time.Time `db:"last_login_at"`
-	AvatarPath      *string    `db:"avatar_path"`      // on the public disk
-	ChatWebhookURL  *string    `db:"chat_webhook_url"` // the agent's own chat room; nil: none
+	Name            string                    `db:"name" fillable:""`
+	Email           string                    `db:"email" fillable:""`
+	EmailVerifiedAt *time.Time                `db:"email_verified_at"`
+	Password        string                    `db:"password" fillable:"" hidden:""`
+	Remember        *string                   `db:"remember_token" hidden:""`
+	LastLoginAt     *time.Time                `db:"last_login_at"`
+	AvatarPath      *string                   `db:"avatar_path"`                // on the public disk
+	ChatWebhookURL  strata.Encrypted[*string] `db:"chat_webhook_url" hidden:""` // the agent's own chat room, encrypted (episode 71); nil: none
 	// Role is not fillable: nobody gives themselves a role through a form.
 	Role enums.Role `db:"role"`
 	// ShopID is the shop the user works for, or writes to (episode 69).
@@ -116,8 +116,8 @@ func (u *User) RouteNotificationFor(_ context.Context, channel string, _ notify.
 	case notify.Database:
 		return notify.ModelRoute(u)
 	case "chat": // the channel of episode 43, in app/notifications/chat
-		if u.ChatWebhookURL != nil {
-			return *u.ChatWebhookURL
+		if url := u.ChatWebhookURL.Get(); url != nil {
+			return *url
 		}
 	}
 	return nil

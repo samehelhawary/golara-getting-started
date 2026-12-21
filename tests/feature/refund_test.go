@@ -88,7 +88,7 @@ func TestARefundWaitsForAManagerThenIsPaid(t *testing.T) {
 	// managers" ran once: its result was saved.
 	notify.AssertSentTimes[notifications.RefundAsked](t, sent, int(managers))
 	app.ActingAs(agent).Get(url).AssertSee("Paid").
-		AssertSee("asked to refund 45.50 €").AssertSee("approved the refund of 45.50 €").AssertSee("paid the refund of 45.50 €")
+		AssertSee("asked to refund €45.50").AssertSee("approved the refund of €45.50").AssertSee("paid the refund of €45.50")
 }
 
 func TestOnlyManagersDecide(t *testing.T) {

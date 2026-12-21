@@ -8,6 +8,7 @@ import (
 	"github.com/samehelhawary/golara-framework/database/strata"
 	gevents "github.com/samehelhawary/golara-framework/events"
 	"github.com/samehelhawary/golara-framework/support/chrono"
+	"github.com/samehelhawary/golara-framework/support/str"
 
 	"helpdesk/app/enums"
 	"helpdesk/app/events"
@@ -69,12 +70,7 @@ func OpenTicket(ctx context.Context, t NewTicket) (*models.Ticket, error) {
 }
 
 // nameFrom guesses a name from an email address until the customer has an
-// account: "ada.lovelace@example.com" becomes "ada.lovelace".
+// account: "ada.lovelace@example.com" becomes "Ada Lovelace".
 func nameFrom(email string) string {
-	for i, r := range email {
-		if r == '@' {
-			return email[:i]
-		}
-	}
-	return email
+	return str.Of(email).Before("@").Replace(".", " ").Replace("_", " ").Squish().Title().String()
 }

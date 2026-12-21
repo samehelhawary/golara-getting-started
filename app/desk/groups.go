@@ -3,6 +3,8 @@ package desk
 import (
 	"time"
 
+	"github.com/samehelhawary/golara-framework/support/collection"
+
 	"helpdesk/app/enums"
 	"helpdesk/app/models"
 )
@@ -17,27 +19,25 @@ type Group struct {
 // Groups puts the tickets in the parts of the list: late, in the next
 // hour, later today, and tomorrow or later. Empty parts are left out.
 func Groups(tickets []*models.Ticket) []Group {
-	groups := []Group{{Name: "Late", Late: true}, {Name: "In the next hour"}, {Name: "Later today"}, {Name: "Tomorrow or later"}, {Name: "Solved"}}
 	tomorrow := time.Now().Truncate(24*time.Hour).AddDate(0, 0, 1)
-	for _, t := range tickets {
+	parts := collection.GroupBy(collection.From(tickets), func(t *models.Ticket) string {
 		switch {
 		case t.Status == enums.StatusSolved:
-			groups[4].Tickets = append(groups[4].Tickets, t)
+			return "Solved"
 		case t.Late():
-			groups[0].Tickets = append(groups[0].Tickets, t)
+			return "Late"
 		case t.Left() < time.Hour:
-			groups[1].Tickets = append(groups[1].Tickets, t)
+			return "In the next hour"
 		case t.DueAt.Before(tomorrow):
-			groups[2].Tickets = append(groups[2].Tickets, t)
-		default:
-			groups[3].Tickets = append(groups[3].Tickets, t)
+			return "Later today"
+		}
+		return "Tomorrow or later"
+	})
+	var groups []Group
+	for _, name := range []string{"Late", "In the next hour", "Later today", "Tomorrow or later", "Solved"} {
+		if part, ok := parts.Get(name); ok {
+			groups = append(groups, Group{Name: name, Late: name == "Late", Tickets: part.ToSlice()})
 		}
 	}
-	var full []Group
-	for _, g := range groups {
-		if len(g.Tickets) > 0 {
-			full = append(full, g)
-		}
-	}
-	return full
+	return groups
 }
