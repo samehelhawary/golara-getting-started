@@ -6,9 +6,11 @@ import (
 
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/strata"
+	gevents "github.com/samehelhawary/golara-framework/events"
 	"github.com/samehelhawary/golara-framework/support/chrono"
 
 	"helpdesk/app/enums"
+	"helpdesk/app/events"
 	"helpdesk/app/models"
 )
 
@@ -24,6 +26,7 @@ type NewTicket struct {
 // OpenTicket saves the customer, if they are new, the ticket and its first
 // message, which ticket.Replies holds then. All happen, or none: a ticket
 // never loses its customer, and a failed ticket leaves no customer behind.
+// Then it tells the app: events.TicketOpened.
 func OpenTicket(ctx context.Context, t NewTicket) (*models.Ticket, error) {
 	conn, err := database.ManagerFrom(ctx).Connection()
 	if err != nil {
@@ -44,6 +47,11 @@ func OpenTicket(ctx context.Context, t NewTicket) (*models.Ticket, error) {
 		}
 		ticket.CustomerID, ticket.Customer = customer.ID, customer
 		if err := strata.Save(ctx, ticket); err != nil {
+			return err
+		}
+		// The mail, the chat room and the count listen. They hear it
+		// after the commit (TicketOpened.ShouldDispatchAfterCommit).
+		if err := gevents.Dispatch(ctx, events.TicketOpened{TicketID: ticket.ID}); err != nil {
 			return err
 		}
 		if t.Message == "" {

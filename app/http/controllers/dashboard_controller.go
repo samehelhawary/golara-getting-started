@@ -4,7 +4,9 @@ import (
 	"github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/http"
+	"github.com/samehelhawary/golara-framework/support/chrono"
 
+	"helpdesk/app/desk"
 	"helpdesk/app/enums"
 	"helpdesk/app/models"
 	"helpdesk/resources/views"
@@ -26,7 +28,12 @@ func (DashboardController) Show(c *http.Ctx) error {
 		if err != nil {
 			return err
 		}
-		return http.RenderView(c, 200, views.Team, views.TeamData{Team: team})
+		// Today's new tickets, which listeners.CountTicket counts.
+		today, err := desk.OpenedOn(c, chrono.Now(c).Format("2006-01-02"))
+		if err != nil {
+			return err
+		}
+		return http.RenderView(c, 200, views.Team, views.TeamData{Team: team, Today: today})
 	case enums.RoleAgent:
 		// The desk itself.
 		return TicketController{}.Index(c)

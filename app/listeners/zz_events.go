@@ -4,10 +4,21 @@ package listeners
 
 import (
 	"github.com/samehelhawary/golara-framework/auth"
-	"github.com/samehelhawary/golara-framework/events"
+	golaraevents "github.com/samehelhawary/golara-framework/events"
+	"github.com/samehelhawary/golara-framework/queue"
+	"helpdesk/app/events"
 )
 
 // RegisterListeners registers the listeners of this package with d.
-func RegisterListeners(d *events.Dispatcher) {
-	events.ListenHandler[auth.Verified](d, LinkCustomer{})
+func RegisterListeners(d *golaraevents.Dispatcher) {
+	golaraevents.ListenHandler[events.TicketOpened](d, CountTicket{})
+	golaraevents.ListenHandler[auth.Verified](d, LinkCustomer{})
+	golaraevents.ListenHandler[events.TicketOpened](d, SendTicketReceived{})
+	golaraevents.ListenHandler[events.TicketOpened](d, TellTheRoom{})
+}
+
+// The queued listeners, which the queue worker builds by name.
+func init() {
+	queue.RegisterListener[SendTicketReceived, events.TicketOpened]("listeners.SendTicketReceived", func() SendTicketReceived { return SendTicketReceived{} })
+	queue.RegisterListener[TellTheRoom, events.TicketOpened]("listeners.TellTheRoom", func() TellTheRoom { return TellTheRoom{} })
 }

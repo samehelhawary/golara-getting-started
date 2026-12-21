@@ -8,9 +8,7 @@ import (
 	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
-	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/http"
-	"github.com/samehelhawary/golara-framework/mail"
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/support/chrono"
 	"github.com/samehelhawary/golara-framework/validation"
@@ -18,7 +16,6 @@ import (
 	"helpdesk/app/desk"
 	"helpdesk/app/enums"
 	"helpdesk/app/http/requests"
-	appmail "helpdesk/app/mail"
 	"helpdesk/app/models"
 	"helpdesk/resources/views"
 )
@@ -116,27 +113,15 @@ func (TicketController) Store(c *http.Ctx) error {
 		return err
 	}
 
-	// A signed link is how a customer finds the ticket again without
-	// signing in. Changing anything in it, even the number, breaks it.
-	link, err := routing.URLFor(c).TemporarySignedRouteFor("tickets.follow", desk.FollowLinkLife, ticket.ID)
+	// The mail and the chat room listen to events.TicketOpened, which
+	// OpenTicket dispatched. A signed link is how a guest finds the ticket
+	// again without signing in: the page shows it too. Changing anything
+	// in it, even the number, breaks it.
+	link, err := desk.FollowLink(c, ticket.ID)
 	if err != nil {
 		return err
 	}
-	// The confirmation mail, on the queue: the worker sends it, so nobody
-	// waits for the mail server.
-	due := ticket.DueAt.Format("Mon 2 Jan 15:04")
-	received := appmail.TicketReceived{Number: ticket.ID, Subject: ticket.Subject, Name: ticket.Customer.Name, Due: due, Link: link}
-	if err := mail.To(ticket.Customer).Queue(c, received); err != nil {
-		return err
-	}
-
-	// An urgent ticket also goes to the team's chat room, on demand: the
-	// room is an address, not a user.
-	if ticket.Priority == enums.PriorityUrgent {
-		if err := desk.TellTheRoom(c, ticket, due); err != nil {
-			foundation.FromContext(c).Report(c, err) // the ticket is saved: don't fail the customer
-		}
-	}
+	due := desk.DueText(ticket)
 
 	if c.ExpectsJSON() {
 		return c.JSON(201, map[string]any{"number": ticket.ID, "subject": ticket.Subject, "due": ticket.DueAt})

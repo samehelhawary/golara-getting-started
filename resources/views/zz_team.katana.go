@@ -5,6 +5,7 @@ package views
 
 import (
 	"fmt"
+	"helpdesk/app/desk"
 	"helpdesk/app/models"
 
 	"github.com/samehelhawary/golara-framework/katana"
@@ -13,7 +14,8 @@ import (
 
 // TeamData is the data of the team view (its @props).
 type TeamData struct {
-	Team []*models.User
+	Team  []*models.User
+	Today desk.Opened
 }
 
 // TeamDataFromMap builds TeamData from a map keyed by prop name.
@@ -30,6 +32,12 @@ func TeamDataFromMap(m map[string]any) (TeamData, error) {
 				return d, fmt.Errorf("%w: prop team of view team is %T, want []*models.User", view.ErrDataType, v)
 			}
 			d.Team = x
+		case "today":
+			x, ok := v.(desk.Opened)
+			if !ok {
+				return d, fmt.Errorf("%w: prop today of view team is %T, want desk.Opened", view.ErrDataType, v)
+			}
+			d.Today = x
 		}
 	}
 	return d, nil
@@ -40,53 +48,63 @@ func Team(w *katana.Writer, d TeamData) error {
 	d = view.Compose(w, "team", d)
 	team := d.Team
 	_ = team
-	/*line team.katana.html:4*/ w.Raw("\n")
-	/*line team.katana.html:5*/ w.StartSection("bar")
-	/*line team.katana.html:6*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">Team</h1>\n")
-	/*line team.katana.html:7*/ w.StopSection(false)
-	/*line team.katana.html:8*/ w.Raw("\n")
-	/*line team.katana.html:9*/ w.StartSection("content")
-	/*line team.katana.html:10*/ w.Raw("<p class=\"text-soft\">Everybody who works on the desk. Customers make their own accounts.</p>\n<ul class=\"mt-6 max-w-2xl divide-y divide-line border-y border-line\">\n")
-	/*line team.katana.html:12*/ for _, person := range /*line team.katana.html:12:9*/ team {
-		/*line team.katana.html:13*/ w.Raw("    <li class=\"flex items-center gap-4 py-3.5\">\n        ")
-		/*line team.katana.html:14:8*/ {
-			__c3 := NewComponentsAvatarData()
-			__c3.Name = /*line team.katana.html:14:25*/ person.Name
-			__c3.Src = /*line team.katana.html:14:44*/ person.AvatarURL()
-			/*line team.katana.html:14:8*/ if err := ComponentsAvatar(w, __c3); err != nil {
-				return err
-			}
-		}
-		/*line team.katana.html:15*/ w.Raw("        <div class=\"min-w-0 flex-1\">\n            <p class=\"font-semibold\">")
-		/*line team.katana.html:16:37*/ katana.Escape(w /*line team.katana.html:16:39*/, person.Name)
-		/*line team.katana.html:16:54*/ w.Raw("</p>\n            <p class=\"truncate text-sm text-soft\">")
-		/*line team.katana.html:17:50*/ katana.Escape(w /*line team.katana.html:17:52*/, person.Email)
-		/*line team.katana.html:17:68*/ w.Raw("</p>\n        </div>\n        ")
-		/*line team.katana.html:19:8*/ {
-			__c4 := NewComponentsBadgeData()
-			__c4.Kind = /*line team.katana.html:19:24*/ roleBadge(person.Role)
-			__m5 := w.Mark()
-			/*line team.katana.html:19:48*/ katana.Escape(w /*line team.katana.html:19:50*/, person.Role.Label())
-			/*line team.katana.html:19:73*/ __c4.Slot = w.TakeSlot(__m5, katana.Attributes{})
-			/*line team.katana.html:19:8*/ if err := ComponentsBadge(w, __c4); err != nil {
-				return err
-			}
-		}
-		/*line team.katana.html:20*/ w.Raw("    </li>\n")
+	today := d.Today
+	_ = today
+	/*line team.katana.html:5*/ w.Raw("\n")
+	/*line team.katana.html:6*/ w.StartSection("bar")
+	/*line team.katana.html:7*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">Team</h1>\n")
+	/*line team.katana.html:8*/ w.StopSection(false)
+	/*line team.katana.html:9*/ w.Raw("\n")
+	/*line team.katana.html:10*/ w.StartSection("content")
+	/*line team.katana.html:11*/ w.Raw("<dl class=\"mb-6 grid grid-cols-2 gap-2.5 md:max-w-sm md:gap-4\">\n    <div class=\"number\"><dt>New today</dt><dd>")
+	/*line team.katana.html:12:46*/ katana.Escape(w /*line team.katana.html:12:48*/, today.Total)
+	/*line team.katana.html:12:63*/ w.Raw("</dd></div>\n    <div class=\"number ")
+	/*line team.katana.html:13:23*/ if /*line team.katana.html:13:27*/ today.Urgent > 0 {
+		/*line team.katana.html:13:44*/ w.Raw(" number-late ")
 	}
-	/*line team.katana.html:22*/ w.Raw("</ul>\n\n<h2 class=\"mt-10 text-xl font-bold\">Customers</h2>\n<p class=\"mt-1 max-w-2xl text-soft\">Customers come in through their tickets. Moving from another system? Bring them all at once.</p>\n<a href=\"")
-	/*line team.katana.html:26:9*/ katana.Escape(w /*line team.katana.html:26:11*/, katana.Route(w, "customers.import"))
-	/*line team.katana.html:26:40*/ w.Raw("\" class=\"button mt-4 hover:border-go\">")
-	/*line team.katana.html:26:78*/ {
+	/*line team.katana.html:13:63*/ w.Raw("\"><dt>Urgent</dt><dd>")
+	/*line team.katana.html:13:84*/ katana.Escape(w /*line team.katana.html:13:86*/, today.Urgent)
+	/*line team.katana.html:13:102*/ w.Raw("</dd></div>\n</dl>\n<p class=\"text-soft\">Everybody who works on the desk. Customers make their own accounts.</p>\n<ul class=\"mt-6 max-w-2xl divide-y divide-line border-y border-line\">\n")
+	/*line team.katana.html:17*/ for _, person := range /*line team.katana.html:17:9*/ team {
+		/*line team.katana.html:18*/ w.Raw("    <li class=\"flex items-center gap-4 py-3.5\">\n        ")
+		/*line team.katana.html:19:8*/ {
+			__c3 := NewComponentsAvatarData()
+			__c3.Name = /*line team.katana.html:19:25*/ person.Name
+			__c3.Src = /*line team.katana.html:19:44*/ person.AvatarURL()
+			/*line team.katana.html:19:8*/ if err := ComponentsAvatar(w, __c3); err != nil {
+				return err
+			}
+		}
+		/*line team.katana.html:20*/ w.Raw("        <div class=\"min-w-0 flex-1\">\n            <p class=\"font-semibold\">")
+		/*line team.katana.html:21:37*/ katana.Escape(w /*line team.katana.html:21:39*/, person.Name)
+		/*line team.katana.html:21:54*/ w.Raw("</p>\n            <p class=\"truncate text-sm text-soft\">")
+		/*line team.katana.html:22:50*/ katana.Escape(w /*line team.katana.html:22:52*/, person.Email)
+		/*line team.katana.html:22:68*/ w.Raw("</p>\n        </div>\n        ")
+		/*line team.katana.html:24:8*/ {
+			__c4 := NewComponentsBadgeData()
+			__c4.Kind = /*line team.katana.html:24:24*/ roleBadge(person.Role)
+			__m5 := w.Mark()
+			/*line team.katana.html:24:48*/ katana.Escape(w /*line team.katana.html:24:50*/, person.Role.Label())
+			/*line team.katana.html:24:73*/ __c4.Slot = w.TakeSlot(__m5, katana.Attributes{})
+			/*line team.katana.html:24:8*/ if err := ComponentsBadge(w, __c4); err != nil {
+				return err
+			}
+		}
+		/*line team.katana.html:25*/ w.Raw("    </li>\n")
+	}
+	/*line team.katana.html:27*/ w.Raw("</ul>\n\n<h2 class=\"mt-10 text-xl font-bold\">Customers</h2>\n<p class=\"mt-1 max-w-2xl text-soft\">Customers come in through their tickets. Moving from another system? Bring them all at once.</p>\n<a href=\"")
+	/*line team.katana.html:31:9*/ katana.Escape(w /*line team.katana.html:31:11*/, katana.Route(w, "customers.import"))
+	/*line team.katana.html:31:40*/ w.Raw("\" class=\"button mt-4 hover:border-go\">")
+	/*line team.katana.html:31:78*/ {
 		__c6 := ComponentsIconData{}
 		__c6.Name = "file"
-		/*line team.katana.html:26:78*/ if err := ComponentsIcon(w, __c6); err != nil {
+		/*line team.katana.html:31:78*/ if err := ComponentsIcon(w, __c6); err != nil {
 			return err
 		}
 	}
-	/*line team.katana.html:26:100*/ w.Raw(" Import customers</a>\n")
-	/*line team.katana.html:27*/ w.StopSection(false)
-	/*line team.katana.html:3*/ {
+	/*line team.katana.html:31:100*/ w.Raw(" Import customers</a>\n")
+	/*line team.katana.html:32*/ w.StopSection(false)
+	/*line team.katana.html:4*/ {
 		__d2 := NewLayoutsDeskData()
 		__d2.Title = "Team"
 		__d2.Active = "team"

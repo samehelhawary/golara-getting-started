@@ -1,6 +1,8 @@
 package desk
 
 import (
+	"context"
+
 	"github.com/samehelhawary/golara-framework/config"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/foundation"
@@ -38,17 +40,17 @@ func TellAgent(c *http.Ctx, ticket *models.Ticket, reply *models.Reply) error {
 
 // TellTheRoom posts a new urgent ticket in the team's chat room, the
 // webhook in services.chat.webhook (CHAT_WEBHOOK_URL). Without one,
-// nothing is posted.
-func TellTheRoom(c *http.Ctx, ticket *models.Ticket, due string) error {
-	room := config.Get[string](foundation.FromContext(c).Config(), "services.chat.webhook")
+// nothing is posted. The ticket's customer must be loaded.
+func TellTheRoom(ctx context.Context, ticket *models.Ticket) error {
+	room := config.Get[string](foundation.FromContext(ctx).Config(), "services.chat.webhook")
 	if room == "" {
 		return nil
 	}
-	link, err := routing.URLFor(c).Route("tickets.show", ticket.ID)
+	link, err := urls(ctx).Route("tickets.show", ticket.ID)
 	if err != nil {
 		return err
 	}
-	return notify.Route(chat.Name, room).Notify(c, notifications.UrgentTicket{
-		Ticket: ticket.ID, Subject: ticket.Subject, Customer: ticket.Customer.Name, Due: due, Link: link,
+	return notify.Route(chat.Name, room).Notify(ctx, notifications.UrgentTicket{
+		Ticket: ticket.ID, Subject: ticket.Subject, Customer: ticket.Customer.Name, Due: DueText(ticket), Link: link,
 	})
 }

@@ -14,9 +14,10 @@ import (
 	"helpdesk/bootstrap"
 )
 
-// Every new ticket queues a confirmation to its customer, with the number
-// and the link to follow it.
-func TestANewTicketQueuesItsConfirmation(t *testing.T) {
+// Every new ticket mails its customer a confirmation, with the number and
+// the link to follow it: listeners.SendTicketReceived, on the queue (which
+// runs it at once in tests).
+func TestANewTicketMailsItsConfirmation(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 	mails := gtest.FakeMail(app)
 
@@ -26,11 +27,10 @@ func TestANewTicketQueuesItsConfirmation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	mail.AssertQueued(t, mails, func(m appmail.TicketReceived, sent *mail.Mail) bool {
+	mail.AssertSent(t, mails, func(m appmail.TicketReceived, sent *mail.Mail) bool {
 		return m.Number == ticket.ID && m.Subject == "Brake pads worn after a week" && m.Name == "ada.lovelace" &&
 			strings.Contains(m.Link, fmt.Sprintf("/tickets/%d/follow?", ticket.ID)) && sent.HasTo("ada.lovelace@example.com")
 	})
-	mails.AssertNothingSent(t) // nobody waits for the mail server
 }
 
 // The mail itself: Porter's look, the number in the subject, and a button

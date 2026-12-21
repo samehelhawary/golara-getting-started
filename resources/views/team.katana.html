@@ -1,5 +1,6 @@
+@use("helpdesk/app/desk")
 @use("helpdesk/app/models")
-@props(team []*models.User)
+@props(team []*models.User, today desk.Opened)
 @extends("layouts.desk", {title: "Team", active: "team"})
 
 @section("bar")
@@ -7,6 +8,10 @@
 @endsection
 
 @section("content")
+<dl class="mb-6 grid grid-cols-2 gap-2.5 md:max-w-sm md:gap-4">
+    <div class="number"><dt>New today</dt><dd>{{ today.Total }}</dd></div>
+    <div class="number @if(today.Urgent > 0) number-late @endif"><dt>Urgent</dt><dd>{{ today.Urgent }}</dd></div>
+</dl>
 <p class="text-soft">Everybody who works on the desk. Customers make their own accounts.</p>
 <ul class="mt-6 max-w-2xl divide-y divide-line border-y border-line">
 @foreach(team as person)
