@@ -50,6 +50,9 @@ func TestOneAddressCannotGuessForEveryone(t *testing.T) {
 // Three new tickets a minute; the fourth gets the "slow down" page.
 func TestNewTicketsAreLimited(t *testing.T) {
 	app := newApp(t, gtest.RefreshDatabase())
+	// A frozen clock: on a busy computer a second can pass between the
+	// requests, and the wait is 59 seconds, not 60 (episode 74).
+	app.FreezeTime()
 	send := func(n int) *gtest.Response {
 		return app.Post("/tickets", map[string]any{
 			"email": "busy@example.com", "subject": fmt.Sprintf("Question %d", n), "priority": "low",

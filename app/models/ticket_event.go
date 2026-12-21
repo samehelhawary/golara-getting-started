@@ -31,6 +31,8 @@ func (e *TicketEvent) Line() string {
 		return "took the ticket out of the bin"
 	case "pdf":
 		return "printed the ticket as a PDF"
+	case "reminded": // to is the day it closes (episode 74)
+		return "reminded the customer: without an answer, the ticket closes on " + to
 	case "refund": // from is the amount, to what happened (episode 57)
 		switch to {
 		case "asked":

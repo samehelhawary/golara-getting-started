@@ -92,6 +92,10 @@ git switch main                  # back to the newest episode
 
 From episode 64, managers set the deadline rules and the holidays at <http://localhost:8000/manager/rules>. They live in the tables `desk_rules` and `holidays`, and the cache keeps them until a manager saves (`desk.Policy`), so the app and the worker see a change at once. New tickets get the new rules; tickets that have a deadline keep it. The "Right now" box reloads only its numbers every 15 seconds (a partial reload), so the forms keep what is typed.
 
+### A reminder after a week (from episode 74)
+
+A ticket that waits for its customer for a week, with no message, gets a reminder: `tickets:remind` (every morning at 9:00) queues one `RemindCustomer` job per ticket, and the mail says the day the ticket closes (`tickets:close-stale`, after 14 days). An answer from the customer starts the week again. `tests/feature/reminders_test.go` freezes the clock and moves it by days, with fakes for the mail, the jobs and the webhook. To try it by hand: `golara dock app tickets:remind`.
+
 ### The life of a ticket, tested (from episode 73)
 
 `tests/feature/ticket_life_test.go` sends a ticket, takes it, answers it from both sides and solves it, through the pages and the login form, in about 0.2 seconds. It runs in parallel with the other parallel tests (`t.Parallel()`): each test application has its own in-memory database, and from Golara v1.7.27 the events of its requests reach its own application, so `FakeEvents` sees them. `TestTheMigrationsGoBothWays` builds a fresh schema and rolls every migration back.

@@ -28,6 +28,7 @@ type Ticket struct {
 	Status             enums.Status   `db:"status"`
 	DueAt              time.Time      `db:"due_at"`
 	SolvedAt           *time.Time     `db:"solved_at"`
+	RemindedAt         *time.Time     `db:"reminded_at"` // the customer's last reminder of a waiting ticket (episode 74)
 	// DeadlineNotice is the last deadline warning the agent got:
 	// DeadlineSoon or DeadlineLate; nil: none yet (desk.WarnDeadlines).
 	DeadlineNotice *string `db:"deadline_notice"`
