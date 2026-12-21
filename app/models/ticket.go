@@ -5,10 +5,12 @@ import (
 	"time"
 
 	"github.com/samehelhawary/golara-framework/database/strata"
+	gevents "github.com/samehelhawary/golara-framework/events"
 	"github.com/samehelhawary/golara-framework/support/chrono"
 
 	"helpdesk/app/deadline"
 	"helpdesk/app/enums"
+	"helpdesk/app/events"
 )
 
 // Ticket is a question of a customer, from new to solved.
@@ -57,6 +59,16 @@ func (t *Ticket) Saving(ctx context.Context) error {
 	}
 	if t.ID != 0 && strata.IsDirty(t, TicketColDueAt) {
 		t.DeadlineNotice = nil
+	}
+	return nil
+}
+
+// Saved is a hook too, after every insert and update: a ticket whose
+// status just became solved tells the app (episode 62). In Saved the
+// model still reports what changed.
+func (t *Ticket) Saved(ctx context.Context) error {
+	if t.Status == enums.StatusSolved && strata.IsDirty(t, TicketColStatus) {
+		return gevents.Dispatch(ctx, events.TicketSolved{TicketID: t.ID})
 	}
 	return nil
 }
