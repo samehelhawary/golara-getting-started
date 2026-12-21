@@ -814,44 +814,47 @@ var TicketRel = struct {
 
 // Column names of Ticket.
 const (
-	TicketColID         = "id"
-	TicketColCreatedAt  = "created_at"
-	TicketColUpdatedAt  = "updated_at"
-	TicketColDeletedAt  = "deleted_at"
-	TicketColCustomerID = "customer_id"
-	TicketColAgentID    = "agent_id"
-	TicketColSubject    = "subject"
-	TicketColPriority   = "priority"
-	TicketColStatus     = "status"
-	TicketColDueAt      = "due_at"
-	TicketColSolvedAt   = "solved_at"
+	TicketColID             = "id"
+	TicketColCreatedAt      = "created_at"
+	TicketColUpdatedAt      = "updated_at"
+	TicketColDeletedAt      = "deleted_at"
+	TicketColCustomerID     = "customer_id"
+	TicketColAgentID        = "agent_id"
+	TicketColSubject        = "subject"
+	TicketColPriority       = "priority"
+	TicketColStatus         = "status"
+	TicketColDueAt          = "due_at"
+	TicketColSolvedAt       = "solved_at"
+	TicketColDeadlineNotice = "deadline_notice"
 )
 
 // TicketCols holds the column names of Ticket.
 var TicketCols = struct {
-	ID         string
-	CreatedAt  string
-	UpdatedAt  string
-	DeletedAt  string
-	CustomerID string
-	AgentID    string
-	Subject    string
-	Priority   string
-	Status     string
-	DueAt      string
-	SolvedAt   string
+	ID             string
+	CreatedAt      string
+	UpdatedAt      string
+	DeletedAt      string
+	CustomerID     string
+	AgentID        string
+	Subject        string
+	Priority       string
+	Status         string
+	DueAt          string
+	SolvedAt       string
+	DeadlineNotice string
 }{
-	ID:         TicketColID,
-	CreatedAt:  TicketColCreatedAt,
-	UpdatedAt:  TicketColUpdatedAt,
-	DeletedAt:  TicketColDeletedAt,
-	CustomerID: TicketColCustomerID,
-	AgentID:    TicketColAgentID,
-	Subject:    TicketColSubject,
-	Priority:   TicketColPriority,
-	Status:     TicketColStatus,
-	DueAt:      TicketColDueAt,
-	SolvedAt:   TicketColSolvedAt,
+	ID:             TicketColID,
+	CreatedAt:      TicketColCreatedAt,
+	UpdatedAt:      TicketColUpdatedAt,
+	DeletedAt:      TicketColDeletedAt,
+	CustomerID:     TicketColCustomerID,
+	AgentID:        TicketColAgentID,
+	Subject:        TicketColSubject,
+	Priority:       TicketColPriority,
+	Status:         TicketColStatus,
+	DueAt:          TicketColDueAt,
+	SolvedAt:       TicketColSolvedAt,
+	DeadlineNotice: TicketColDeadlineNotice,
 }
 
 func init() {
@@ -864,7 +867,7 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{TicketColID, TicketColCreatedAt, TicketColUpdatedAt, TicketColDeletedAt, TicketColCustomerID, TicketColAgentID, TicketColSubject, TicketColPriority, TicketColStatus, TicketColDueAt, TicketColSolvedAt},
+		Columns:      []string{TicketColID, TicketColCreatedAt, TicketColUpdatedAt, TicketColDeletedAt, TicketColCustomerID, TicketColAgentID, TicketColSubject, TicketColPriority, TicketColStatus, TicketColDueAt, TicketColSolvedAt, TicketColDeadlineNotice},
 		Track:        true,
 		SoftDelete:   TicketColDeletedAt,
 		Fillable:     []string{TicketColSubject, TicketColPriority},
@@ -894,6 +897,8 @@ func init() {
 				return (*strataNullTime)(&m.DueAt)
 			case 10:
 				return &m.SolvedAt
+			case 11:
+				return &m.DeadlineNotice
 			}
 			return nil
 		},
@@ -921,6 +926,8 @@ func init() {
 				return m.DueAt
 			case 10:
 				return m.SolvedAt
+			case 11:
+				return m.DeadlineNotice
 			}
 			return nil
 		},
@@ -952,11 +959,16 @@ func init() {
 				return genapi.AppendJSONValue(b, &m.Status, layout)
 			case 9:
 				return genapi.AppendJSONTime(b, m.DueAt, layout), nil
+			case 10:
+				if m.SolvedAt == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONTime(b, *m.SolvedAt, layout), nil
 			}
-			if m.SolvedAt == nil {
+			if m.DeadlineNotice == nil {
 				return append(b, "null"...), nil
 			}
-			return genapi.AppendJSONTime(b, *m.SolvedAt, layout), nil
+			return genapi.AppendJSONString(b, *m.DeadlineNotice), nil
 		},
 		Model: func(m *Ticket) *strata.Model { return &m.Model },
 		New:   func() *Ticket { return new(Ticket) },

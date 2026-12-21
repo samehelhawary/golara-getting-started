@@ -33,6 +33,12 @@ func newsText(n *notify.DatabaseNotification, key string) string {
 	return s
 }
 
+// newsLate says whether a deadline warning is about a late ticket.
+func newsLate(n *notify.DatabaseNotification) bool {
+	late, _ := n.Data.V["late"].(bool)
+	return late
+}
+
 // newsTicket is the ticket number of a piece of news (JSON numbers are
 // float64).
 func newsTicket(n *notify.DatabaseNotification) int64 {

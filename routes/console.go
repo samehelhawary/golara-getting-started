@@ -3,9 +3,13 @@ package routes
 import (
 	"context"
 	"math/rand/v2"
+	"time"
 
 	"github.com/samehelhawary/golara-framework/console"
+	"github.com/samehelhawary/golara-framework/log"
 	"github.com/samehelhawary/golara-framework/schedule"
+
+	"helpdesk/app/desk"
 )
 
 // quotes are what inspire prints.
@@ -34,4 +38,21 @@ func Commands() []console.Command {
 func Schedule(s *schedule.Schedule) {
 	// Tickets that have been in the bin for 30 days are deleted for good.
 	s.Command("model:prune").Daily()
+
+	// Agents hear about their tickets half an hour before the deadline,
+	// and again when one turns late.
+	s.Call(func(ctx context.Context) error {
+		n, err := desk.WarnDeadlines(ctx)
+		if n > 0 {
+			log.Info(ctx, "deadline warnings sent", "count", n)
+		}
+		return err
+	}).Name("deadline-warnings").EveryMinute().WithoutOverlapping(5 * time.Minute).OnOneServer()
+
+	// Each agent's morning mail, before the shop opens at 8.
+	s.Call(func(ctx context.Context) error {
+		n, err := desk.SendDigests(ctx)
+		log.Info(ctx, "digests queued", "count", n)
+		return err
+	}).Name("morning-digest").Weekdays().DailyAt("07:30").OnOneServer()
 }

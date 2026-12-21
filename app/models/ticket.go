@@ -24,6 +24,9 @@ type Ticket struct {
 	Status             enums.Status   `db:"status"`
 	DueAt              time.Time      `db:"due_at"`
 	SolvedAt           *time.Time     `db:"solved_at"`
+	// DeadlineNotice is the last deadline warning the agent got:
+	// DeadlineSoon or DeadlineLate; nil: none yet (desk.WarnDeadlines).
+	DeadlineNotice *string `db:"deadline_notice"`
 
 	Customer    *Customer      `rel:"belongsTo"`
 	Agent       *User          `rel:"belongsTo,foreignKey=agent_id"`
@@ -34,8 +37,15 @@ type Ticket struct {
 	History     []*TicketEvent `rel:"hasMany"`
 }
 
+// The deadline warnings an agent gets about a ticket.
+const (
+	DeadlineSoon = "soon" // due within half an hour
+	DeadlineLate = "late" // past its deadline
+)
+
 // Saving is a hook: Strata runs it before every insert and update. A solved
-// ticket gets its solved time, and a ticket opened again loses it.
+// ticket gets its solved time, and a ticket opened again loses it. A new
+// deadline (another priority) earns new warnings.
 func (t *Ticket) Saving(ctx context.Context) error {
 	switch {
 	case t.Status == enums.StatusSolved && t.SolvedAt == nil:
@@ -43,6 +53,9 @@ func (t *Ticket) Saving(ctx context.Context) error {
 		t.SolvedAt = &now
 	case t.Status != enums.StatusSolved:
 		t.SolvedAt = nil
+	}
+	if t.ID != 0 && strata.IsDirty(t, TicketColDueAt) {
+		t.DeadlineNotice = nil
 	}
 	return nil
 }

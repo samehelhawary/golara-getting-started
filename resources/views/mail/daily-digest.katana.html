@@ -1,0 +1,32 @@
+@props(name string, day string, due []map[string]string, more int, late int, newYesterday int, urgentYesterday int, link string)
+<x-mail::message>
+# Good morning, {{ name }}
+
+@if(len(due) == 0)
+Nothing of yours is due today, {{ day }}.
+@else
+Due today, {{ day }}:
+
+@foreach(due as t)
+- **{{ t["time"] }}** ticket {{ t["number"] }}: {{ t["subject"] }}@if(t["late"] != "") (late)@endif
+
+@endforeach
+@if(more > 0)
+
+And {{ more }} more on the desk.
+@endif
+@endif
+
+<x-mail::panel>
+@if(late > 0)
+**Late: {{ late }}.** Answer those first.<br>
+@endif
+Yesterday's new tickets: {{ newYesterday }}, urgent: {{ urgentYesterday }}.
+</x-mail::panel>
+
+<x-mail::button :url="link">
+Open the desk
+</x-mail::button>
+
+Porter, the Northlight Bikes help desk
+</x-mail::message>

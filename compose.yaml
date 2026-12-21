@@ -44,6 +44,15 @@ services:
     ports: !reset []
     stop_grace_period: 10s
 
+  # The scheduler: schedule:work starts the tasks in routes/console.go
+  # when they are due, every minute. On a server, one cron entry runs
+  # schedule:run instead.
+  scheduler:
+    extends: app
+    command: ["golara", "serve", "./cmd/app", "--watch", "--", "schedule:work"]
+    ports: !reset []
+    stop_grace_period: 10s
+
   pgsql:
     image: postgres:17-alpine
     ports:
