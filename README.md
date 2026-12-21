@@ -91,6 +91,10 @@ git switch main                  # back to the newest episode
 
 From episode 64, managers set the deadline rules and the holidays at <http://localhost:8000/manager/rules>. They live in the tables `desk_rules` and `holidays`, and the cache keeps them until a manager saves (`desk.Policy`), so the app and the worker see a change at once. New tickets get the new rules; tickets that have a deadline keep it. The "Right now" box reloads only its numbers every 15 seconds (a partial reload), so the forms keep what is typed.
 
+### Feature flags (from episode 68)
+
+Suggested replies, above the reply box of a ticket, are behind the feature flag `suggested-replies` (`app/desk/suggest.go`, defined in `DeskServiceProvider`): an agent's first check gives it to about one in ten, and `FEATURE_STORE=database` keeps each answer in the `features` table, the same for every process and across restarts. Managers turn it on for one agent, or for the whole desk, on the Agents page (http://localhost:8000/manager/agents). After changing the definition, `golara dock app feature:purge suggested-replies` makes everyone draw again.
+
 ### English and Arabic (from episode 67)
 
 The customer pages are in English and Arabic. The language is the one chosen with the switch in the header (the `lang` cookie, `/language/ar`), else the browser's (`Accept-Language`). The texts are in `lang/`: `ar.json` translates the English sentences of the pages, `{en,ar}/tickets.json` and `dates.json` hold the plural forms and the names of days and months (Go writes them in English), and `{en,ar}/validation.json` the form's messages and the names of its fields. Arabic pages are read from the right (`dir="rtl"`) and use Arabic digits. Golara v1.7.25 or later is needed: it writes Arabic numbers in Arabic digits (v1.7.24) and lets `__()` give a layout its title (v1.7.25).

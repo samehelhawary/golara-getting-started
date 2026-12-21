@@ -178,3 +178,14 @@ document.addEventListener('change', (e) => {
     const out = input.closest('div').querySelector('[data-file-names]');
     out.textContent = [...input.files].map((f) => f.name).join(', ') || out.dataset.empty;
 });
+
+// A suggested reply goes into the reply box, to read and change before
+// sending (episode 68): <button data-suggest="...">.
+document.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-suggest]');
+    if (!button) return;
+    const box = document.getElementById('reply-message');
+    box.value = button.dataset.suggest;
+    box.focus();
+    box.dispatchEvent(new Event('input')); // the others see "typing"
+});
