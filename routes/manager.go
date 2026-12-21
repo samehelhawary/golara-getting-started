@@ -1,15 +1,21 @@
 package routes
 
 import (
+	"github.com/samehelhawary/golara-framework/bridge"
+	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
 
+	"helpdesk/app/http/controllers"
 	"helpdesk/app/http/controllers/manager"
 	"helpdesk/app/http/middleware"
 )
 
-// Manager registers the managers' React pages (episode 63), next to the
-// Katana pages. Only they run the Bridge middleware.
+// Manager registers the React pages: the managers' (episode 63), next to
+// the Katana pages, and the public status page (episode 65). Only they
+// run the Bridge middleware.
 func Manager(r *routing.Router) {
+	r.Get("/status", controllers.StatusController{}.Show).Middleware(middleware.HandleBridgeRequests).As("status")
+
 	r.Group(func(r *routing.Router) {
 		r.Get("/", manager.DashboardController{}.Show).As("dashboard")
 		r.Get("/agents", manager.DashboardController{}.Agents).As("agents")
@@ -18,5 +24,14 @@ func Manager(r *routing.Router) {
 		r.Post("/holidays", manager.RulesController{}.StoreHoliday).As("holidays.store")
 		r.Delete("/holidays/{holiday}", manager.RulesController{}.DestroyHoliday).As("holidays.destroy")
 	}, routing.Prefix("manager"), routing.As("manager."),
-		routing.Middleware("auth", "verified", "role:admin", "area:manager", middleware.HandleBridgeRequests))
+		routing.Middleware("auth", "verified", "role:admin", "area:manager", middleware.HandleBridgeRequests, withoutSSR))
+}
+
+// withoutSSR leaves the managers' pages to the browser: they are private,
+// so no search engine reads them, and the client renders them as fast.
+func withoutSSR(next http.Handler) http.Handler {
+	return func(c *http.Ctx) error {
+		bridge.WithoutSSR(c)
+		return next(c)
+	}
 }

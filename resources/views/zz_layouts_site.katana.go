@@ -58,62 +58,64 @@ func LayoutsSite(w *katana.Writer, d LayoutsSiteData) error {
 	}
 	/*line layouts/site.katana.html:14*/ w.Raw("    <nav class=\"flex items-center gap-6 font-semibold\">\n        <a href=\"")
 	/*line layouts/site.katana.html:15:17*/ katana.Escape(w /*line layouts/site.katana.html:15:19*/, katana.Route(w, "home"))
-	/*line layouts/site.katana.html:15:36*/ w.Raw("\" class=\"hidden sm:inline\">Help centre</a>\n")
-	/*line layouts/site.katana.html:16*/ if katana.Authenticated(w) {
-		/*line layouts/site.katana.html:17*/ w.Raw("        <a href=\"")
-		/*line layouts/site.katana.html:17:17*/ katana.Escape(w /*line layouts/site.katana.html:17:19*/, katana.Route(w, "tickets.create"))
-		/*line layouts/site.katana.html:17:46*/ w.Raw("\" class=\"hidden sm:inline\">Send a ticket</a>\n        <a href=\"")
-		/*line layouts/site.katana.html:18:17*/ katana.Escape(w /*line layouts/site.katana.html:18:19*/, katana.Route(w, "dashboard"))
-		/*line layouts/site.katana.html:18:41*/ w.Raw("\">")
-		/*line layouts/site.katana.html:18:43*/ if /*line layouts/site.katana.html:18:47*/ isStaff(w) {
-			/*line layouts/site.katana.html:18:58*/ w.Raw(" Desk ")
-			/*line layouts/site.katana.html:18:65*/
+	/*line layouts/site.katana.html:15:36*/ w.Raw("\" class=\"hidden sm:inline\">Help centre</a>\n        <a href=\"")
+	/*line layouts/site.katana.html:16:17*/ katana.Escape(w /*line layouts/site.katana.html:16:19*/, katana.Route(w, "status"))
+	/*line layouts/site.katana.html:16:38*/ w.Raw("\" class=\"hidden md:inline\">Status</a>\n")
+	/*line layouts/site.katana.html:17*/ if katana.Authenticated(w) {
+		/*line layouts/site.katana.html:18*/ w.Raw("        <a href=\"")
+		/*line layouts/site.katana.html:18:17*/ katana.Escape(w /*line layouts/site.katana.html:18:19*/, katana.Route(w, "tickets.create"))
+		/*line layouts/site.katana.html:18:46*/ w.Raw("\" class=\"hidden sm:inline\">Send a ticket</a>\n        <a href=\"")
+		/*line layouts/site.katana.html:19:17*/ katana.Escape(w /*line layouts/site.katana.html:19:19*/, katana.Route(w, "dashboard"))
+		/*line layouts/site.katana.html:19:41*/ w.Raw("\">")
+		/*line layouts/site.katana.html:19:43*/ if /*line layouts/site.katana.html:19:47*/ isStaff(w) {
+			/*line layouts/site.katana.html:19:58*/ w.Raw(" Desk ")
+			/*line layouts/site.katana.html:19:65*/
 		} else {
-			/*line layouts/site.katana.html:18:69*/ w.Raw(" Your tickets ")
+			/*line layouts/site.katana.html:19:69*/ w.Raw(" Your tickets ")
 		}
-		/*line layouts/site.katana.html:18:89*/ w.Raw("</a>\n        <form method=\"POST\" action=\"")
-		/*line layouts/site.katana.html:19:36*/ katana.Escape(w /*line layouts/site.katana.html:19:38*/, katana.Route(w, "logout"))
-		/*line layouts/site.katana.html:19:57*/ w.Raw("\">")
-		/*line layouts/site.katana.html:19:59*/ katana.CSRFField(w)
-		/*line layouts/site.katana.html:19:64*/ w.Raw("<button class=\"font-semibold text-pine underline underline-offset-4\">Sign out</button></form>\n        <a href=\"")
-		/*line layouts/site.katana.html:20:17*/ katana.Escape(w /*line layouts/site.katana.html:20:19*/, katana.Route(w, "profile.edit"))
-		/*line layouts/site.katana.html:20:44*/ w.Raw("\" title=\"Your profile\" aria-label=\"Your profile\">")
-		/*line layouts/site.katana.html:20:93*/ {
+		/*line layouts/site.katana.html:19:89*/ w.Raw("</a>\n        <form method=\"POST\" action=\"")
+		/*line layouts/site.katana.html:20:36*/ katana.Escape(w /*line layouts/site.katana.html:20:38*/, katana.Route(w, "logout"))
+		/*line layouts/site.katana.html:20:57*/ w.Raw("\">")
+		/*line layouts/site.katana.html:20:59*/ katana.CSRFField(w)
+		/*line layouts/site.katana.html:20:64*/ w.Raw("<button class=\"font-semibold text-pine underline underline-offset-4\">Sign out</button></form>\n        <a href=\"")
+		/*line layouts/site.katana.html:21:17*/ katana.Escape(w /*line layouts/site.katana.html:21:19*/, katana.Route(w, "profile.edit"))
+		/*line layouts/site.katana.html:21:44*/ w.Raw("\" title=\"Your profile\" aria-label=\"Your profile\">")
+		/*line layouts/site.katana.html:21:93*/ {
 			__c2 := NewComponentsAvatarData()
-			__c2.Name = /*line layouts/site.katana.html:20:110*/ userName(w)
-			__c2.Src = /*line layouts/site.katana.html:20:129*/ userPhoto(w)
-			/*line layouts/site.katana.html:20:93*/ if err := ComponentsAvatar(w, __c2); err != nil {
+			__c2.Name = /*line layouts/site.katana.html:21:110*/ userName(w)
+			__c2.Src = /*line layouts/site.katana.html:21:129*/ userPhoto(w)
+			/*line layouts/site.katana.html:21:93*/ if err := ComponentsAvatar(w, __c2); err != nil {
 				return err
 			}
 		}
-		/*line layouts/site.katana.html:20:145*/ w.Raw("</a>\n")
-		/*line layouts/site.katana.html:21:1*/
+		/*line layouts/site.katana.html:21:145*/ w.Raw("</a>\n")
+		/*line layouts/site.katana.html:22:1*/
 	} else {
-		/*line layouts/site.katana.html:22*/ w.Raw("        <a href=\"")
-		/*line layouts/site.katana.html:22:17*/ katana.Escape(w /*line layouts/site.katana.html:22:19*/, katana.Route(w, "tickets.create"))
-		/*line layouts/site.katana.html:22:46*/ w.Raw("\">Send a ticket</a>\n        <a href=\"")
-		/*line layouts/site.katana.html:23:17*/ katana.Escape(w /*line layouts/site.katana.html:23:19*/, katana.Route(w, "login"))
-		/*line layouts/site.katana.html:23:37*/ w.Raw("\">Sign in</a>\n")
+		/*line layouts/site.katana.html:23*/ w.Raw("        <a href=\"")
+		/*line layouts/site.katana.html:23:17*/ katana.Escape(w /*line layouts/site.katana.html:23:19*/, katana.Route(w, "tickets.create"))
+		/*line layouts/site.katana.html:23:46*/ w.Raw("\">Send a ticket</a>\n        <a href=\"")
+		/*line layouts/site.katana.html:24:17*/ katana.Escape(w /*line layouts/site.katana.html:24:19*/, katana.Route(w, "login"))
+		/*line layouts/site.katana.html:24:37*/ w.Raw("\">Sign in</a>\n")
 	}
-	/*line layouts/site.katana.html:25*/ w.Raw("    </nav>\n</header>\n<main class=\"mx-auto max-w-2xl px-5 py-8 md:py-10\">\n")
-	/*line layouts/site.katana.html:28*/ if value, ok := katana.Session(w /*line layouts/site.katana.html:28:8*/, "status"); ok {
-		/*line layouts/site.katana.html:29*/ w.Raw("    <p role=\"status\" class=\"mb-6 rounded-lg bg-mint px-4 py-3 font-semibold text-pine\">")
-		/*line layouts/site.katana.html:29:87*/ katana.Escape(w /*line layouts/site.katana.html:29:89*/, value)
-		/*line layouts/site.katana.html:29:98*/ w.Raw("</p>\n")
+	/*line layouts/site.katana.html:26*/ w.Raw("    </nav>\n</header>\n<main class=\"mx-auto max-w-2xl px-5 py-8 md:py-10\">\n")
+	/*line layouts/site.katana.html:29*/ if value, ok := katana.Session(w /*line layouts/site.katana.html:29:8*/, "status"); ok {
+		/*line layouts/site.katana.html:30*/ w.Raw("    <p role=\"status\" class=\"mb-6 rounded-lg bg-mint px-4 py-3 font-semibold text-pine\">")
+		/*line layouts/site.katana.html:30:87*/ katana.Escape(w /*line layouts/site.katana.html:30:89*/, value)
+		/*line layouts/site.katana.html:30:98*/ w.Raw("</p>\n")
 	}
-	/*line layouts/site.katana.html:31*/ w.Raw("    ")
-	/*line layouts/site.katana.html:31:4*/ w.Yield("content")
-	/*line layouts/site.katana.html:32*/ w.Raw("</main>\n")
-	/*line layouts/site.katana.html:33*/ if /*line layouts/site.katana.html:33:4*/ requestID(w) != "" {
-		/*line layouts/site.katana.html:34*/ w.Raw("<p class=\"mx-auto max-w-2xl px-5 pb-6 text-xs text-soft\">Request ")
-		/*line layouts/site.katana.html:34:65*/ katana.Escape(w /*line layouts/site.katana.html:34:67*/, requestID(w))
-		/*line layouts/site.katana.html:34:83*/ if /*line layouts/site.katana.html:34:87*/ madeIn(w) != "" {
-			/*line layouts/site.katana.html:34:103*/ w.Raw(" · made in ")
-			/*line layouts/site.katana.html:34:115*/ katana.Escape(w /*line layouts/site.katana.html:34:117*/, madeIn(w))
+	/*line layouts/site.katana.html:32*/ w.Raw("    ")
+	/*line layouts/site.katana.html:32:4*/ w.Yield("content")
+	/*line layouts/site.katana.html:33*/ w.Raw("</main>\n")
+	/*line layouts/site.katana.html:34*/ if /*line layouts/site.katana.html:34:4*/ requestID(w) != "" {
+		/*line layouts/site.katana.html:35*/ w.Raw("<p class=\"mx-auto max-w-2xl px-5 pb-6 text-xs text-soft\">Request ")
+		/*line layouts/site.katana.html:35:65*/ katana.Escape(w /*line layouts/site.katana.html:35:67*/, requestID(w))
+		/*line layouts/site.katana.html:35:83*/ if /*line layouts/site.katana.html:35:87*/ madeIn(w) != "" {
+			/*line layouts/site.katana.html:35:103*/ w.Raw(" · made in ")
+			/*line layouts/site.katana.html:35:115*/ katana.Escape(w /*line layouts/site.katana.html:35:117*/, madeIn(w))
 		}
-		/*line layouts/site.katana.html:34:136*/ w.Raw("</p>\n")
+		/*line layouts/site.katana.html:35:136*/ w.Raw("</p>\n")
 	}
-	/*line layouts/site.katana.html:36*/ w.Raw("</body>\n</html>\n")
+	/*line layouts/site.katana.html:37*/ w.Raw("</body>\n</html>\n")
 	return w.Err()
 }
 

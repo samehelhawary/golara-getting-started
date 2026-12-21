@@ -13,12 +13,22 @@ import (
 
 // AppData is the data of the app view (its @props).
 type AppData struct {
-	Page string
+	Page    string
+	SsrHead string
+	SsrBody string
+}
+
+// NewAppData returns AppData holding the @props defaults.
+func NewAppData() AppData {
+	return AppData{
+		SsrHead: "",
+		SsrBody: "",
+	}
 }
 
 // AppDataFromMap builds AppData from a map keyed by prop name.
 func AppDataFromMap(m map[string]any) (AppData, error) {
-	var d AppData
+	d := NewAppData()
 	for k, v := range m {
 		if v == nil {
 			continue
@@ -30,6 +40,18 @@ func AppDataFromMap(m map[string]any) (AppData, error) {
 				return d, fmt.Errorf("%w: prop page of view app is %T, want string", view.ErrDataType, v)
 			}
 			d.Page = x
+		case "ssrHead":
+			x, ok := v.(string)
+			if !ok {
+				return d, fmt.Errorf("%w: prop ssrHead of view app is %T, want string", view.ErrDataType, v)
+			}
+			d.SsrHead = x
+		case "ssrBody":
+			x, ok := v.(string)
+			if !ok {
+				return d, fmt.Errorf("%w: prop ssrBody of view app is %T, want string", view.ErrDataType, v)
+			}
+			d.SsrBody = x
 		}
 	}
 	return d, nil
@@ -40,18 +62,32 @@ func App(w *katana.Writer, d AppData) error {
 	d = view.Compose(w, "app", d)
 	page := d.Page
 	_ = page
-	/*line app.katana.html:2*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>")
-	/*line app.katana.html:7:7*/ katana.Escape(w /*line app.katana.html:7:9*/, katana.Config(w, "app.name"))
-	/*line app.katana.html:7:31*/ w.Raw("</title>\n<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%2724%27 width=%2726%27 height=%274.5%27 rx=%272.2%27 fill=%27%230d3b33%27/%3E%3Cpath d=%27M6 21.5a10 10 0 0 1 20 0z%27 fill=%27%23f0c35a%27/%3E%3Crect x=%2714.2%27 y=%275%27 width=%273.6%27 height=%277.5%27 rx=%271.8%27 fill=%27%230d3b33%27/%3E%3C/svg%3E\">\n")
-	/*line app.katana.html:9*/ if err := vite.ReactRefresh(w); err != nil {
+	ssrHead := d.SsrHead
+	_ = ssrHead
+	ssrBody := d.SsrBody
+	_ = ssrBody
+	/*line app.katana.html:2*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n")
+	/*line app.katana.html:7*/ if /*line app.katana.html:7:4*/ ssrHead != "" {
+		/*line app.katana.html:8*/ katana.Unescaped(w /*line app.katana.html:8:3*/, ssrHead)
+		/*line app.katana.html:8:15*/ w.Raw("\n")
+		/*line app.katana.html:9:1*/
+	} else {
+		/*line app.katana.html:10*/ w.Raw("<title>")
+		/*line app.katana.html:10:7*/ katana.Escape(w /*line app.katana.html:10:9*/, katana.Config(w, "app.name"))
+		/*line app.katana.html:10:31*/ w.Raw("</title>\n")
+	}
+	/*line app.katana.html:12*/ w.Raw("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%2724%27 width=%2726%27 height=%274.5%27 rx=%272.2%27 fill=%27%230d3b33%27/%3E%3Cpath d=%27M6 21.5a10 10 0 0 1 20 0z%27 fill=%27%23f0c35a%27/%3E%3Crect x=%2714.2%27 y=%275%27 width=%273.6%27 height=%277.5%27 rx=%271.8%27 fill=%27%230d3b33%27/%3E%3C/svg%3E\">\n")
+	/*line app.katana.html:13*/ if err := vite.ReactRefresh(w); err != nil {
 		return err
 	}
-	/*line app.katana.html:10*/ if err := vite.Render(w, []string{ /*line app.katana.html:10:7*/ "resources/css/manager.css" /*line app.katana.html:10:35*/, "resources/js/manager.jsx"}); err != nil {
+	/*line app.katana.html:14*/ if err := vite.Render(w, []string{ /*line app.katana.html:14:7*/ "resources/css/manager.css" /*line app.katana.html:14:35*/, "resources/js/manager.jsx"}); err != nil {
 		return err
 	}
-	/*line app.katana.html:11*/ w.Raw("</head>\n<body class=\"bg-white font-sans text-ink antialiased\">\n<div id=\"app\" data-page=\"")
-	/*line app.katana.html:13:25*/ katana.Escape(w /*line app.katana.html:13:27*/, page)
-	/*line app.katana.html:13:35*/ w.Raw("\"></div>\n</body>\n</html>\n")
+	/*line app.katana.html:15*/ w.Raw("</head>\n<body class=\"bg-white font-sans text-ink antialiased\">\n<div id=\"app\" data-page=\"")
+	/*line app.katana.html:17:25*/ katana.Escape(w /*line app.katana.html:17:27*/, page)
+	/*line app.katana.html:17:35*/ w.Raw("\">")
+	/*line app.katana.html:17:37*/ katana.Unescaped(w /*line app.katana.html:17:40*/, ssrBody)
+	/*line app.katana.html:17:52*/ w.Raw("</div>\n</body>\n</html>\n")
 	return w.Err()
 }
 
@@ -59,6 +95,7 @@ func init() {
 	view.Register(view.Typed(view.Binding[AppData]{
 		Name:    "app",
 		Func:    App,
+		New:     NewAppData,
 		FromMap: AppDataFromMap,
 	}))
 }
