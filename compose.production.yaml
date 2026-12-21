@@ -1,0 +1,133 @@
+# Porter on a server (episode 77): one image (Dockerfile) runs the web
+# server, the queue worker, the scheduler, the WebSocket server and the
+# SSR server, behind Caddy, with PostgreSQL and Redis. The settings and
+# secrets are in .env.production, which is not in git:
+#
+#   cp .env.production.example .env.production   # then fill in the secrets
+#   alias prod='docker compose -f compose.production.yaml --env-file .env.production'
+#   prod build
+#   prod run --rm web migrate --force
+#   prod up -d --wait
+#
+# Then open http://localhost:8090. The mail goes to the "mail" service,
+# a stand-in for your mail provider: http://localhost:8027.
+name: porter
+
+x-app: &app
+  image: porter-app
+  restart: unless-stopped
+  env_file: .env.production
+  volumes:
+    # The files: attachments and photos (storage/app), and the reporting
+    # database (database/). The containers share them on one server.
+    - files:/srv/storage/app
+    - reports:/srv/database
+  depends_on:
+    pgsql:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  web:
+    <<: *app
+    build:
+      context: .
+      args:
+        VITE_PUSHER_APP_KEY: ${PUSHER_APP_KEY}
+        VITE_PUSHER_HOST: ${PUBLIC_HOST:-localhost}
+        VITE_PUSHER_PORT: ${PUBLIC_PORT:-8090}
+    command: ["serve", "--host=0.0.0.0", "--port=8000"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    stop_grace_period: 15s
+
+  worker:
+    <<: *app
+    command: ["queue:work", "--tries=3", "--timeout=60"]
+    stop_grace_period: 75s
+
+  scheduler:
+    <<: *app
+    command: ["schedule:work"]
+    stop_grace_period: 75s
+
+  websockets:
+    <<: *app
+    command: ["ws:start", "--host=0.0.0.0", "--port=8080"]
+
+  ssr:
+    image: porter-app
+    restart: unless-stopped
+    entrypoint: ["node", "bootstrap/ssr/ssr.js"]
+    environment:
+      BRIDGE_SSR_HOST: 0.0.0.0
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:13714/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${PUBLIC_PORT:-8090}:80"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      web:
+        condition: service_healthy
+      websockets:
+        condition: service_started
+
+  pgsql:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env.production}
+    volumes:
+      - pgsql:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # A stand-in for the mail provider: it keeps every mail and shows it.
+  mail:
+    image: axllent/mailpit:v1
+    restart: unless-stopped
+    ports:
+      - "${FORWARD_MAIL_DASHBOARD_PORT:-8027}:8025"
+
+networks:
+  # A fixed range, so the web server can trust the proxy's
+  # X-Forwarded-* headers (TRUSTED_PROXIES).
+  default:
+    ipam:
+      config:
+        - subnet: 10.77.0.0/24
+
+volumes:
+  pgsql:
+  redis:
+  files:
+  reports:

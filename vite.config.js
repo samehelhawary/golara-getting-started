@@ -17,6 +17,10 @@ export default defineConfig({
         // refuses a file that was changed on its way.
         manifestSRI(),
     ],
+    // The SSR bundle holds React and the Bridge client itself, so the
+    // production image needs only node to run it, no node_modules
+    // (episode 77).
+    ssr: { noExternal: true },
     resolve: {
         // import ManagerLayout from '@/Components/ManagerLayout'
         alias: { '@': fileURLToPath(new URL('./resources/js', import.meta.url)) },

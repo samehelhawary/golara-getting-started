@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"slices"
 
+	"github.com/samehelhawary/golara-framework/config/env"
 	"github.com/samehelhawary/golara-framework/errors"
 	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/http"
@@ -50,6 +51,10 @@ func App() *foundation.Builder {
 			// When the request came in, for "made in 3.1 ms" at the bottom
 			// of the pages (episode 51). Prepended last, so it runs first.
 			m.Prepend(appmiddleware.Started)
+			// Behind the production proxy (episode 77): the client's address,
+			// scheme and host come from its X-Forwarded-* headers. Only the
+			// addresses in TRUSTED_PROXIES are believed; none in the dock.
+			m.TrustProxies(env.List("TRUSTED_PROXIES", nil)...)
 			// During maintenance the servers stay in the load balancer, and
 			// visitors see our 503 page (episode 76).
 			m.PreventRequestsDuringMaintenance("/health")

@@ -1,0 +1,10 @@
+# The proxy in front of Porter (episode 77): WebSocket connections go to
+# the WebSocket server, everything else to the web server. On a real
+# server, put the domain name in place of :80 and Caddy gets an HTTPS
+# certificate for it.
+:80 {
+	encode zstd gzip
+	@websockets path /app/* /apps/*
+	reverse_proxy @websockets websockets:8080
+	reverse_proxy web:8000
+}

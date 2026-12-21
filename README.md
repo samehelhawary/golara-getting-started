@@ -94,6 +94,22 @@ git switch main                  # back to the newest episode
 
 From episode 64, managers set the deadline rules and the holidays at <http://localhost:8000/manager/rules>. They live in the tables `desk_rules` and `holidays`, and the cache keeps them until a manager saves (`desk.Policy`), so the app and the worker see a change at once. New tickets get the new rules; tickets that have a deadline keep it. The "Right now" box reloads only its numbers every 15 seconds (a partial reload), so the forms keep what is typed.
 
+### In production (from episode 77)
+
+One image (`Dockerfile`, about 480 MB, against 3.9 GB for the dock's) runs the web server, the queue worker, the scheduler, the WebSocket server and the SSR server. `compose.production.yaml` runs them behind Caddy (`deploy/Caddyfile`), with PostgreSQL and Redis, and a stand-in for the mail provider. The settings and secrets go in `.env.production`, which is not in git:
+
+```sh
+cp .env.production.example .env.production   # set DB_PASSWORD and PUSHER_APP_SECRET
+alias prod='docker compose -f compose.production.yaml --env-file .env.production'
+prod build
+prod run --rm --no-deps web key:generate --show   # put it in APP_KEY
+prod run --rm web migrate --force
+prod run --rm web db:seed --force                 # the demo shops and people
+prod up -d --wait
+```
+
+Then open <http://localhost:8090> (`PUBLIC_PORT`), and the mail at <http://localhost:8027>. `prod logs -f web worker` shows the logs, one JSON object per line; `prod down` stops it all and keeps the data.
+
 ### Health and traces (from episode 76)
 
 <http://localhost:8000/health> is for a load balancer: it checks the database, the cache and the queue, each within 2 seconds, and answers 200, or 503 with the check that failed. It is outside the `web` group (no session, no cookie) and answers during maintenance too.
