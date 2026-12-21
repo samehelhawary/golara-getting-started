@@ -35,6 +35,13 @@ func Configure(r *config.Repository) error {
 		return err
 	}
 
+	// config/sanctum.php: API tokens start with "porter_", so a secret
+	// scanner, such as the one of a Git host, knows a leaked one
+	// (episode 60).
+	if err := r.Set("apitokens.token_prefix", "porter_"); err != nil {
+		return err
+	}
+
 	// config/auth.php: the "web" session guard signs in models.User
 	// (registered in AppServiceProvider) through the "users" provider;
 	// password reset tokens live in password_reset_tokens for 60

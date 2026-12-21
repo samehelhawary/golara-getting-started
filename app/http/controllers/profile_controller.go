@@ -5,6 +5,7 @@ import (
 
 	"github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/bus"
+	"github.com/samehelhawary/golara-framework/contrib/apitokens"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
@@ -40,8 +41,16 @@ func (ProfileController) Edit(c *http.Ctx) error {
 	if u.ChatWebhookURL != nil {
 		chat = *u.ChatWebhookURL
 	}
+	// A customer's tokens for their own programs (episode 60).
+	var tokens []*apitokens.Token
+	if !u.IsStaff() {
+		if tokens, err = apitokens.TokensOf(c, u); err != nil {
+			return err
+		}
+	}
 	return http.RenderView(c, 200, views.ProfileEdit, views.ProfileEditData{
 		Name: u.Name, Email: u.Email, Verified: u.HasVerifiedEmail(), Photo: u.AvatarURL(), Staff: u.IsStaff(), Chat: chat,
+		Tokens: tokens,
 	})
 }
 

@@ -125,6 +125,9 @@ func Web(r *routing.Router) {
 		r.Post("/profile/avatar", controllers.ProfileController{}.UpdateAvatar).As("profile.avatar.update")
 		r.Put("/profile/chat", controllers.ProfileController{}.UpdateChat).Middleware("role:agent,admin").As("profile.chat.update")
 		r.Delete("/profile/avatar", controllers.ProfileController{}.DestroyAvatar).As("profile.avatar.destroy")
+		// Tokens for the customer's own programs (episode 60).
+		r.Post("/profile/tokens", controllers.TokenController{}.Store).As("profile.tokens.store")
+		r.Delete("/profile/tokens/{id}", controllers.TokenController{}.Destroy).WhereNumber("id").As("profile.tokens.destroy")
 	}, routing.Middleware("auth"))
 
 	Auth(r)

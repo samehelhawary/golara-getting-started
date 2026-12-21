@@ -6,6 +6,7 @@ import (
 	"github.com/samehelhawary/golara-framework/contrib/apitokens"
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
+	"helpdesk/app/desk"
 	"helpdesk/bootstrap"
 )
 
@@ -38,7 +39,7 @@ func TestTheAPIShowsOnlyWhatTheCustomerMaySee(t *testing.T) {
 	app.Seed("StorySeeder")
 	own := ticketURL(t, app, "Front wheel arrived bent")
 	other := ticketURL(t, app, "Brakes don't hold after the repair")
-	app.WithContext(apitokens.ActingAs(customerAccount(t, app, "ada.lovelace@example.com")))
+	app.WithContext(apitokens.ActingAs(customerAccount(t, app, "ada.lovelace@example.com"), desk.CanRead, desk.CanWrite))
 
 	app.GetJSON("/api"+own).AssertOk().
 		AssertJSONPath("data.subject", "Front wheel arrived bent").
@@ -56,7 +57,7 @@ func TestTheAPIShowsOnlyWhatTheCustomerMaySee(t *testing.T) {
 func TestAProgramOpensATicketAndReplies(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
-	app.WithContext(apitokens.ActingAs(customerAccount(t, app, "ada.lovelace@example.com")))
+	app.WithContext(apitokens.ActingAs(customerAccount(t, app, "ada.lovelace@example.com"), desk.CanRead, desk.CanWrite))
 
 	app.PostJSON("/api/tickets", map[string]any{"subject": "Chain snapped", "message": "short", "priority": "high"}).
 		AssertStatus(422).

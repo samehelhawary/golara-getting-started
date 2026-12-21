@@ -6,6 +6,7 @@ package views
 import (
 	"fmt"
 
+	"github.com/samehelhawary/golara-framework/contrib/apitokens"
 	"github.com/samehelhawary/golara-framework/katana"
 	"github.com/samehelhawary/golara-framework/view"
 )
@@ -18,14 +19,16 @@ type ProfileEditData struct {
 	Photo    string
 	Staff    bool
 	Chat     string
+	Tokens   []*apitokens.Token
 }
 
 // NewProfileEditData returns ProfileEditData holding the @props defaults.
 func NewProfileEditData() ProfileEditData {
 	return ProfileEditData{
-		Photo: "",
-		Staff: false,
-		Chat:  "",
+		Photo:  "",
+		Staff:  false,
+		Chat:   "",
+		Tokens: nil,
 	}
 }
 
@@ -73,6 +76,12 @@ func ProfileEditDataFromMap(m map[string]any) (ProfileEditData, error) {
 				return d, fmt.Errorf("%w: prop chat of view profile.edit is %T, want string", view.ErrDataType, v)
 			}
 			d.Chat = x
+		case "tokens":
+			x, ok := v.([]*apitokens.Token)
+			if !ok {
+				return d, fmt.Errorf("%w: prop tokens of view profile.edit is %T, want []*apitokens.Token", view.ErrDataType, v)
+			}
+			d.Tokens = x
 		}
 	}
 	return d, nil
@@ -93,32 +102,40 @@ func ProfileEdit(w *katana.Writer, d ProfileEditData) error {
 	_ = staff
 	chat := d.Chat
 	_ = chat
-	/*line profile/edit.katana.html:3*/ w.StartSection("content")
-	/*line profile/edit.katana.html:4*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">Your profile</h1>\n<p class=\"mt-2 text-soft\">How others see you, and how you sign in.</p>\n<div class=\"mt-6 divide-y divide-line\">\n    ")
-	/*line profile/edit.katana.html:7:4*/ if err := ProfilePartialsUpdateAvatarForm(w, ProfilePartialsUpdateAvatarFormData{Name: name, Photo: photo}); err != nil {
+	tokens := d.Tokens
+	_ = tokens
+	/*line profile/edit.katana.html:4*/ w.StartSection("content")
+	/*line profile/edit.katana.html:5*/ w.Raw("<h1 class=\"text-3xl font-bold tracking-tight\">Your profile</h1>\n<p class=\"mt-2 text-soft\">How others see you, and how you sign in.</p>\n<div class=\"mt-6 divide-y divide-line\">\n    ")
+	/*line profile/edit.katana.html:8:4*/ if err := ProfilePartialsUpdateAvatarForm(w, ProfilePartialsUpdateAvatarFormData{Name: name, Photo: photo}); err != nil {
 		return err
 	}
-	/*line profile/edit.katana.html:8*/ w.Raw("    ")
-	/*line profile/edit.katana.html:8:4*/ if err := ProfilePartialsUpdateProfileInformationForm(w, ProfilePartialsUpdateProfileInformationFormData{Name: name, Email: email, Verified: verified}); err != nil {
+	/*line profile/edit.katana.html:9*/ w.Raw("    ")
+	/*line profile/edit.katana.html:9:4*/ if err := ProfilePartialsUpdateProfileInformationForm(w, ProfilePartialsUpdateProfileInformationFormData{Name: name, Email: email, Verified: verified}); err != nil {
 		return err
 	}
-	/*line profile/edit.katana.html:9*/ if /*line profile/edit.katana.html:9:4*/ staff {
-		/*line profile/edit.katana.html:10*/ w.Raw("    ")
-		/*line profile/edit.katana.html:10:4*/ if err := ProfilePartialsUpdateChatForm(w, ProfilePartialsUpdateChatFormData{Chat: chat}); err != nil {
+	/*line profile/edit.katana.html:10*/ if /*line profile/edit.katana.html:10:4*/ staff {
+		/*line profile/edit.katana.html:11*/ w.Raw("    ")
+		/*line profile/edit.katana.html:11:4*/ if err := ProfilePartialsUpdateChatForm(w, ProfilePartialsUpdateChatFormData{Chat: chat}); err != nil {
+			return err
+		}
+		/*line profile/edit.katana.html:12:1*/
+	} else {
+		/*line profile/edit.katana.html:13*/ w.Raw("    ")
+		/*line profile/edit.katana.html:13:4*/ if err := ProfilePartialsApiTokens(w, ProfilePartialsApiTokensData{Tokens: tokens}); err != nil {
 			return err
 		}
 	}
-	/*line profile/edit.katana.html:12*/ w.Raw("    ")
-	/*line profile/edit.katana.html:12:4*/ if err := ProfilePartialsUpdatePasswordForm(w, ProfilePartialsUpdatePasswordFormData{}); err != nil {
+	/*line profile/edit.katana.html:15*/ w.Raw("    ")
+	/*line profile/edit.katana.html:15:4*/ if err := ProfilePartialsUpdatePasswordForm(w, ProfilePartialsUpdatePasswordFormData{}); err != nil {
 		return err
 	}
-	/*line profile/edit.katana.html:13*/ w.Raw("    ")
-	/*line profile/edit.katana.html:13:4*/ if err := ProfilePartialsDeleteUserForm(w, ProfilePartialsDeleteUserFormData{}); err != nil {
+	/*line profile/edit.katana.html:16*/ w.Raw("    ")
+	/*line profile/edit.katana.html:16:4*/ if err := ProfilePartialsDeleteUserForm(w, ProfilePartialsDeleteUserFormData{}); err != nil {
 		return err
 	}
-	/*line profile/edit.katana.html:14*/ w.Raw("</div>\n")
-	/*line profile/edit.katana.html:15*/ w.StopSection(false)
-	/*line profile/edit.katana.html:2*/ if err := LayoutsSite(w, LayoutsSiteData{Title: "Your profile"}); err != nil {
+	/*line profile/edit.katana.html:17*/ w.Raw("</div>\n")
+	/*line profile/edit.katana.html:18*/ w.StopSection(false)
+	/*line profile/edit.katana.html:3*/ if err := LayoutsSite(w, LayoutsSiteData{Title: "Your profile"}); err != nil {
 		return err
 	}
 	return w.Err()
