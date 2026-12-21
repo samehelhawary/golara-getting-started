@@ -6,11 +6,14 @@ import (
 	"image/color"
 	"image/jpeg"
 	_ "image/png"
+	"strings"
 	"testing"
 
+	"github.com/samehelhawary/golara-framework/bus"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
+	"helpdesk/app/jobs"
 	"helpdesk/app/models"
 	"helpdesk/bootstrap"
 )
@@ -49,7 +52,11 @@ func TestAPhotoBecomesASmallSquareAvatar(t *testing.T) {
 
 	app.Post("/profile/avatar", map[string]any{"avatar": bigPhoto(t, 1200, 800)}).
 		AssertSessionHasNoErrors().AssertRedirect("/profile")
+	// The job made the avatar on its own copy of the user (the tests run
+	// jobs at once, on the "sync" connection): sign in with a fresh one,
+	// as every real request does.
 	me = reload(t, app, me)
+	app.ActingAs(me)
 	if me.AvatarPath == nil {
 		t.Fatal("no avatar_path")
 	}
@@ -74,7 +81,7 @@ func TestAPhotoBecomesASmallSquareAvatar(t *testing.T) {
 	disk.AssertMissing(t, first)
 	disk.AssertCount(t, "avatars", 1)
 
-	app.Delete("/profile/avatar", nil).AssertRedirect("/profile")
+	app.ActingAs(reload(t, app, me)).Delete("/profile/avatar", nil).AssertRedirect("/profile")
 	if reload(t, app, me).AvatarPath != nil {
 		t.Error("the photo is still set")
 	}
@@ -92,4 +99,23 @@ func TestTheConversationShowsPhotos(t *testing.T) {
 	bent := ticketURL(t, app, "Front wheel arrived bent")
 	app.Post(bent+"/replies", map[string]any{"message": "A new wheel is on its way."}).AssertSessionHasNoErrors()
 	app.Get(bent).AssertSee("A new wheel is on its way.", reload(t, app, me).AvatarURL())
+}
+
+// The photo goes to the queue: the page answers before the avatar exists,
+// and the job knows whose photo it is and where it waits.
+func TestAPhotoGoesToTheQueue(t *testing.T) {
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	gtest.FakeStorage(app, "local")
+	jobsBus := gtest.FakeBus(app)
+	me := signIn(t, app)
+
+	app.Post("/profile/avatar", map[string]any{"avatar": bigPhoto(t, 1200, 800)}).
+		AssertSessionHas("status", "Thanks! Your photo shows in a moment.")
+
+	bus.AssertDispatched(t, jobsBus, func(j jobs.MakeAvatar) bool {
+		return j.UserID == me.ID && strings.HasPrefix(j.Photo, "uploads/avatars/")
+	})
+	if reload(t, app, me).AvatarPath != nil {
+		t.Error("the avatar was made during the request")
+	}
 }

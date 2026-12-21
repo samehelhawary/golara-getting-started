@@ -36,6 +36,14 @@ services:
       chat:
         condition: service_started
 
+  # The queue worker: the same program and settings as app, running
+  # queue:work. It restarts when the code changes, like app.
+  worker:
+    extends: app
+    command: ["golara", "serve", "./cmd/app", "--watch", "--", "queue:work"]
+    ports: !reset []
+    stop_grace_period: 10s
+
   pgsql:
     image: postgres:17-alpine
     ports:

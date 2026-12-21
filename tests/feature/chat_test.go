@@ -17,6 +17,10 @@ import (
 	"helpdesk/bootstrap"
 )
 
+// withRoom gives the test a team room: .env.testing has none, so other
+// tests send nothing to a chat tool.
+var withRoom = gtest.Config("services.chat.webhook", "http://chat.test/hooks/desk")
+
 // urgent is the form of an urgent ticket.
 func urgent() map[string]any {
 	t := newTicket()
@@ -24,11 +28,10 @@ func urgent() map[string]any {
 	return t
 }
 
-// An urgent ticket is posted in the team's room (CHAT_WEBHOOK_URL in
-// .env.testing). The chat tool is busy once; the channel tries again a
+// An urgent ticket is posted in the team's room. The chat tool is busy once; the channel tries again a
 // second later.
 func TestUrgentTicketsGoToTheRoom(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withRoom)
 	gtest.FakeMail(app)
 	sleeps := gtest.FakeSleep(app)
 	room := gtest.FakeHTTP(app, client.FakeMap{
@@ -36,10 +39,6 @@ func TestUrgentTicketsGoToTheRoom(t *testing.T) {
 	}).PreventStrayRequests()
 
 	app.Post("/tickets", urgent()).AssertSessionHasNoErrors()
-	// The message goes after the response: wait for that work first.
-	if err := app.WaitDeferred(app.Context()); err != nil {
-		t.Fatal(err)
-	}
 
 	room.AssertSentCount(t, 2) // the 503, then the retry
 	room.AssertSent(t, func(r *client.Request, _ *client.Response) bool {
@@ -51,7 +50,7 @@ func TestUrgentTicketsGoToTheRoom(t *testing.T) {
 
 // Other tickets stay out of the room.
 func TestOnlyUrgentTicketsGoToTheRoom(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withRoom)
 	gtest.FakeMail(app)
 	sent := gtest.FakeNotifications(app)
 

@@ -6,7 +6,6 @@ import (
 
 	"github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/auth/gate"
-	"github.com/samehelhawary/golara-framework/bus"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/foundation"
@@ -123,12 +122,11 @@ func (TicketController) Store(c *http.Ctx) error {
 	if err != nil {
 		return err
 	}
-	// The confirmation mail. The "deferred" connection sends it from this
-	// program right after the response, so nobody waits for the mail
-	// server; episode 44 moves it to a queue worker.
+	// The confirmation mail, on the queue: the worker sends it, so nobody
+	// waits for the mail server.
 	due := ticket.DueAt.Format("Mon 2 Jan 15:04")
 	received := appmail.TicketReceived{Number: ticket.ID, Subject: ticket.Subject, Name: ticket.Customer.Name, Due: due, Link: link}
-	if err := mail.To(ticket.Customer).Queue(c, received, bus.OnConnection("deferred")); err != nil {
+	if err := mail.To(ticket.Customer).Queue(c, received); err != nil {
 		return err
 	}
 

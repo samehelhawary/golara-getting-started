@@ -21,14 +21,9 @@ type UrgentTicket struct {
 	Link     string `json:"link"`
 }
 
-// ShouldQueue: the chat tool is called after the response ("deferred"),
-// so a slow chat never slows the customer down.
+// ShouldQueue: the worker calls the chat tool, so a slow chat never slows
+// the customer down.
 func (UrgentTicket) ShouldQueue() {}
-
-// ViaConnections names the connection of each channel.
-func (UrgentTicket) ViaConnections() map[string]string {
-	return map[string]string{chat.Name: "deferred"}
-}
 
 // Via returns the notification's delivery channels: our own chat channel.
 func (UrgentTicket) Via(ctx context.Context, notifiable any) []string {

@@ -52,6 +52,7 @@ git switch main                  # back to the newest episode
 | `golara dock up -d` | Start everything in the background |
 | `golara dock ps` | Show what is running |
 | `golara dock logs -f app` | Follow the application's output |
+| `golara dock logs -f worker` | Follow the queue worker: mail, chat messages and avatars (from episode 44) |
 | `golara dock stop` | Stop, and keep the data |
 | `golara dock down` | Remove the containers, and keep the data (`down -v` deletes it) |
 | `golara dock app migrate` | Run a console command (`golara dock app list` shows them all) |

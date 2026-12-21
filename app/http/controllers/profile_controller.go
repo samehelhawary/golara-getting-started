@@ -4,6 +4,7 @@ import (
 	"errors"
 
 	"github.com/samehelhawary/golara-framework/auth"
+	"github.com/samehelhawary/golara-framework/bus"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
@@ -11,6 +12,7 @@ import (
 
 	"helpdesk/app/desk"
 	"helpdesk/app/http/requests"
+	"helpdesk/app/jobs"
 	"helpdesk/app/models"
 	"helpdesk/resources/views"
 )
@@ -78,10 +80,16 @@ func (ProfileController) UpdateAvatar(c *http.Ctx) error {
 	if err != nil {
 		return err
 	}
-	if err := desk.SetAvatar(c, u, photo); err != nil {
+	// Keep the photo as it came, and let the worker make the avatar: the
+	// page answers at once.
+	kept, err := desk.KeepUpload(c, photo)
+	if err != nil {
 		return err
 	}
-	return routing.Redirect(c).Route("profile.edit").With("status", "Your photo is saved.").Send()
+	if err := bus.Dispatch(c, jobs.MakeAvatar{UserID: u.ID, Photo: kept}); err != nil {
+		return err
+	}
+	return routing.Redirect(c).Route("profile.edit").With("status", "Thanks! Your photo shows in a moment.").Send()
 }
 
 // UpdateChat saves the agent's own chat room: PUT /profile/chat. Empty

@@ -31,10 +31,10 @@ type CustomerReplied struct {
 // ShouldQueue: notify.Send queues it, one job per channel.
 func (CustomerReplied) ShouldQueue() {}
 
-// ViaConnections: the bell's row is written at once ("sync"), the mail
-// goes right after the response ("deferred"), as in episode 41.
+// ViaConnections: the bell's row is written at once ("sync"); mail and
+// chat go on the queue, for the worker.
 func (CustomerReplied) ViaConnections() map[string]string {
-	return map[string]string{notify.Database: "sync", notify.Mail: "deferred", chat.Name: "deferred"}
+	return map[string]string{notify.Database: "sync"}
 }
 
 // Via returns the notification's delivery channels: the bell and mail,
