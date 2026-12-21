@@ -22,3 +22,57 @@ func (r *SaveDraftRequest) DecodeValidated(data map[string]any) error {
 	}
 	return nil
 }
+
+// Rules returns the validation rules from UpdateRulesRequest's struct tags.
+func (r *UpdateRulesRequest) Rules() validation.RuleList {
+	return validation.RuleList{
+		{Attribute: "urgent", Rules: "required|integer|between:1,200"},
+		{Attribute: "high", Rules: "required|integer|between:1,200|gte:urgent"},
+		{Attribute: "normal", Rules: "required|integer|between:1,200|gte:high"},
+		{Attribute: "low", Rules: "required|integer|between:1,200|gte:normal"},
+		{Attribute: "opens", Rules: "required|integer|between:0,23"},
+		{Attribute: "closes", Rules: "required|integer|between:1,24|gt:opens"},
+	}
+}
+
+// DecodeValidated fills UpdateRulesRequest from validated data.
+func (r *UpdateRulesRequest) DecodeValidated(data map[string]any) error {
+	if err := validation.DecodeField(data, "urgent", &r.Urgent); err != nil {
+		return err
+	}
+	if err := validation.DecodeField(data, "high", &r.High); err != nil {
+		return err
+	}
+	if err := validation.DecodeField(data, "normal", &r.Normal); err != nil {
+		return err
+	}
+	if err := validation.DecodeField(data, "low", &r.Low); err != nil {
+		return err
+	}
+	if err := validation.DecodeField(data, "opens", &r.Opens); err != nil {
+		return err
+	}
+	if err := validation.DecodeField(data, "closes", &r.Closes); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Rules returns the validation rules from StoreHolidayRequest's struct tags.
+func (r *StoreHolidayRequest) Rules() validation.RuleList {
+	return validation.RuleList{
+		{Attribute: "date", Rules: "required|date_format:Y-m-d|after_or_equal:today|unique:holidays,date"},
+		{Attribute: "name", Rules: "required|string|max:60"},
+	}
+}
+
+// DecodeValidated fills StoreHolidayRequest from validated data.
+func (r *StoreHolidayRequest) DecodeValidated(data map[string]any) error {
+	if err := validation.DecodeField(data, "date", &r.Date); err != nil {
+		return err
+	}
+	if err := validation.DecodeField(data, "name", &r.Name); err != nil {
+		return err
+	}
+	return nil
+}

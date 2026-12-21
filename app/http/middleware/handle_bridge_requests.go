@@ -26,6 +26,15 @@ func HandleBridgeRequests(next http.Handler) http.Handler {
 					"initials": models.Initials(u.Name), "colours": []string{bg, fg},
 				}}
 			},
+			// The message a redirect flashed, such as "Saved." (episode 64).
+			"status": func(c *http.Ctx) any {
+				if s := c.Session(); s != nil {
+					if v, ok := s.Get("status"); ok {
+						return v
+					}
+				}
+				return nil
+			},
 		})
 		return next(c)
 	})

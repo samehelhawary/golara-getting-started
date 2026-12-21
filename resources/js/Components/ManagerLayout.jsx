@@ -5,6 +5,7 @@ import { Link, usePage } from '@golara/bridge-react';
 const links = [
     { href: '/manager', label: 'Dashboard', icon: 'M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z' },
     { href: '/manager/agents', label: 'Agents', icon: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-7 9a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 20a7 7 0 0 0-4-6.3' },
+    { href: '/manager/rules', label: 'Rules', icon: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2' },
 ];
 
 function Icon({ d }) {
@@ -53,7 +54,11 @@ export default function ManagerLayout({ children }) {
                     </div>
                 )}
             </aside>
-            <main className="min-w-0 px-5 pt-5 pb-24 md:px-8 md:pt-6 md:pb-10">{children}</main>
+            <main className="min-w-0 px-5 pt-5 pb-24 md:px-8 md:pt-6 md:pb-10">
+                {/* The message a redirect flashed, such as "Saved." (episode 64). */}
+                {props.status && <p role="status" className="mb-4 rounded-lg bg-mint px-4 py-3 font-semibold text-pine">{props.status}</p>}
+                {children}
+            </main>
             <nav className="fixed inset-x-0 bottom-0 flex h-16 items-center justify-around bg-pine text-xs font-semibold text-mint md:hidden">
                 {links.map((l) => (
                     <Link key={l.href} href={l.href} className={`grid justify-items-center gap-1 rounded-lg px-3 py-1.5 ${on(l.href) ? 'bg-white text-pine' : ''}`}>

@@ -142,7 +142,7 @@ func TicketsCreate(w *katana.Writer, d TicketsCreateData) error {
 		/*line tickets/create.katana.html:33:59*/ w.Raw("</p>\n        ")
 	}
 	/*line tickets/create.katana.html:35*/ w.Raw("    </label>\n    <fieldset>\n        <legend class=\"mb-2 font-semibold\">How urgent is it?</legend>\n        <div class=\"grid grid-cols-2 gap-2.5 sm:grid-cols-4\">\n")
-	/*line tickets/create.katana.html:39*/ for _, p := range /*line tickets/create.katana.html:39:9*/ priorities {
+	/*line tickets/create.katana.html:39*/ for _, p := range /*line tickets/create.katana.html:39:9*/ priorities(w) {
 		/*line tickets/create.katana.html:40*/ w.Raw("            <label class=\"choice\">\n                <input type=\"radio\" name=\"priority\" value=\"")
 		/*line tickets/create.katana.html:41:59*/ katana.Escape(w /*line tickets/create.katana.html:41:61*/, p.Value)
 		/*line tickets/create.katana.html:41:72*/ w.Raw("\" class=\"sr-only\" ")

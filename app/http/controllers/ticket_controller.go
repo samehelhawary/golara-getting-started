@@ -246,7 +246,11 @@ func (TicketController) Update(c *http.Ctx) error {
 	ticket.Subject = req.Subject
 	if req.Priority != ticket.Priority {
 		ticket.Priority = req.Priority
-		if err := ticket.ScheduleFrom(ticket.CreatedAt); err != nil {
+		rules, err := desk.Policy(c)
+		if err != nil {
+			return err
+		}
+		if err := ticket.ScheduleFrom(rules, ticket.CreatedAt); err != nil {
 			return err
 		}
 	}

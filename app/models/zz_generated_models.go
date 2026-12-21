@@ -478,6 +478,249 @@ func init() {
 // MarshalJSON encodes Customer as the source framework's toJson.
 func (m Customer) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
 
+// DeskRulesRel holds the relations of DeskRules.
+var DeskRulesRel = struct {
+	Updater *strata.Relation[*DeskRules, *User]
+}{
+	Updater: &strata.Relation[*DeskRules, *User]{
+		Name:       "updater",
+		Kind:       strata.BelongsTo,
+		ForeignKey: "updated_by",
+		One:        func(m *DeskRules) **User { return &m.Updater },
+	},
+}
+
+// Column names of DeskRules.
+const (
+	DeskRulesColID        = "id"
+	DeskRulesColCreatedAt = "created_at"
+	DeskRulesColUpdatedAt = "updated_at"
+	DeskRulesColUrgent    = "urgent"
+	DeskRulesColHigh      = "high"
+	DeskRulesColNormal    = "normal"
+	DeskRulesColLow       = "low"
+	DeskRulesColOpens     = "opens"
+	DeskRulesColCloses    = "closes"
+	DeskRulesColUpdatedBy = "updated_by"
+)
+
+// DeskRulesCols holds the column names of DeskRules.
+var DeskRulesCols = struct {
+	ID        string
+	CreatedAt string
+	UpdatedAt string
+	Urgent    string
+	High      string
+	Normal    string
+	Low       string
+	Opens     string
+	Closes    string
+	UpdatedBy string
+}{
+	ID:        DeskRulesColID,
+	CreatedAt: DeskRulesColCreatedAt,
+	UpdatedAt: DeskRulesColUpdatedAt,
+	Urgent:    DeskRulesColUrgent,
+	High:      DeskRulesColHigh,
+	Normal:    DeskRulesColNormal,
+	Low:       DeskRulesColLow,
+	Opens:     DeskRulesColOpens,
+	Closes:    DeskRulesColCloses,
+	UpdatedBy: DeskRulesColUpdatedBy,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*DeskRules]{
+		Name:         "DeskRules",
+		Table:        "desk_rules",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{DeskRulesColID, DeskRulesColCreatedAt, DeskRulesColUpdatedAt, DeskRulesColUrgent, DeskRulesColHigh, DeskRulesColNormal, DeskRulesColLow, DeskRulesColOpens, DeskRulesColCloses, DeskRulesColUpdatedBy},
+		Track:        true,
+		Fillable:     []string{DeskRulesColUrgent, DeskRulesColHigh, DeskRulesColNormal, DeskRulesColLow, DeskRulesColOpens, DeskRulesColCloses},
+		Guarded:      []string{"*"},
+		Relations:    []strata.Relationship[*DeskRules]{DeskRulesRel.Updater},
+		Ptr: func(m *DeskRules, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullInt)(&m.Urgent)
+			case 4:
+				return (*strataNullInt)(&m.High)
+			case 5:
+				return (*strataNullInt)(&m.Normal)
+			case 6:
+				return (*strataNullInt)(&m.Low)
+			case 7:
+				return (*strataNullInt)(&m.Opens)
+			case 8:
+				return (*strataNullInt)(&m.Closes)
+			case 9:
+				return &m.UpdatedBy
+			}
+			return nil
+		},
+		Value: func(m *DeskRules, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.Urgent
+			case 4:
+				return m.High
+			case 5:
+				return m.Normal
+			case 6:
+				return m.Low
+			case 7:
+				return m.Opens
+			case 8:
+				return m.Closes
+			case 9:
+				return m.UpdatedBy
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *DeskRules, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			case 3:
+				return strconv.AppendInt(b, int64(m.Urgent), 10), nil
+			case 4:
+				return strconv.AppendInt(b, int64(m.High), 10), nil
+			case 5:
+				return strconv.AppendInt(b, int64(m.Normal), 10), nil
+			case 6:
+				return strconv.AppendInt(b, int64(m.Low), 10), nil
+			case 7:
+				return strconv.AppendInt(b, int64(m.Opens), 10), nil
+			case 8:
+				return strconv.AppendInt(b, int64(m.Closes), 10), nil
+			}
+			if m.UpdatedBy == nil {
+				return append(b, "null"...), nil
+			}
+			return strconv.AppendInt(b, *m.UpdatedBy, 10), nil
+		},
+		Model: func(m *DeskRules) *strata.Model { return &m.Model },
+		New:   func() *DeskRules { return new(DeskRules) },
+		NewN:  func(n int) *DeskRules { return &make([]DeskRules, n)[0] },
+		Copy:  func(dst, src *DeskRules) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes DeskRules as the source framework's toJson.
+func (m DeskRules) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
+// Column names of Holiday.
+const (
+	HolidayColID        = "id"
+	HolidayColCreatedAt = "created_at"
+	HolidayColUpdatedAt = "updated_at"
+	HolidayColDate      = "date"
+	HolidayColName      = "name"
+)
+
+// HolidayCols holds the column names of Holiday.
+var HolidayCols = struct {
+	ID        string
+	CreatedAt string
+	UpdatedAt string
+	Date      string
+	Name      string
+}{
+	ID:        HolidayColID,
+	CreatedAt: HolidayColCreatedAt,
+	UpdatedAt: HolidayColUpdatedAt,
+	Date:      HolidayColDate,
+	Name:      HolidayColName,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*Holiday]{
+		Name:         "Holiday",
+		Table:        "holidays",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{HolidayColID, HolidayColCreatedAt, HolidayColUpdatedAt, HolidayColDate, HolidayColName},
+		Track:        true,
+		Fillable:     []string{HolidayColName},
+		Guarded:      []string{"*"},
+		Ptr: func(m *Holiday, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullTime)(&m.Date)
+			case 4:
+				return (*strataNullString)(&m.Name)
+			}
+			return nil
+		},
+		Value: func(m *Holiday, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.Date
+			case 4:
+				return m.Name
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *Holiday, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			case 3:
+				return genapi.AppendJSONTime(b, m.Date, layout), nil
+			}
+			return genapi.AppendJSONString(b, m.Name), nil
+		},
+		Model: func(m *Holiday) *strata.Model { return &m.Model },
+		New:   func() *Holiday { return new(Holiday) },
+		NewN:  func(n int) *Holiday { return &make([]Holiday, n)[0] },
+		Copy:  func(dst, src *Holiday) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes Holiday as the source framework's toJson.
+func (m Holiday) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
 // RefundRel holds the relations of Refund.
 var RefundRel = struct {
 	Ticket  *strata.Relation[*Refund, *Ticket]
