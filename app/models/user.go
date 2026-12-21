@@ -4,6 +4,8 @@ package models
 
 import (
 	"context"
+	"hash/fnv"
+	"strings"
 	"time"
 
 	"github.com/samehelhawary/golara-framework/auth"
@@ -125,4 +127,29 @@ func (u *User) AvatarURL() string {
 		return ""
 	}
 	return url
+}
+
+// Initials are the first letters of a name's words: "MH" for Margaret
+// Hamilton. A face without a photo shows them.
+func Initials(name string) string {
+	var b strings.Builder
+	for _, word := range strings.Fields(name) {
+		b.WriteString(strings.ToUpper(word[:1]))
+	}
+	return b.String()
+}
+
+// avatarColours are pairs of a background and a text colour.
+var avatarColours = [][2]string{
+	{"#cfe3ff", "#123a6b"}, {"#ffdcc7", "#6b2e08"}, {"#e5d9ff", "#40217a"}, {"#ffd9e6", "#751d42"},
+	{"#dcedc2", "#35510a"}, {"#cdeef0", "#0c4b50"}, {"#f5e2b0", "#5c4300"}, {"#ffd6d1", "#741f16"},
+}
+
+// AvatarColours gives each name its own background and text colour, the
+// same every time, on the Katana pages and the React ones.
+func AvatarColours(name string) (bg, fg string) {
+	h := fnv.New32a()
+	h.Write([]byte(name))
+	c := avatarColours[h.Sum32()%uint32(len(avatarColours))]
+	return c[0], c[1]
 }
