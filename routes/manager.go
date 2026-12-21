@@ -21,6 +21,11 @@ func Manager(r *routing.Router) {
 		r.Get("/agents", manager.DashboardController{}.Agents).As("agents")
 		r.Put("/agents/{user}/suggestions", manager.FeaturesController{}.Agent).As("agents.suggestions") // episode 68
 		r.Post("/agents/suggestions", manager.FeaturesController{}.Desk).As("agents.suggestions.desk")
+		r.Get("/replies", manager.SavedRepliesController{}.Index).As("replies") // episode 70
+		r.Post("/replies", manager.SavedRepliesController{}.Store).As("replies.store")
+		r.Post("/replies/preview", manager.SavedRepliesController{}.Preview).As("replies.preview")
+		r.Put("/replies/{reply}", manager.SavedRepliesController{}.Update).As("replies.update")
+		r.Delete("/replies/{reply}", manager.SavedRepliesController{}.Destroy).As("replies.destroy")
 		r.Get("/rules", manager.RulesController{}.Edit).As("rules")
 		r.Put("/rules", manager.RulesController{}.Update).As("rules.update")
 		r.Post("/holidays", manager.RulesController{}.StoreHoliday).As("holidays.store")

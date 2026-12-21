@@ -45,6 +45,27 @@
 @endforeach
 @endfragment
         </div>
+@go(saved := savedReplies(w, ticket))
+@if(len(saved) > 0)
+        <details class="group mb-3 rounded-lg border border-line bg-white">
+            <summary class="flex h-11 cursor-pointer list-none items-center gap-2 px-3 font-semibold">
+                <svg viewBox="0 0 24 24" class="size-5 text-soft" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg>
+                Saved replies <span class="font-normal text-soft">{{ len(saved) }}</span>
+                <svg viewBox="0 0 24 24" class="ms-auto size-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <ul class="grid gap-1 border-t border-line p-2">
+@foreach(saved as reply)
+                <li>
+@if(reply.Error == "")
+                    <button type="button" data-suggest="{{ reply.Text }}" class="w-full rounded-md px-3 py-2 text-start hover:bg-mist focus-visible:bg-mist"><b class="block text-sm">{{ reply.Name }}</b><span class="line-clamp-1 text-sm text-soft">{{ reply.Text }}</span></button>
+@else
+                    <p class="rounded-md px-3 py-2 text-sm"><b class="block">{{ reply.Name }}</b><span class="text-late">This saved reply has a mistake, so it can't be used. A manager can fix it: {{ reply.Error }}</span></p>
+@endif
+                </li>
+@endforeach
+            </ul>
+        </details>
+@endif
 @feature("suggested-replies")
         <section class="mb-3" aria-labelledby="suggested">
             <h2 id="suggested" class="mb-2 flex items-center gap-2 text-sm font-semibold text-soft">Suggested replies <x-badge>New</x-badge></h2>

@@ -92,6 +92,10 @@ git switch main                  # back to the newest episode
 
 From episode 64, managers set the deadline rules and the holidays at <http://localhost:8000/manager/rules>. They live in the tables `desk_rules` and `holidays`, and the cache keeps them until a manager saves (`desk.Policy`), so the app and the worker see a change at once. New tickets get the new rules; tickets that have a deadline keep it. The "Right now" box reloads only its numbers every 15 seconds (a partial reload), so the forms keep what is typed.
 
+### Saved replies (from episode 70)
+
+Managers write their shop's saved replies at <http://localhost:8000/manager/replies>: Katana templates kept in the table `saved_replies` and rendered at run time with `katana/dynamic` (`app/desk/saved_replies.go`). A reply gets only plain data (`customer`, `ticket`, `agent`, `shop`) and Katana's own functions, with small limits and a 100 ms timeout. Saving checks it on a sample ticket, and the editor shows a preview as you type. On a ticket, the agents choose one under "Saved replies"; a reply that fails for that ticket shows its mistake instead, and the page still works. Remember that an `@` straight after a word is text, as in an e-mail address: start a directive on its own line.
+
 ### Two shops, and a second database (from episode 69)
 
 The desk serves Northlight Bikes and Harbour Cycles (table `shops`). The first part of the address names the shop (`harbour.localhost` is Harbour; `localhost`, with none, is Northlight), and `SetShop` (`app/http/middleware`) puts it in the request's context with `tenant.With` (`app/tenant`). The global scope `tenant.Scope` limits every query of tickets to that shop, and finds nothing without a shop, so the scheduler and the commands run once per shop with `tenant.Each`. The query builder (`query.Table`) knows nothing of the scope: those queries add `tenant.Where`. Queued jobs get the shop with the context (Golara v1.7.26). Staff work only at their own shop's address; elsewhere they get 403.
