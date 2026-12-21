@@ -33,6 +33,7 @@ func Commands() []console.Command {
 			return nil
 		}).Describe("Display an inspiring quote"),
 		commands.CloseStaleTickets{},
+		commands.LookUpCustomers{},
 		commands.PrintTickets{},
 		commands.WatchTakes{},
 		// The WebSocket server, "golara dock:add websockets" runs it (episode 54).

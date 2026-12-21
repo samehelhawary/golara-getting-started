@@ -25,6 +25,15 @@ func Configure(r *config.Repository) error {
 	if err := r.Set("services.chat.webhook", env.String("CHAT_WEBHOOK_URL", "")); err != nil {
 		return err
 	}
+	// config/services.php: the company directory, for the customers'
+	// company and time zone (episode 61).
+	if err := r.Set("services.directory", map[string]any{
+		"url":     env.String("DIRECTORY_URL", "http://directory:8083"),
+		"key":     env.String("DIRECTORY_KEY", ""),
+		"timeout": "2s",
+	}); err != nil {
+		return err
+	}
 	// config/filesystems.php: the application serves the public disk
 	// (avatars) at /storage, so the private disk's signed links move to
 	// /private: two disks can't share an address.

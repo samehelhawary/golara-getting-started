@@ -8,6 +8,9 @@
     <div class="min-w-0">
         <h1 class="truncate text-2xl font-bold tracking-tight">{{ customer.Name }}</h1>
         <p class="truncate text-sm text-soft">{{ customer.Email }}@if(customer.Phone != nil) &middot; {{ customer.Phone.String() }}@endif</p>
+@if(companyOf(customer) != "")
+        <p class="truncate text-sm text-soft">{{ companyOf(customer) }}@if(theirTime(w, customer) != "") &middot; {{ theirTime(w, customer) }}@endif</p>
+@endif
     </div>
 </div>
 @endsection

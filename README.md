@@ -62,6 +62,7 @@ git switch main                  # back to the newest episode
 | `golara dock app tickets:pdf 1003 1086 --limit=4` | Print tickets as PDFs into `storage/app/private/pdfs`, four weasyprints at a time |
 | `golara dock app cache:clear --tags=help` | After you change an article in `resources/help`: the help centre remembers them (episode 51) |
 | `golara dock app tickets:watch` | Prints each ticket an agent takes, as it happens, from Redis (episode 52); Ctrl+C stops it |
+| `golara dock app customers:look-up` | Fill in the customers' company and time zone from the company directory, five requests at a time (episode 61); new customers are looked up when their first ticket arrives |
 | `golara dock app workflow:list`, `workflow:show {id}` | The refunds' workflow runs (episode 57): which wait for a manager, and each step with its result |
 | `golara dock stop` | Stop, and keep the data |
 | `golara dock down` | Remove the containers, and keep the data (`down -v` deletes it) |
@@ -77,6 +78,7 @@ git switch main                  # back to the newest episode
 | <http://localhost:8065> | Teamchat, a stand-in for the team's chat tool: urgent tickets, and agents' own rooms |
 | <http://localhost:8082> | The pretend company sign-in (from episode 36): pick a colleague, no password |
 | <http://localhost:9001/rustfs/console/> | The files on S3 (from episode 39): user `golara`, password `password` |
+| <http://localhost:8083> | The pretend company directory (from episode 61): `GET /v1/people/{email}` with `Authorization: Bearer local-only`; `/_control?slow=3000` makes it slow, `/_control?fail=2` fails the next two requests |
 | `ws://localhost:8080` | The WebSocket server (from episode 54): the agents' pages hear about new tickets; `GET /up` answers 200 |
 
 ### The customers' API (from episode 59)
