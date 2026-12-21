@@ -30,6 +30,7 @@ func (DeskServiceProvider) Boot(ctx context.Context, app *foundation.App) error 
 	desk.DefineFeatures(app.Features())
 	// Every ticket query sees only the request's shop (episode 69).
 	tenant.Scope[*models.Ticket]()
-	tenant.Scope[*models.DayReport]() // in the reporting database: the scope works there too
+	tenant.Scope[*models.DayReport]()  // in the reporting database: the scope works there too
+	tenant.Scope[*models.SavedReply]() // each shop's own saved replies (episode 70)
 	return nil
 }

@@ -14,5 +14,5 @@ type DatabaseSeeder struct{}
 
 // Run calls the other seeders in order.
 func (DatabaseSeeder) Run(ctx context.Context) error {
-	return seed.RunnerFrom(ctx).Call(ctx, "StorySeeder", "TicketSeeder", "HistorySeeder", "HarbourSeeder", "ReportsSeeder")
+	return seed.RunnerFrom(ctx).Call(ctx, "StorySeeder", "TicketSeeder", "HistorySeeder", "HarbourSeeder", "ReportsSeeder", "SavedRepliesSeeder")
 }

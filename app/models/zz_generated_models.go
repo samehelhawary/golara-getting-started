@@ -1162,6 +1162,106 @@ func init() {
 // MarshalJSON encodes Reply as the source framework's toJson.
 func (m Reply) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
 
+// Column names of SavedReply.
+const (
+	SavedReplyColID        = "id"
+	SavedReplyColCreatedAt = "created_at"
+	SavedReplyColUpdatedAt = "updated_at"
+	SavedReplyColShopID    = "shop_id"
+	SavedReplyColName      = "name"
+	SavedReplyColBody      = "body"
+)
+
+// SavedReplyCols holds the column names of SavedReply.
+var SavedReplyCols = struct {
+	ID        string
+	CreatedAt string
+	UpdatedAt string
+	ShopID    string
+	Name      string
+	Body      string
+}{
+	ID:        SavedReplyColID,
+	CreatedAt: SavedReplyColCreatedAt,
+	UpdatedAt: SavedReplyColUpdatedAt,
+	ShopID:    SavedReplyColShopID,
+	Name:      SavedReplyColName,
+	Body:      SavedReplyColBody,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*SavedReply]{
+		Name:         "SavedReply",
+		Table:        "saved_replies",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{SavedReplyColID, SavedReplyColCreatedAt, SavedReplyColUpdatedAt, SavedReplyColShopID, SavedReplyColName, SavedReplyColBody},
+		Track:        true,
+		Fillable:     []string{SavedReplyColName, SavedReplyColBody},
+		Guarded:      []string{"*"},
+		Ptr: func(m *SavedReply, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullInt64)(&m.ShopID)
+			case 4:
+				return (*strataNullString)(&m.Name)
+			case 5:
+				return (*strataNullString)(&m.Body)
+			}
+			return nil
+		},
+		Value: func(m *SavedReply, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.ShopID
+			case 4:
+				return m.Name
+			case 5:
+				return m.Body
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *SavedReply, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			case 3:
+				return strconv.AppendInt(b, m.ShopID, 10), nil
+			case 4:
+				return genapi.AppendJSONString(b, m.Name), nil
+			}
+			return genapi.AppendJSONString(b, m.Body), nil
+		},
+		Model: func(m *SavedReply) *strata.Model { return &m.Model },
+		New:   func() *SavedReply { return new(SavedReply) },
+		NewN:  func(n int) *SavedReply { return &make([]SavedReply, n)[0] },
+		Copy:  func(dst, src *SavedReply) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes SavedReply as the source framework's toJson.
+func (m SavedReply) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
 // Column names of Shop.
 const (
 	ShopColID        = "id"

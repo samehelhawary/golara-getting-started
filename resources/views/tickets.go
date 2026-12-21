@@ -183,3 +183,13 @@ func ticketsShop(w *katana.Writer) int64 {
 	id, _ := tenant.ShopID(w.Context())
 	return id
 }
+
+// savedReplies is the shop's saved replies, rendered for this ticket and
+// the signed-in agent (episode 70).
+func savedReplies(w *katana.Writer, t *models.Ticket) []desk.ReadyReply {
+	replies, err := desk.ReadyReplies(w.Context(), t, currentUser(w))
+	if err != nil {
+		return nil
+	}
+	return replies
+}

@@ -6,6 +6,7 @@ const links = [
     { href: '/manager', label: 'Dashboard', icon: 'M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z' },
     { href: '/manager/agents', label: 'Agents', icon: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-7 9a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 20a7 7 0 0 0-4-6.3' },
     { href: '/manager/rules', label: 'Rules', icon: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2' },
+    { href: '/manager/replies', label: 'Replies', icon: 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5' },
 ];
 
 function Icon({ d }) {
