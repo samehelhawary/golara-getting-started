@@ -2,6 +2,8 @@ package models
 
 import (
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/mail"
+
 	"helpdesk/app/casts"
 )
 
@@ -32,3 +34,6 @@ func (c *Customer) SetPhone(typed string) {
 	}
 	c.Phone = nil
 }
+
+// MailAddress is where mail.To(customer) sends mail.
+func (c *Customer) MailAddress() mail.Address { return mail.Addr(c.Email, c.Name) }

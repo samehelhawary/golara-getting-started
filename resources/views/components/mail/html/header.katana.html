@@ -1,0 +1,9 @@
+@props(url string)
+{{-- Replaces Golara's mail header: Porter's logo, sent inside the mail. --}}
+<tr>
+<td class="header">
+<a href="{{ url }}" style="display: inline-block;">
+<img src="{{ mailLogo(w) }}" width="32" height="32" alt="">{!! slot !!}
+</a>
+</td>
+</tr>

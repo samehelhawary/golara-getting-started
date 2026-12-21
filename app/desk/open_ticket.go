@@ -42,7 +42,7 @@ func OpenTicket(ctx context.Context, t NewTicket) (*models.Ticket, error) {
 		if err != nil {
 			return err
 		}
-		ticket.CustomerID = customer.ID
+		ticket.CustomerID, ticket.Customer = customer.ID, customer
 		if err := strata.Save(ctx, ticket); err != nil {
 			return err
 		}

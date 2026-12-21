@@ -1,0 +1,19 @@
+@props(number int64, subject string, name string, due string, link string)
+<x-mail::message>
+# Thanks, {{ name }}
+
+We got your ticket and a person from Northlight Bikes will answer it.
+
+<x-mail::panel>
+**Ticket {{ number }}:** {{ subject }}<br>
+**We answer by:** {{ due }}
+</x-mail::panel>
+
+Follow your ticket and send us more with this link. It works for 30 days, without signing in.
+
+<x-mail::button :url="link">
+Follow your ticket
+</x-mail::button>
+
+Porter, the Northlight Bikes help desk
+</x-mail::message>

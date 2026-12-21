@@ -6,9 +6,11 @@ import (
 
 	"github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/auth/gate"
+	"github.com/samehelhawary/golara-framework/bus"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
+	"github.com/samehelhawary/golara-framework/mail"
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/support/chrono"
 	"github.com/samehelhawary/golara-framework/validation"
@@ -16,6 +18,7 @@ import (
 	"helpdesk/app/desk"
 	"helpdesk/app/enums"
 	"helpdesk/app/http/requests"
+	appmail "helpdesk/app/mail"
 	"helpdesk/app/models"
 	"helpdesk/resources/views"
 )
@@ -113,24 +116,33 @@ func (TicketController) Store(c *http.Ctx) error {
 		return err
 	}
 
+	// A signed link is how a customer finds the ticket again without
+	// signing in. Changing anything in it, even the number, breaks it.
+	link, err := routing.URLFor(c).TemporarySignedRouteFor("tickets.follow", desk.FollowLinkLife, ticket.ID)
+	if err != nil {
+		return err
+	}
+	// The confirmation mail. The "deferred" connection sends it from this
+	// program right after the response, so nobody waits for the mail
+	// server; episode 44 moves it to a queue worker.
+	due := ticket.DueAt.Format("Mon 2 Jan 15:04")
+	received := appmail.TicketReceived{Number: ticket.ID, Subject: ticket.Subject, Name: ticket.Customer.Name, Due: due, Link: link}
+	if err := mail.To(ticket.Customer).Queue(c, received, bus.OnConnection("deferred")); err != nil {
+		return err
+	}
+
 	if c.ExpectsJSON() {
 		return c.JSON(201, map[string]any{"number": ticket.ID, "subject": ticket.Subject, "due": ticket.DueAt})
 	}
 
 	c.Session().Forget("draft")
 	c.SetCookie(http.NewCookie("priority", string(ticket.Priority), 60*24*365))
-	// Without an account, a signed link is how the customer finds the
-	// ticket again. Changing anything in it, even the number, breaks it.
 	if !auth.Check(c) {
-		link, err := routing.URLFor(c).TemporarySignedRouteFor("tickets.follow", desk.FollowLinkLife, ticket.ID)
-		if err != nil {
-			return err
-		}
 		c.Session().Flash("ticket_link", link)
 	}
 	// Send the browser on, so a reload doesn't send the ticket again.
 	return routing.Redirect(c).Route("tickets.create").
-		With("status", fmt.Sprintf("We got your ticket %d, %q. We answer by %s.", ticket.ID, ticket.Subject, ticket.DueAt.Format("Mon 2 Jan 15:04"))).
+		With("status", fmt.Sprintf("We got your ticket %d, %q. We answer by %s.", ticket.ID, ticket.Subject, due)).
 		Send()
 }
 

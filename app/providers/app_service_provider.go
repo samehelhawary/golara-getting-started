@@ -24,6 +24,7 @@ import (
 	"helpdesk/app/listeners"
 	"helpdesk/app/models"
 	"helpdesk/app/policies"
+	"helpdesk/resources/mailtheme"
 )
 
 // AppServiceProvider registers and boots the application's services.
@@ -48,6 +49,8 @@ func (AppServiceProvider) Register(ctx context.Context, app *foundation.App) err
 
 // Boot bootstraps services.
 func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
+	// Porter's mail theme; MAIL_MARKDOWN_THEME=porter in .env picks it.
+	app.Mail().Markdown().AddTheme(mailtheme.Name, mailtheme.CSS)
 	limiters(app)
 	// The names stored in commentable_type. Strata stores these, never Go
 	// type names, so renaming a type does not break old rows.
