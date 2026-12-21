@@ -33,6 +33,12 @@ func Configure(r *config.Repository) error {
 		return err
 	}
 
+	// Which version is running (episode 78): the image is built with it
+	// (APP_VERSION, git describe), and /health shows it.
+	if err := r.Set("app.version", env.String("APP_VERSION", "dev")); err != nil {
+		return err
+	}
+
 	// Where customers can write when they cannot send a ticket.
 	// Our own cache store (episode 72): it counts the hits and the misses
 	// of the store inside, Redis here. CACHE_STORE=counted uses it.

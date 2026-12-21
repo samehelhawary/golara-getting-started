@@ -16,11 +16,14 @@ go install github.com/samehelhawary/golara-framework/cmd/golara@latest
 
 ## Open an episode
 
-Commit your own changes first, then pick a tag:
+Commit your own changes first, stop the dock, then pick a tag:
 
 ```sh
+golara dock stop
 git switch --detach ep-01        # the code at the end of episode 1
 ```
+
+Stop it because a running dock rebuilds the app when files change: after a switch to an episode with a newer Golara, its older `golara` would write the views again with its own compiler, and the next command fails to build (`undefined: __`). If that happened, run the command again once `golara dock up` has finished: the new dock writes them correctly.
 
 The first time, and whenever you open another episode:
 
@@ -93,6 +96,22 @@ git switch main                  # back to the newest episode
 `/manager` is a React area next to the Katana pages, made with Golara Bridge: the controllers in `app/http/controllers/manager` answer with a component of `resources/js/Pages` and its props, and the Bridge client goes from page to page without loading them again. It has its own root view (`resources/views/app.katana.html`), CSS and JavaScript (`resources/css/manager.css`, `resources/js/manager.jsx`), so neither side loads the other's. After changing them, run `golara dock npm run build`. `migrate:fresh --seed` also seeds four weeks of history for the chart (`HistorySeeder`).
 
 From episode 64, managers set the deadline rules and the holidays at <http://localhost:8000/manager/rules>. They live in the tables `desk_rules` and `holidays`, and the cache keeps them until a manager saves (`desk.Policy`), so the app and the worker see a change at once. New tickets get the new rules; tickets that have a deadline keep it. The "Right now" box reloads only its numbers every 15 seconds (a partial reload), so the forms keep what is typed.
+
+### Updates without downtime (from episode 78)
+
+`deploy/update.sh` puts a new version live while the old one serves: it builds the image, migrates, starts a second web server next to the running one, and stops the old one only when the new one is healthy. The old one finishes its requests first, and Caddy sends new ones to the new one. Then the worker, the scheduler, the WebSocket server and the SSR server are replaced; each finishes its work before it stops. If the new web server never gets healthy, it is removed and the old one keeps serving. The script leaves the proxy alone: reloading Caddy closes the connections open at that moment, so after changing `deploy/Caddyfile`, reload it at a quiet time (`prod exec proxy caddy reload --config /etc/caddy/Caddyfile`).
+
+```sh
+git pull
+deploy/update.sh
+curl -s localhost:8090/health   # "version": the tag that is live
+```
+
+Migrations run while the old version still serves, so each one must work with both versions: add a column in one version, use it in the next, drop the old one later. When that is not possible, `deploy/update.sh --down` puts the help desk in maintenance mode while it migrates and swaps (`APP_MAINTENANCE_DRIVER=cache`, so every web server sees it): visitors get the maintenance page, with `Retry-After`, and `/health` stays reachable. `BRIDGE_SSR_TIMEOUT=500ms` (Golara v1.7.29) keeps first visits fast while the SSR server restarts.
+
+Northlight's web shop is still a Laravel application. When a customer asks about an order there, it queues `App\Jobs\ForwardQuestion` on the queue it shares with Porter, and Porter's worker runs it: `queue.RegisterPHP` reads the PHP object (`app/jobs/forward_question.go`, tested with a payload PHP wrote in `tests/feature/testdata`). So an app can move to Golara one part at a time.
+
+To upgrade Golara itself: `go get github.com/samehelhawary/golara-framework@<version>`, the same version in `compose.yaml` (`GOLARA_VERSION`) and for the `golara` command, `golara dock build`, then the generators (`golara gen ...`, as in the workflow), the tests, and the CHANGELOG for anything to change. The help desk is on v1.7.29.
 
 ### In production (from episode 77)
 

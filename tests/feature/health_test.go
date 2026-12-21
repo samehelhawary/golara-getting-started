@@ -1,6 +1,7 @@
 package feature
 
 import (
+	"regexp"
 	"testing"
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
@@ -19,13 +20,22 @@ func TestTheHealthAddress(t *testing.T) {
 	app := newApp(t, gtest.RefreshDatabase(), gtest.Config("app.maintenance.driver", "array"))
 
 	app.Get("/health").AssertOk().AssertHeader("Cache-Control", "no-store").AssertExactJSON(map[string]any{
-		"status": "ok",
-		"checks": map[string]any{"database": "ok", "cache": "ok", "queue": "ok"},
+		"status":  "ok",
+		"checks":  map[string]any{"database": "ok", "cache": "ok", "queue": "ok"},
+		"version": "dev",
 	})
 
 	app.Command("down").AssertSuccessful()
-	app.Get("/").AssertServiceUnavailable()
+	page := app.Get("/").AssertServiceUnavailable()
 	app.Get("/health").AssertOk()
+
+	// The maintenance page keeps its styles (episode 78): the app serves
+	// /build itself, and maintenance mode lets it through.
+	css := regexp.MustCompile(`/build/assets/[^"]+\.css`).FindString(page.Content())
+	if css == "" {
+		t.Fatal("the maintenance page links no stylesheet")
+	}
+	app.Get(css).AssertOk()
 }
 
 // A check that fails makes it 503, and names the check, not the error.

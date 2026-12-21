@@ -1,10 +1,25 @@
 # The proxy in front of Porter (episode 77): WebSocket connections go to
-# the WebSocket server, everything else to the web server. On a real
+# the WebSocket server, everything else to the web servers. On a real
 # server, put the domain name in place of :80 and Caddy gets an HTTPS
 # certificate for it.
 :80 {
 	encode zstd gzip
 	@websockets path /app/* /apps/*
 	reverse_proxy @websockets websockets:8080
-	reverse_proxy web:8000
+
+	# Every web container (episode 78): Caddy asks Docker's DNS for them
+	# each second, so during an update it finds the new one and stops
+	# sending to the old one. A request that can't reach one is tried on
+	# another for up to 5 seconds, so none fails.
+	reverse_proxy {
+		dynamic a {
+			name web
+			port 8000
+			refresh 1s
+		}
+		lb_policy round_robin
+		lb_try_duration 5s
+		lb_try_interval 100ms
+		fail_duration 5s
+	}
 }

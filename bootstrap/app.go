@@ -56,8 +56,9 @@ func App() *foundation.Builder {
 			// addresses in TRUSTED_PROXIES are believed; none in the dock.
 			m.TrustProxies(env.List("TRUSTED_PROXIES", nil)...)
 			// During maintenance the servers stay in the load balancer, and
-			// visitors see our 503 page (episode 76).
-			m.PreventRequestsDuringMaintenance("/health")
+			// visitors see our 503 page (episode 76), with its styles: the
+			// app serves /build itself (episode 78).
+			m.PreventRequestsDuringMaintenance("/health", "/build/*")
 			// Headers that make browsers stricter with our pages.
 			m.Append(middleware.SecurityHeaders(middleware.DefaultSecurityHeaders()))
 			// Three photos of up to 5 MB each, and the form: more than the

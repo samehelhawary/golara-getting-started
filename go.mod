@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/redis/go-redis/v9 v9.24.1
-	github.com/samehelhawary/golara-framework v1.7.28
+	github.com/samehelhawary/golara-framework v1.7.29
 	github.com/samehelhawary/golara-framework/contrib/apitokens v1.7.28
 	github.com/samehelhawary/golara-framework/contrib/aws v1.7.28
 	github.com/samehelhawary/golara-framework/contrib/otel v1.7.28

@@ -7,6 +7,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/samehelhawary/golara-framework/config"
 	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/log"
@@ -71,7 +72,9 @@ func Health(c *http.Ctx) error {
 		status, overall = 503, "failed"
 	}
 	c.W.Header().Set("Cache-Control", "no-store")
-	return c.JSON(status, map[string]any{"status": overall, "checks": results})
+	// The version (episode 78): during an update, which one answered.
+	version := config.Get(app.Config(), "app.version", "dev")
+	return c.JSON(status, map[string]any{"status": overall, "checks": results, "version": version})
 }
 
 // withTimeout gives up on fn after d, even when fn ignores its context.

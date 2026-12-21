@@ -46,6 +46,10 @@ COPY --chown=app:app storage /srv/storage
 RUN install -d -o app -g app /srv/database
 USER app
 ENV APP_ENV=production
+# The version /health shows (episode 78): deploy/update.sh passes
+# git describe.
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
 EXPOSE 8000
 ENTRYPOINT ["/srv/app"]
 CMD ["serve", "--host=0.0.0.0", "--port=8000"]

@@ -1,0 +1,16 @@
+{
+    "uuid": "7f6f2a4e-2b8e-4c63-9a55-2f1b8c0d4e71",
+    "displayName": "App\\Jobs\\ForwardQuestion",
+    "job": "Illuminate\\Queue\\CallQueuedHandler@call",
+    "maxTries": null,
+    "maxExceptions": null,
+    "failOnTimeout": false,
+    "backoff": null,
+    "timeout": null,
+    "retryUntil": null,
+    "data": {
+        "commandName": "App\\Jobs\\ForwardQuestion",
+        "command": "O:24:\"App\\Jobs\\ForwardQuestion\":3:{s:5:\"email\";s:24:\"ada.lovelace@example.com\";s:5:\"order\";s:8:\"NB-10482\";s:8:\"question\";s:62:\"My order shows \"packed\" for 5 days. Can you check where it is?\";}"
+    },
+    "createdAt": 1797868800
+}

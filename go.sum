@@ -102,6 +102,8 @@ github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec h1:W09IVJc94
 github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec/go.mod h1:qqbHyh8v60DhA7CoWK5oRCqLrMHRGoxYCSS9EjAz6Eo=
 github.com/samehelhawary/golara-framework v1.7.28 h1:AONkgMY6kWVZZzFHpJRTyBc4y5CiR60Xkgxd5VcHemU=
 github.com/samehelhawary/golara-framework v1.7.28/go.mod h1:Vr/ygf4IbM0mwLC/N8Wkatln+ak8w1K/O18yqcJ9ONw=
+github.com/samehelhawary/golara-framework v1.7.29 h1:jnIa+BlV4mXZVU6kC70IiM5PUo50WmX8mZSBsQoIXxA=
+github.com/samehelhawary/golara-framework v1.7.29/go.mod h1:Vr/ygf4IbM0mwLC/N8Wkatln+ak8w1K/O18yqcJ9ONw=
 github.com/samehelhawary/golara-framework/contrib/apitokens v1.7.28 h1:lI5XUxK9PfG4OfRnz7lF//3Iz7k54V6C/gylo8eefac=
 github.com/samehelhawary/golara-framework/contrib/apitokens v1.7.28/go.mod h1:1bsDB+PsvrRNCCRJ7Yj2yBtXYEZXH6pZkuRA6+nSDCs=
 github.com/samehelhawary/golara-framework/contrib/aws v1.7.28 h1:R0BDyNWp+Iyo26yx7bQ5FgjWEF2xysBAYCtmzIf5l0Y=
