@@ -3,6 +3,7 @@
 package auth_test
 
 import (
+	"context"
 	"testing"
 
 	"github.com/samehelhawary/golara-framework/notify"
@@ -10,6 +11,7 @@ import (
 	"github.com/samehelhawary/golara-framework/vite"
 
 	"helpdesk/app/models"
+	"helpdesk/app/tenant"
 	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
@@ -18,6 +20,8 @@ import (
 func newApp(t *testing.T) *gtest.App {
 	t.Helper()
 	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	// The test's own context works for Northlight (episode 69).
+	app.WithContext(func(ctx context.Context) context.Context { return tenant.With(ctx, tenant.Northlight) })
 	vite.Fake(t) // the pages' @vite tags need no built assets in tests
 	return app
 }

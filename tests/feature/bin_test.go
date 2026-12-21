@@ -9,11 +9,10 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 func TestTheBin(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 	ticket := ticketURL(t, app, "Front wheel arrived bent")
@@ -34,7 +33,7 @@ func TestTheBin(t *testing.T) {
 }
 
 func TestOldTicketsLeaveTheBin(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	ctx := app.Context()
 	tickets, err := strata.Query[*models.Ticket](ctx).OrderBy(models.TicketColID).Limit(2).Get(ctx)
@@ -64,7 +63,7 @@ func TestOldTicketsLeaveTheBin(t *testing.T) {
 }
 
 func TestTheScopes(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 	ctx := app.Context()

@@ -1,6 +1,7 @@
 package feature
 
 import (
+	"context"
 	"fmt"
 	"testing"
 
@@ -8,6 +9,8 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
+	"helpdesk/app/tenant"
+	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
@@ -34,4 +37,15 @@ func ticketURL(t *testing.T, app *gtest.App, subject string) string {
 		t.Fatalf("no ticket %q: %v", subject, err)
 	}
 	return fmt.Sprintf("/tickets/%d", ticket.ID)
+}
+
+// newApp is a test application that works for Northlight (episode 69).
+// Requests get their shop from the address, as in the browser; the test's
+// own context, for calling the app's code and querying, gets it here: like
+// a command's, it would otherwise have no shop, and find no ticket.
+func newApp(t *testing.T, opts ...gtest.Option) *gtest.App {
+	t.Helper()
+	app := gtest.NewApp(t, bootstrap.App, opts...)
+	app.WithContext(func(ctx context.Context) context.Context { return tenant.With(ctx, tenant.Northlight) })
+	return app
 }

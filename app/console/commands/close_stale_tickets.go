@@ -11,6 +11,7 @@ import (
 
 	"helpdesk/app/enums"
 	"helpdesk/app/models"
+	"helpdesk/app/tenant"
 )
 
 // CloseStaleTickets solves the tickets that have waited too long for their
@@ -36,6 +37,15 @@ func (CloseStaleTickets) Handle(ctx context.Context, io *console.IO) error {
 	if err != nil || days < 1 {
 		return console.Fail("days must be a positive number, got %q", io.Argument("days"))
 	}
+	// Each shop in turn (episode 69): a command has no shop of its own.
+	return tenant.Each(ctx, func(ctx context.Context, shop string) error {
+		io.Line(shop + ":")
+		return closeStale(ctx, io, days)
+	})
+}
+
+// closeStale closes the stale tickets of the context's shop.
+func closeStale(ctx context.Context, io *console.IO, days int) error {
 	cutoff := chrono.Now(ctx).AddDate(0, 0, -days)
 	stale := func() *strata.Q[*models.Ticket] {
 		return strata.Query[*models.Ticket](ctx).

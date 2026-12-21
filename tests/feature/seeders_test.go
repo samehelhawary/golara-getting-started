@@ -10,13 +10,12 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
 func TestTheBusyWeek(t *testing.T) {
 	factory.SeedT(t) // the same fake data again with GOLARA_FAKER_SEED, if this fails
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("DatabaseSeeder")
 
 	// The four weeks before it (episode 63): solved tickets, two replies each.
@@ -29,9 +28,12 @@ func TestTheBusyWeek(t *testing.T) {
 		t.Fatalf("%d tickets of history, %v", history, err)
 	}
 
-	app.AssertDatabaseCount("tickets", 306+int(history)).
-		AssertDatabaseCount("customers", 125).
-		AssertDatabaseCount("replies", 903+2*int(history)).
+	// And Harbour Cycles, the second shop (episode 69): 40 tickets of 30
+	// customers, three messages each. The history counted above is
+	// Northlight's: the test's context works for Northlight.
+	app.AssertDatabaseCount("tickets", 306+int(history)+40).
+		AssertDatabaseCount("customers", 125+30).
+		AssertDatabaseCount("replies", 903+2*int(history)+120).
 		AssertDatabaseCount("tags", len(factories.TagWords))
 
 	// The mistake of this episode: For(...) gave all 300 tickets one customer.
@@ -54,7 +56,7 @@ func TestTheBusyWeek(t *testing.T) {
 }
 
 func TestTheTicketFactoryStates(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	ctx := app.Context()
 	ada, err := factories.CustomerFactory.CreateOne(ctx)
 	if err != nil {

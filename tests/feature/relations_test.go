@@ -8,11 +8,10 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/desk"
-	"helpdesk/bootstrap"
 )
 
 func TestTheListRunsAFewQueriesForFiftyTickets(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	for i := range 50 {
 		_, err := desk.OpenTicket(app.Context(), desk.NewTicket{
@@ -32,7 +31,7 @@ func TestTheListRunsAFewQueriesForFiftyTickets(t *testing.T) {
 }
 
 func TestATicketShowsItsConversation(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 

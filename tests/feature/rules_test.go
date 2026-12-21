@@ -8,7 +8,6 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/desk"
-	"helpdesk/bootstrap"
 )
 
 // bridgeVersion is the asset version of the first visit, which the
@@ -35,7 +34,7 @@ func bridgeVisit(app *gtest.App, version, uri string, more ...map[string]string)
 
 // A manager changes the rules; the next ticket gets them.
 func TestManagersChangeTheDeadlineRules(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signInAdmin(t, app)
 	app.Get("/manager/rules").AssertOk().AssertBridge("Manager/Rules", map[string]any{"rules.urgent": 2, "rules.low": 30})
 
@@ -54,7 +53,7 @@ func TestManagersChangeTheDeadlineRules(t *testing.T) {
 // A more urgent ticket never gets more time; the errors come back to the
 // form, which keeps what was typed.
 func TestTheRulesAreChecked(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signInAdmin(t, app)
 	v := bridgeVersion(t, app, "/manager/rules")
 	app.Put("/manager/rules", map[string]any{"urgent": 8, "high": 4, "normal": 10, "low": 30, "opens": 18, "closes": 8}).
@@ -69,7 +68,7 @@ func TestTheRulesAreChecked(t *testing.T) {
 // The holidays form names its error bag: its errors come under that name,
 // so the rules form doesn't show them (fixed in Golara v1.7.23).
 func TestAHolidayFormHasItsOwnErrors(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signInAdmin(t, app)
 	v := bridgeVersion(t, app, "/manager/rules")
 	app.Post("/manager/holidays", map[string]any{"date": "2025-12-26", "name": ""}).AssertRedirect("/manager/rules")
@@ -91,7 +90,7 @@ func TestAHolidayFormHasItsOwnErrors(t *testing.T) {
 
 // A partial reload sends only the props asked for: the forms keep theirs.
 func TestOnlyTheNumbersReload(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	signInAdmin(t, app)
 	r := bridgeVisit(app, bridgeVersion(t, app, "/manager/rules"), "/manager/rules", map[string]string{

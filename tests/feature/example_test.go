@@ -4,15 +4,11 @@ package feature
 
 import (
 	"testing"
-
-	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 // A basic feature test example.
 func TestTheApplicationReturnsASuccessfulResponse(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App)
+	app := newApp(t)
 
 	app.Get("/").AssertOk().AssertSee("Need a hand with your bike?")
 }

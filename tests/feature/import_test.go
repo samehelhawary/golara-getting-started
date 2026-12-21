@@ -11,7 +11,6 @@ import (
 
 	"helpdesk/app/jobs"
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
@@ -53,7 +52,7 @@ func customerCount(t *testing.T, app *gtest.App) int64 {
 // rows it can't use, and deletes the file when it's done. In tests the
 // queue runs the jobs at once.
 func TestImportingCustomers(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	files := gtest.FakeStorage(app, "local")
 	signInAdmin(t, app)
 	if _, err := factories.CustomerFactory.CreateOne(app.Context(), map[string]any{"name": "Ada Lovelace", "email": "ada.lovelace@example.com"}); err != nil {
@@ -85,7 +84,7 @@ func TestImportingCustomers(t *testing.T) {
 // The import is a batch of parts of 500 rows; when they have run, it
 // deletes the file.
 func TestAnImportIsABatchOfParts(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeStorage(app, "local")
 	fake := gtest.FakeBus(app)
 	signInAdmin(t, app)
@@ -103,7 +102,7 @@ func TestAnImportIsABatchOfParts(t *testing.T) {
 // Stopping an import skips the parts that haven't run, and deletes the
 // file. The jobs wait in the database queue for a worker here.
 func TestStoppingAnImport(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), gtest.Config("queue.default", "database"))
+	app := newApp(t, gtest.RefreshDatabase(), gtest.Config("queue.default", "database"))
 	files := gtest.FakeStorage(app, "local")
 	signInAdmin(t, app)
 	before := customerCount(t, app)
@@ -131,7 +130,7 @@ func TestStoppingAnImport(t *testing.T) {
 
 // Files the import can't use go back with a message; agents can't import.
 func TestImportChecksTheFile(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeStorage(app, "local")
 	signInAdmin(t, app)
 

@@ -11,7 +11,6 @@ import (
 
 	"helpdesk/app/models"
 	"helpdesk/app/notifications"
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
@@ -36,7 +35,7 @@ func bentWheel(t *testing.T, app *gtest.App) (*models.Ticket, *models.User) {
 // The customer answers: the ticket's agent is told, in the bell and by
 // mail. The agent's own reply tells nobody.
 func TestTheAgentHearsTheCustomer(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	sent := gtest.FakeNotifications(app)
 	app.Seed("StorySeeder")
 	ada := customerAccount(t, app, "ada.lovelace@example.com")
@@ -58,7 +57,7 @@ func TestTheAgentHearsTheCustomer(t *testing.T) {
 // The bell shows 1; opening the news goes to the ticket, and the bell is
 // quiet again.
 func TestTheBell(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	app.Seed("StorySeeder")
 	ada := customerAccount(t, app, "ada.lovelace@example.com")

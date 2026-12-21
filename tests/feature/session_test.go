@@ -8,12 +8,10 @@ import (
 	"github.com/samehelhawary/golara-framework/http/middleware"
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 func TestTheDraftSurvivesAReload(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 
 	app.Post("/tickets/draft", map[string]any{"subject": "Bent wheel", "message": "Half written"}).
 		AssertRedirect("/tickets/create")
@@ -27,7 +25,7 @@ func TestTheDraftSurvivesAReload(t *testing.T) {
 }
 
 func TestAForgedFormIsRefused(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), gtest.Builder(func(b *foundation.Builder) {
+	app := newApp(t, gtest.RefreshDatabase(), gtest.Builder(func(b *foundation.Builder) {
 		b.WithMiddleware(func(m *foundation.Middleware) {
 			m.PreventRequestForgery(func(cfg *middleware.CSRFConfig) {
 				cfg.Skip = func(*http.Ctx) bool { return false } // check, even in tests

@@ -12,7 +12,6 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 // photo is an upload holding a real PNG: the checks read the content.
@@ -53,7 +52,7 @@ func attachments(t *testing.T, app *gtest.App) []*models.Attachment {
 
 // A photo of the problem, next to the ticket, and the message with it.
 func TestAPhotoGoesWithTheNewTicket(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	disk := gtest.FakeStorage(app, "")
 
 	app.Post("/tickets", newTicket(photo(t, "brake pads.png"), receipt())).
@@ -84,7 +83,7 @@ func TestAPhotoGoesWithTheNewTicket(t *testing.T) {
 
 // The content decides, not the name; and there are limits.
 func TestOnlyPhotosAndPDFsAreAccepted(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	disk := gtest.FakeStorage(app, "")
 
 	program := gtest.FakeFile("photo.jpg", append([]byte("MZ\x90\x00\x03\x00\x00\x00"), make([]byte, 200)...))
@@ -104,7 +103,7 @@ func TestOnlyPhotosAndPDFsAreAccepted(t *testing.T) {
 
 // The customer and the team see a ticket's files; other customers don't.
 func TestFilesAreForTheTicketsPeople(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeStorage(app, "")
 	app.Seed("StorySeeder")
 	ada := customerAccount(t, app, "ada.lovelace@example.com")
@@ -124,7 +123,7 @@ func TestFilesAreForTheTicketsPeople(t *testing.T) {
 
 // The team may delete a file; the row and the file go.
 func TestTheTeamDeletesAFile(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	disk := gtest.FakeStorage(app, "")
 	app.Post("/tickets", newTicket(receipt()))
 	saved := attachments(t, app)[0]
@@ -142,7 +141,7 @@ func TestTheTeamDeletesAFile(t *testing.T) {
 // Three files of almost 5 MB fit in one request; more is refused before
 // any check runs, with the "too big" page.
 func TestThreeBigFilesFitInOneRequest(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeStorage(app, "")
 	pdf := func(name string, kb int) *gtest.File {
 		return gtest.FakeFile(name, append([]byte("%PDF-1.4\n"), make([]byte, kb*1024)...))

@@ -12,13 +12,12 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 // A new ticket is broadcast on the public desk channel, and says nothing but
 // its number: anyone who knows the address may listen.
 func TestANewTicketIsBroadcast(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	// Record broadcasts instead of dropping them (.env.testing sets the
 	// "null" connection).
@@ -33,9 +32,9 @@ func TestANewTicketIsBroadcast(t *testing.T) {
 	// connection, which is empty here (broadcast.ToOthers fills it).
 	got := recorder.Messages()
 	want := []broadcast.Message{{
-		Channels: []string{"desk"},
+		Channels: []string{"desk.1"}, // Northlight's channel (episode 69)
 		Event:    "ticket.opened",
-		Payload:  map[string]any{"ticket_id": json.Number(strconv.FormatInt(ticket.ID, 10)), "socket": nil},
+		Payload:  map[string]any{"ticket_id": json.Number(strconv.FormatInt(ticket.ID, 10)), "shop_id": json.Number("1"), "socket": nil},
 	}}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("broadcast %#v, want %#v", got, want)
@@ -45,7 +44,7 @@ func TestANewTicketIsBroadcast(t *testing.T) {
 // The page fetches the new ticket's row with the agent's session: only the
 // row, and only for the desk.
 func TestOneRowOfTheList(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	ticket := newcomer(t, app)
 	row := fmt.Sprintf("/tickets/%d/row", ticket.ID)
@@ -72,7 +71,7 @@ func recordBroadcasts(app *gtest.App) *broadcast.Recorder {
 
 // A reply goes to the ticket's private channel: its number and the reply's.
 func TestAReplyIsBroadcastOnItsTicket(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	ticket := newcomer(t, app)
 	recorder := recordBroadcasts(app)
@@ -98,7 +97,7 @@ func TestAReplyIsBroadcastOnItsTicket(t *testing.T) {
 // Who may listen to a ticket: the team and the ticket's own customer, as
 // for its page. Another customer and a guest may not.
 func TestWhoMayListenToATicket(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	app.Seed("StorySeeder")
 	recordBroadcasts(app)
@@ -118,7 +117,7 @@ func TestWhoMayListenToATicket(t *testing.T) {
 // A page catches up with the messages after the last one it has: only
 // those, without the rest of the page.
 func TestTheMessagesAfterOne(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	ticket := newcomer(t, app) // its first message: "Help"
 	page := fmt.Sprintf("/tickets/%d", ticket.ID)
@@ -139,7 +138,7 @@ func TestTheMessagesAfterOne(t *testing.T) {
 // Who has a ticket open is for the team only, and each agent is seen with
 // their name and face.
 func TestOnlyTheTeamSeesWhoIsLooking(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	app.Seed("StorySeeder")
 	recordBroadcasts(app)

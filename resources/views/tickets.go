@@ -15,6 +15,7 @@ import (
 	"helpdesk/app/enums"
 	"helpdesk/app/lang"
 	"helpdesk/app/models"
+	"helpdesk/app/tenant"
 )
 
 // deskLink is one link of the agents' menu.
@@ -173,3 +174,12 @@ func lateFilter(on bool) string {
 
 // suggest is the suggested replies for a ticket (episode 68).
 func suggest(t *models.Ticket) []string { return desk.Suggest(t) }
+
+// shopName is the name of the shop the page or mail is for (episode 69).
+func shopName(w *katana.Writer) string { return desk.ShopName(w.Context()) }
+
+// ticketsShop is the shop id of the page, for its live channel (episode 69).
+func ticketsShop(w *katana.Writer) int64 {
+	id, _ := tenant.ShopID(w.Context())
+	return id
+}

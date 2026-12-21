@@ -11,12 +11,11 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/resources/views"
 )
 
 func TestTheDeskLayout(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 
@@ -44,7 +43,7 @@ func TestTheDeskLayout(t *testing.T) {
 }
 
 func TestAnEmptyListSaysSo(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 
 	page, err := view.RenderString(app.Context(), "tickets.index", views.TicketsIndexData{Page: pagination.NewLengthAware(app.Context(), []*models.Ticket{}, 0, 20, 1, pagination.Options{Path: "/tickets"})})
 	if err != nil {

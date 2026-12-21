@@ -11,7 +11,6 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 // followLink sends a ticket as a guest and returns the link the form page
@@ -31,7 +30,7 @@ func followLink(t *testing.T, app *gtest.App) string {
 // A customer without an account follows the ticket with its signed link:
 // the conversation and the files, but no reply form.
 func TestAGuestFollowsTheTicketWithItsLink(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeStorage(app, "")
 	link := followLink(t, app)
 
@@ -47,7 +46,7 @@ func TestAGuestFollowsTheTicketWithItsLink(t *testing.T) {
 
 // The link stops working after 30 days.
 func TestTheLinkWorksFor30Days(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeStorage(app, "")
 	link := followLink(t, app)
 	app.Travel(29 * 24 * time.Hour)
@@ -58,7 +57,7 @@ func TestTheLinkWorksFor30Days(t *testing.T) {
 
 // A customer who is signed in has their tickets on the dashboard: no link.
 func TestNoLinkForSignedInCustomers(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeStorage(app, "")
 	app.ActingAs(customerAccount(t, app, "ada.lovelace@example.com")).Post("/tickets", newTicket()).
 		AssertSessionHasNoErrors().AssertSessionMissing("ticket_link")
@@ -67,7 +66,7 @@ func TestNoLinkForSignedInCustomers(t *testing.T) {
 // Each file comes from the disk it was sent to: the photos sent before S3
 // are still on the local disk.
 func TestOldFilesStayOnTheirDisk(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), gtest.Config("filesystems.default", "public"))
+	app := newApp(t, gtest.RefreshDatabase(), gtest.Config("filesystems.default", "public"))
 	local, public := gtest.FakeStorage(app, "local"), gtest.FakeStorage(app, "public")
 	app.Post("/tickets", newTicket(photo(t, "new.png"))).AssertSessionHasNoErrors()
 	files := attachments(t, app)

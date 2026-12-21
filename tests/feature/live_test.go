@@ -11,7 +11,6 @@ import (
 
 	"helpdesk/app/desk"
 	"helpdesk/app/http/controllers"
-	"helpdesk/bootstrap"
 )
 
 // numbersEvent is one event of the numbers stream, as the browser gets it.
@@ -23,7 +22,7 @@ func numbersEvent(n desk.Numbers) string {
 // and nothing while they stay the same. It ends when the page is closed:
 // here, when the request's context ends.
 func TestTheDeskNumbersStream(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	app.Seed("StorySeeder")
 	signIn(t, app)
@@ -57,6 +56,6 @@ func TestTheDeskNumbersStream(t *testing.T) {
 
 // Only the desk may listen.
 func TestTheNumbersAreForAgents(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Get("/tickets/numbers").AssertRedirect("/login")
 }

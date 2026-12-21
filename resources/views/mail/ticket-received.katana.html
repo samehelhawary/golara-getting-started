@@ -2,7 +2,7 @@
 <x-mail::message>
 # Thanks, {{ name }}
 
-We got your ticket and a person from Northlight Bikes will answer it.
+We got your ticket and a person from {{ shopName(w) }} will answer it.
 
 <x-mail::panel>
 **Ticket {{ number }}:** {{ subject }}<br>
@@ -15,5 +15,5 @@ Follow your ticket and send us more with this link. It works for 30 days, withou
 Follow your ticket
 </x-mail::button>
 
-Porter, the Northlight Bikes help desk
+Porter, the {{ shopName(w) }} help desk
 </x-mail::message>

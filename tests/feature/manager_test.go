@@ -10,14 +10,13 @@ import (
 
 	"helpdesk/app/desk"
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
 // The first visit is HTML with the page inside; the props are the
 // dashboard's numbers, and of the user only what the layout shows.
 func TestTheManagersDashboard(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	admin := signInAdmin(t, app)
 	n, err := desk.CountNumbers(app.Context(), chrono.Now(app.Context()))
@@ -46,7 +45,7 @@ func TestTheManagersDashboard(t *testing.T) {
 
 // Only admins see it.
 func TestAgentsDontSeeTheManagersPages(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Get("/manager").AssertForbidden()
 }
@@ -54,14 +53,14 @@ func TestAgentsDontSeeTheManagersPages(t *testing.T) {
 // A Bridge visit that ends at a Katana page, such as the sign-in page
 // after the session ran out, loads it in full instead of in a dialog.
 func TestABridgeVisitLeavesForKatanaPages(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.WithHeader("X-Bridge", "true").Get("/login").
 		AssertStatus(409).AssertHeader("X-Bridge-Location", "http://localhost/login")
 }
 
 // The first answer is the median wait for the team's first reply.
 func TestTheFirstAnswerIsTheMedian(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	ctx := app.Context()
 	agent := signIn(t, app)
 	customer, err := factories.CustomerFactory.CreateOne(ctx)

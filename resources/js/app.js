@@ -85,10 +85,11 @@ const live = () => {
 // The list is sorted by deadline, so a new ticket is often on a later page:
 // then it goes under "Just in", at the top. The event itself carries only
 // the number; the rest comes with the agent's session.
-window.liveList = () => ({
+window.liveList = (shop) => ({
     justIn: false,
     init() {
-        live().channel('desk').listen('.ticket.opened', (e) => this.arrived(e.ticket_id));
+        // The shop's own channel (episode 69): desk.1, desk.2.
+        live().channel(`desk.${shop}`).listen('.ticket.opened', (e) => this.arrived(e.ticket_id));
     },
     async arrived(id) {
         const url = new URL(location.href);

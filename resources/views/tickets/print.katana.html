@@ -12,7 +12,7 @@
        body's font: they get their own. */
     @page { size: A4; margin: 18mm 16mm 20mm;
         @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "DejaVu Sans", sans-serif; color: #5b6b67; }
-        @bottom-left { content: "Northlight Bikes · Porter"; font: 8pt "DejaVu Sans", sans-serif; color: #5b6b67; } }
+        @bottom-left { content: "{{ shopName(w) }} · Porter"; font: 8pt "DejaVu Sans", sans-serif; color: #5b6b67; } }
     body { font-family: "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #17211f; }
     header { border-bottom: 2pt solid #0d3b33; padding-bottom: 8pt; margin-bottom: 12pt; }
     .brand { color: #0d3b33; font-weight: bold; font-size: 11pt; }
@@ -30,7 +30,7 @@
 </head>
 <body>
 <header>
-    <div class="brand">Porter · Northlight Bikes</div>
+    <div class="brand">Porter · {{ shopName(w) }}</div>
     <h1>Ticket {{ ticket.ID }}: {{ ticket.Subject }}</h1>
 </header>
 <table class="details">
@@ -41,7 +41,7 @@
 @forelse(ticket.Replies as reply)
 <div class="message @if(reply.User != nil) team @endif">
     <span class="when">{{ reply.CreatedAt.Format("Mon 2 Jan, 15:04") }}</span>
-    <span class="who">@if(reply.User != nil){{ reply.User.Name }}, Northlight Bikes @else {{ ticket.Customer.Name }} @endif</span>
+    <span class="who">@if(reply.User != nil){{ reply.User.Name }}, {{ shopName(w) }} @else {{ ticket.Customer.Name }} @endif</span>
     <div class="body">{{ reply.Body }}</div>
 @if(len(reply.Attachments) > 0)
     <div class="files">Attached: @foreach(reply.Attachments as file){{ file.Name }}@if(!loop.Last), @endif @endforeach</div>

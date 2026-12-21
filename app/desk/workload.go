@@ -6,6 +6,8 @@ import (
 
 	"github.com/samehelhawary/golara-framework/database"
 	"github.com/samehelhawary/golara-framework/database/query"
+
+	"helpdesk/app/tenant"
 )
 
 // Load is how many open tickets an agent has, and how many of them are
@@ -22,7 +24,7 @@ func Workload(ctx context.Context, now time.Time) (map[int64]Load, error) {
 	if err != nil {
 		return nil, err
 	}
-	rows, err := query.Table(conn, "tickets").
+	rows, err := tenant.Where(ctx, query.Table(conn, "tickets"), "shop_id").
 		WhereNull("deleted_at").
 		WhereNotNull("agent_id").
 		Where("status", "<>", "solved").

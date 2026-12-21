@@ -11,7 +11,6 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/webhooks"
-	"helpdesk/bootstrap"
 )
 
 // withWebhooks sends the test's webhooks to a faked receiver.
@@ -48,7 +47,7 @@ func header(r *client.Request, name string) string {
 
 // A new ticket and a solved one reach the receiver, signed.
 func TestOtherProgramsHearOfNewAndSolvedTickets(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withWebhooks)
+	app := newApp(t, gtest.RefreshDatabase(), withWebhooks)
 	app.Seed("StorySeeder")
 	shop := gtest.FakeHTTP(app, client.FakeMap{"shop.test/*": client.ResponseOf("", 204)}).PreventStrayRequests()
 
@@ -69,7 +68,7 @@ func TestOtherProgramsHearOfNewAndSolvedTickets(t *testing.T) {
 
 // What Porter sends matches the schema it publishes.
 func TestTheWebhooksMatchTheirSchema(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withWebhooks)
+	app := newApp(t, gtest.RefreshDatabase(), withWebhooks)
 	app.Seed("StorySeeder")
 	shop := gtest.FakeHTTP(app, client.FakeMap{"shop.test/*": client.ResponseOf("", 204)})
 	newTicketFrom(app, "lena.berg@example.com")
@@ -93,7 +92,7 @@ func TestTheWebhooksMatchTheirSchema(t *testing.T) {
 
 // A receiver that is down gets the webhook later, with the same id.
 func TestAWebhookIsTriedAgain(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withWebhooks, gtest.Config("queue.default", "database"))
+	app := newApp(t, gtest.RefreshDatabase(), withWebhooks, gtest.Config("queue.default", "database"))
 	app.Seed("StorySeeder")
 	shop := gtest.FakeHTTP(app, client.FakeMap{"shop.test/*": client.Sequence().PushStatus(500).PushStatus(204)})
 

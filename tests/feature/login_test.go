@@ -8,13 +8,12 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
 // Guests may send a ticket, but the desk sends them to the login page.
 func TestTheDeskIsForSignedInPeople(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 
 	app.Get("/tickets/create").AssertOk()
@@ -27,7 +26,7 @@ func TestTheDeskIsForSignedInPeople(t *testing.T) {
 // After the login, the user lands on the page they asked for first, and
 // the desk says when they signed in before.
 func TestTheLoginRemembersTheLastOne(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	ctx := app.Context()
 	user, err := factories.UserFactory.CreateOne(ctx, "agent")
 	if err != nil {

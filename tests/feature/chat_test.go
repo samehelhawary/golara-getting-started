@@ -14,7 +14,6 @@ import (
 	"helpdesk/app/models"
 	"helpdesk/app/notifications"
 	"helpdesk/app/notifications/chat"
-	"helpdesk/bootstrap"
 )
 
 // withRoom gives the test a team room: .env.testing has none, so other
@@ -31,7 +30,7 @@ func urgent() map[string]any {
 // An urgent ticket is posted in the team's room. The chat tool is busy once; the channel tries again a
 // second later.
 func TestUrgentTicketsGoToTheRoom(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withRoom)
+	app := newApp(t, gtest.RefreshDatabase(), withRoom)
 	gtest.FakeMail(app)
 	sleeps := gtest.FakeSleep(app)
 	room := gtest.FakeHTTP(app, client.FakeMap{
@@ -50,7 +49,7 @@ func TestUrgentTicketsGoToTheRoom(t *testing.T) {
 
 // Other tickets stay out of the room.
 func TestOnlyUrgentTicketsGoToTheRoom(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withRoom)
+	app := newApp(t, gtest.RefreshDatabase(), withRoom)
 	gtest.FakeMail(app)
 	sent := gtest.FakeNotifications(app)
 
@@ -67,7 +66,7 @@ func TestOnlyUrgentTicketsGoToTheRoom(t *testing.T) {
 // An agent sets their own room; then the news about their tickets goes
 // there too. Customers have no room.
 func TestAnAgentsOwnRoom(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	sent := gtest.FakeNotifications(app)
 	app.Seed("StorySeeder")
 	ada := customerAccount(t, app, "ada.lovelace@example.com")

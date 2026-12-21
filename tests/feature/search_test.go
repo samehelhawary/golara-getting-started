@@ -6,14 +6,12 @@ import (
 	"testing"
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 // The search finds subjects, customers and numbers, and only among the
 // tickets the status allows.
 func TestTheSearch(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 
@@ -32,7 +30,7 @@ func TestTheSearch(t *testing.T) {
 
 // Pages stay in the address, and their links keep the filters.
 func TestPagesKeepTheFilters(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder", "TicketSeeder")
 
@@ -45,7 +43,7 @@ func TestPagesKeepTheFilters(t *testing.T) {
 // Programs get the tickets with a cursor: no count, and the next page
 // starts after the last ticket.
 func TestProgramsReadWithACursor(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder", "TicketSeeder")
 
@@ -66,7 +64,7 @@ func TestProgramsReadWithACursor(t *testing.T) {
 
 // The bin pages without counting.
 func TestTheBinHasSimplePages(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 	app.Delete(ticketURL(t, app, "Front wheel arrived bent"), nil)

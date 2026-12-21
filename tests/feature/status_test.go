@@ -9,13 +9,11 @@ import (
 
 	"github.com/samehelhawary/golara-framework/bridge"
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 // The status page is public, and says what the rules promise.
 func TestTheStatusPageIsPublic(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Get("/status").AssertOk().AssertBridge("Status", map[string]any{
 		"status.promises.0.priority": "Urgent",
 		"status.promises.0.within":   "2 hours",
@@ -53,7 +51,7 @@ func withSSR(t *testing.T) (gtest.Option, *atomic.Int32) {
 // The managers' pages are left to the browser.
 func TestTheStatusPageIsRenderedOnTheServer(t *testing.T) {
 	url, renders := withSSR(t)
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), gtest.Config("bridge.ssr.enabled", true), url)
+	app := newApp(t, gtest.RefreshDatabase(), gtest.Config("bridge.ssr.enabled", true), url)
 
 	app.Get("/status").AssertOk().AssertSeeHTML("<title>Rendered</title>", "<main>rendered Status</main>")
 	if renders.Load() != 1 {

@@ -3,6 +3,7 @@ package desk
 
 import (
 	"context"
+	"strconv"
 	"time"
 
 	"github.com/samehelhawary/golara-framework/cache"
@@ -10,6 +11,7 @@ import (
 	"github.com/samehelhawary/golara-framework/database/query"
 
 	"helpdesk/app/models"
+	"helpdesk/app/tenant"
 )
 
 // Numbers are the counts at the top of the ticket list.
@@ -31,7 +33,9 @@ func CachedNumbers(ctx context.Context, now time.Time) (Numbers, error) {
 	if err != nil {
 		return Numbers{}, err
 	}
-	return cache.Remember(ctx, counts, "desk:numbers", NumbersFor, func(ctx context.Context) (Numbers, error) {
+	// One entry per shop (episode 69): the key names it.
+	shop, _ := tenant.ShopID(ctx)
+	return cache.Remember(ctx, counts, "desk:numbers:"+strconv.FormatInt(shop, 10), NumbersFor, func(ctx context.Context) (Numbers, error) {
 		return CountNumbers(ctx, now)
 	})
 }
@@ -47,7 +51,8 @@ func CountNumbers(ctx context.Context, now time.Time) (Numbers, error) {
 
 	// The query builder knows nothing about models, so it doesn't leave out
 	// the tickets in the bin by itself: Strata queries do, this one must.
-	row, _, err := query.Table(conn, "tickets").
+	// Nor does it know the shop's scope (episode 69): tenant.Where adds it.
+	row, _, err := tenant.Where(ctx, query.Table(conn, "tickets"), "shop_id").
 		WhereNull("deleted_at").
 		SelectRaw("coalesce(sum(case when status <> 'solved' then 1 else 0 end), 0) as open").
 		SelectRaw("coalesce(sum(case when status <> 'solved' and due_at < ? then 1 else 0 end), 0) as late", now).

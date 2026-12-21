@@ -165,7 +165,9 @@ func MailDailyDigest(w *katana.Writer, d MailDailyDigestData) error {
 				return err
 			}
 		}
-		/*line mail/daily-digest.katana.html:30*/ w.Raw("\nPorter, the Northlight Bikes help desk\n")
+		/*line mail/daily-digest.katana.html:30*/ w.Raw("\nPorter, the ")
+		/*line mail/daily-digest.katana.html:31:12*/ katana.Escape(w /*line mail/daily-digest.katana.html:31:14*/, shopName(w))
+		/*line mail/daily-digest.katana.html:31:29*/ w.Raw(" help desk\n")
 		/*line mail/daily-digest.katana.html:32*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
 		/*line mail/daily-digest.katana.html:2*/ if err := view.Component(w, "mail::message", __c2.Attributes, __c2.Slot, __c2.Slots); err != nil {
 			return err

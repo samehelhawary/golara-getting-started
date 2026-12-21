@@ -13,12 +13,11 @@ import (
 	"helpdesk/app/desk"
 	"helpdesk/app/enums"
 	"helpdesk/app/events"
-	"helpdesk/bootstrap"
 )
 
 // A new ticket tells the app, and three listeners hear it.
 func TestANewTicketTellsTheApp(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	fake := gtest.FakeEvents(app, gevents.FakeOnly(gevents.Type[events.TicketOpened]()))
 
@@ -34,7 +33,7 @@ func TestANewTicketTellsTheApp(t *testing.T) {
 // The listeners hear a ticket only once it is saved: a ticket whose
 // transaction is rolled back is never counted, mailed or posted.
 func TestNoEventForATicketThatWasNeverSaved(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	mails := gtest.FakeMail(app)
 	ctx := app.Context()
 	conn, err := database.ManagerFrom(ctx).Connection()
@@ -61,7 +60,7 @@ func TestNoEventForATicketThatWasNeverSaved(t *testing.T) {
 
 // Admins see today's new tickets on the Team page.
 func TestTheTeamPageCountsNewTickets(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), withRoom)
+	app := newApp(t, gtest.RefreshDatabase(), withRoom)
 	gtest.FakeMail(app)
 	gtest.FakeNotifications(app)
 

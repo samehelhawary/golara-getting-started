@@ -14,7 +14,6 @@ import (
 	"helpdesk/app/desk"
 	"helpdesk/app/models"
 	"helpdesk/app/pdf"
-	"helpdesk/bootstrap"
 )
 
 // weasyprint is a fake weasyprint: a "PDF" made of the HTML's title.
@@ -29,7 +28,7 @@ var weasyprint = process.FakeMap{
 // the browser gets the PDF, and the history says who printed it, after the
 // response.
 func TestAnAgentPrintsATicket(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	procs := gtest.FakeProcesses(app, weasyprint).PreventStrayProcesses()
 	app.Seed("StorySeeder")
 	ticket, agent := bentWheel(t, app)
@@ -53,7 +52,7 @@ func TestAnAgentPrintsATicket(t *testing.T) {
 // When weasyprint fails, the agent gets an error page, and nothing goes
 // into the history.
 func TestAFailedPrint(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeProcesses(app, process.FakeMap{"weasyprint *": process.FakeResult{ErrorOutput: "CSS parse error", ExitCode: 1}})
 	app.Seed("StorySeeder")
 	ticket, agent := bentWheel(t, app)
@@ -69,7 +68,7 @@ func TestAFailedPrint(t *testing.T) {
 // The print view shows the ticket and the whole conversation, the team's
 // messages under the agent's name.
 func TestThePrintView(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	ticket, agent := bentWheel(t, app)
 	if err := strata.Save(app.Context(), &models.Reply{TicketID: ticket.ID, UserID: &agent.ID, Body: "A new wheel is on its way."}); err != nil {
@@ -89,7 +88,7 @@ func TestThePrintView(t *testing.T) {
 
 // tickets:pdf prints several tickets at once, onto the local disk.
 func TestPrintSeveralTickets(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	procs := gtest.FakeProcesses(app, weasyprint).PreventStrayProcesses()
 	disk := gtest.FakeStorage(app, "local")
 	app.Seed("StorySeeder")
@@ -118,7 +117,7 @@ func (fakePrinter) Ticket(ctx context.Context, ticket *models.Ticket) ([]byte, e
 // resolves, pdf.Printer: Swap(fakePrinter{}) alone binds a fakePrinter,
 // which nothing asks for, and weasyprint runs.
 func TestThePrinterIsAService(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), gtest.Swap[pdf.Printer](fakePrinter{}))
+	app := newApp(t, gtest.RefreshDatabase(), gtest.Swap[pdf.Printer](fakePrinter{}))
 	app.Seed("StorySeeder")
 	ticket, agent := bentWheel(t, app)
 	app.ActingAs(agent)
@@ -129,7 +128,7 @@ func TestThePrinterIsAService(t *testing.T) {
 // The rules, the directory and the printer are singletons: the container
 // builds each once, when the app starts.
 func TestTheDeskServicesAreSingletons(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.Config("services.directory.url", "http://directory.test"))
+	app := newApp(t, gtest.Config("services.directory.url", "http://directory.test"))
 	if gtest.Make[*desk.Rulebook](app) != gtest.Make[*desk.Rulebook](app) {
 		t.Error("two Rulebooks")
 	}

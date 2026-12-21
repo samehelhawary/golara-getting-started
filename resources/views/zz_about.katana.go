@@ -30,7 +30,9 @@ func About(w *katana.Writer, d AboutData) error {
 	}
 	/*line about.katana.html:8*/ w.Raw("</head>\n<body class=\"bg-pine font-sans text-white antialiased\">\n<main class=\"mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-16\">\n    <h1 class=\"text-5xl font-bold tracking-tight text-balance\">A person answers every ticket</h1>\n    <p class=\"mt-6 text-lg text-mint\">This is ")
 	/*line about.katana.html:12:46*/ katana.Escape(w /*line about.katana.html:12:48*/, katana.Config(w, "app.name"))
-	/*line about.katana.html:12:70*/ w.Raw(", the help desk of Northlight Bikes. Tell us what happened, and we answer within one working day. Urgent tickets get an answer within two hours.</p>\n    <p class=\"mt-4 text-lg text-mint\">Can't send a ticket? Write to <a href=\"mailto:")
+	/*line about.katana.html:12:70*/ w.Raw(", the help desk of ")
+	/*line about.katana.html:12:89*/ katana.Escape(w /*line about.katana.html:12:91*/, shopName(w))
+	/*line about.katana.html:12:106*/ w.Raw(". Tell us what happened, and we answer within one working day. Urgent tickets get an answer within two hours.</p>\n    <p class=\"mt-4 text-lg text-mint\">Can't send a ticket? Write to <a href=\"mailto:")
 	/*line about.katana.html:13:84*/ katana.Escape(w /*line about.katana.html:13:86*/, katana.Config(w, "support.address"))
 	/*line about.katana.html:13:115*/ w.Raw("\" class=\"font-semibold text-white underline\">")
 	/*line about.katana.html:13:160*/ katana.Escape(w /*line about.katana.html:13:162*/, katana.Config(w, "support.address"))

@@ -7,13 +7,12 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
 // One address, a page for each role.
 func TestTheSameAddressForEachRole(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	ctx := app.Context()
 	person := func(name string) *models.User {
@@ -50,7 +49,7 @@ func TestTheSameAddressForEachRole(t *testing.T) {
 
 // Nobody signs up as an admin.
 func TestTheFormCantChooseARole(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Post("/register", map[string]any{
 		"name": "Mallory", "email": "mallory@example.com", "role": "admin",
 		"password": "a long bike ride", "password_confirmation": "a long bike ride",

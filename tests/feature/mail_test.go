@@ -11,14 +11,13 @@ import (
 
 	appmail "helpdesk/app/mail"
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 // Every new ticket mails its customer a confirmation, with the number and
 // the link to follow it: listeners.SendTicketReceived, on the queue (which
 // runs it at once in tests).
 func TestANewTicketMailsItsConfirmation(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	mails := gtest.FakeMail(app)
 
 	app.Post("/tickets", newTicket()).AssertSessionHasNoErrors().AssertRedirect("/tickets/create")
@@ -36,7 +35,7 @@ func TestANewTicketMailsItsConfirmation(t *testing.T) {
 // The mail itself: Porter's look, the number in the subject, and a button
 // to the ticket.
 func TestTheConfirmationMail(t *testing.T) {
-	gtest.NewApp(t, bootstrap.App)
+	newApp(t)
 
 	received := appmail.TicketReceived{Number: 1048, Subject: "Brakes squeak", Name: "Ada", Due: "Tue 22 Dec 09:00", Link: "http://localhost/tickets/1048/follow?signature=abc"}
 	mail.Assert(t, received).
@@ -51,7 +50,7 @@ func TestTheConfirmationMail(t *testing.T) {
 
 // A file input left empty sends no file: the ticket goes without one.
 func TestATicketWithoutFiles(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	gtest.FakeStorage(app, "")
 

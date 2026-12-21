@@ -44,7 +44,11 @@ func TicketsPrint(w *katana.Writer, d TicketsPrintData) error {
 	/*line tickets/print.katana.html:7:14*/ katana.Escape(w /*line tickets/print.katana.html:7:16*/, ticket.ID)
 	/*line tickets/print.katana.html:7:29*/ w.Raw(": ")
 	/*line tickets/print.katana.html:7:31*/ katana.Escape(w /*line tickets/print.katana.html:7:33*/, ticket.Subject)
-	/*line tickets/print.katana.html:7:51*/ w.Raw("</title>\n<style>\n    /* Printed by weasyprint 57 (episode 50): A4, Porter's colours, the\n       page number at the bottom. It has no CSS grid (that came in 61), so\n       the details are a table. The page's margin boxes don't inherit the\n       body's font: they get their own. */\n    @page { size: A4; margin: 18mm 16mm 20mm;\n        @bottom-right { content: \"Page \" counter(page) \" of \" counter(pages); font: 8pt \"DejaVu Sans\", sans-serif; color: #5b6b67; }\n        @bottom-left { content: \"Northlight Bikes · Porter\"; font: 8pt \"DejaVu Sans\", sans-serif; color: #5b6b67; } }\n    body { font-family: \"DejaVu Sans\", sans-serif; font-size: 10pt; line-height: 1.45; color: #17211f; }\n    header { border-bottom: 2pt solid #0d3b33; padding-bottom: 8pt; margin-bottom: 12pt; }\n    .brand { color: #0d3b33; font-weight: bold; font-size: 11pt; }\n    h1 { font-size: 17pt; margin: 4pt 0 0; }\n    table.details { width: 100%; border-collapse: collapse; margin: 0 0 14pt; }\n    .details th { color: #5b6b67; font-weight: normal; text-align: left; padding: 2pt 10pt 2pt 0; white-space: nowrap; }\n    .details td { font-weight: bold; padding: 2pt 14pt 2pt 0; }\n    .late { color: #b42318; }\n    .message { border: 0.75pt solid #d8dfdc; border-radius: 4pt; padding: 8pt 10pt; margin-bottom: 8pt; page-break-inside: avoid; }\n    .message.team { background: #eef3f1; border-color: #c9d9d3; }\n    .who { font-weight: bold; } .when { color: #5b6b67; float: right; font-size: 8.5pt; }\n    .body { white-space: pre-wrap; margin-top: 4pt; }\n    .files { margin-top: 4pt; color: #5b6b67; font-size: 8.5pt; }\n</style>\n</head>\n<body>\n<header>\n    <div class=\"brand\">Porter · Northlight Bikes</div>\n    <h1>Ticket ")
+	/*line tickets/print.katana.html:7:51*/ w.Raw("</title>\n<style>\n    /* Printed by weasyprint 57 (episode 50): A4, Porter's colours, the\n       page number at the bottom. It has no CSS grid (that came in 61), so\n       the details are a table. The page's margin boxes don't inherit the\n       body's font: they get their own. */\n    @page { size: A4; margin: 18mm 16mm 20mm;\n        @bottom-right { content: \"Page \" counter(page) \" of \" counter(pages); font: 8pt \"DejaVu Sans\", sans-serif; color: #5b6b67; }\n        @bottom-left { content: \"")
+	/*line tickets/print.katana.html:15:33*/ katana.Escape(w /*line tickets/print.katana.html:15:35*/, shopName(w))
+	/*line tickets/print.katana.html:15:50*/ w.Raw(" · Porter\"; font: 8pt \"DejaVu Sans\", sans-serif; color: #5b6b67; } }\n    body { font-family: \"DejaVu Sans\", sans-serif; font-size: 10pt; line-height: 1.45; color: #17211f; }\n    header { border-bottom: 2pt solid #0d3b33; padding-bottom: 8pt; margin-bottom: 12pt; }\n    .brand { color: #0d3b33; font-weight: bold; font-size: 11pt; }\n    h1 { font-size: 17pt; margin: 4pt 0 0; }\n    table.details { width: 100%; border-collapse: collapse; margin: 0 0 14pt; }\n    .details th { color: #5b6b67; font-weight: normal; text-align: left; padding: 2pt 10pt 2pt 0; white-space: nowrap; }\n    .details td { font-weight: bold; padding: 2pt 14pt 2pt 0; }\n    .late { color: #b42318; }\n    .message { border: 0.75pt solid #d8dfdc; border-radius: 4pt; padding: 8pt 10pt; margin-bottom: 8pt; page-break-inside: avoid; }\n    .message.team { background: #eef3f1; border-color: #c9d9d3; }\n    .who { font-weight: bold; } .when { color: #5b6b67; float: right; font-size: 8.5pt; }\n    .body { white-space: pre-wrap; margin-top: 4pt; }\n    .files { margin-top: 4pt; color: #5b6b67; font-size: 8.5pt; }\n</style>\n</head>\n<body>\n<header>\n    <div class=\"brand\">Porter · ")
+	/*line tickets/print.katana.html:33:33*/ katana.Escape(w /*line tickets/print.katana.html:33:35*/, shopName(w))
+	/*line tickets/print.katana.html:33:50*/ w.Raw("</div>\n    <h1>Ticket ")
 	/*line tickets/print.katana.html:34:15*/ katana.Escape(w /*line tickets/print.katana.html:34:17*/, ticket.ID)
 	/*line tickets/print.katana.html:34:30*/ w.Raw(": ")
 	/*line tickets/print.katana.html:34:32*/ katana.Escape(w /*line tickets/print.katana.html:34:34*/, ticket.Subject)
@@ -88,14 +92,16 @@ func TicketsPrint(w *katana.Writer, d TicketsPrintData) error {
 			/*line tickets/print.katana.html:43:71*/ w.Raw("</span>\n    <span class=\"who\">")
 			/*line tickets/print.katana.html:44:22*/ if /*line tickets/print.katana.html:44:26*/ reply.User != nil {
 				/*line tickets/print.katana.html:44:44*/ katana.Escape(w /*line tickets/print.katana.html:44:46*/, reply.User.Name)
-				/*line tickets/print.katana.html:44:65*/ w.Raw(", Northlight Bikes ")
-				/*line tickets/print.katana.html:44:85*/
+				/*line tickets/print.katana.html:44:65*/ w.Raw(", ")
+				/*line tickets/print.katana.html:44:67*/ katana.Escape(w /*line tickets/print.katana.html:44:69*/, shopName(w))
+				/*line tickets/print.katana.html:44:84*/ w.Raw(" ")
+				/*line tickets/print.katana.html:44:86*/
 			} else {
-				/*line tickets/print.katana.html:44:89*/ w.Raw(" ")
-				/*line tickets/print.katana.html:44:90*/ katana.Escape(w /*line tickets/print.katana.html:44:92*/, ticket.Customer.Name)
-				/*line tickets/print.katana.html:44:116*/ w.Raw(" ")
+				/*line tickets/print.katana.html:44:90*/ w.Raw(" ")
+				/*line tickets/print.katana.html:44:91*/ katana.Escape(w /*line tickets/print.katana.html:44:93*/, ticket.Customer.Name)
+				/*line tickets/print.katana.html:44:117*/ w.Raw(" ")
 			}
-			/*line tickets/print.katana.html:44:123*/ w.Raw("</span>\n    <div class=\"body\">")
+			/*line tickets/print.katana.html:44:124*/ w.Raw("</span>\n    <div class=\"body\">")
 			/*line tickets/print.katana.html:45:22*/ katana.Escape(w /*line tickets/print.katana.html:45:24*/, reply.Body)
 			/*line tickets/print.katana.html:45:38*/ w.Raw("</div>\n")
 			/*line tickets/print.katana.html:46*/ if /*line tickets/print.katana.html:46:4*/ len(reply.Attachments) > 0 {

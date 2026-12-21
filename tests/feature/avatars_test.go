@@ -15,7 +15,6 @@ import (
 
 	"helpdesk/app/jobs"
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 // bigPhoto is a JPEG of w by h pixels, like one from a phone.
@@ -46,7 +45,7 @@ func reload(t *testing.T, app *gtest.App, u *models.User) *models.User {
 // Any photo becomes a small square JPEG on the public disk, and the old
 // one goes.
 func TestAPhotoBecomesASmallSquareAvatar(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	disk := gtest.FakeStorage(app, "public")
 	me := signIn(t, app)
 
@@ -90,7 +89,7 @@ func TestAPhotoBecomesASmallSquareAvatar(t *testing.T) {
 
 // The team sees the photo next to the agent's replies.
 func TestTheConversationShowsPhotos(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeStorage(app, "public")
 	gtest.FakeStorage(app, "")
 	app.Seed("StorySeeder")
@@ -104,7 +103,7 @@ func TestTheConversationShowsPhotos(t *testing.T) {
 // The photo goes to the queue: the page answers before the avatar exists,
 // and the job knows whose photo it is and where it waits.
 func TestAPhotoGoesToTheQueue(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeStorage(app, "local")
 	jobsBus := gtest.FakeBus(app)
 	me := signIn(t, app)

@@ -11,12 +11,11 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 )
 
 // A new account becomes a customer only after the link in the mail.
 func TestSignUpAndConfirm(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	sent := gtest.FakeNotifications(app)
 
@@ -50,7 +49,7 @@ func TestSignUpAndConfirm(t *testing.T) {
 
 // A changed link is refused.
 func TestATamperedLinkIsRefused(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	user := signIn(t, app)
 	link, err := app.URL().For(nil).TemporarySignedRoute("verification.verify", time.Now().Add(time.Hour),
 		map[string]any{"id": user.ID, "hash": gauth.EmailHash(user.Email)})

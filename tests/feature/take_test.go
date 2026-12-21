@@ -12,7 +12,6 @@ import (
 	"helpdesk/app/enums"
 	"helpdesk/app/events"
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
@@ -29,7 +28,7 @@ func newcomer(t *testing.T, app *gtest.App) *models.Ticket {
 // Twenty agents take the same ticket at the same moment: one wins, the
 // others are told who did, and the take is announced once.
 func TestOnlyOneAgentTakesATicket(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	fake := gtest.FakeEvents(app, gevents.FakeOnly(gevents.Type[events.TicketTaken]()))
 	ctx := app.Context()
@@ -84,7 +83,7 @@ func TestOnlyOneAgentTakesATicket(t *testing.T) {
 // The button: the first agent gets the ticket, the second is told who has
 // it, and the button is gone.
 func TestTakeThisTicket(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	gtest.FakeMail(app)
 	gtest.FakeEvents(app, gevents.FakeOnly(gevents.Type[events.TicketTaken]()))
 	ticket := newcomer(t, app)

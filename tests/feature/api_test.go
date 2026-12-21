@@ -7,13 +7,12 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/desk"
-	"helpdesk/bootstrap"
 )
 
 // A customer's program asks for a token with the customer's password, and
 // reads their tickets with it.
 func TestAProgramGetsATokenAndReadsTheTickets(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	customerAccount(t, app, "ada.lovelace@example.com") // the factory's password: "password"
 
@@ -35,7 +34,7 @@ func TestAProgramGetsATokenAndReadsTheTickets(t *testing.T) {
 // The API shows a customer what the site shows them: their own tickets,
 // and none of the team's notes, deadlines or history.
 func TestTheAPIShowsOnlyWhatTheCustomerMaySee(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	own := ticketURL(t, app, "Front wheel arrived bent")
 	other := ticketURL(t, app, "Brakes don't hold after the repair")
@@ -55,7 +54,7 @@ func TestTheAPIShowsOnlyWhatTheCustomerMaySee(t *testing.T) {
 
 // A program opens a ticket and answers on it, with the form's checks.
 func TestAProgramOpensATicketAndReplies(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	app.WithContext(apitokens.ActingAs(customerAccount(t, app, "ada.lovelace@example.com"), desk.CanRead, desk.CanWrite))
 
@@ -74,7 +73,7 @@ func TestAProgramOpensATicketAndReplies(t *testing.T) {
 // Without a token, the API says so in JSON, even to a client that didn't
 // ask for JSON (curl, without -H "Accept: application/json").
 func TestTheAPIAnswersJSONWithoutAToken(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 
 	app.Get("/api/tickets").AssertUnauthorized().
 		AssertHeaderContains("Content-Type", "application/json").

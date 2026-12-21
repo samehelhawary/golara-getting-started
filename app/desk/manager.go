@@ -13,6 +13,7 @@ import (
 
 	"helpdesk/app/enums"
 	"helpdesk/app/models"
+	"helpdesk/app/tenant"
 )
 
 // Dashboard is what the managers see first (episode 63). Its JSON is the
@@ -60,27 +61,29 @@ func ManagerDashboard(ctx context.Context, now time.Time) (Dashboard, error) {
 		return Dashboard{}, err
 	}
 
-	// New tickets per day: the dates come back and are counted here, so the
-	// same code works on every database.
+	// New tickets per day: the days before today from the reporting
+	// database (episode 69), which reports:days fills every night; today,
+	// still going, from the tickets.
 	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, now.Location())
 	first := today.AddDate(0, 0, -(ChartDays - 1))
-	created, err := query.Table(conn, "tickets").WhereNull("deleted_at").Where("created_at", ">=", first).Pluck(ctx, "created_at")
+	reports, err := strata.Query[*models.DayReport](ctx).Where(models.DayReportColDay, ">=", first.Format(time.DateOnly)).Get(ctx)
 	if err != nil {
 		return Dashboard{}, err
 	}
-	perDay := map[string]int{}
-	for _, v := range created {
-		if t, ok := v.(time.Time); ok {
-			perDay[t.In(now.Location()).Format(time.DateOnly)]++
-		}
+	opened, err := perDay(ctx, "created_at", today, today.AddDate(0, 0, 1))
+	if err != nil {
+		return Dashboard{}, err
+	}
+	for _, r := range reports {
+		opened[r.Day] = r.Opened
 	}
 	for i := range ChartDays {
 		date := first.AddDate(0, 0, i).Format(time.DateOnly)
-		d.Days = append(d.Days, Day{Date: date, New: perDay[date]})
+		d.Days = append(d.Days, Day{Date: date, New: opened[date]})
 	}
 
 	// Open tickets by priority, most urgent first.
-	rows, err := query.Table(conn, "tickets").WhereNull("deleted_at").Where("status", "<>", "solved").
+	rows, err := tenant.Where(ctx, query.Table(conn, "tickets"), "shop_id").WhereNull("deleted_at").Where("status", "<>", "solved").
 		Select("priority").SelectRaw("count(*) as open").GroupBy("priority").Get(ctx)
 	if err != nil {
 		return Dashboard{}, err
@@ -104,7 +107,7 @@ func ManagerDashboard(ctx context.Context, now time.Time) (Dashboard, error) {
 // The earliest reply is found here, not with min() in SQL: an aggregate
 // has no column type, and SQLite returns it as text, not as a time.
 func firstAnswer(ctx context.Context, conn *database.Connection, since time.Time) (int64, error) {
-	rows, err := query.Table(conn, "replies").
+	rows, err := tenant.Where(ctx, query.Table(conn, "replies"), "tickets.shop_id").
 		Join("tickets", "tickets.id", "=", "replies.ticket_id").
 		WhereNull("tickets.deleted_at").
 		WhereNotNull("replies.user_id").
@@ -157,7 +160,7 @@ func AgentRows(ctx context.Context, now time.Time) ([]AgentRow, error) {
 	if err != nil {
 		return nil, err
 	}
-	rows, err := query.Table(conn, "tickets").WhereNull("deleted_at").WhereNotNull("agent_id").
+	rows, err := tenant.Where(ctx, query.Table(conn, "tickets"), "shop_id").WhereNull("deleted_at").WhereNotNull("agent_id").
 		Where("solved_at", ">=", now.AddDate(0, 0, -7)).
 		Select("agent_id").SelectRaw("count(*) as solved").GroupBy("agent_id").Get(ctx)
 	if err != nil {

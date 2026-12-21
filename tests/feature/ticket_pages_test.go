@@ -11,12 +11,11 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/resources/views"
 )
 
 func TestTheTicketPages(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 
@@ -25,7 +24,7 @@ func TestTheTicketPages(t *testing.T) {
 }
 
 func TestWhatPeopleWriteIsNeverCode(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 
 	evil := &models.Ticket{Subject: "<script>alert(1)</script>", Customer: &models.Customer{Name: "<b>Eve</b>"}}
 	page, err := view.RenderString(app.Context(), "tickets.index", views.TicketsIndexData{Page: pagination.NewLengthAware(app.Context(), []*models.Ticket{evil}, 1, 20, 1, pagination.Options{Path: "/tickets"})})

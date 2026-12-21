@@ -16,6 +16,7 @@ import (
 	"github.com/samehelhawary/golara-framework/support/chrono"
 
 	"helpdesk/app/enums"
+	"helpdesk/app/tenant"
 )
 
 // User is an application user: the source framework's App\Models\User.
@@ -36,6 +37,23 @@ type User struct {
 	ChatWebhookURL  *string    `db:"chat_webhook_url"` // the agent's own chat room; nil: none
 	// Role is not fillable: nobody gives themselves a role through a form.
 	Role enums.Role `db:"role"`
+	// ShopID is the shop the user works for, or writes to (episode 69).
+	ShopID int64 `db:"shop_id"`
+}
+
+// Creating is a hook: a new user belongs to the shop of the context
+// (episode 69): customers to the shop they signed up at, agents to the
+// one they work for.
+func (u *User) Creating(ctx context.Context) error {
+	if u.ShopID != 0 {
+		return nil
+	}
+	id, ok := tenant.ShopID(ctx)
+	if !ok {
+		return tenant.ErrNoShop
+	}
+	u.ShopID = id
+	return nil
 }
 
 // IsStaff reports whether the user works on the desk: an agent or an

@@ -5,12 +5,10 @@ import (
 	"testing"
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 func TestOneNoteBoxInTwoPlaces(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 	ticket := ticketURL(t, app, "Front wheel arrived bent")
@@ -34,7 +32,7 @@ func TestOneNoteBoxInTwoPlaces(t *testing.T) {
 }
 
 func TestTagsAreSynced(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	signIn(t, app)
 	app.Seed("StorySeeder")
 	ticket := ticketURL(t, app, "Front wheel arrived bent")

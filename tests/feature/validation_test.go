@@ -4,12 +4,10 @@ import (
 	"testing"
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 func TestAWrongFormComesBackWithMessages(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 
 	app.From("/tickets/create").
 		Post("/tickets", map[string]any{"email": "ada@example.com", "subject": "WHEEL IS BENT", "message": "Help!", "priority": "urgent"}).
@@ -27,7 +25,7 @@ func TestAWrongFormComesBackWithMessages(t *testing.T) {
 }
 
 func TestShortWordsInCapitalsAreFine(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 
 	app.Post("/tickets", map[string]any{"email": "ada@example.com", "subject": "SOS: bent wheel", "message": "It came bent today.", "priority": "urgent"}).
 		AssertSessionHasNoErrors()

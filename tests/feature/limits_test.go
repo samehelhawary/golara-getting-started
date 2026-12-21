@@ -7,14 +7,13 @@ import (
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
 // Five wrong passwords, and the sixth try has to wait, even with the
 // right one. A minute later it works.
 func TestTheSixthWrongPasswordHasToWait(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	user, err := factories.UserFactory.CreateOne(app.Context(), "agent")
 	if err != nil {
 		t.Fatal(err)
@@ -38,7 +37,7 @@ func TestTheSixthWrongPasswordHasToWait(t *testing.T) {
 func TestOneAddressCannotGuessForEveryone(t *testing.T) {
 	// A failed login always takes 200 ms (the timebox), so its timing
 	// doesn't tell whether an address exists. 21 of them don't need it.
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase(), gtest.Config("auth.timebox_duration", 1))
+	app := newApp(t, gtest.RefreshDatabase(), gtest.Config("auth.timebox_duration", 1))
 	app.FreezeTime()
 	for i := range 20 {
 		app.Post("/login", map[string]any{"email": fmt.Sprintf("guess%d@example.com", i), "password": "not it"}).
@@ -50,7 +49,7 @@ func TestOneAddressCannotGuessForEveryone(t *testing.T) {
 
 // Three new tickets a minute; the fourth gets the "slow down" page.
 func TestNewTicketsAreLimited(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	send := func(n int) *gtest.Response {
 		return app.Post("/tickets", map[string]any{
 			"email": "busy@example.com", "subject": fmt.Sprintf("Question %d", n), "priority": "low",
@@ -66,7 +65,7 @@ func TestNewTicketsAreLimited(t *testing.T) {
 
 // Signing up is limited by address too.
 func TestSignUpsAreLimited(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	for n := range 4 {
 		r := app.Post("/register", map[string]any{
 			"name": "Mallory", "email": fmt.Sprintf("mallory%d@example.com", n),

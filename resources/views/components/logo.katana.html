@@ -3,6 +3,6 @@
     <svg viewBox="0 0 32 32" class="size-8" aria-hidden="true"><rect x="3" y="24" width="26" height="4.5" rx="2.2" fill="currentColor"/><path d="M6 21.5a10 10 0 0 1 20 0z" fill="#f0c35a"/><rect x="14.2" y="5" width="3.6" height="7.5" rx="1.8" fill="currentColor"/></svg>
     {{ config("app.name") }}
 @if(shop)
-    <small class="hidden border-s ps-3 text-base font-medium tracking-normal opacity-80 sm:inline">Northlight Bikes</small>
+    <small class="hidden border-s ps-3 text-base font-medium tracking-normal opacity-80 sm:inline">{{ shopName(w) }}</small>
 @endif
 </a>

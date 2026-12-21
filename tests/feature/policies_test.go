@@ -7,7 +7,6 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/models"
-	"helpdesk/bootstrap"
 	"helpdesk/database/factories"
 )
 
@@ -29,7 +28,7 @@ func customerAccount(t *testing.T, app *gtest.App, email string) *models.User {
 
 // A customer reads their own tickets, and nobody else's.
 func TestCustomersSeeOnlyTheirOwnTickets(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	own := ticketURL(t, app, "Front wheel arrived bent")
 	other := ticketURL(t, app, "Brakes don't hold after the repair")
@@ -45,7 +44,7 @@ func TestCustomersSeeOnlyTheirOwnTickets(t *testing.T) {
 
 // The team sees every ticket, and only the team can take one.
 func TestTheTeamSeesEveryTicket(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	customerAccount(t, app, "ada.lovelace@example.com")
 	signIn(t, app)
@@ -58,7 +57,7 @@ func TestTheTeamSeesEveryTicket(t *testing.T) {
 
 // Only admins run the team.
 func TestTheTeamGate(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	ctx := app.Context()
 	person := func(name string) *models.User {

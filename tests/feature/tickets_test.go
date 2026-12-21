@@ -4,12 +4,10 @@ import (
 	"testing"
 
 	gtest "github.com/samehelhawary/golara-framework/testing"
-
-	"helpdesk/bootstrap"
 )
 
 func TestTheFormAnswersWithYourOwnWords(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 
 	app.Get("/tickets/create?subject=Flat+tyre").AssertOk().AssertSeeHTML(`value="Flat tyre"`)
 

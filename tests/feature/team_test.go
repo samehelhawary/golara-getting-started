@@ -9,13 +9,12 @@ import (
 	gtest "github.com/samehelhawary/golara-framework/testing"
 
 	"helpdesk/app/desk"
-	"helpdesk/bootstrap"
 )
 
 // The Team page asks four questions at once: the team, today's new
 // tickets, the desk's open and late tickets, and each agent's load.
 func TestTheTeamPageNumbers(t *testing.T) {
-	app := gtest.NewApp(t, bootstrap.App, gtest.RefreshDatabase())
+	app := newApp(t, gtest.RefreshDatabase())
 	app.Seed("StorySeeder")
 	now := app.FreezeTime()
 	ticket, agent := bentWheel(t, app)
